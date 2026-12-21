@@ -57,3 +57,13 @@ zstd = "0.14.3"
 
 [profile.bench]
 debug = true
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.debugging]
+inherits = "dev"
+debug = true
