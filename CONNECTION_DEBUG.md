@@ -620,7 +620,7 @@ ids, channels, order and payload hashes.
 - `crates/hytale-server/src/session.rs` — auth/setup/asset burst
 - `tasks/T66-live-client-assets.md` — current T66 status
 - `PORTING_HISTORY.md` — Session 73 entry
-- `JAVA_VERSION_DIFF.md` — 0.7.2 vs 0.7.5 comparison
+- `JAVA_VERSION_DIFF.md` — shared-source 387dc7e0a → 57ef9e20b protocol/asset comparison
 
 ## T66c: block groups and placement-chain reconciliation (session 93)
 

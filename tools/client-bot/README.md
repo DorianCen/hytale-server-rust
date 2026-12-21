@@ -9,10 +9,11 @@ cargo run -p client-bot -- --host 127.0.0.1:5520
 cargo run -p client-bot -- --dry-run
 ```
 
-Defaults match the checked-in protocol constants
-(`PROTOCOL_CRC = -386561135`, build `258`, client type `Game`, language
-`en-US`). `--token` adds a raw identity token; use `--auth-join` for the full
-authenticated flow.
+Defaults are derived from the generated `ProtocolSettings` constants
+(currently build 299: `PROTOCOL_CRC = 2063586476`, `PROTOCOL_BUILD_NUMBER =
+299`; client type `Game`, language `en-US`), so a protocol regeneration updates
+the bot automatically without a second literal. `--token` adds a raw identity
+token; use `--auth-join` for the full authenticated flow.
 
 `--dry-run` prints the Connect payload and frame bytes without creating a
 socket. The mock-server test is `#[ignore]`d because it binds loopback UDP:
@@ -87,10 +88,13 @@ cargo run -p client-bot -- --host 127.0.0.1:5531 --auth-join \
 
 `--asset-limit N` requests only the first `N` advertised assets (omit it to
 request all 28k+/45 MB). `--auth-issuer`/`--auth-audience` must match the
-server. The config asset burst includes all 21 packets (hitboxes, physical
-materials, sound events/sets, FluidFX, fluids, environments, tag patterns,
-block types, block decals/particles, item sounds/qualities/reticles/categories/
-animations and items) with the matching `ServerTags` map. After the initial
+server. The config asset burst includes all 49 packets in Java dependency
+order (hitboxes, physical materials, sound events/sets, FluidFX, fluids,
+environments, tag patterns, block types, block decals/particles, item stores,
+entity stores, projectile configs/weathers, block/item/interaction/audio/visual
+asset stores, the new empty `UpdateInputActionConfigs` packet 95 after
+`UpdateRootInteractions` and the beam/ability-keyword stores) with the matching
+`ServerTags` map. After the initial
 snapshot the bot sends `ClientReady(readyForGameplay)`, receives
 `ClientTeleport`, and (with `--move-chunk x,z`) sends a `ClientMovement`
 teleport ack + position so the server streams the unload/new-chunk batch. It

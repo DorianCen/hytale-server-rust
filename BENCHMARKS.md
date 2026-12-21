@@ -26,7 +26,7 @@ cherry-picked. The worldgen baseline is archived in
 |---|---|---|
 | Asset pack index/scan | `hytale-server --validate-assets` | zip VFS + store discovery |
 | P0 asset decode | `hytale-server --validate-assets` | block/fluid/environment/item |
-| Full asset decode | `hytale-server --validate-assets` | all 54 stores |
+| Full asset decode | `hytale-server --validate-assets` | all stores (54 in archived baseline, 55-store inventory in build 299) |
 | Asset packet pre-encode | `hytale-server --validate-assets` | cached init packets |
 | World load | `hytale-server --world <name> --dry-run` | config + region scan |
 | Time to ready | `hytale-server` | listener + universe ready |
@@ -150,13 +150,16 @@ per-cycle session state.
 
 ### Java comparison
 
-Java: HytaleServer `0.0.0-dev` revision `387dc7e0aa08a887d3e013de7ec1752b8ae9e53e`,
-Temurin JDK 25.0.4, same host. Reproduce with `tools/java-baseline.sh`; raw
-logs are under `target/perf/java-*`.
+Java: HytaleServer `0.0.0-dev` revision `387dc7e0aa08a887d3e013de7ec1752b8ae9e53e`
+(archived build-258 baseline), Temurin JDK 25.0.4, same host. Reproduce with
+`tools/java-baseline.sh`; raw logs are under `target/perf/java-*`. The table
+below remains the archived baseline measurement; build-299 comparison boot/run
+numbers have not been re-measured against the build-299 pack installed in T80
+(they are tracked as a follow-up alongside the T82 worldgen work).
 
 | Probe | Rust | Java | Notes |
 |---|---:|---:|---|
-| Asset validation | 9.92 s / 1.34 GiB peak RSS | 42.9–43.6 s / 4.83–6.00 GiB peak RSS | Rust validates 27 stores and encodes 47 config packets twice; Java validates every loaded store (100+ types, including interactions/NPC/model assets). Not equal scope; the Java JVM heap peak varies between runs. |
+| Asset validation | 9.92 s / 1.34 GiB peak RSS | 42.9–43.6 s / 4.83–6.00 GiB peak RSS | Archived T63 baseline: Rust validated 27 stores and encoded 47 config packets twice; T80 now validates 52 stores and encodes 49 packets. Java validates every loaded store (100+ types, including interactions/NPC/model assets). Not equal scope; the Java JVM heap peak varies between runs. |
 | Boot to ready (zip pack) | `WorldThread::spawn` 4.07 s / 1.11 GiB RSS | 4.09–4.10 s to `Hytale Server Booted`; 4.73–4.77 s process / 2.78–3.44 GiB peak RSS | Java boot includes all plugins and a fresh universe; Rust has the implemented world systems only, radius-1 view and 4 chunks/tick. |
 
 The Java validation path also reported the expected `Plugin.Instance.Discovery`

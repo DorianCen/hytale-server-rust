@@ -15,11 +15,17 @@ Regenerate both files with:
 
 ```sh
 python3 tools/asset-golden-dumper/extract_stores.py
+# build 299 inventory:
+python3 tools/asset-golden-dumper/extract_stores.py --source ~/Projects/hytale-shared-source
+python3 tools/asset-golden-dumper/extract_stores.py --source ~/Projects/hytale-shared-source --check
 ```
 
-The script is deterministic: it walks the registrations in source order and
-sorts the output by priority then class name. It never modifies
-`.hytale-source/`.
+`--source` (or `HYTALE_JAVA_SOURCE`) selects the shared-source checkout; the
+default is the archived `.hytale-source/hytale-shared-source`. The script is
+deterministic: it walks the registrations in source order and sorts the output
+by priority then class name. It never modifies the Java tree. The build-299
+inventory has **55 stores / 131 schemas** (adds `InputActionDefinition`), up
+from **54 stores / 119 schemas** in the archived baseline.
 
 ## Dumper (T11, extended in T35)
 
@@ -43,18 +49,24 @@ tools/java-dumper/run-assets.sh --priority P0,P1 --closure /tmp/assets-p01
 tools/java-dumper/run-assets.sh --stores FluidFX,ParticleSystem --closure /tmp/assets-fx
 ```
 
-Prerequisites: JDK 25, Maven 3.10+, the compiled `.hytale-source/` tree, and
-`Assets/Assets.zip`. `ASSET_PACK=<path>` overrides the pack (relative to the
-repository root or absolute). `DUMPER_PARALLELISM=1` is the canonical setting
-and the default.
+Prerequisites: JDK 25, Maven 3.10+, a compiled shared-source tree selected
+by `HYTALE_JAVA_SOURCE` (default: archived `.hytale-source/`; use
+`~/Projects/hytale-shared-source` for build 299), and an asset pack.
+`ASSET_PACK=<path>` overrides the pack (relative to the repository root or
+absolute). `DUMPER_PARALLELISM=1` is the canonical setting and the default.
+The build-299 pack can be staged with `tools/build-asset-pack.py` under
+`target/assets-build299`; T80 installed it as the default `Assets/` and
+regenerated the committed asset goldens against it (the old build-258 pack is
+archived under `target/assets-archive-build258/`).
 
 The default selection is P0 + P1 + the extra roots `FluidFX`, `ItemSoundSet`,
 `SoundEvent`, `TagPattern`, `ParticleSystem`, `ParticleSpawner`,
-`ItemReticleConfig`, `ItemPlayerAnimations`, plus the transitive `loadsAfter`
-closure of those roots. `--priority P0` reproduces the old P0-only output.
+`ItemReticleConfig`, `ItemPlayerAnimations`, `InputActionDefinition`, plus
+the transitive `loadsAfter` closure of those roots. `--priority P0` reproduces the old P0-only output.
 `--closure` follows the `loadsBefore`/`loadsAfter` edges in
-`tools/asset-golden-dumper/asset-stores.json`; dependencies outside the 54-store
-inventory are recorded in `index.json` as `meta.missingDependencies`.
+`tools/asset-golden-dumper/asset-stores.json`; dependencies outside the
+inventory (54 stored in the archived baseline, 55 in build 299) are recorded in
+`index.json` as `meta.missingDependencies`.
 
 The dumper boots the real `AssetRegistryLoader` (single-threaded decode), calls
 each selected store's `generateInitPacket(assetMap, assets)` and writes:

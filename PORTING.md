@@ -9,10 +9,19 @@ apply to the existing crates.
 
 ## 1. Source roots
 
-Java reference sources are read-only and live under:
+Java reference sources are read-only and live under the shared-source
+checkout selected by `HYTALE_JAVA_SOURCE` (default: the archived
+`.hytale-source/hytale-shared-source`, commit `387dc7e0a`, 2026-10-14, protocol
+build 258; build 299 checkout: `~/Projects/hytale-shared-source`, commit
+`57ef9e20b`, 2026-12-14):
+
+The current protocol fixtures/generated Rust and non-worldgen asset/gameplay
+goldens are from build 299 (`57ef9e20b`, installed build-299 `Assets/`);
+the archived checkout remains the reference for the folder-worldgen goldens
+until T82.
 
 ```text
-.hytale-source/hytale-shared-source/HytaleServer/
+<java-source>/HytaleServer/
   CoreServer/src/main/java/com/hypixel/hytale/**
   AssetStore/src/main/java/com/hypixel/hytale/assetstore/**
   Codec/src/main/java/com/hypixel/hytale/codec/**
@@ -25,14 +34,29 @@ Java reference sources are read-only and live under:
   Storage/src/main/java/com/hypixel/hytale/storage/**
   Protocol/target/generated-sources/java/com/hypixel/hytale/protocol/**
   Protocol/src/main/java/com/hypixel/hytale/protocol/io/**
-  WorldGenerator/src/main/java/com/hypixel/hytale/**
+  WorldGenerator/src/main/java/com/hypixel/hytale/**    # archived 387dc7e0a only
+  builtin/WorldGenerator/src/main/java/com/hypixel/hytale/builtin/worldgen/**  # build 299
   builtin/**                 # post-v1
   NPC/**                     # post-v1
 ```
 
-Asset schemas are under
-`.hytale-source/hytale-shared-source/HytaleAssets/Schema/`.
-Content is under `Assets/` (git-ignored, several GB).
+Asset schemas are under `<java-source>/HytaleAssets/Schema/` (119 JSON
+schemas in the archived baseline, 131 in build 299). Build 299 replaces
+`Server/World/**` with the asset-store-based `Server/WorldGen/**` corpus
+(12 stores + `MaskImages`: 6,212 files). T81 adds the separate typed loader
+in `crates/worldgen-hytale/src/assets/` (`WorldGenAssets`): store keys are file
+stems, `Parent` resolves per store (with Java's same-key `SeedName` overlay
+rule), membership/reference diagnostics match the Java `WG-*` vocabulary, and
+PNG mask resources resolve under `Server/WorldGen/MaskImages`. The legacy
+folder loader (`ChunkGeneratorJsonLoader` / `HytaleWorldGenProvider` over
+`testdata/Default`) is an explicit fixture mode only; T82 ports the
+asset-backed chunk-generation runtime and worldgen goldens. `WorldGenProviderConfig`
+selects `HytaleAssets` (`Config`, default `"Default"`), legacy `Hytale`
+(`Name -> Config`, retired `Version`/`Path` ignored), `Flat`, `Void`, `Dummy`
+and `CubicTest`; an omitted `Type` defaults to `HytaleAssets`. Content is
+under `Assets/` (git-ignored, several GB); the deterministic build-299 pack
+staging workflow is `tools/build-asset-pack.py` -> `target/assets-build299/`
+(T78).
 
 Never copy Java files into the repository. Port behavior, cite the source path
 in a `// Ported from:` comment.
@@ -144,8 +168,9 @@ For the server, “exact” also applies to:
 
 ## 5. Asset rules
 
-- Do not port the Java `Codec` library. Use the 120 JSON schemas, an intermediate
-  JSON/BSON value, and serde types.
+- Do not port the Java `Codec` library. Use the JSON schemas (119 in the
+  archived baseline, 131 in build 299), an intermediate JSON/BSON value, and
+  serde types.
 - Resolve `Parent` before typed decoding. Preserve per-store merge rules; a
   generic “deep merge” is wrong for stores that append/replace differently.
 - Keep asset ids deterministic. Assign once, record the registry snapshot, use

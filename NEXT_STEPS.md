@@ -5,6 +5,23 @@
 (tasks T01–T33, sessions 1–23). The phase-2 plan is [`plan.md`](plan.md) and
 the task board is [`tasks/README.md`](tasks/README.md).
 
+**Shared-source baseline (T78/T79/T80, session 110):** the Rust protocol pin and
+protocol fixtures target release shared source `~/Projects/hytale-shared-source`
+(`57ef9e20b`, 2026-12-14, protocol build 299, CRC `2063586476`, 395 packets;
+131 JSON schemas / 55 stores in the source inventory). T78 built the Java oracle
+tooling and deterministic pack; T79 regenerated protocol IR/generated Rust/tests
+and adapted consumers mechanically; T80 installed the build-299 pack as the
+default `Assets/Assets.zip` + `Assets/extracted` (old pack archived under
+`target/assets-archive-build258/`) and re-baselined the non-worldgen
+asset/entity/fluid/NPC/player/block-component fixtures. Worldgen fixtures and
+the old `testdata/Default` folder layout still track the archived checkout
+`.hytale-source/hytale-shared-source` (`387dc7e0a`, 2026-10-14, build 258,
+CRC `3908406161`, 119 schemas / 54 stores) until T81/T82; `Server/World`
+moved to `Server/WorldGen` (6,212 files) and `WorldConfig` is v5 in the new
+source. T81–T107 track the remaining upgrade (see
+[`tasks/README.md`](tasks/README.md) and [`JAVA_VERSION_DIFF.md`](JAVA_VERSION_DIFF.md)).
+Counts below describe the archived baseline where not refreshed.
+
 **Tasks landed:** **T53** (entity stats/effects/combat plus the Java
 entity-gameplay fixture), **T54** (time and weather), **T55** (projectiles and
 traversal), **T56** (prefab entities/block components plus the persisted

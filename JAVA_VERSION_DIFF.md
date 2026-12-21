@@ -1,6 +1,6 @@
-# Java shared-source delta — 2026-10-14 → 2026-11-05
+# Java shared-source delta — 2026-10-14 → 2026-12-14 (build 258 → 299)
 
-**Status:** refreshed 2026-11-11
+**Status:** refreshed 2026-12-21 (T78/T79, session 110)
 **Question:** does the newer Java shared source change the protocol, assets or
 runtime behavior that the Rust server ports?
 
@@ -8,16 +8,21 @@ runtime behavior that the Rust server ports?
 
 | Input | Path | Commit | Date |
 |---|---|---|---|
-| Archived reference (Rust rewrite + goldens) | `.hytale-source/hytale-shared-source` | `387dc7e0a` | 2026-10-14 |
-| Previously compared tree | `~/Projects/hytale-shared-source` (before pull) | `bcc393865` | 2026-10-30 |
-| Current pulled tree | `~/Projects/hytale-shared-source` | `b9eb29b30` | 2026-11-05 |
-| Rust asset pack | `Assets/extracted` | matches `387dc7e0a` | — |
+| Archived reference (old asset/worldgen goldens + rollback) | `.hytale-source/hytale-shared-source` | `387dc7e0a` | 2026-10-14 |
+| New release reference (build 299) | `~/Projects/hytale-shared-source` (branch `release`) | `57ef9e20b` | 2026-12-14 |
+| Newer pre-release branch (out of scope for this baseline) | `origin/pre-release` in the same checkout | `fd0627922` | 2026-12-17 |
+| Rust asset pack (default, T80-installed) | `Assets/extracted` / `Assets/Assets.zip` | built from `57ef9e20b` (T78 builder) | 2026-12-21 |
+| Archived old pack (rollback) | `target/assets-archive-build258/` | matches `387dc7e0a` | 2026-10-14 |
+| Pack provenance | `target/assets-build299/provenance.json` | commit/counts/hashes | 2026-12-21 |
 
-The pulled tree contains three syncs after the archived reference:
-`e6285f3a4` (2026-10-21), `f063c2a88` (2026-10-22) and `bcc393865`
-(2026-10-30), plus `b9eb29b30` (2026-11-05).
+The archived checkout stays under `.hytale-source/` for the old goldens and
+rollback. Tools select the new checkout with `HYTALE_JAVA_SOURCE` (for example
+`HYTALE_JAVA_SOURCE=~/Projects/hytale-shared-source`) or `--source`. The
+pre-release branch is already at build 321 / CRC `3515700416`; it is **not**
+part of this release-to-release baseline and must not be mixed into the
+build-299 protocol/asset regeneration.
 
-Reproduce with:
+Reproduce the comparison:
 
 ```sh
 tools/compare-java-versions.py \
@@ -26,113 +31,196 @@ tools/compare-java-versions.py \
   Assets/extracted
 ```
 
-## Result 1 — the wire protocol is unchanged
+Use `--all` to print every changed/added/removed path instead of the sample.
+
+## Result 1 — the wire protocol is incompatible with build 258
 
 ```text
-protocol-version.json: old crc=3908406161 build=258; new crc=3908406161 build=258; identical=True
-Protocol: files 883 vs 883; changed 0; left-only 0; right-only 0
+protocol-version.json: old crc=3908406161 build=258; new crc=2063586476 build=299; identical=False
+ProtocolSettings:
+  crc: 3908406161 -> 2063586476
+  version: 3 -> 3
+  build: 258 -> 299
+  packets: 389 -> 395
+  structs: 445 -> 466
+  enums: 177 -> 186
+  max_packet_size: 1677721600 -> 1677721600
+Protocol: files 883 vs 913; changed 148; left-only 4; right-only 34
 ```
 
-- Packet IDs, layouts, channels, compression flags and protocol constants are
-  identical.
-- The only `HytaleServer/Protocol` edits are IO plumbing: the new
-  `ConnectionHandler.handlesPacket` hook and `PacketDecoder`'s pre-buffer
-  channel/handler checks (see Result 3). No generated packet class changed.
-- The Rust generated protocol still asserts the same values in
-  `crates/hytale-protocol/tests/registry.rs` (`CRC == -386_561_135`,
-  `BUILD_NUMBER == 258`).
+- T79 regenerated the Rust codecs, protocol fixtures and protocol tests to
+  build 299 (`CRC = 2063586476`, `BUILD_NUMBER = 299`) and adapted consumers
+  mechanically. The previous build-258 pin (`CRC = -386561135`) was replaced;
+  wire layouts changed, so this was not a drop-in client bump. New packet
+  semantics remain follow-ups (T85/T88/T91/T92/T96/T103/T104).
+- Packet set changes (395 total):
+  - added `UpdateInputActionConfigs` (95, compressed), `AddBoundedChunkGrid`
+    (124, `Chunks`), `RemoveChunkGrid` (125, `Chunks`), `ClientInputAction`
+    (126, ToServer), `SpawnFluidParticleSystem` (186),
+    `RegisterServersideGlobalResources` (237),
+    `UnregisterServersideGlobalResources` (265);
+  - removed `ApplyKnockback` (164);
+  - renamed/repurposed `ExecuteServersidePageCommand` (206) →
+    `NotifyServersideUIPropertyChanged`, `ExecuteServersideHudCommand` (207) →
+    `ExecuteServersideUICommand`, `DismountNPC` (294) → `Dismount`.
+- Wire-breaking layout/field changes:
+  - `EntityStatUpdate` became a union with 10 subtypes
+    (`Init/PutModifier/RemoveModifier/Add/Set/Min/Max/Minimize/Maximize/Reset`);
+    `EntityStatOp` was removed;
+  - `chunkGridNetworkId:int` was added to 20 chunk/block/height/fluid/animation/
+    damage packets and `AttachedChunkGridNetworkId:int?` to particle/3D-sound
+    packets; `JoinWorld` lost `MinSectionY`/`MaxSectionY`;
+  - `MovementStates` grew from 4 to 5 bytes (`Passenger`, `TurningLeft`,
+    `TurningRight`), shifting `ClientMovement`/`MovementStatesUpdate`/
+    `MountMovement`;
+  - 31 asset `Update*` packets lost `MaxId`; `UpdateItemCategories` became
+    non-nullable; many fields changed required/nullable status;
+  - `MountNPC` anchors became `AnchorNodeName`; `MountedUpdate`/`BlockMount`
+    replaced `MountController`/`BlockMountType` with `MovementControllerType`;
+  - `SyncInteractionChain` gained nullable `InputActionId`/`InputActionTrigger`;
+    interaction chain structs gained grid IDs;
+  - model/effect/emote/particle/projectile/item/ability structures gained
+    `BlockCollisionEffects`, `ConditionalAttachments`, `ItemAttachments`,
+    `HitSphere`/`HitBoxScale`/`MinimumHitBoxDimension`, `DescriptionValues`,
+    `ItemEffectsTooltip`, etc.;
+  - `NameplateUpdate.Color`, `ServerPlayerListPlayer.NameColor`,
+    `UpdateBossBar.Progress`, `PlayerInputActionEvent` fields,
+    `SyncPlayerPreferences.AutoRefillHotbar`, `ClientTeleport.IsMountedTeleport`
+    and `DisplayDebug.Text` (4096-byte limit) were added;
+  - UI packets were replaced/unified and serverside global-resource packets
+    added (Java marks this preview feature not production-ready).
+- No protocol channel or stream type was added/removed. Java IO adds
+  `ConnectionHandler.handlesPacket(int)` pre-buffer/pre-decompression checks,
+  `StreamPriority`, and arm64 zstd natives; Rust transport handler allowlists
+  are tracked in **T103**.
+- Protocol tooling handles the new source shape: `protocol-dumper` and
+  `protocol-gen` regenerate 395 packets / 480 IR structs / 181 IR enums without
+  parser changes. T79 completed the mechanical consumer adaptation; T80
+  re-baselined the asset golden `.bin` payloads and non-worldgen fixtures
+  against the installed build-299 pack.
 
-**Conclusion:** a 0.7.x client and the Rust server still agree on the network
-contract. No protocol codegen change is required.
-
-## Result 2 — Rust assets still match the archived pack
+## Result 2 — assets, schemas and stores changed substantially
 
 ```text
-Rust Server JSON vs old: common 36498; same 36498; different 0; rust-only 6; old-only 0
-Rust Server JSON vs new: common 36498; same 36468; different 30; rust-only 6; new-only 4
-Server JSON old -> new: changed 30; added 4
+HytaleAssets/Schema JSON: files 119 vs 131; changed 32; added 13; removed 1
+Asset stores: registrations 54 vs 55; changed 0; added 1; removed 0
+Server JSON old -> new: changed 1448; added 8075; removed 12630
+Rust Server JSON vs old: common 36498; same 36498; different 0
+Rust Server JSON vs new: common 23868; same 22420; different 1448; new-only 8075
 ```
 
-`Assets/extracted/Server` is still byte-identical to the 2026-10-14 checkout.
-The newer tree changes 30 and adds 4 Server documents:
-
-- **20 `Armor_*_Legs.json`** add `Overpants` to `CosmeticsToHide`. Rust already
-  maps `Cosmetic::Overpants`
-  (`crates/hytale-assets/src/packets/item.rs`).
-- **8 Halloween/deco/food items** retarget `CustomModel`/texture paths from
-  `Items/Halloween_Props/**` to `Blocks/Decorative_Sets/Halloween/**`, adjust
-  light colours, and add `State.Definitions` plus `Use`/`ChangeState`
-  interactions. Rust already loads `State.Definitions` and executes
-  `ChangeState` (`crates/hytale-assets/src/packets/block_type.rs`,
-  `crates/hytale-interactions/src/executor.rs`).
-- **`Models/Beast/Hatworm.json`** swaps one cosmetic texture path.
-- **`Server/Languages/en-US/server.lang`** adds names for the new items.
-- **4 new items**: `Deco_Bat_Plush` and three
-  `Deco_Halloween_Pumpkin_Lamp_*` variants, with new Common models, icons and
-  cosmetics. The new items use the existing item/block/interaction shapes.
-
-No block, item or store schema changed, so the
-`--validate-assets` store list and count are unchanged. The local pack still
-has 3,960 item documents; the newer tree has 3,964.
-
-**Consequence:** the running server needs no code change for the new content.
-If the asset pack is refreshed, the item/icon goldens (the 3,971-item packet
-assertions) and any content-derived fixtures must be re-baselined with
-`tools/java-dumper`; the Rust parsers should accept the new documents as-is.
+- Schema files: +13 (`BlockMask`, `CaveNodeAsset`, `CaveTypeAsset`,
+  `ClimateMaskAsset`, `CoverAsset`, `InputActionDefinition`, `NoiseAsset`,
+  `PrefabPatternAsset`, `UniquePrefabAsset`, `WorldGenBiomeAsset`,
+  `WorldGenLayerAsset`, `WorldGenWorldAsset`, `ZoneAsset`), −1
+  (`WorldGenModifier`), 32 modified (including `common.json`, `Item`,
+  `EntityEffect`, `ModelAsset`, `ProjectileConfig`, `FluidFX`,
+  `BlockParticleSet`, `Interaction`, `InstanceConfig`, `EmoteAsset`,
+  `CraftingRecipe`, `MovementConfig`, `SpawnMarker`, `WorldEventAsset`).
+- Store inventory grows from 54 to 55 with `InputActionDefinition` (path
+  `InputActions`, `IndexedLookupTableAssetMap`, `InputActionPacketGenerator`,
+  `loadsAfter` `RootInteraction`); 40 stores have packet generators (was 39).
+  Vanilla has no `Server/InputActions` instances yet, but Java emits the empty
+  config init packet.
+- Server layout: `Server/World` (12,145 files) is removed and replaced by
+  `Server/WorldGen` (6,212 files: Worlds, Zones, Biomes, Layers, CaveNodes,
+  CaveTypes, BlockMasks, Noises, ClimateMasks, PrefabPatterns, Covers,
+  UniquePrefabs, MaskImages). `Server/Prefabs` 9,408 → 10,089,
+  `Server/Item` 7,731 → 7,772 (items 3,960 → 3,973), `HytaleGenerator` 351 → 771,
+  `Instances` 413 → 477, `NPC` 1,860 → 1,861, `Particles` 3,356 → 3,398.
+  Overall `HytaleAssets`: Common 28,473 → 28,851, Cosmetics 85 → 103,
+  Server 40,177 → 35,534, Schema 122 → 134 files.
+- The shared-source tree does not contain `CommonAssetsIndex.hashes`. T78 adds
+  `tools/build-asset-pack.py` to generate a deterministic stored zip + extracted
+  tree + sorted `<sha256> <Common-relative path>` hash index + `manifest.json`;
+  the staged build-299 pack is `target/assets-build299/` (64,484 pack files,
+  28,851 Common hashes, 64,486 zip entries, 4,015,233,787 bytes, zip SHA-256
+  `d9e220e2a7c275acb2ecf2d3300c970971f5525e416dfdb977e3b1d9e47b62de`).
+  T80 installed that pack as the default `Assets/Assets.zip` and
+  `Assets/extracted`; the old pack is archived in
+  `target/assets-archive-build258/` for rollback. Re-running
+  `compare-java-versions.py` after installation reports
+  `Rust Server JSON vs new: common 31943; same 31943; different 0; rust-only 0`.
+- Rust parser gaps addressed by T80:
+  `Server/Item/Block/Particles/Water.json` uses
+  `BlockParticleEvent.SourceGeneration`, previously rejected by
+  `hytale-assets::packets::child`; `Player.json` animation defaults also changed
+  (`Looping=true`, `BlendingDuration=0.2`, `PassiveLoopCount=1`).
+- New content exercises `EntityEffect.ModelAttachments/CosmeticsToHide`
+  (`Attachment_Test.json`), `ProjectileConfig.HitSphere/HitBoxScale/
+  MinimumHitBoxDimension` (`WindStrike`), `ModelAsset.BlockCollisionEffects`
+  (`Boat.json`) and `ConditionalAttachments` (six seasonal/intelligent models).
+- Stale partial `Assets/Common` and `Assets/Server` copies were verified
+  byte-identical to `Assets/extracted/{Common,Server}` and removed in T78.
 
 ## Result 3 — server code deltas and Rust impact
 
-The 260 changed files are mostly content (155 Common assets/cosmetics, 10
-Cosmetics documents, 35 Server assets). The `HytaleServer` source changes fall
-into two groups.
+The Java source delta (586 CoreServer changes, 159 NPC changes, 747 builtin
+changes) is a major update, not content-only. T78 only stages tooling/oracle
+baselines; the port work is split across tasks T78–T107 on
+[`tasks/README.md`](tasks/README.md):
 
-### Relevant to the Rust server
-
-| Java change | Rust state | Impact |
+| Area | Key Java change | Task |
 |---|---|---|
-| New `security/CertificateTrustPolicy` deny-lists eight compromised eMudhra intermediate CA SPKIs for outbound HTTPS (`Main.java` installs it) | `hytale-auth` now uses a blocking rustls client whose verifier rejects the same eight SPKI hashes (`crates/hytale-auth/src/https.rs`) | Closed by **T68** |
-| `ConnectionHandler.handlesPacket`, `PacketDecoder` channel/handler pre-checks, `QuicheChannel.acceptsPacket`/`checkHandled` reject wrong-channel or wrong-stage packets before buffering | `FrameReader`/`ChunkStreamReader` and the chunk/world-map writers enforce the same channel policy before payload allocation; the session keeps its stage checks | Closed by **T68** |
-| `QuicheListener` lowers the non-loopback QUIC payload ceiling to 1452 bytes, uses 5000 on loopback and a 1200 floor for IPv4/private peers; `QuicheConnection` sends paced datagrams | server/client endpoints use `quinn::EndpointConfig::max_udp_payload_size(1452)` with MTU discovery enabled | Closed by **T68** (loopback 5000 parity remains a perf follow-up) |
-| JWKS is now committed under `CoreServer/src/main/jwks/<env>.json` instead of fetched at build time | `hytale-auth` fetches `/well-known/jwks.json` at runtime and caches `.jwks.json` | No break; offline-JWKS parity remains a documented follow-up |
-| `JWTValidator` comment only | — | None |
+| Tooling/oracle | source-root override, Java oracle build, quarantined old worldgen dumpers, pack builder, comparison/store scripts, docs | T78 |
+| Protocol | build 299 regeneration, 7 added / 1 removed / 3 renamed packets, union/field changes, consumer adaptation | T79 |
+| Assets/goldens | new pack, 131 schemas/55 stores, `InputActionDefinition`, `SourceGeneration`, required fields/defaults, golden refresh | T80 (done) |
+| Worldgen | old folder loader replaced by 12 `Server/WorldGen` asset stores + rewritten `builtin/WorldGenerator`, cave surface/work items/reload/goldens | T81 (12-store loader/validator + provider selection done); T82 (runtime/goldens) |
+| World config | `WorldConfig` v5, 3D `Box` regions, `IsSeasonalModelAttachmentsEnabled`, provider identity | T83 |
+| Storage | section `Entity`/`BlockComponent`/`PendingSpawn`, legacy column-component splitter migration, Tree heightmap codec | T84 |
+| Chunk model/grids | arbitrary-Y cubic sections, `chunkGridNetworkId`, chunk-grid lifecycle, WorkPool/scheduler, bounded grids/`ChunkTracker`, cubic map images, backups/verify/recovery | T85–T90 |
+| Gameplay/network | input actions, polymorphic entity stats, item/ability tooltips, inventory metadata/auto-refill, swept-sphere/`HitSphere`/knockback, visibility/`Targetable`/name colors, fluid ticker/source generation, NPC/spawn deltas, crafting batch, instances/portals/teleporter, security/whitelist hardening | T91–T101, T103 |
+| Model/effects | conditional/seasonal attachments, block collision effects, entity-effect/emote/particle fields, Ogg Vorbis validation | T99 |
+| Deferred/optional | mounts/boats, serverside UI v2, RocksDB provider, updater/launcher flow, unported builtin/adventure modules | T102, T104–T107 |
 
-### Not applicable to the Rust server
+Notable non-protocol behavior changes worth calling out:
 
-- `SentryDsn` config, `ThirdPartySentryFilter` and the plugin/event Sentry
-  routing changes: the Rust server has no Sentry and its plugins are compiled
-  in.
-- Singleplayer `localhost` binding: Rust already binds explicit loopback
-  addresses (`ServerEndpoint::bind_addrs`).
-- `HytaleGenerator` density-`anchor` unification, `OffsetX/Y/Z` int→double and
-  thread-count tuning: `builtin/HytaleGenerator` remains a separate engine
-  project (T61); Rust worldgen does not port that asset graph.
-- Beds respawn-owner/state-save fix and chunk-tint updates on chunk
-  regeneration: Rust has no respawn-point pages, regeneration command or tint
-  notifications.
-- `CosmeticsModule` disconnect-message format note: Rust does not emit
-  `invalidSkin` validation messages.
+- New `Server/InputActions` store, `ClientInputAction` handler rate/held/override
+  rules, `InteractionType.ServerInputAction`, and interaction/variable chain
+  fields (**T91**).
+- `EntityStatUpdate` union + `EntityStatMap` merge/triple/death-gating rules
+  (**T92**).
+- New item/ability tooltip collectors/exporters and ability interaction fields
+  (**T93**), item metadata validation/auto-refill/backpack notices (**T94**).
+- Swept-sphere/rotated detail-box collision, projectile hit spheres, angled/
+  radial knockback and removal of server-side knockback prediction (**T95**).
+- `VisibilityGrid`/`EntityVisibilityFilter`/`Targetable` and nameplate/name
+  colors (**T96**).
+- Fluid `BreakBlockTag`/`CanGenerateSources`/partial-hitbox footprints, generated
+  boundary settling, save-dirty and `IsBlockTicking` pause gates (**T97**).
+- `NPCEntity` → `NPCComponent` split with legacy migration, unclamped Y,
+  environment run cursor/recount queue, component beacons/markers (**T98**).
+- Whitelist as permissions group `hytale:Whitelist` with lock/unlock commands and
+  `permissions.json` v1 migration; certificate-binding mismatch distinction;
+  handler packet allowlists (**T103**).
+- WorldGen source moved to `builtin/WorldGenerator`; the old
+  `testdata/Default` folder layout is no longer generated by the new source.
 
-## Conclusion for T66 (preserved)
+## Tooling baseline status (T78)
 
-The 0.7.2 → 0.7.5 gap was not a protocol-version incompatibility: the network
-contract is byte-identical, the Rust pack matches the old checkout exactly, and
-the only asset deltas were cosmetic/Halloween content. The `WorldLoadFinished`
-failure was therefore a runtime-flow problem, not a version pair, and T66 fixed
-it on the Rust side.
-
-## Current conclusion (2026-11-11)
-
-The 2026-11-05 shared source does **not** break the Rust server: the protocol is
-unchanged and the asset deltas are content-only. The remaining differences —
-outbound TLS hardening, packet channel validation and QUIC payload tuning — were
-closed by [T68](tasks/T68-upstream-transport-auth-hardening.md) in session 95.
-
-## Follow-ups
-
-- Loopback QUIC throughput parity (Java 5000 vs quinn's endpoint-wide 1452) if
-  benchmarks show it matters.
-- Refresh `Assets/Assets.zip`/`Assets/extracted` to the 2026-11-05 tree in a
-  separate change, then re-baseline the item/icon goldens with
-  `tools/java-dumper`.
-- Consider bundling the release JWKS for offline live-auth validation when the
-  credential-persistence follow-up lands.
+- `tools/java-dumper/run.sh`, `tools/java-baseline.sh`,
+  `tools/asset-golden-dumper/extract_stores.py`, `tools/compare-java-versions.py`
+  and `tools/protocol-dumper` honor `HYTALE_JAVA_SOURCE` / `--source` without
+  touching the archived checkout.
+- `tools/build-asset-pack.py` builds the deterministic staged pack described
+  above; `target/assets-build299/provenance.json` records the source commit and
+  hashes. The old `Assets/Assets.zip` match to old fixtures is the rollback.
+- The build-299 Java oracle was built at
+  `~/Projects/hytale-shared-source/HytaleServer/dist/HytaleServer/HytaleServer.jar`
+  (122 MB; offline Maven failed on an uncached `maven-jar-plugin:3.5.1`, online
+  `mvn -DskipTests package` succeeded). Non-worldgen Java dumpers compile
+  against the new source; the old folder-worldgen dumpers are quarantined in
+  `tools/java-dumper/src/worldgen/java/` behind `-Pworldgen` until **T82**
+  ports them to the asset-graph APIs (the archived checkout still selects that
+  profile automatically). `WorldConfigDumper` compiles against both trees via a
+  reflective 2D→3D Box bridge; its new-source output is Version 5 (committed
+  golden remains v4 for T83).
+- T79 (protocol build 299) is done: protocol IR/generated Rust, protocol
+  tests, client-bot defaults, mechanical consumers and the regenerated trace
+  fixture are updated. T80 (asset pack + non-worldgen asset/gameplay goldens)
+  installed the build-299 pack and replaced the stale build-258 asset packet
+  binaries plus registries/entity/fluid/NPC/player/block-component fixtures
+  (55-store inventory in the index). T81 landed the 12-store
+  `Server/WorldGen` loader/validator and provider selection; T82 owns the
+  asset-backed worldgen runtime and golden migration, while the old
+  `testdata/Default` folder layout remains an explicit legacy fixture.

@@ -44,6 +44,8 @@ The Rust gates are `crates/hytale-world/tests/player_data.rs` and the
 `player_data` unit tests in `crates/hytale-world/src/player_data.rs`.
 `hytale-server`'s `tests/player_data.rs` covers the CLI copy/create path and
 `tests/world_thread.rs` checks equipment loading plus unknown-item fallback.
+T80 re-ran `run-player-data.sh --check` against the build-299 source jar; both
+holder fixtures are byte-identical.
 
 ## Reverse check (Rust writes, Java reads)
 

@@ -23,16 +23,30 @@ stale. It runs with the canonical single-threaded decode; `run.sh` accepts
 source tree and, for the registry/chunk dumps, the asset pack).
 
 The dumper compiles the already-compiled upstream classes (read-only, under
-`.hytale-source/`) into `tools/java-dumper/lib/`, compiles itself with Maven, and
-writes all nine JSON files into this directory. Output is deterministic: running the
-script twice produces byte-identical files.
+`HYTALE_JAVA_SOURCE`, default `.hytale-source/`) into `tools/java-dumper/lib/`,
+compiles itself with Maven, and writes the JSON files into this directory. Output is
+deterministic: running the script twice produces byte-identical files.
+
+The protocol fixtures under `server/protocol/` were regenerated for build 299
+(`~/Projects/hytale-shared-source`, `57ef9e20b`, 131 schemas / 55 stores) in
+T79 and the non-worldgen fixtures (registries plus `server/assets`, entity,
+fluid, block-health, block-components, player-data and NPC) were regenerated in
+T80 against the installed build-299 pack (`Assets/`; old build-258 pack
+archived under `target/assets-archive-build258/`). The folder-worldgen fixtures
+below (`zoom.json`, `climate.json`, `loader.json`, `chunks.json`,
+`server/chunks-pkts/` and `testdata/Default`-dependent tests) remain the
+archived `387dc7e0a`/build-258 baseline until T82 migrates them to the
+build-299 `Server/WorldGen` asset graph.
 
 The world-side dumps (`zoom.json`, `climate.json`, `loader.json`, `chunks.json`)
 read the Default world assets from `testdata/Default` (the dumper takes the world
 directory as an optional second argument; it defaults to
 `<output-directory>/../Default`). The chunk dump boots the world from the
 **unpacked** asset tree (`Assets/extracted/Server/World/Default`, byte-identical
-to `testdata/Default`) so the directory walk order matches the Rust port.
+to `testdata/Default`) so the directory walk order matches the Rust port. Those
+folder-worldgen dumpers live in `tools/java-dumper/src/worldgen/java/` behind the
+`-Pworldgen` profile until T82 ports them to build-299's `Server/WorldGen` asset
+graph; the default build-299 `run.sh` skips those four outputs.
 
 ## Floating-point encoding
 
@@ -278,4 +292,5 @@ fixtures above. `storage/` contains a real Java world save
 (`storage/java-world/`, regenerated with `run-storage.sh --check`),
 `world-config/` the real `WorldConfig` v4 document (`run-world-config.sh
 --check`), `player-data/` a real `EntityStore` holder (`run-player-data.sh
---check`), and `trace/` is still planned.
+--check`), and `trace/` the Rust-produced normalized lifecycle fixture
+(`hytale-server serve --trace`).

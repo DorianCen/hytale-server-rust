@@ -7,6 +7,19 @@ hand-written expectations. The existing worldgen dump is under
 [`testdata/golden/README.md`](testdata/golden/README.md); do not change its
 format or regenerate it casually.
 
+**Baseline note (T78/T79/T80):** the protocol fixtures under
+`testdata/golden/server/protocol/` were regenerated from build 299
+(`~/Projects/hytale-shared-source`, `57ef9e20b`, 2026-12-14, CRC
+`2063586476`, 395 packets) in T79. T80 installed the deterministic build-299
+pack as the default `Assets/Assets.zip` + `Assets/extracted` (built with
+`tools/build-asset-pack.py`; the old `387dc7e0a` pack is archived under
+`target/assets-archive-build258/`) and re-baselined the non-worldgen
+asset/entity/fluid/NPC/player/block-component fixtures. Worldgen fixtures below
+(`testdata/Default`, `chunks-pkts`, storage/worldgen goldens) still track the
+archived folder-worldgen baseline until T81/T82 migrate the worldgen engine.
+Historical counts quoted below describe the archived baseline where not
+refreshed.
+
 ---
 
 ## 1. Oracle rules
@@ -46,7 +59,16 @@ tools/java-dumper/check.sh
 ```
 
 `check.sh` runs twice in isolated directories and diffs against the committed
-dump. It needs JDK 25, Maven and the 3.7 GB asset pack.
+dump. It needs JDK 25, Maven and the asset pack. `HYTALE_JAVA_SOURCE` selects
+the shared-source checkout (default: archived `.hytale-source/hytale-shared-source`);
+the build-299 tree is staged at `~/Projects/hytale-shared-source`. In T78 the
+old folder-worldgen dumpers (`ChunkDumper`, `ChunkPacketDumper`,
+`ChunkProbe`, `StorageDumper`, `LoaderDumper`, `Phase2Dumper`) are quarantined
+in `tools/java-dumper/src/worldgen/java/` behind the `-Pworldgen` profile so
+the non-worldgen dumpers compile against the new APIs; `run.sh` auto-selects
+that profile for the archived checkout and skips worldgen dumps on build 299
+until T82 ports and restores them. See
+[`tools/java-dumper/README.md`](tools/java-dumper/README.md).
 
 ---
 
@@ -58,9 +80,12 @@ runs behind an environment variable or a separate script.
 
 ### 3.1 `protocol/`
 
-Session 1 landed `protocol/inventory.json` (389 packets, every generated class)
-and `protocol/connection.json`; session 3 added `protocol/protocol.json`, the
-full field-level IR for all packets, structs, unions and enums. See
+Session 1 landed `protocol/inventory.json` and `protocol/connection.json`;
+session 3 added `protocol/protocol.json`, the full field-level IR for all
+packets, structs, unions and enums. T79 regenerated all three for build 299:
+395 packets, 480 struct/union IR entries and 181 IR enums in `protocol.json`;
+`inventory.json` has 395 packets / 464 parsed structs / 181 parsed enums / 23
+other / 1,063 total (declared 466 structs / 186 enums). See
 [`testdata/golden/server/protocol/README.md`](testdata/golden/server/protocol/README.md)
 for regeneration commands and the documented count discrepancies.
 
@@ -118,11 +143,28 @@ clock and `WorldGameplayConfig`. The golden count is intentionally not used as
 the Rust expectation; `crates/hytale-assets/src/gameplay.rs` tests the decoder
 and Java defaults directly, and `--validate-assets` reports the internal store.
 
+T80 build-299 re-baseline: `testdata/golden/server/assets/index.json` records
+`protocolBuildNumber=299`, `protocolCrc=2063586476`,
+`inventoryStoreCount=55` (`meta.inventory` points at the 55-store
+`asset-stores.json`), 27 selected phase-2 stores and 22 payloads
+(13,243,396 B total).
+`InputActionDefinition.bin` is the 7-byte empty init packet (id 95,
+`maxId=0`) because the vanilla pack has no `Server/InputActions` documents.
+The dumper default selection includes it as an explicit extra root; `--check`
+reproduces every payload and index byte-for-byte. Rust validates 52 stores and
+encodes 49 config packets; packet 95 is sent after `UpdateRootInteractions`
+(67) and before `UpdateUnarmedInteractions` (68), matching Java's
+`loadsAfter(RootInteraction)`. The config order/count is pinned by
+`crates/hytale-server/src/asset_validation.rs`,
+`crates/hytale-server/tests/world_thread.rs`,
+`crates/hytale-server/tests/asset_validation.rs` and the client-bot join
+tests.
+
 Session 26 consumers:
 `crates/hytale-assets/tests/child_store_golden.rs` (block/fluid stores),
-`item_child_store_packets.rs` (item stores and all 3,971 item fields) and
-`tag_pattern_packets.rs` (196 patterns, op trees and `ServerTags`
-consistency). The five block/fluid packets and five item packets are
+`item_child_store_packets.rs` (item stores and all 3,984 loaded item entries
+from the build-299 pack) and `tag_pattern_packets.rs` (197 patterns, op trees
+and `ServerTags` consistency). The five block/fluid packets and five item packets are
 byte-identical to the committed payloads. `UpdateTagPatterns` is compared by op
 tree/size because Rust owns tag indexes; its key/id mapping matches
 `index.json` exactly.
@@ -326,9 +368,9 @@ remain follow-ups; the builtin module lifecycle landed with T60.
 T53's entity gameplay core is gated by
 `testdata/golden/server/entity/entity-gameplay.json`, written by
 `tools/java-dumper/run-entity-gameplay.sh` from the real asset pipeline. It
-contains the loaded `EntityStatType` (13 incl. `Unknown`), `EntityEffect` (260),
-`DamageCause` (20), legacy `Projectile` (86) and new-style `ProjectileConfig`
-(188) stores: ids/keys and the gameplay-core fields (duration/overlap/removal/
+contains the loaded `EntityStatType` (13 incl. `Unknown`), `EntityEffect` (262),
+`DamageCause` (20), legacy `Projectile` (87) and new-style `ProjectileConfig`
+(190) stores: ids/keys and the gameplay-core fields (duration/overlap/removal/
 invulnerability, named stat values and `RawStatModifiers`, damage resistance/
 outgoing modifiers, reset/regeneration rules, projectile launch/ballistics and
 standard/ground-follow physics). Presentation assets (models, particles,
@@ -438,8 +480,8 @@ motion-controller A* expansion.
 | View-cone results match Java | same |
 | Builder expression subset matches Java `Expression`/`StdScope` | same |
 | `DamageCalculator.computeDamageRange` matches absolute/DPS/random cases | same |
-| Real role catalog loads 1,147 unique keys and reports the duplicate | `crates/hytale-npc/tests/npc_assets.rs` |
-| All 1,147 roles resolve through their reference chain with a deterministic RNG | `crates/hytale-npc/tests/npc_assets.rs` |
+| Real role catalog loads 1,148 unique keys and reports the duplicate | `crates/hytale-npc/tests/npc_assets.rs` |
+| All 1,148 roles resolve through their reference chain with a deterministic RNG | `crates/hytale-npc/tests/npc_assets.rs` |
 | Bear_Grizzly resolves its appearance/health/ViewRange/Walk speed | same |
 | Real flock catalog loads all 8 assets and selects sizes | `crates/hytale-npc/tests/npc_assets.rs` + flock unit tests |
 | Walk-around-wall, closest-node fallback and 3D fly | `crates/hytale-npc` `navigation::tests` |
@@ -447,7 +489,7 @@ motion-controller A* expansion.
 | 98 world spawn documents / 271 role entries and Java time/moon gates | `crates/hytale-npc/tests/npc_spawn_combat.rs` |
 | Rat/Bear/Goblin combat profiles and real-asset actor death | same |
 | Rat attack root → selector → `Bite_Damage`, 9 ± 10% Physical and knockback | `crates/hytale-npc/tests/npc_encounter.rs` |
-| All 67 `Server/EncounterManager` documents / 41 spawnable, variants/macros/forwards | same |
+| All 80 `Server/EncounterManager` documents / 43 spawnable, variants/macros/forwards | same |
 | `Example_State_Transitions`, `Example_Encounter` and `Example_Boss` action/state order | same |
 | Live world-thread encounter trigger → `Complete` | `crates/hytale-server/tests/npc_encounter.rs` |
 | 114 NPC groups / 5 suppression configs and role/marker zone filtering | `crates/hytale-npc/tests/npc_spawn_suppression.rs` |
@@ -463,16 +505,19 @@ contract, not a byte-for-byte port of the fractional half-block
 
 ### 3.9 `trace/`
 
-A packet sequence captured from the Java server during a scripted join:
-
-- client → server packets with deterministic fields;
-- server → client packets, minus fields that legitimately vary (timestamps,
-  random ids, session tokens);
-- a JSON manifest marking ignored fields.
-
-Use the Java `PlayerPacketWatcher`/handler layer or a test client, not a network
-capture, so the trace is at the packet layer. Start with Initial → Auth → Setup;
-extend to Game join and chunk streaming.
+`testdata/golden/server/trace/v1-lifecycle.jsonl` is the normalized server-side
+packet trace produced by `hytale-server serve --trace` during the bot-driven
+listener gate (`tools/client-bot/tests/trace_gate.rs`): join, move, block
+place, disconnect and reconnect with two sessions. It records packet
+id/name/channel/stream/direction/order and payload hashes, keeping only stable
+hashes (dynamic time/entity/player-list payloads keep an empty hash). It was
+refreshed in T80 against protocol build 299 and the build-299 pack
+(270 records, including the 49-packet config burst and empty
+`UpdateInputActionConfigs` packet 95 after `UpdateRootInteractions`).
+Regenerate with `HYTALE_UPDATE_TRACE=1 cargo test -p client-bot --test
+trace_gate -- --ignored`; fast validation is
+`cargo test -p client-bot --test trace_fixture`. See
+[`testdata/golden/server/trace/README.md`](testdata/golden/server/trace/README.md).
 
 ---
 

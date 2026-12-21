@@ -2,20 +2,25 @@
 
 Fixtures produced by the Java oracle tools for the CoreServer rewrite. They are
 read-only inputs to Rust tests; regenerate with the tool named in each
-subdirectory, never by hand.
+subdirectory, never by hand. Protocol (T79) and non-worldgen asset/gameplay
+fixtures (T80) are build 299 (`57ef9e20b`, CRC `2063586476`) against the
+installed `Assets/` build-299 pack. Worldgen fixtures (`chunks-pkts/`) and
+`testdata/Default`-dependent tests remain archived `387dc7e0a`/build-258 until
+T82; `world-config/` stays v4 until T83 and the `storage/` Java world save is
+T84 scope.
 
 | Directory | Producer | Status |
 |---|---|---|
-| `protocol/` | `tools/protocol-dumper` + `tools/protocol-gen` | session 3: inventory, connection IR, full `protocol.json` + generated Rust |
-| `assets/` | `tools/java-dumper/run-assets.sh` | session 2: P0 store init packets + index |
-| `chunks-pkts/` | `tools/java-dumper/run-chunks.sh` | session 3: seed-0 `SetChunk`/`SetColumn`/tint/environment/fluid payloads |
-| `storage/` | `tools/java-dumper/run-storage.sh` | session 6: real Java world region files + BSON chunk documents; `hytale-storage` reads the container sample automatically |
-| `world-config/` | `tools/java-dumper/run-world-config.sh` | session 9: real Java `WorldConfig` v4 document |
-| `player-data/` | `tools/java-dumper/run-player-data.sh` | session 10: real Java `EntityStore` player holder |
-| `fluid/` | `tools/java-dumper/run-fluid.sh` | session 41: Java fluid ticker/hitbox coverage |
-| `entity/` | `tools/java-dumper/run-entity-gameplay.sh` | session 44/45: real Java `EntityStatType`/`EntityEffect`/`DamageCause` ids/fields plus legacy `Projectile` and `ProjectileConfig` maps |
-| `npc/` | `tools/java-dumper/run-npc.sh` | session 50: Java `SearchDirections`, steering-force outputs and view-cone results |
-| `trace/` | `hytale-server serve --trace` (`hytale-net::trace`) | session 36: normalized v1 lifecycle packet ids/channels/order/hashes + real-client capture runbook |
+| `protocol/` | `tools/protocol-dumper` + `tools/protocol-gen` | build 299 regenerated (T79/session 110): inventory, connection IR, full `protocol.json` + generated Rust |
+| `assets/` | `tools/java-dumper/run-assets.sh` | session 2; build 299 re-baseline in T80: phase-2 store init packets + 55-store and packet index |
+| `chunks-pkts/` | `tools/java-dumper/run-chunks.sh` | session 3: seed-0 `SetChunk`/`SetColumn`/tint/environment/fluid payloads; archived build-258 fixture, T82-blocked |
+| `storage/` | `tools/java-dumper/run-storage.sh` | session 6: real Java world region files + BSON chunk documents; `hytale-storage` reads the container sample automatically; block-health section re-baselined in T80 (byte-identical) |
+| `world-config/` | `tools/java-dumper/run-world-config.sh` | session 9: real Java `WorldConfig` v4 document (v5 migration is T83) |
+| `player-data/` | `tools/java-dumper/run-player-data.sh` | session 10: real Java `EntityStore` player holder; T80 `--check` byte-identical |
+| `fluid/` | `tools/java-dumper/run-fluid.sh` | session 41; build 299 refreshed in T80 (21 fluids, deterministic probes) |
+| `entity/` | `tools/java-dumper/run-entity-gameplay.sh` | session 44/45; build 299 refreshed in T80: real Java `EntityStatType` (13)/`EntityEffect` (262)/`DamageCause` (20) ids/fields plus legacy `Projectile` (87) and `ProjectileConfig` (190) maps |
+| `npc/` | `tools/java-dumper/run-npc.sh` | session 50: Java `SearchDirections`, steering-force outputs and view-cone results; T80 `--check` byte-identical |
+| `trace/` | `hytale-server serve --trace` (`hytale-net::trace`) | session 36: normalized v1 lifecycle packet ids/channels/order/hashes + real-client capture runbook; refreshed in T79/T80 (270 records, 49-packet config burst) |
 
 Keep fast fixtures committed. Full-pack runs belong behind an environment
 variable or a separate script, never in the default `cargo test` path.

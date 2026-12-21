@@ -19,12 +19,19 @@ Hypixel Studios.
 
 ## Status
 
-The port is past the "can a client join?" stage. A real **Hytale 0.7.7 release
-client** authenticates through the live Hytale OAuth/session service, receives
-the full config burst, loads terrain, spawns on the surface, moves, sees the HUD,
-breaks blocks, picks up drops and places blocks. Protocol compatibility is
-proven, not assumed: the client and the Rust server use the same protocol CRC
-(`-386561135`, `3908406161` unsigned) and build number (`258`).
+The port is past the "can a client join?" stage. Live-client parity was proven
+against a real **Hytale 0.7.7 release client** (build 258): it authenticates
+through the live Hytale OAuth/session service, receives the full config burst,
+loads terrain, spawns on the surface, moves, sees the HUD, breaks blocks, picks
+up drops and places blocks. The current generated protocol pin is now the
+release shared source `~/Projects/hytale-shared-source` (`57ef9e20b`,
+2026-12-14): **build 299**, **CRC `2063586476`** (signed positive; 395
+packets), regenerated in T79. The archived checkout
+`.hytale-source/hytale-shared-source` (`387dc7e0a`, 2026-10-14, build 258)
+remains the reference for archived worldgen goldens. T80 installed the
+build-299 asset pack and re-baselined the non-worldgen asset/gameplay fixtures;
+until a matching build-299 client run occurs, live parity remains recorded
+against build 258.
 
 T66 is complete (session 93). Sessions 71–93 closed the join/edit path through
 surface spawn, movement, player model, stats, block/item interactions, the full
@@ -124,12 +131,19 @@ block/item golden tests**, a clean
 - **Gameplay depth is partial by design.** Core systems exist, but many edge
   cases and full UI flows are deferred. [`REMAINING.md`](REMAINING.md) is the
   authoritative list.
-- **Protocol versions are pinned.** The generated codecs and constants match
-  Hytale build `258`. A different client build requires regenerating the
-  protocol, not editing constants by hand.
-- **Goldens were produced from the 0.7.2 asset pack.** The 0.7.5 protocol is
-  identical, but refreshing `Assets/Assets.zip` to 0.7.5 content is still
-  recommended; see [`JAVA_VERSION_DIFF.md`](JAVA_VERSION_DIFF.md).
+- **Protocol versions are pinned.** The generated codecs and constants
+  match the build-299 shared source (`57ef9e20b`, CRC `2063586476`, 395
+  packets / 466 declared structs / 186 enums) after T79; the archived
+  `.hytale-source` checkout is kept for the old asset/worldgen goldens and
+  rollback. A different client build requires regenerating the protocol, not
+  editing constants by hand.
+- **Asset pack is now build 299; worldgen goldens still follow the archived
+  folder layout.** T80 installed the deterministic build-299 pack (built by
+  `tools/build-asset-pack.py`) as `Assets/Assets.zip` + `Assets/extracted`;
+  the old pack is archived under `target/assets-archive-build258/`. T80
+  re-baselined the non-worldgen asset/entity/fluid/NPC/player/block-component
+  fixtures; worldgen fixtures remain archived until T81/T82. See
+  [`JAVA_VERSION_DIFF.md`](JAVA_VERSION_DIFF.md).
 
 ---
 
@@ -337,7 +351,7 @@ Read [`PORTING.md`](PORTING.md) before contributing code and
 | [`PACKAGING.md`](PACKAGING.md) | Release artifacts and deployment |
 | [`PLUGINS.md`](PLUGINS.md) | Rust-native plugin API |
 | [`ASSET_MODS.md`](ASSET_MODS.md) | Asset-only mod workflow |
-| [`JAVA_VERSION_DIFF.md`](JAVA_VERSION_DIFF.md) | 0.7.2 → 0.7.5 protocol and asset comparison |
+| [`JAVA_VERSION_DIFF.md`](JAVA_VERSION_DIFF.md) | Shared-source 387dc7e0a → 57ef9e20b protocol, asset and tooling comparison |
 | [`tasks/README.md`](tasks/README.md) | Task board and per-task work packets |
 | [`done/coreserver-vertical-slice/`](done/coreserver-vertical-slice/README.md) | Archived first vertical slice |
 

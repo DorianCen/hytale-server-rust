@@ -59,12 +59,42 @@ context. The main agent owns sequencing and shared-file edits.
 | [T75](T75-player-identity-spawn-providers.md) | Per-join identity and Java spawn providers | T44, T65, T66 | medium | done (session 104; no synthetic boot player, provider spawns, per-UUID docs) |
 | [T76](T76-placement-followups.md) | Placement follow-ups: mirrors, rotation RNG, component goldens | T69b, T66 | medium | blocked (session 107; mirrors/filler/yaw offset/wall regression and Java component-holder golden done; only release-client RandomRotation trace open) |
 | [T77](T77-command-completion-polish.md) | Command completion polish: fuzzy ranking, history, tab completion | T67b | medium | proposed |
+| [T78](T78-build299-baseline-tooling.md) | Build-299 shared-source baseline, oracle tooling and pack refresh kit | — | medium | done (session 110; oracle built, 55-store inventory, staged deterministic pack) |
+| [T79](T79-protocol-build299.md) | Protocol build 299 regeneration and consumer adaptation | T78 | medium | done (session 110; build 299 IR/codecs, tests, trace fixture, mechanical consumers) |
+| [T80](T80-asset-pack-refresh.md) | Asset pack refresh, build-299 schema/parser update and non-worldgen goldens | T78, T79 | low/medium | done (session 110; build-299 pack installed, 22 golden payloads + 49-packet/52-store validation, non-worldgen fixtures refreshed) |
+| [T81](T81-worldgen-asset-stores.md) | WorldGen asset-backed stores and provider loader | T80 | low/medium | done (session 110; 12 Server/WorldGen store loader/validator, provider selection, explicit legacy fixture; T82 runtime/goldens) |
+| [T82](T82-worldgen-runtime-fixtures.md) | WorldGenerator runtime delta and worldgen golden migration | T81, T85 | low/medium | proposed |
+| [T83](T83-world-config-v5.md) | WorldConfig v5, 3D regions and seasonal flag | T78 | medium | proposed |
+| [T84](T84-indexed-storage-299.md) | IndexedStorage build-299 compatibility and legacy component migration | T78 | medium | proposed |
+| [T85](T85-cubic-sections-chunk-grid-wire.md) | Cubic section model, Tree heightmap and chunk-grid wire IDs | T79, T84 | low/medium | proposed |
+| [T86](T86-workpool-scheduler.md) | WorkPool, SchedulerConfig and TaskRegistry runtime | — | medium | proposed |
+| [T87](T87-chunk-grid-lifecycle.md) | Chunk-grid lifecycle, section save/unload/ticking and generation work | T85, T86 | low/medium | proposed |
+| [T88](T88-bounded-chunk-grids.md) | Bounded chunk grids, attachment and client grid tracking | T79, T87 | medium | proposed |
+| [T89](T89-world-map-cubic.md) | World map cubic rendering, neighbor refresh and cache/retry | T85 | medium | proposed |
+| [T90](T90-world-backup-recovery.md) | Backups, world verification/recovery and failure lifecycle | T84, T87 | medium | proposed |
+| [T91](T91-input-actions.md) | Server input actions end-to-end | T79, T80 | medium | proposed |
+| [T92](T92-entity-stats-v2.md) | Entity stats replication v2 | T79, T80 | medium | proposed |
+| [T93](T93-item-ability-tooltips.md) | Item/ability tooltips, description metadata and ability deltas | T79, T80 | medium | proposed |
+| [T94](T94-inventory-hardening.md) | Inventory/item hardening: metadata, invariants, auto-refill, transactions | T79, T80 | medium | proposed |
+| [T95](T95-combat-geometry.md) | Combat geometry: swept-sphere collision, projectile hit sphere, knockback | T79, T80, T92 | medium | proposed |
+| [T96](T96-entity-visibility-nameplate.md) | Entity visibility filters, Targetable targeting and nameplate/name color | T79, T80 | medium | proposed |
+| [T97](T97-block-fluid-delta.md) | Block simulation and fluid source-delta parity | T80, T85 | medium | proposed |
+| [T98](T98-npc-spawn-delta.md) | NPC and spawn source-delta parity | T80, T85 | low/medium | proposed |
+| [T99](T99-model-effect-assets.md) | Model/entity-effect/emote/particle features and Ogg validation | T79, T80, T83 | medium | proposed |
+| [T100](T100-crafting-batch.md) | Crafting batch craft-all, backpack notices and bench feedback | T79, T80 | medium | proposed |
+| [T101](T101-instances-portals-teleporter.md) | Instances, portals and teleporter landed-seam deltas | T79, T80, T83 | medium | proposed |
+| [T102](T102-mounts-boats-anchors.md) | Mounts, boats and seat anchor-node migration | T79, T80, T93 | medium | proposed (deferred scope) |
+| [T103](T103-security-access-hardening.md) | Security/access hardening: whitelist migration, auth mismatch, handler allowlists, UI depth | T79 | medium | proposed |
+| [T104](T104-serverside-ui-v2.md) | Serverside UI v2 and interface packet parity | T79, T103 | medium | proposed (deferred scope) |
+| [T105](T105-rocksdb-provider.md) | RocksDB chunk storage provider and migration/import | T84, T85 | medium | proposed (deferred scope) |
+| [T106](T106-updater-launcher.md) | Updater launcher scripts and pre-update backup flow | T86, T90 | medium | proposed (deferred scope) |
+| [T107](T107-deferred-builtin-modules.md) | Deferred builtin/adventure module source-delta refresh | T79, T80 | medium | proposed (deferred scope) |
 | T61 | [Editor/builder/machinima/voice/cosmetics scope](T61-editor-builder-scope.md) | T60 | low | done (session 66) |
 | T62 | [Security, fuzzing and rate limits](T62-security-fuzzing-rate-limits.md) | T48 | medium | done (session 67) |
 | [T63](T63-performance-memory-soak.md) | Performance, memory and soak | T48 | medium | done (session 68) |
 | T64 | [Packaging, docs and plugin/mod API](T64-packaging-docs-plugin-api.md) | T60 | medium | done (session 69) |
 
-Task files for T43–T77 are created when their milestone starts; the milestone
+Task files for T43–T107 are created when their milestone starts; the milestone
 scope is in [`../plan.md`](../plan.md). T71–T75 (sessions 100–104) are done,
 T76 (session 107) is partially landed and blocked only on a client
 `RandomRotation` trace; the canonical Java component-holder golden now exists.
@@ -143,6 +173,31 @@ and the 1452-byte QUIC endpoint payload ceiling. T69 (done, session 96) preserve
 the client block rotation through storage/broadcast/acks, adds the
 `/setblock` admin path, and proves neighbour-driven falling/support plus
 rotation persistence. T69b (done, session 98) adds server-side patterned, CustomTemplate fence/wall and Stair/Roof connected-block variants, the creative quick-retype/replace/no-physics flags and placement-created block-entity components. T70 (done, session 97) adds the two-client held-item/NPC visibility, save/reconnect and world-restart persistence smoke.
+
+## Build-299 source upgrade (filed session 110)
+
+The archived reference `.hytale-source/hytale-shared-source` (`387dc7e0a`,
+2026-10-14, protocol build 258, CRC 3908406161) was compared with
+`~/Projects/hytale-shared-source` release `57ef9e20b` (2026-12-14, protocol
+build 299, CRC 2063586476). `origin/pre-release` (`fd0627922`, build 321) is
+newer and explicitly out of scope for this baseline. The delta is not
+content-only: the wire protocol is incompatible (389 -> 395 packets,
+`EntityStatUpdate` becomes a 10-subtype union, chunk-grid network IDs on 20
+chunk/block packets, `MovementStates` 4 -> 5 bytes, 31 asset `Update*` packets
+lose `MaxId`, +7 added, -1 removed and 3 renamed/repurposed packets), assets grow to 131 JSON schemas /
+55 stores with `Server/World` replaced by `Server/WorldGen` (6,212 files),
+`WorldConfig` is v5, and CoreServer adds input actions, WorkPool/scheduler,
+chunk-grid lifecycle + bounded grids, cubic sections/storage migrations,
+entity stats/visibility/combat/fluid changes, and a rewritten
+`builtin/WorldGenerator`. T78–T107 above capture the upgrade. T78 is done
+(session 110: oracle/tooling/55-store inventory + staged deterministic pack)
+and T79 is done (session 110: build-299 protocol IR/codecs, tests, trace fixture
+and mechanical consumers), T80 is done (build-299 pack/non-worldgen goldens),
+and T81 is done (12-store `Server/WorldGen` loader/validator, provider
+selection and explicit legacy fixture mode; T82 owns the asset-backed runtime
+and worldgen golden migration) before the remaining feature tasks;
+T102/T104–T107 are optional or deferred scope and remain clearly marked. T76
+and T77 stay independent.
 
 ## Rules
 

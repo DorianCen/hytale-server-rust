@@ -3,8 +3,8 @@
 `hytale-net::trace` captures packet metadata at the stream boundary:
 
 ```json
-{"type":"header","producer":"hytale-server","protocol_crc":-386561135,"protocol_build":258,"protocol_version":3,"format":1}
-{"type":"packet","session":1,"seq":32,"stream":"setup","direction":"outbound","packet_id":104,"packet_name":"JoinWorld","channel":"Default","payload_len":26,"payload_sha256":"33af..."}
+{"type":"header","producer":"hytale-server","protocol_crc":2063586476,"protocol_build":299,"protocol_version":3,"format":1}
+{"type":"packet","session":1,"seq":32,"stream":"setup","direction":"outbound","packet_id":104,"packet_name":"JoinWorld","channel":"Default","payload_len":17,"payload_sha256":"..."}
 ```
 
 Records contain only the packet id/name, registry channel, QUIC stream,
@@ -142,10 +142,13 @@ shows the setup order and one hard channel rule:
   `ServerSetBlock`.
 
 The committed `v1-lifecycle.jsonl` is the normalized lifecycle baseline captured
-from the bot-driven listener gate (join/move/edit/disconnect/reconnect). It is
-not raw client traffic; it exists so the order/channel/hash contract is
-repeatable in this repository. Replace it with the real-client capture when one
-is available.
+from the bot-driven listener gate (join/move/edit/disconnect/reconnect); it was
+regenerated for protocol build 299 in T79 and refreshed in T80 against the
+installed build-299 asset pack (270 records, including the 49-packet config
+burst and the empty `UpdateInputActionConfigs` packet 95 after
+`UpdateRootInteractions`). It is not raw client traffic; it exists so the
+order/channel/hash contract is repeatable in this repository. Replace it with
+the real-client capture when one is available.
 
 ## Regenerating the committed fixture
 

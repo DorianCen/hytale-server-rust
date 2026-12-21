@@ -103,8 +103,9 @@ Deferred to M6:
   `BlockTick`/`RandomTick`/`FallingBlocks`/`BlockPhysics`/`Fluid`/`Weather`/
   `NPC`/`EncounterManager` set. `builtin/Crafting` bench windows and the
   remaining adventure plugins stay deferred.
-- `builtin/HytaleGenerator` (density/assignment worldgen, 783 files) — separate
-  engine, not part of the classic `WorldGenerator` port.
+- `builtin/HytaleGenerator` (density/assignment worldgen; 771 files in the
+  build-299 tree) — separate engine, not part of the classic `WorldGenerator`
+  port.
 - Editor, AssetEditor, BuilderTools, machinima and voice remain out of scope;
   cosmetic appearance passthrough is landed. See
   [`tasks/T61-editor-builder-scope.md`](tasks/T61-editor-builder-scope.md).
@@ -159,10 +160,20 @@ Deferred to M6:
 ## 6. Worldgen integration gaps carried over
 
 The worldgen port intentionally skipped these; CoreServer needs some of them.
+These notes describe the archived `387dc7e0a` port. Build 299 moves
+`HytaleServer/WorldGenerator` to `builtin/WorldGenerator` and replaces the
+folder JSON layout (`Server/World/**`) with asset-store documents under
+`Server/WorldGen/**` (6,212 files / 12 stores + 5 mask images). T81 landed the
+typed 12-store loader/validator, default world/zone/biome/layer resolution,
+PNG mask loading and provider selection (`HytaleAssets`, legacy `Hytale`,
+`Flat`, `Void`, `Dummy`, `CubicTest`) with the old `testdata/Default` folder
+kept as an explicit legacy fixture; T82 ports the asset-backed runtime and
+re-baselines worldgen goldens before extending this list.
 
 - `WorldGenerator/builtin/worldgen/modifier` (34 files) and `ModifyEvents`
-  dispatch. Needed for custom cave/cover/fluid/layer/prefab/tint content and
-  ore modifiers. Port in M3 or make the modifier seam explicit, then port.
+  dispatch in the archived tree. Needed for custom cave/cover/fluid/layer/prefab/
+  tint content and ore modifiers; re-evaluate against the build-299 asset graph
+  when T81/T82 lands.
 - Prefab entities and block components are landed by T56 as runtime stores
   with JSON sidecars. The full Java `EntityStore`/`ChunkStore` ECS BSON codec
   (and therefore Java-readable runtime entity saves) remains deferred; the

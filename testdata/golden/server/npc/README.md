@@ -29,3 +29,5 @@ tools/java-dumper/run-npc.sh --check
 
 The consumer gate is
 [`crates/hytale-npc/tests/java_fixture.rs`](../../../../crates/hytale-npc/tests/java_fixture.rs).
+T80 re-ran `run-npc.sh --check` against the build-299 source jar; the fixture is
+byte-identical.

@@ -199,6 +199,7 @@ hytale-server
   └─ hytale-core
 
 worldgen-server ── worldgen-hytale ── worldgen-model ── hytale-math
+                           └─ hytale-assets (pack VFS / Parent resolver)
 ```
 
 Rules:
@@ -208,7 +209,9 @@ Rules:
 - `hytale-assets` and `hytale-storage` are independent. `hytale-world` may use
   both, but neither may use `hytale-world`.
 - `worldgen-*` must not start depending on `hytale-world`; the adapter direction
-  is `hytale-world → worldgen-server`.
+  is `hytale-world → worldgen-server`. `worldgen-hytale` may use the
+  `hytale-assets` pack VFS/Parent resolver for the build-299 `Server/WorldGen`
+  stores (T81) without pulling in the CoreServer asset registry.
 - No crate reaches into another's private modules. Shared types move down.
 
 ---
@@ -254,9 +257,16 @@ channel is a protocol violation.
 ## 3. Protocol layer
 
 Source of truth: the auto-generated Java under
-`.hytale-source/hytale-shared-source/HytaleServer/Protocol/target/generated-sources/java/com/hypixel/hytale/protocol/`
+`<java-source>/HytaleServer/Protocol/target/generated-sources/java/com/hypixel/hytale/protocol/`
 plus the hand-written `Protocol/src/main/java/com/hypixel/hytale/protocol/io/`
-helpers.
+helpers. `<java-source>` defaults to the archived
+`.hytale-source/hytale-shared-source` checkout (`387dc7e0a`, build 258) and can
+be overridden with `HYTALE_JAVA_SOURCE` (for example
+`~/Projects/hytale-shared-source`, `57ef9e20b`, build 299). T79 regenerated the
+checked-in protocol fixtures and generated Rust from build 299 (CRC
+`2063586476`, 395 packets / 466 declared structs / 186 enums); T80 refreshed
+the non-worldgen asset/gameplay goldens, while worldgen goldens remain
+archived until T82.
 
 Pipeline:
 
@@ -295,18 +305,39 @@ the v1 acceptance contract.
 ## 4. Asset layer
 
 Source of truth: `Assets/Assets.zip` (and unpacked `Assets/extracted/`) plus the
-120 JSON schemas under
-`.hytale-source/hytale-shared-source/HytaleAssets/Schema/`.
+JSON schemas under `<java-source>/HytaleAssets/Schema/`. The archived baseline
+(`387dc7e0a`) has 119 JSON schemas; the build-299 checkout (`57ef9e20b`) has
+131 schemas and 55 registered stores (including `InputActionDefinition`), with
+`Server/World` replaced by `Server/WorldGen`. T80 installed the build-299
+pack (built deterministically by `tools/build-asset-pack.py`) as the default
+`Assets/`; the old pack is archived under
+`target/assets-archive-build258/`.
 
 Components:
 
 - **Pack VFS**: read-only zip/directory access; mods overlay packs by key.
-- **Store graph**: the 54 `HytaleAssetStore` registrations from
+- **Store graph**: the `HytaleAssetStore` registrations from
   `CoreServer/.../asset/AssetRegistryLoader.java`, with `loadsBefore` /
-  `loadsAfter` ordering and pre-added assets.
+  `loadsAfter` ordering and pre-added assets. The archived pack/inventory has
+  54 stores; the build-299 source inventory has 55 (`tools/asset-golden-dumper/asset-stores.json`,
+  T78), and T80 added `InputActionDefinition` to the Rust store graph.
 - **Parent resolver**: `Parent` inheritance is resolved on an intermediate
   `serde_json::Value`/`bson::Document`; field-level merge rules are per asset
   type. Cycles and missing parents are hard errors in validation mode.
+- **WorldGen asset stores (T81)**: `worldgen-hytale::assets::WorldGenAssets`
+  loads the twelve build-299 `Server/WorldGen/*` stores (`BlockMasks`, `Noises`,
+  `ClimateMasks`, `PrefabPatterns`, `Covers`, `UniquePrefabs`, `Layers`,
+  `Biomes`, `CaveNodes`, `CaveTypes`, `Zones`, `Worlds`) directly from the
+  pack VFS, resolves per-store `Parent` inheritance (including the same-key
+  `SeedName` overlay rule), validates membership/pin/reference/noise-cycle
+  diagnostics with `WG-*` codes, and resolves the default world's zones,
+  biomes, layers, covers, prefab patterns, unique prefabs and cave types.
+  `worldgen-hytale::world_gen_provider_config::WorldGenProviderConfig` selects
+  `HytaleAssets` (`Config`, default `"Default"`), legacy `Hytale`
+  (`Name -> Config`, retired `Version`/`Path` ignored), `Flat`, `Void`, `Dummy`
+  and `CubicTest`; omitted `Type` selects `HytaleAssets`. The legacy folder
+  loader over `testdata/Default` is an explicit fixture mode; the
+  asset-backed chunk-generation runtime and worldgen golden migration are T82.
 - **Typed assets**: generated from the JSON schemas where practical, with manual
   types for computed/discriminated assets. Do not port the Java `Codec` library.
 - **Index maps**: `DefaultAssetMap`, `IndexedAssetMap`,
@@ -317,8 +348,12 @@ Components:
   documents use the Rust snapshot's own order after the preloads and standalone
   block files.
 - **Packet encoders**: one per store, matching the Java `toPacket()` output; the
-  39 asset packet types are golden-tested byte-for-byte (one per store that has
-  a packet generator). `hytale-assets::packets` covers all six self-contained
+  39 asset packet types in the archived inventory are golden-tested byte-for-byte
+  (the build-299 inventory has 40 with `InputActionPacketGenerator`; T80 wires
+  the new store and packet 95 codec/encoder, while runtime handling is T91).
+  The full config burst is 49 packets; `UpdateInputActionConfigs` (95) is sent
+  after `UpdateRootInteractions` (67) and before `UpdateUnarmedInteractions`
+  (68). `hytale-assets::packets` covers all six self-contained
   P0 stores: `PhysicalMaterial` (87) and `BlockBoundingBoxes` (41) are
   byte-exact; `Environment` (61), `Fluid` (83), `BlockType` (40) and `Item`
   (54) are golden-checked by asset key because their tag indexes, block ids and
@@ -689,15 +724,15 @@ land. “Planned” means the crate exists in the architecture but is not implem
 
 | Java area | Rust target | Status |
 |---|---|---|
-| `WorldGenerator/**` | `worldgen-hytale` | ported, golden-verified |
+| `WorldGenerator/**` (archived; build 299 moved it to `builtin/WorldGenerator/**`) | `worldgen-hytale` | archived port golden-verified; T81 adds the 12-store `Server/WorldGen` loader/validator and provider selection; asset-backed runtime/goldens are T82 |
 | `Math/**` (generation subset) | `hytale-math` | ported |
 | `ProceduralLibrary/**` (generation subset) | `procedural` | ported |
 | `CoreServer/.../world/worldgen/{Generated*}` | `worldgen-model::chunk` | ported as generation buffer |
 | `CoreServer/.../world/worldgen/IWorldGen` | `worldgen-server` adapter | ported |
-| `Protocol/**` generated | `hytale-protocol` | full codegen landed (M1): 389 packets, registry, `ProtocolSettings`, round-trip gate |
+| `Protocol/**` generated | `hytale-protocol` | full codegen landed (M1), regenerated for build 299 in T79: 395 packets, registry, `ProtocolSettings` (CRC 2063586476/build 299), round-trip/fuzz gates; new packet semantics are follow-ups T85/T88/T91/T92/T96/T103/T104 |
 | `Protocol/.../io/*` wire helpers | `hytale-protocol::io` | varint/fixed/UUID/strings/bitsets/framing/zstd + big-endian storage accessors landed (M1) |
 | `AssetStore/**`, `Codec/**` | `hytale-assets` | pack VFS + `Parent` resolver + store order landed; P0 asset-packet goldens dumped (M2); P0 registry/typed stores and the `worldgen-model` bridge landed (M2); `PhysicalMaterial`/`BlockHitboxes` packet encoders byte-match Java (M2) |
-| `CoreServer/.../asset/**` | `hytale-assets` | 54-store inventory landed (M2); P0 loader, contained block-type extraction and deterministic ids landed (M2); common-asset index + verified blob loading landed and stream in setup (M4) |
+| `CoreServer/.../asset/**` | `hytale-assets` | 54-store archived inventory / 55-store build-299 tooling inventory landed (M2/T78); build-299 pack/parser/store refresh and `InputActionDefinition` (packet 95) landed (T80); P0 loader, contained block-type extraction and deterministic ids landed (M2); common-asset index + verified blob loading landed and stream in setup (M4) |
 | `Storage/IndexedStorageFile` | `hytale-storage` | v1 container landed (M3) |
 | `CoreServer/.../universe/world/chunk/**` | `hytale-world::chunk` + `simulation` | palette, block/fluid/environment sections, `ChunkColumn::from_generated_chunk`, heightmap, tint palette, packet builders and the `chunk::stream` batch/framer landed (M3/M4); all 46 `chunks-pkts` payloads and the batch order match Java. T52 adds the scheduled tick queue, support/random/fluid/falling passes and transient block health (M5); Java `BlockHealthSection` storage and full builtin tickers remain later work |
 | `CoreServer/.../universe/{Universe,World}` | `hytale-world` + `hytale-server` | runtime chunk model, headless boot, `World`/`WorldStorage`, `WorldConfig` v4, `WorldSave`, generation-backed demand loading, the `WorldThread` view/scheduling loop, per-session registered views and the chunk packet batch/framer landed (M3/M4); universe lifecycle and writing frames on a connection landed |

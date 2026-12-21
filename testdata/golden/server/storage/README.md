@@ -82,4 +82,6 @@ block name in the real `BlockType` map.
 `BlockHealthSection.CODEC` (version 0). It contains two damaged entries
 (indices 17 and 1024) and two fragile entries (17 and 2048); the Rust gate in
 `crates/hytale-world/tests/world_storage.rs` decodes every health, last-damage
-and fragility value and checks that an empty section omits the component.
+and fragility value and checks that an empty section omits the component. The
+build-299 re-baseline left the fixture byte-identical, and
+`run-block-health.sh --check` compares only this file.

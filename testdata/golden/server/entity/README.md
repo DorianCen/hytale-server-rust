@@ -9,10 +9,15 @@ It records the loaded entity gameplay stores:
 | Object | Count | Contents |
 |---|---|---|
 | `stats` | 13 | `Server/Entity/Stats` incl. Java's preloaded `Unknown` at id 0 |
-| `effects` | 260 | `Server/Entity/Effects` |
+| `effects` | 262 | `Server/Entity/Effects` |
 | `damageCauses` | 20 | `Server/Entity/Damage` |
-| `projectiles` | 86 | legacy `Server/Projectiles` (`DefaultAssetMap`, no ids) |
-| `projectileConfigs` | 188 | new-style `Server/ProjectileConfigs` (`DefaultAssetMap`, no ids) |
+| `projectiles` | 87 | legacy `Server/Projectiles` (`DefaultAssetMap`, no ids) |
+| `projectileConfigs` | 190 | new-style `Server/ProjectileConfigs` (`DefaultAssetMap`, no ids) |
+
+The build-299 refresh added effects `Attachment_Test` and
+`Hit_Interrupt_Charging`, legacy projectile `Rubble_Chalk`, and projectile
+configs `Projectile_Config_Ability_ChargedShot_4_Fork` and
+`Projectile_Config_Debug_HitSphere`; existing effect fields were re-baselined.
 
 Each stat/effect/damage-cause entry carries the `IndexedLookupTableAssetMap` id
 plus the fields the Rust gameplay core models. Projectiles and projectile

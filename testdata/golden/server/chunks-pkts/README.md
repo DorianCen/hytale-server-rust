@@ -76,7 +76,7 @@ seed                         0
 meta
   producer                   ChunkPacketDumper
   source                     seed 0 chunks (0,0) and (4,-5); same boot as ChunkDumper
-  world                      Server/World/Default inside Assets/extracted
+  world                      Server/World/Default inside Assets/extracted (archived pack; build 299 uses Server/WorldGen via T82)
   loaderSeed                 "ChunkGenerator"
   packetOrder                per chunk: SetColumn, SetChunkTintmap, then per section
                              (ascending Y): SetChunk, SetChunkEnvironments, SetFluids

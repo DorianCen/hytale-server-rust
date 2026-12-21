@@ -3,10 +3,14 @@
 `fluid-tickers.json` is written by `tools/java-dumper/run-fluid.sh` from the
 real CoreServer asset pipeline (`FluidTickerProbe`).
 
-It records, for representative real-pack blocks, the Java
+It records, for 4 representative real-pack blocks, the Java
 `FluidTicker.blocksFluidFrom(block, rotation 0, dx, dz, filler 0)` result, and
-for the P0 fluids the decoded ticker class, `FlowRate`, `CanDemote`,
+for 9 P0 fluids the decoded ticker class, `FlowRate`, `CanDemote`,
 `SupportedBy`, `SpreadFluid`, `Collisions` and `Flammability` rules.
+
+In build 299 the `Lava` and `Lava_Source` tickers also collide with the new
+`Water_NoRegen` and `Water_Source_NoRegen` fluids. `FluidTickerProbe` writes
+the four direction probes in a fixed order so two runs are byte-identical.
 
 Regenerate and verify:
 

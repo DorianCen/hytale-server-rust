@@ -6,10 +6,13 @@ for the format and the porting contract.
 
 ## How it works
 
-The Java sources under `.hytale-source/` are read-only reference material. The upstream
-modules `Math`, `ProceduralLibrary` and `WorldGenerator` were compiled once already, so
-this project does not depend on them through the parent reactor. Instead
-[`run.sh`](run.sh):
+The Java sources under the shared-source checkout selected by
+`HYTALE_JAVA_SOURCE` are read-only reference material (default: the archived
+`.hytale-source/hytale-shared-source` checkout, `387dc7e0a`/build 258; for the
+build-299 checkout use `HYTALE_JAVA_SOURCE=~/Projects/hytale-shared-source`).
+`run.sh` locates the worldgen module at `WorldGenerator` in the archived tree
+and `builtin/WorldGenerator` in build 299. Instead of a parent-reactor
+dependency, [`run.sh`](run.sh):
 
 1. packages each upstream `target/classes` tree into `lib/hytale-<Module>.jar`
    (Maven's `system` scope requires a file, not a directory);
@@ -18,16 +21,29 @@ this project does not depend on them through the parent reactor. Instead
    output directory.
 
 If an upstream `target/classes` tree is missing, the script compiles that module first
-via `mvn -pl <Module> -am compile`.
+via `mvn -pl <Module> -am compile`. For the build-299 tree the oracle jar can be
+built (online on a fresh Maven cache) with
+`(cd "$HYTALE_JAVA_SOURCE/HytaleServer" && mvn -DskipTests package)`;
+it produces `dist/HytaleServer/HytaleServer.jar`.
 
 The **registry dump** additionally boots the real CoreServer asset pipeline, so the
 upstream `CoreServer` module (and its dependencies `AssetStore`, `Codec`, `Common`,
 `Component`, `Protocol`, `Logger`, `Event`, `SneakyThrow`, `Registry`, `Storage`,
-`Unsafe`, `FunctionalInterfaces`, `Metrics` and the vendored `ConcurrentFastUtil`) plus
+`Unsafe`, `FunctionalInterfaces`, `Metrics`, the vendored `ConcurrentFastUtil`, and
+build-299's `libs/Quiche`, `libs/RocksDb` and `builtin/adventure/WorldEvents`) plus
 the built-in plugins that register the block tick / farming codec variants
 (`builtin/BlockTick`, `builtin/RandomTick`, `builtin/FallingBlocks`,
 `builtin/adventure/Farming`, `builtin/adventure/WorldLocationCondition`) are packaged
 into jars as well.
+
+The old folder-worldgen dumpers (`ChunkDumper`, `ChunkPacketDumper`, `ChunkProbe`,
+`LoaderDumper`, `Phase2Dumper`, `StorageDumper`) live in the separate source set
+`src/worldgen/java/` because they depend on the archived JSON-loader APIs. They are
+compiled with `-Pworldgen` (auto-selected by `run.sh` when pointing at the archived
+checkout) and fall back to reflective invocation in `GoldenDumper`; on the build-299
+source the default build writes the five non-worldgen JSONs and skips
+`zoom/climate/loader/chunks` until T82 ports the worldgen dumpers to the asset graph.
+Override with `DUMPER_WITH_WORLDGEN=1` or `DUMPER_WITH_WORLDGEN=0` if needed.
 
 ## Run
 
@@ -85,7 +101,7 @@ tools/java-dumper/run-entity-gameplay.sh --check              # two isolated run
 ```
 
 The dump opts into the entity-condition and projectile-physics codec variants
-so `Health`/`Stamina`, all 260 effects and the 188 `ProjectileConfig` assets
+so `Health`/`Stamina`, all 262 effects and the 190 `ProjectileConfig` assets
 decode. The P0 asset dump deliberately keeps the previous boot, because
 registering them would load more contained interactions/items and change the
 committed P0 payloads. See
@@ -288,8 +304,9 @@ the `meta` block of `registries.json` and `REMAINING.md` §6.
   asset-store dump (`testdata/golden/server/assets/`): the real
   `generateInitPacket` payloads (uncompressed, unframed) and the key/id index,
   booting the same pipeline as `RegistryDumper`. The default set is P0 + P1 +
-  the child-store dependency roots; `--priority`/`--stores`/`--closure` narrow
-  it.
+  the child-store dependency roots (including `InputActionDefinition`); the
+  `loadsAfter` closure is included, and `--priority`/`--stores`/`--closure`
+  narrow it.
 - `src/main/java/com/hypixel/hytale/tools/golden/ChunkPacketDumper.java` – the
   chunk-packet dump (`testdata/golden/server/chunks-pkts/`): real Java packets
   for seed 0 chunks `(0,0)` and `(4,-5)` from the same world boot as
