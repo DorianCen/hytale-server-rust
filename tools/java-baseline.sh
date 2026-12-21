@@ -1,16 +1,18 @@
 #!/usr/bin/env bash
 # Reproduce the Java CoreServer baseline used by BENCHMARKS.md (T63).
 #
-# Requires the shared-source checkout and a built HytaleServer.jar:
+# Requires a shared-source checkout and a built HytaleServer.jar:
 #
-#   cd .hytale-source/hytale-shared-source/HytaleServer
-#   ./mvnw package -DskipTests
+#   HYTALE_JAVA_SOURCE=~/Projects/hytale-shared-source
+#   (cd "$HYTALE_JAVA_SOURCE/HytaleServer" && ./mvnw package -DskipTests)
 #
 #   tools/java-baseline.sh
-#   HYTALE_JAVA_ASSETS=.hytale-source/hytale-shared-source/HytaleAssets tools/java-baseline.sh
+#   HYTALE_JAVA_SOURCE=~/Projects/hytale-shared-source tools/java-baseline.sh
 #
-# The asset-validation comparison is directory-based. Full boot uses the same
-# Assets/Assets.zip pack as the Rust probe.
+# HYTALE_JAVA_SOURCE defaults to the archived .hytale-source/hytale-shared-source
+# checkout (build 258). The asset-validation comparison is directory-based and
+# defaults to $HYTALE_JAVA_SOURCE/HytaleAssets; full boot uses the same
+# Assets/Assets.zip pack as the Rust probe (override with HYTALE_JAVA_ASSETS_ZIP).
 
 set -euo pipefail
 
@@ -19,6 +21,10 @@ cd "$root"
 repo_root="$root"
 
 source_root="${HYTALE_JAVA_SOURCE:-.hytale-source/hytale-shared-source}"
+source_root="${source_root/#\~/$HOME}"
+if [[ "$source_root" != /* ]]; then
+    source_root="$repo_root/$source_root"
+fi
 jar="${HYTALE_JAVA_JAR:-$source_root/HytaleServer/dist/HytaleServer/HytaleServer.jar}"
 assets_dir="${HYTALE_JAVA_ASSETS:-$source_root/HytaleAssets}"
 assets_zip="${HYTALE_JAVA_ASSETS_ZIP:-Assets/Assets.zip}"

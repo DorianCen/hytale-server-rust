@@ -35,11 +35,14 @@ import com.hypixel.hytale.procedurallib.property.NoiseFormulaProperty;
 import com.hypixel.hytale.procedurallib.supplier.DoubleRange;
 
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.UUID;
@@ -116,17 +119,33 @@ public final class GoldenDumper {
             // committed registries (and every chunk golden) were generated with.
             writeText(output.resolve("registries.json"), RegistryDumper.dumpRegistries(repoRoot));
 
-            // Phase 2: world mask (zoom) + procedural climate mask.
-            writeText(output.resolve("zoom.json"), Phase2Dumper.dumpZoom(worldDir));
-            writeText(output.resolve("climate.json"), Phase2Dumper.dumpClimate(worldDir));
+            // Phase 2 / 7d / 8 depend on the old WorldGenerator source tree,
+            // which no longer exists in build 299. Those dumpers live in the
+            // optional src/worldgen/java source set; when they were not
+            // compiled (the default) they are invoked reflectively and skipped.
+            if (worldGenDumpsEnabled()) {
+                // Phase 2: world mask (zoom) + procedural climate mask.
+                writeText(output.resolve("zoom.json"),
+                    invokeWorldGenDump("Phase2Dumper", "dumpZoom", new Class<?>[]{Path.class}, worldDir));
+                writeText(output.resolve("climate.json"),
+                    invokeWorldGenDump("Phase2Dumper", "dumpClimate", new Class<?>[]{Path.class}, worldDir));
 
-            // Phase 7d: the real world-loader chain over the world folder
-            // (mask pick, file contexts, zone summary, caves, biome containers).
-            writeText(output.resolve("loader.json"), LoaderDumper.dumpLoader(worldDir, repoRoot));
+                // Phase 7d: the real world-loader chain over the world folder
+                // (mask pick, file contexts, zone summary, caves, biome containers).
+                writeText(output.resolve("loader.json"),
+                    invokeWorldGenDump("LoaderDumper", "dumpLoader",
+                        new Class<?>[]{Path.class, Path.class}, worldDir, repoRoot));
 
-            // Phase 8: the real per-chunk world generation (the vanilla
-            // ChunkGenerator over the real Default world).
-            writeText(output.resolve("chunks.json"), ChunkDumper.dumpChunks(worldDir, repoRoot));
+                // Phase 8: the real per-chunk world generation (the vanilla
+                // ChunkGenerator over the real Default world).
+                writeText(output.resolve("chunks.json"),
+                    invokeWorldGenDump("ChunkDumper", "dumpChunks",
+                        new Class<?>[]{Path.class, Path.class}, worldDir, repoRoot));
+            } else {
+                REAL_ERR.println("GoldenDumper: skipping worldgen golden dumps "
+                    + "(zoom.json, climate.json, loader.json, chunks.json); "
+                    + "compile the optional src/worldgen/java source set to enable them");
+            }
         } catch (Throwable t) {
             // The CoreServer boot replaces System.err with a logger stream, so
             // the failure is reported on the original stderr.
@@ -136,6 +155,61 @@ public final class GoldenDumper {
         }
 
         REAL_ERR.println("Golden files written to " + output.toAbsolutePath());
+    }
+
+    private static final String WORLDGEN_PROPERTY = "hytale.dumper.worldgen";
+    private static final String WORLDGEN_ENV = "DUMPER_WITH_WORLDGEN";
+
+    /** True when the optional worldgen dumpers are available (or explicitly required). */
+    private static boolean worldGenDumpsEnabled() {
+        String setting = System.getProperty(WORLDGEN_PROPERTY);
+        if (setting == null || setting.isBlank()) {
+            setting = System.getenv(WORLDGEN_ENV);
+        }
+        if (setting != null && !setting.isBlank()) {
+            switch (setting.trim().toLowerCase(Locale.ROOT)) {
+                case "1", "true", "yes", "on" -> {
+                    return true;
+                }
+                case "0", "false", "no", "off" -> {
+                    return false;
+                }
+                default -> throw new IllegalArgumentException(
+                    "invalid " + WORLDGEN_PROPERTY + "/" + WORLDGEN_ENV + " value: " + setting);
+            }
+        }
+        return isDumperClassPresent("Phase2Dumper")
+            && isDumperClassPresent("LoaderDumper")
+            && isDumperClassPresent("ChunkDumper");
+    }
+
+    private static boolean isDumperClassPresent(String simpleName) {
+        try {
+            Class.forName(GoldenDumper.class.getPackageName() + "." + simpleName, false,
+                GoldenDumper.class.getClassLoader());
+            return true;
+        } catch (ClassNotFoundException | LinkageError e) {
+            return false;
+        }
+    }
+
+    private static String invokeWorldGenDump(String simpleName, String methodName,
+                                             Class<?>[] parameterTypes, Object... args) throws Exception {
+        final Class<?> clazz = Class.forName(GoldenDumper.class.getPackageName() + "." + simpleName);
+        final Method method = clazz.getDeclaredMethod(methodName, parameterTypes);
+        method.setAccessible(true);
+        try {
+            return (String) method.invoke(null, args);
+        } catch (InvocationTargetException e) {
+            final Throwable cause = e.getCause();
+            if (cause instanceof Exception exception) {
+                throw exception;
+            }
+            if (cause instanceof Error error) {
+                throw error;
+            }
+            throw e;
+        }
     }
 
     private static void write(Path file, JsonObject json) throws IOException {

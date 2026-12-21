@@ -1,7 +1,7 @@
 package com.hypixel.hytale.tools.golden;
 
 import com.hypixel.hytale.codec.ExtraInfo;
-import com.hypixel.hytale.math.shape.Box2D;
+import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.protocol.Color;
 import com.hypixel.hytale.protocol.GameMode;
@@ -21,6 +21,7 @@ import com.hypixel.hytale.server.core.util.BsonUtil;
 import org.bson.BsonDocument;
 
 import java.io.PrintStream;
+import java.lang.reflect.Method;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.Set;
@@ -98,7 +99,7 @@ public final class WorldConfigDumper {
             DefaultResourceStorageProvider.ID, DefaultResourceStorageProvider.class, DefaultResourceStorageProvider.CODEC);
     }
 
-    private static void write(Path path) {
+    private static void write(Path path) throws Exception {
         final WorldConfig config = new WorldConfig();
         config.setUuid(GOLDEN_UUID);
         config.setDisplayName(GOLDEN_DISPLAY_NAME);
@@ -109,8 +110,8 @@ public final class WorldConfigDumper {
             new Color((byte) 0x5b, (byte) 0x9e, (byte) 0x28), "Env_Zone1_Plains"));
         config.setWorldMapProvider(new DisabledWorldMapProvider());
         config.setChunkStorageProvider(new DefaultChunkStorageProvider());
-        config.getChunkConfig().setPregenerateRegion(new Box2D(-512, -512, 512, 512));
-        config.getChunkConfig().setKeepLoadedRegion(new Box2D(-64, -64, 64, 64));
+        setRegion(config.getChunkConfig(), "setPregenerateRegion", -512, -512, 512, 512);
+        setRegion(config.getChunkConfig(), "setKeepLoadedRegion", -64, -64, 64, 64);
         config.setTicking(false);
         config.setBlockTicking(true);
         config.setPvpEnabled(true);
@@ -185,6 +186,37 @@ public final class WorldConfigDumper {
         System.out.printf("world config %s: uuid=%s seed=%d name=%s%n",
             path, config.getUuid(), config.getSeed(), config.getDisplayName());
         System.out.println("java world config check: ok");
+    }
+
+    /**
+     * Sets a chunk-config region across the pre-build-299 (2D {@code Box2D} columns)
+     * and build-299 (3D {@code Box} block coordinates) WorldConfig APIs.
+     */
+    private static void setRegion(Object chunkConfig, String setterName,
+                                  double minX, double minZ, double maxX, double maxZ) throws Exception {
+        Method setter = null;
+        for (Method candidate : chunkConfig.getClass().getMethods()) {
+            if (candidate.getName().equals(setterName) && candidate.getParameterCount() == 1) {
+                setter = candidate;
+                break;
+            }
+        }
+        if (setter == null) {
+            throw new NoSuchMethodException(setterName);
+        }
+        final Class<?> regionType = setter.getParameterTypes()[0];
+        final Object region;
+        if (regionType.getSimpleName().equals("Box")) {
+            region = regionType
+                .getConstructor(double.class, double.class, double.class,
+                    double.class, double.class, double.class)
+                .newInstance(minX, 0.0, minZ, maxX, (double) ChunkUtil.HEIGHT - 1, maxZ);
+        } else {
+            region = regionType
+                .getConstructor(double.class, double.class, double.class, double.class)
+                .newInstance(minX, minZ, maxX, maxZ);
+        }
+        setter.invoke(chunkConfig, region);
     }
 
     private static void require(boolean condition, String field, Object expected, Object actual) {

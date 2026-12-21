@@ -846,6 +846,23 @@
     "notes": "No packet generator; server-internal only."
   },
   {
+    "class": "InputActionDefinition",
+    "path": "InputActions",
+    "key": "String",
+    "map": "IndexedLookupTableAssetMap",
+    "codec": "InputActionDefinition",
+    "packetGenerator": "InputActionPacketGenerator",
+    "loadsBefore": [],
+    "loadsAfter": [
+      "RootInteraction"
+    ],
+    "preLoadAssets": [],
+    "schema": "InputActionDefinition.json",
+    "priority": "P3",
+    "extension": "none",
+    "notes": "Added in build 299; no vanilla asset instances in the shared source tree."
+  },
+  {
     "class": "ItemDropList",
     "path": "Drops",
     "key": "String",

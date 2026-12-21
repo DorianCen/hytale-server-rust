@@ -175,7 +175,7 @@ final class LoaderDumper {
             loadJson(folder.resolve("Zones.json"), "Zones.json"));
         maskMap = buildMaskMap(worldJson);
 
-        final Phase2Dumper.JsonWriter w = new Phase2Dumper.JsonWriter();
+        final JsonWriter w = new JsonWriter();
         w.beginObject();
 
         writeMeta(w, folder);
@@ -212,7 +212,7 @@ final class LoaderDumper {
     // Meta
     // ------------------------------------------------------------------
 
-    private static void writeMeta(Phase2Dumper.JsonWriter w, Path folder) {
+    private static void writeMeta(JsonWriter w, Path folder) {
         w.name("meta");
         w.beginObject();
         w.name("class").value("com.hypixel.hytale.server.worldgen.loader.ChunkGeneratorJsonLoader");
@@ -262,7 +262,7 @@ final class LoaderDumper {
     // Mask pick (ChunkGeneratorJsonLoader.loadMaskProvider)
     // ------------------------------------------------------------------
 
-    private static void writeMaskPick(Phase2Dumper.JsonWriter w, JsonObject worldJson, Path folder) {
+    private static void writeMaskPick(JsonWriter w, JsonObject worldJson, Path folder) {
         w.name("maskPick");
         w.beginObject();
         for (int seed : WORLD_SEEDS) {
@@ -328,7 +328,7 @@ final class LoaderDumper {
     // Zone requirement (ZonePatternProviderJsonLoader.loadZoneRequirement)
     // ------------------------------------------------------------------
 
-    private static void writeZoneRequirement(Phase2Dumper.JsonWriter w, JsonObject zonesJson, Path folder) {
+    private static void writeZoneRequirement(JsonWriter w, JsonObject zonesJson, Path folder) {
         final Set<String> requirement =
             new ZoneRequirementJsonLoader(baseSeed(0), folder, zonesJson).load();
         final Set<String> sorted = new TreeSet<>(requirement);
@@ -551,7 +551,7 @@ final class LoaderDumper {
     // Seed-independent sections (from the seed-0 run)
     // ------------------------------------------------------------------
 
-    private static void writeFileContext(Phase2Dumper.JsonWriter w, SeedRun run) {
+    private static void writeFileContext(JsonWriter w, SeedRun run) {
         w.name("fileContext");
         w.beginObject();
         w.name("name").value("Default");
@@ -568,7 +568,7 @@ final class LoaderDumper {
             w.beginArray();
             for (Map.Entry<String, BiomeFileContext> e : info.zoneContext.getTileBiomes()) {
                 w.rawObject("{\"id\":" + e.getValue().getId()
-                    + ",\"name\":" + Phase2Dumper.JsonWriter.quoteString(e.getValue().getName()) + "}");
+                    + ",\"name\":" + JsonWriter.quoteString(e.getValue().getName()) + "}");
             }
             w.endArray();
 
@@ -576,7 +576,7 @@ final class LoaderDumper {
             w.beginArray();
             for (Map.Entry<String, BiomeFileContext> e : info.zoneContext.getCustomBiomes()) {
                 w.rawObject("{\"id\":" + e.getValue().getId()
-                    + ",\"name\":" + Phase2Dumper.JsonWriter.quoteString(e.getValue().getName()) + "}");
+                    + ",\"name\":" + JsonWriter.quoteString(e.getValue().getName()) + "}");
             }
             w.endArray();
 
@@ -586,7 +586,7 @@ final class LoaderDumper {
         w.endObject();
     }
 
-    private static void writeColorMapping(Phase2Dumper.JsonWriter w, SeedRun run) {
+    private static void writeColorMapping(JsonWriter w, SeedRun run) {
         // The zones resolved by the real ZoneColorMappingJsonLoader; the Zone
         // instances themselves only carry the id/name the mapping is compared over.
         final Map<String, Zone> zoneLookup = new HashMap<>();
@@ -625,7 +625,7 @@ final class LoaderDumper {
         w.endArray();
     }
 
-    private static void writeZones(Phase2Dumper.JsonWriter w, SeedRun run) {
+    private static void writeZones(JsonWriter w, SeedRun run) {
         w.name("zones");
         w.beginObject();
         for (ZoneInfo info : run.zones) {
@@ -638,9 +638,9 @@ final class LoaderDumper {
             w.beginArray();
             for (TileBiome biome : info.tileBiomes.internalKeys()) {
                 w.rawObject("{\"id\":" + biome.getId()
-                    + ",\"name\":" + Phase2Dumper.JsonWriter.quoteString(biome.getName())
-                    + ",\"weight\":" + Phase2Dumper.JsonWriter.quoteString(hex(biome.getWeight()))
-                    + ",\"sizeModifier\":" + Phase2Dumper.JsonWriter.quoteString(hex(biome.getSizeModifier()))
+                    + ",\"name\":" + JsonWriter.quoteString(biome.getName())
+                    + ",\"weight\":" + JsonWriter.quoteString(hex(biome.getWeight()))
+                    + ",\"sizeModifier\":" + JsonWriter.quoteString(hex(biome.getSizeModifier()))
                     + ",\"mapColor\":" + biome.getMapColor() + "}");
             }
             w.endArray();
@@ -651,7 +651,7 @@ final class LoaderDumper {
                 final TileBiome picked = info.tileBiomes.get(pick);
                 w.rawObject(picked == null
                     ? "null"
-                    : Phase2Dumper.JsonWriter.quoteString(picked.getName()));
+                    : JsonWriter.quoteString(picked.getName()));
             }
             w.endArray();
 
@@ -666,7 +666,7 @@ final class LoaderDumper {
         w.endObject();
     }
 
-    private static void writeDiscovery(Phase2Dumper.JsonWriter w, ZoneDiscoveryConfig discovery) {
+    private static void writeDiscovery(JsonWriter w, ZoneDiscoveryConfig discovery) {
         w.name("discovery");
         w.beginObject();
         w.name("display").value(discovery.display());
@@ -686,9 +686,9 @@ final class LoaderDumper {
             w.name("icon").value(discovery.icon());
         }
         w.name("major").value(discovery.major());
-        w.name("duration").rawObject(Phase2Dumper.JsonWriter.quoteString(hex(discovery.duration())));
-        w.name("fadeInDuration").rawObject(Phase2Dumper.JsonWriter.quoteString(hex(discovery.fadeInDuration())));
-        w.name("fadeOutDuration").rawObject(Phase2Dumper.JsonWriter.quoteString(hex(discovery.fadeOutDuration())));
+        w.name("duration").rawObject(JsonWriter.quoteString(hex(discovery.duration())));
+        w.name("fadeInDuration").rawObject(JsonWriter.quoteString(hex(discovery.fadeInDuration())));
+        w.name("fadeOutDuration").rawObject(JsonWriter.quoteString(hex(discovery.fadeOutDuration())));
         w.endObject();
     }
 
@@ -696,7 +696,7 @@ final class LoaderDumper {
     // Caves (phase-4 seam: names + EntryPoints seed offsets only)
     // ------------------------------------------------------------------
 
-    private static void writeCaves(Phase2Dumper.JsonWriter w, SeedRun run) {
+    private static void writeCaves(JsonWriter w, SeedRun run) {
         w.name("caves");
         w.beginObject();
         for (ZoneInfo info : run.zones) {
@@ -791,7 +791,7 @@ final class LoaderDumper {
     // Seeds section
     // ------------------------------------------------------------------
 
-    private static void writeSeed(Phase2Dumper.JsonWriter w, SeedRun run) {
+    private static void writeSeed(JsonWriter w, SeedRun run) {
         w.name(Integer.toString(run.seed));
         w.beginObject();
         w.name("seedString").value(run.base.toString());
@@ -849,7 +849,7 @@ final class LoaderDumper {
         return names;
     }
 
-    private static void writeBiomeSamples(Phase2Dumper.JsonWriter w, ZoneInfo info) {
+    private static void writeBiomeSamples(JsonWriter w, ZoneInfo info) {
         final int seed = info.runSeed;
         final BiomePatternGenerator generator = info.generator;
         final ProbeBiomePatternGenerator probe = new ProbeBiomePatternGenerator(
@@ -863,7 +863,7 @@ final class LoaderDumper {
             final int x = coord[0], z = coord[1];
             if (indices.length() > 0) indices.append(',');
             indices.append("{\"x\":").append(x).append(",\"z\":").append(z)
-                .append(",\"v\":").append(Phase2Dumper.JsonWriter.quoteString(hex(probe.pubBiomeIndex(seed, x, z))))
+                .append(",\"v\":").append(JsonWriter.quoteString(hex(probe.pubBiomeIndex(seed, x, z))))
                 .append('}');
 
             final TileBiome biome = generator.getBiome(seed, x, z);
@@ -871,7 +871,7 @@ final class LoaderDumper {
             biomes.append("{\"x\":").append(x).append(",\"z\":").append(z)
                 .append(",\"v\":").append(biome == null
                     ? "null"
-                    : Phase2Dumper.JsonWriter.quoteString(biome.getName()))
+                    : JsonWriter.quoteString(biome.getName()))
                 .append('}');
 
             final TileBiome direct = generator.getBiomeDirect(seed, x, z);
@@ -879,7 +879,7 @@ final class LoaderDumper {
             directs.append("{\"x\":").append(x).append(",\"z\":").append(z)
                 .append(",\"v\":").append(direct == null
                     ? "null"
-                    : Phase2Dumper.JsonWriter.quoteString(direct.getName()))
+                    : JsonWriter.quoteString(direct.getName()))
                 .append('}');
         }
         w.rawArray(indices.toString());
@@ -891,7 +891,7 @@ final class LoaderDumper {
     // Biome containers (seed-0 full chain)
     // ------------------------------------------------------------------
 
-    private static void writeBiomeContainers(Phase2Dumper.JsonWriter w, SeedRun run) {
+    private static void writeBiomeContainers(JsonWriter w, SeedRun run) {
         for (ZoneInfo info : run.zones) {
             for (LoadedBiome loaded : info.loadedBiomes) {
                 final Biome biome = loaded.biome;
@@ -902,8 +902,8 @@ final class LoaderDumper {
                 w.name("type").value(biome instanceof TileBiome ? "Tile" : "Custom");
                 w.name("zone").value(info.zoneName);
                 if (biome instanceof TileBiome tileBiome) {
-                    w.name("weight").rawObject(Phase2Dumper.JsonWriter.quoteString(hex(tileBiome.getWeight())));
-                    w.name("sizeModifier").rawObject(Phase2Dumper.JsonWriter.quoteString(hex(tileBiome.getSizeModifier())));
+                    w.name("weight").rawObject(JsonWriter.quoteString(hex(tileBiome.getWeight())));
+                    w.name("sizeModifier").rawObject(JsonWriter.quoteString(hex(tileBiome.getSizeModifier())));
                 }
                 w.name("mapColor").value(biome.getMapColor());
                 w.name("prefabContainer");
@@ -926,7 +926,7 @@ final class LoaderDumper {
         }
     }
 
-    private static void writeInterpolation(Phase2Dumper.JsonWriter w, BiomeInterpolation interpolation) {
+    private static void writeInterpolation(JsonWriter w, BiomeInterpolation interpolation) {
         w.name("interpolation");
         w.beginObject();
         w.name("radius").value(interpolation.getRadius());
@@ -942,7 +942,7 @@ final class LoaderDumper {
         w.endObject();
     }
 
-    private static void writeLayerContainer(Phase2Dumper.JsonWriter w, LayerContainer container) {
+    private static void writeLayerContainer(JsonWriter w, LayerContainer container) {
         w.name("layers");
         w.beginObject();
         w.name("filling").rawObject("{" + blockTriple(container.getFilling()) + "}");
@@ -1006,7 +1006,7 @@ final class LoaderDumper {
     }
 
     /** blockId/rotation/fluidId at the sample coordinates of a noise block array. */
-    private static void writeNoiseBlockArrayEntries(Phase2Dumper.JsonWriter w, NoiseBlockArray blockArray) {
+    private static void writeNoiseBlockArrayEntries(JsonWriter w, NoiseBlockArray blockArray) {
         final NoiseBlockArray.Entry[] entries = blockArray.getEntries();
         w.name("repetitions");
         w.beginArray();
@@ -1050,17 +1050,17 @@ final class LoaderDumper {
             } else {
                 raw = entry.getMaxValue(CONTAINER_SAMPLE_SEED, coord[0], coord[1]);
             }
-            sb.append(Phase2Dumper.JsonWriter.quoteString(hex(raw)));
+            sb.append(JsonWriter.quoteString(hex(raw)));
         }
         return sb.toString();
     }
 
-    private static void writeCoverContainer(Phase2Dumper.JsonWriter w, CoverContainer container) {
+    private static void writeCoverContainer(JsonWriter w, CoverContainer container) {
         w.name("covers");
         w.beginArray();
         for (CoverContainer.CoverContainerEntry entry : container.getEntries()) {
             w.beginObject();
-            w.name("density").rawObject(Phase2Dumper.JsonWriter.quoteString(hex(entry.getCoverDensity())));
+            w.name("density").rawObject(JsonWriter.quoteString(hex(entry.getCoverDensity())));
             w.name("onWater").value(entry.isOnWater());
 
             final IWeightedMap<CoverContainer.CoverContainerEntry.CoverContainerEntryPart> parts =
@@ -1071,7 +1071,7 @@ final class LoaderDumper {
             w.beginArray();
             parts.forEachEntry((part, weight) -> {
                 final BlockFluidEntry block = part.getEntry();
-                w.rawObject("{\"weight\":" + Phase2Dumper.JsonWriter.quoteString(hex(weight))
+                w.rawObject("{\"weight\":" + JsonWriter.quoteString(hex(weight))
                     + "," + blockTriple(block) + ",\"offset\":" + part.getOffset() + "}");
             });
             w.endArray();
@@ -1091,7 +1091,7 @@ final class LoaderDumper {
         w.endArray();
     }
 
-    private static void writeTintContainer(Phase2Dumper.JsonWriter w, TintContainer container) {
+    private static void writeTintContainer(JsonWriter w, TintContainer container) {
         w.name("tint");
         w.beginObject();
         final TintContainer.DefaultTintContainerEntry defaultEntry =
@@ -1114,7 +1114,7 @@ final class LoaderDumper {
         w.endObject();
     }
 
-    private static void writeEnvironmentContainer(Phase2Dumper.JsonWriter w, EnvironmentContainer container) {
+    private static void writeEnvironmentContainer(JsonWriter w, EnvironmentContainer container) {
         w.name("environment");
         w.beginObject();
         final EnvironmentContainer.DefaultEnvironmentContainerEntry defaultEntry =
@@ -1144,12 +1144,12 @@ final class LoaderDumper {
         mapping.forEachEntry((color, weight) -> {
             if (sb.length() > 0) sb.append(',');
             sb.append("{\"c\":").append(color)
-                .append(",\"w\":").append(Phase2Dumper.JsonWriter.quoteString(hex(weight))).append('}');
+                .append(",\"w\":").append(JsonWriter.quoteString(hex(weight))).append('}');
         });
         return sb.toString();
     }
 
-    private static void writeWaterContainer(Phase2Dumper.JsonWriter w, WaterContainer container) {
+    private static void writeWaterContainer(JsonWriter w, WaterContainer container) {
         w.name("water");
         w.beginObject();
         w.name("hasEntries").value(container.hasEntries());
@@ -1179,16 +1179,16 @@ final class LoaderDumper {
         w.endObject();
     }
 
-    private static void writeFadeContainer(Phase2Dumper.JsonWriter w, FadeContainer container) {
+    private static void writeFadeContainer(JsonWriter w, FadeContainer container) {
         w.name("fade");
         w.beginObject();
-        w.name("maskFadeStart").rawObject(Phase2Dumper.JsonWriter.quoteString(hex(container.getMaskFadeStart())));
-        w.name("maskFadeLength").rawObject(Phase2Dumper.JsonWriter.quoteString(hex(container.getMaskFadeLength())));
-        w.name("maskFadeSum").rawObject(Phase2Dumper.JsonWriter.quoteString(hex(container.getMaskFadeSum())));
-        w.name("heightFadeStart").rawObject(Phase2Dumper.JsonWriter.quoteString(hex(container.getHeightFadeStart())));
-        w.name("heightFadeLength").rawObject(Phase2Dumper.JsonWriter.quoteString(hex(container.getHeightFadeLength())));
-        w.name("heightFadeSum").rawObject(Phase2Dumper.JsonWriter.quoteString(hex(container.getHeightFadeSum())));
-        w.name("fadeHeightmap").rawObject(Phase2Dumper.JsonWriter.quoteString(hex(container.getFadeHeightmap())));
+        w.name("maskFadeStart").rawObject(JsonWriter.quoteString(hex(container.getMaskFadeStart())));
+        w.name("maskFadeLength").rawObject(JsonWriter.quoteString(hex(container.getMaskFadeLength())));
+        w.name("maskFadeSum").rawObject(JsonWriter.quoteString(hex(container.getMaskFadeSum())));
+        w.name("heightFadeStart").rawObject(JsonWriter.quoteString(hex(container.getHeightFadeStart())));
+        w.name("heightFadeLength").rawObject(JsonWriter.quoteString(hex(container.getHeightFadeLength())));
+        w.name("heightFadeSum").rawObject(JsonWriter.quoteString(hex(container.getHeightFadeSum())));
+        w.name("fadeHeightmap").rawObject(JsonWriter.quoteString(hex(container.getFadeHeightmap())));
         w.endObject();
     }
 
@@ -1407,7 +1407,7 @@ final class LoaderDumper {
         final StringBuilder sb = new StringBuilder();
         for (double value : values) {
             if (sb.length() > 0) sb.append(',');
-            sb.append(Phase2Dumper.JsonWriter.quoteString(hex(value)));
+            sb.append(JsonWriter.quoteString(hex(value)));
         }
         return sb.toString();
     }
@@ -1416,7 +1416,7 @@ final class LoaderDumper {
         final StringBuilder sb = new StringBuilder();
         for (String value : values) {
             if (sb.length() > 0) sb.append(',');
-            sb.append(Phase2Dumper.JsonWriter.quoteString(value));
+            sb.append(JsonWriter.quoteString(value));
         }
         return sb.toString();
     }

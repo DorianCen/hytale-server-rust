@@ -9,3 +9,7 @@ Assets/
 
 # Release packaging output.
 /dist/
+
+# Python bytecode from helper scripts.
+__pycache__/
+*.pyc

@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Extract the 54 Hytale asset store registrations into JSON and Markdown.
+"""Extract the Hytale asset store registrations into JSON and Markdown.
 
 The source of truth is `AssetRegistryLoader.java`. This script only reads it;
 it never edits the Java tree. Run from anywhere:
 
-    python3 tools/asset-golden-dumper/extract_stores.py
+    python3 tools/asset-golden-dumper/extract_stores.py \
+        [--source PATH] [--check]
+
+`--source` / `HYTALE_JAVA_SOURCE` select a Hytale shared-source checkout; the
+default is the archived `.hytale-source/hytale-shared-source` checkout. Pass the
+new release checkout (for example `~/Projects/hytale-shared-source`) when
+refreshing for build 299.
 
 Outputs are deterministic and committed:
     tools/asset-golden-dumper/asset-stores.json
@@ -13,17 +19,15 @@ Outputs are deterministic and committed:
 
 from __future__ import annotations
 
+import argparse
 import json
+import os
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-LOADER = (
-    ROOT
-    / ".hytale-source/hytale-shared-source/HytaleServer/CoreServer/src/main/java"
-    / "com/hypixel/hytale/server/core/asset/AssetRegistryLoader.java"
-)
-SCHEMA_DIR = ROOT / ".hytale-source/hytale-shared-source/HytaleAssets/Schema"
+DEFAULT_SOURCE = ".hytale-source/hytale-shared-source"
 OUT_JSON = Path(__file__).with_name("asset-stores.json")
 OUT_MD = Path(__file__).with_name("asset-stores.md")
 
@@ -80,6 +84,15 @@ EMBEDDED = {
     "BlockBoundingBoxes": "Referenced by BlockType; also used by worldgen collision.",
     "FluidFX": "Referenced by Fluid and Environment.",
 }
+
+
+def resolve_source(raw: str | None) -> Path:
+    value = raw or os.environ.get("HYTALE_JAVA_SOURCE") or DEFAULT_SOURCE
+    path = Path(os.path.expanduser(value))
+    if not path.is_absolute():
+        repo_relative = ROOT / path
+        path = repo_relative if repo_relative.exists() else path.resolve()
+    return path.resolve()
 
 
 def match_paren(text: str, start: int) -> int:
@@ -157,6 +170,8 @@ def notes_for(store: dict) -> str:
         notes.append(EMBEDDED[name])
     if name in WORLDGEN:
         notes.append("Required by world generation.")
+    if name == "InputActionDefinition":
+        notes.append("Added in build 299; no vanilla asset instances in the shared source tree.")
     if store["schema"] == "none":
         notes.append("No matching JSON schema in HytaleAssets/Schema.")
     if store["packetGenerator"] == "none":
@@ -174,9 +189,21 @@ def notes_for(store: dict) -> str:
     return " ".join(notes)
 
 
-def main() -> None:
-    text = LOADER.read_text()
-    schemas = {path.name for path in SCHEMA_DIR.glob("*.json")}
+def extract(source_root: Path) -> tuple[list[dict], int]:
+    """Parse `AssetRegistryLoader.java` and return (stores, schema_count)."""
+    loader = (
+        source_root
+        / "HytaleServer/CoreServer/src/main/java"
+        / "com/hypixel/hytale/server/core/asset/AssetRegistryLoader.java"
+    )
+    schema_dir = source_root / "HytaleAssets/Schema"
+    if not loader.is_file():
+        raise FileNotFoundError(f"AssetRegistryLoader.java not found: {loader}")
+    if not schema_dir.is_dir():
+        raise FileNotFoundError(f"HytaleAssets/Schema not found: {schema_dir}")
+
+    text = loader.read_text()
+    schemas = {path.name for path in schema_dir.glob("*.json")}
     map_variables = dict(
         re.findall(r"var\s+(\w+)\s*=\s*new\s+(\w+)", text)
     )
@@ -246,7 +273,11 @@ def main() -> None:
         cursor = build + len(".build()")
 
     stores.sort(key=lambda store: (store["priority"], store["class"].lower()))
-    OUT_JSON.write_text(json.dumps(stores, indent=2) + "\n")
+    return stores, len(schemas)
+
+
+def render(stores: list[dict]) -> tuple[str, str]:
+    json_text = json.dumps(stores, indent=2) + "\n"
 
     counts = {priority: 0 for priority in ("P0", "P1", "P2", "P3")}
     packets = 0
@@ -294,9 +325,55 @@ def main() -> None:
                     notes=notes,
                 )
             )
-    OUT_MD.write_text("\n".join(lines) + "\n")
-    print(f"wrote {len(stores)} stores ({packets} packet generators) to {OUT_JSON.name} and {OUT_MD.name}")
+    return json_text, "\n".join(lines) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--source",
+        help="shared-source checkout root (default: HYTALE_JAVA_SOURCE or "
+        ".hytale-source/hytale-shared-source)",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="verify the committed inventory matches the selected source instead of writing",
+    )
+    args = parser.parse_args(argv)
+    source_root = resolve_source(args.source)
+    stores, schema_count = extract(source_root)
+    json_text, md_text = render(stores)
+
+    if args.check:
+        stale = []
+        if not OUT_JSON.is_file() or OUT_JSON.read_text() != json_text:
+            stale.append(OUT_JSON.name)
+        if not OUT_MD.is_file() or OUT_MD.read_text() != md_text:
+            stale.append(OUT_MD.name)
+        if stale:
+            print(
+                f"stale asset store inventory: {', '.join(stale)} "
+                f"(source {source_root})",
+                file=sys.stderr,
+            )
+            return 1
+        packets = sum(1 for store in stores if store["packetGenerator"] != "none")
+        print(
+            f"up to date: {len(stores)} stores ({packets} packet generators), "
+            f"{schema_count} schemas from {source_root}"
+        )
+        return 0
+
+    OUT_JSON.write_text(json_text)
+    OUT_MD.write_text(md_text)
+    packets = sum(1 for store in stores if store["packetGenerator"] != "none")
+    print(
+        f"wrote {len(stores)} stores ({packets} packet generators), "
+        f"{schema_count} schemas from {source_root} to {OUT_JSON.name} and {OUT_MD.name}"
+    )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

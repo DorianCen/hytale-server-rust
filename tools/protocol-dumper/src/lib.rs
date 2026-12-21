@@ -7,7 +7,7 @@ pub mod connection;
 pub mod inventory;
 pub mod java;
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Errors returned by the dumper.
 #[derive(Debug, thiserror::Error)]
@@ -31,9 +31,51 @@ pub enum DumperError {
         /// What went wrong.
         message: String,
     },
+    /// `--check` found a stale fixture.
+    #[error("{path}: generated output differs (run without --check to update)")]
+    Mismatch {
+        /// Fixture path that differs.
+        path: PathBuf,
+    },
     /// JSON serialization failed.
     #[error("serialize: {0}")]
     Json(#[from] serde_json::Error),
+}
+
+/// Serialize a value in the canonical pretty-printed fixture format.
+pub fn render_json<T: serde::Serialize>(value: &T) -> Result<String> {
+    let mut json = serde_json::to_string_pretty(value)?;
+    json.push('\n');
+    Ok(json)
+}
+
+/// Write a JSON fixture, or verify it is byte-identical when `check` is true.
+pub fn write_or_check_json<T: serde::Serialize>(path: &Path, value: &T, check: bool) -> Result<()> {
+    let json = render_json(value)?;
+    if check {
+        let existing = std::fs::read_to_string(path).map_err(|source| DumperError::Io {
+            path: path.to_path_buf(),
+            source,
+        })?;
+        if existing != json {
+            return Err(DumperError::Mismatch {
+                path: path.to_path_buf(),
+            });
+        }
+        return Ok(());
+    }
+    if let Some(parent) = path.parent() {
+        if !parent.as_os_str().is_empty() {
+            std::fs::create_dir_all(parent).map_err(|source| DumperError::Io {
+                path: parent.to_path_buf(),
+                source,
+            })?;
+        }
+    }
+    std::fs::write(path, json).map_err(|source| DumperError::Io {
+        path: path.to_path_buf(),
+        source,
+    })
 }
 
 /// Result alias used throughout the tool.

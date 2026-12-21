@@ -2,15 +2,25 @@
 #
 # Builds the golden dumper and regenerates testdata/golden/.
 #
-# The Java Hytale sources under .hytale-source/ are read-only reference material.
-# We package their already-compiled target/classes trees into small jars under
+# The Java Hytale sources are read-only reference material. Set
+# HYTALE_JAVA_SOURCE to choose the shared-source checkout root (default: the
+# archived .hytale-source/hytale-shared-source checkout; for build 299 use
+# e.g. HYTALE_JAVA_SOURCE=~/Projects/hytale-shared-source). We package their
+# already-compiled target/classes trees into small jars under
 # tools/java-dumper/lib/ because Maven's system-scope dependencies require files.
 #
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
-SERVER_ROOT="$ROOT/.hytale-source/hytale-shared-source/HytaleServer"
+JAVA_SOURCE="${HYTALE_JAVA_SOURCE:-.hytale-source/hytale-shared-source}"
+case "$JAVA_SOURCE" in
+    "~"/*) JAVA_SOURCE="$HOME/${JAVA_SOURCE#\~/}" ;;
+esac
+if [[ "$JAVA_SOURCE" != /* ]]; then
+    JAVA_SOURCE="$ROOT/$JAVA_SOURCE"
+fi
+SERVER_ROOT="$JAVA_SOURCE/HytaleServer"
 LIB_DIR="$SCRIPT_DIR/lib"
 # Optional first argument: the output directory (default: testdata/golden).
 # The world directory and the repository root are passed explicitly so an
@@ -72,7 +82,16 @@ has_unresolved_classes() {
 
 build_module_jar Math Math
 build_module_jar ProceduralLibrary ProceduralLibrary
-build_module_jar WorldGenerator WorldGenerator
+WORLDGEN_PROFILE_ARGS=()
+if [ -f "$SERVER_ROOT/WorldGenerator/pom.xml" ]; then
+    WORLDGEN_MODULE="WorldGenerator"
+    # The archived checkout still has the folder-worldgen dumpers compiled
+    # against the old JSON-loader classes; keep its default output complete.
+    WORLDGEN_PROFILE_ARGS=(-Pworldgen)
+else
+    WORLDGEN_MODULE="builtin/WorldGenerator"
+fi
+build_module_jar "$WORLDGEN_MODULE" WorldGenerator
 
 # The registry dumper boots the real CoreServer asset pipeline (the vanilla
 # AssetRegistryLoader), so the asset store classes and their module
@@ -101,6 +120,19 @@ build_module_jar builtin/adventure/Farming Farming
 build_module_jar NPC NPC
 build_module_jar builtin/adventure/WorldLocationCondition WorldLocationCondition
 build_module_jar builtin/FallingBlocks FallingBlocks
+EXTRA_JAR_MODULES=()
+if [ -f "$SERVER_ROOT/libs/Quiche/pom.xml" ]; then
+    build_module_jar libs/Quiche Quiche
+    EXTRA_JAR_MODULES+=(Quiche)
+fi
+if [ -f "$SERVER_ROOT/libs/RocksDb/pom.xml" ]; then
+    build_module_jar libs/RocksDb RocksDb
+    EXTRA_JAR_MODULES+=(RocksDb)
+fi
+if [ -f "$SERVER_ROOT/builtin/adventure/WorldEvents/pom.xml" ]; then
+    build_module_jar builtin/adventure/WorldEvents WorldEvents
+    EXTRA_JAR_MODULES+=(WorldEvents)
+fi
 
 # Prefer the exact versions declared in pom.xml, but resolve from the local repository
 # so the run does not depend on the exec plugin being installed.
@@ -141,9 +173,9 @@ NETTY_BUFFER_JAR="$(find_jar 'io/netty/netty-buffer' 'netty-buffer')"
 NETTY_COMMON_JAR="$(find_jar 'io/netty/netty-common' 'netty-common')"
 
 echo "Building dumper..."
-if ! mvn -q -o -f "$SCRIPT_DIR/pom.xml" compile; then
+if ! mvn -q -o "${WORLDGEN_PROFILE_ARGS[@]}" -f "$SCRIPT_DIR/pom.xml" compile; then
     echo "Offline build failed; retrying with network access..." >&2
-    mvn -q -f "$SCRIPT_DIR/pom.xml" compile
+    mvn -q "${WORLDGEN_PROFILE_ARGS[@]}" -f "$SCRIPT_DIR/pom.xml" compile
 fi
 
 CP="$SCRIPT_DIR/target/classes"
@@ -151,7 +183,8 @@ for module in Math ProceduralLibrary WorldGenerator \
              AssetStore Codec Common Component Protocol CoreServer \
              Logger Event SneakyThrow Registry Storage Unsafe \
              FunctionalInterfaces Metrics ConcurrentFastUtil \
-             BlockTick RandomTick Farming FallingBlocks WorldLocationCondition NPC; do
+             BlockTick RandomTick Farming FallingBlocks WorldLocationCondition NPC \
+             "${EXTRA_JAR_MODULES[@]}"; do
     CP="$CP:$LIB_DIR/hytale-$module.jar"
 done
 CP="$CP:$GSON_JAR:$JOML_JAR:$FASTUTIL_JAR:$SENTRY_JAR"

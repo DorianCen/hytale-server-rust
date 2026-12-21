@@ -334,4 +334,39 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!--
+          The old-worldgen dumpers (ChunkDumper, ChunkPacketDumper, LoaderDumper,
+          Phase2Dumper, StorageDumper, ChunkProbe) target the pre-build-299
+          WorldGenerator API and are kept out of the default compile. Enable this
+          profile when compiling against the old .hytale-source oracle.
+        -->
+        <profile>
+            <id>worldgen</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>build-helper-maven-plugin</artifactId>
+                        <version>3.6.1</version>
+                        <executions>
+                            <execution>
+                                <id>add-worldgen-source</id>
+                                <phase>generate-sources</phase>
+                                <goals>
+                                    <goal>add-source</goal>
+                                </goals>
+                                <configuration>
+                                    <sources>
+                                        <source>${project.basedir}/src/worldgen/java</source>
+                                    </sources>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

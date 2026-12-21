@@ -206,7 +206,7 @@ final class ChunkDumper {
         // what the loader golden dump assumes). It is seed-independent.
         final EventHandler eventHandler = EventHandler.acquire(config.path());
 
-        final Phase2Dumper.JsonWriter w = new Phase2Dumper.JsonWriter();
+        final JsonWriter w = new JsonWriter();
         w.beginObject();
 
         // --- meta --------------------------------------------------------
@@ -608,7 +608,7 @@ final class ChunkDumper {
     // Meta
     // ------------------------------------------------------------------
 
-    private static void writeMeta(Phase2Dumper.JsonWriter w, Path worldPath, Path assetRoot) {
+    private static void writeMeta(JsonWriter w, Path worldPath, Path assetRoot) {
         w.name("meta");
         w.beginObject();
         w.name("class").value("com.hypixel.hytale.server.worldgen.chunk.ChunkGeneratorExecution");
@@ -687,7 +687,7 @@ final class ChunkDumper {
         final IntOpenHashSet environmentIds = new IntOpenHashSet();
     }
 
-    private static void writePalettes(Phase2Dumper.JsonWriter w, Palettes palettes) {
+    private static void writePalettes(JsonWriter w, Palettes palettes) {
         w.name("palettes");
         w.beginObject();
 
@@ -728,7 +728,7 @@ final class ChunkDumper {
         return list;
     }
 
-    private static void writeNamedPalette(Phase2Dumper.JsonWriter w,
+    private static void writeNamedPalette(JsonWriter w,
                                           java.util.Set<Integer> ids,
                                           IntFunction<String> namer) {
         w.beginObject();

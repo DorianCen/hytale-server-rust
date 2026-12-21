@@ -117,6 +117,75 @@ pub fn split_type_and_name(decl: &str) -> Option<(&str, &str)> {
 }
 
 /// Normalise a filesystem path for JSON output.
+///
+/// Relative paths are kept as given; absolute paths under the current working
+/// directory are made relative, and paths from another checkout are reduced to
+/// the stable `HytaleServer/...` suffix so host directories never leak into
+/// committed IR fixtures.
 pub fn display_path(path: &Path) -> String {
+    normalize_display_path(path, std::env::current_dir().ok().as_deref())
+}
+
+fn normalize_display_path(path: &Path, cwd: Option<&Path>) -> String {
+    if !path.is_absolute() {
+        return path.to_string_lossy().replace('\\', "/");
+    }
+    if let Some(cwd) = cwd {
+        if let Ok(relative) = path.strip_prefix(cwd) {
+            return relative.to_string_lossy().replace('\\', "/");
+        }
+    }
+    let components: Vec<_> = path.components().collect();
+    if let Some(index) = components
+        .iter()
+        .position(|component| component.as_os_str() == "HytaleServer")
+    {
+        return components[index..]
+            .iter()
+            .map(|component| component.as_os_str().to_string_lossy())
+            .collect::<Vec<_>>()
+            .join("/");
+    }
     path.to_string_lossy().replace('\\', "/")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::normalize_display_path;
+    use std::path::Path;
+
+    #[test]
+    fn relative_paths_stay_relative() {
+        assert_eq!(
+            normalize_display_path(
+                Path::new(".hytale-source/hytale-shared-source/HytaleServer/Protocol"),
+                Some(Path::new("/work/repo"))
+            ),
+            ".hytale-source/hytale-shared-source/HytaleServer/Protocol"
+        );
+    }
+
+    #[test]
+    fn absolute_paths_under_cwd_are_relative() {
+        assert_eq!(
+            normalize_display_path(
+                Path::new("/work/repo/testdata/golden/server/protocol"),
+                Some(Path::new("/work/repo"))
+            ),
+            "testdata/golden/server/protocol"
+        );
+    }
+
+    #[test]
+    fn external_absolute_paths_reduce_to_hytale_server_suffix() {
+        assert_eq!(
+            normalize_display_path(
+                Path::new(
+                    "/home/user/Projects/hytale-shared-source/HytaleServer/Protocol/target/generated-sources/java/com/hypixel/hytale/protocol"
+                ),
+                Some(Path::new("/work/repo"))
+            ),
+            "HytaleServer/Protocol/target/generated-sources/java/com/hypixel/hytale/protocol"
+        );
+    }
 }

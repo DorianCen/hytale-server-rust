@@ -645,7 +645,7 @@ final class RegistryDumper {
             REAL_ERR.println("[debug] fluids: " + Fluid.getAssetMap().getNextIndex());
             REAL_ERR.println("[debug] environments: " + Environment.getAssetMap().getNextIndex());
         }
-        final Phase2Dumper.JsonWriter w = new Phase2Dumper.JsonWriter();
+        final JsonWriter w = new JsonWriter();
         w.beginObject();
 
         // --- meta --------------------------------------------------------
@@ -680,7 +680,7 @@ final class RegistryDumper {
                 "the CoreServer asset pipeline is not loaded in this JVM: call "
                     + "AssetRegistryLoader.loadAssets(...) before RegistrySnapshot.write(...)");
         }
-        final Phase2Dumper.JsonWriter w = new Phase2Dumper.JsonWriter();
+        final JsonWriter w = new JsonWriter();
         w.beginObject();
         w.name("meta");
         w.beginObject();
@@ -708,7 +708,7 @@ final class RegistryDumper {
      * The {@code blocks} / {@code fluids} / {@code environments} sections,
      * shared by the golden dump and the live snapshot.
      */
-    private static void writeRegistrySections(Phase2Dumper.JsonWriter w) {
+    private static void writeRegistrySections(JsonWriter w) {
         // --- blocks ------------------------------------------------------
         final BlockTypeAssetMap<String, BlockType> blockMap = BlockType.getAssetMap();
         final StringBuilder blocks = new StringBuilder();
@@ -717,11 +717,11 @@ final class RegistryDumper {
             final BlockType blockType = blockMap.getAsset(index);
             if (blockType == null) continue;
             if (blockCount > 0) blocks.append(',');
-            blocks.append("{\"name\":").append(Phase2Dumper.JsonWriter.quoteString(blockType.getId()));
+            blocks.append("{\"name\":").append(JsonWriter.quoteString(blockType.getId()));
             blocks.append(",\"index\":").append(index);
-            blocks.append(",\"drawType\":").append(Phase2Dumper.JsonWriter.quoteString(blockType.getDrawType().name()));
+            blocks.append(",\"drawType\":").append(JsonWriter.quoteString(blockType.getDrawType().name()));
             blocks.append(",\"drawTypeId\":").append(blockType.getDrawType().getValue());
-            blocks.append(",\"opacity\":").append(Phase2Dumper.JsonWriter.quoteString(blockType.getOpacity().name()));
+            blocks.append(",\"opacity\":").append(JsonWriter.quoteString(blockType.getOpacity().name()));
             blocks.append(",\"unknown\":").append(blockType.isUnknown());
             final String supportField = blockSupportField(blockType);
             if (supportField != null) {
@@ -751,7 +751,7 @@ final class RegistryDumper {
             final Fluid fluid = fluidMap.getAsset(index);
             if (fluid == null) continue;
             if (fluidCount > 0) fluids.append(',');
-            fluids.append("{\"name\":").append(Phase2Dumper.JsonWriter.quoteString(fluid.getId()));
+            fluids.append("{\"name\":").append(JsonWriter.quoteString(fluid.getId()));
             fluids.append(",\"index\":").append(index);
             fluids.append(",\"maxFluidLevel\":").append(fluid.getMaxFluidLevel());
             fluids.append('}');
@@ -772,7 +772,7 @@ final class RegistryDumper {
             final Environment environment = environmentMap.getAsset(index);
             if (environment == null) continue;
             if (environmentCount > 0) environments.append(',');
-            environments.append("{\"name\":").append(Phase2Dumper.JsonWriter.quoteString(environment.getId()));
+            environments.append("{\"name\":").append(JsonWriter.quoteString(environment.getId()));
             environments.append(",\"index\":").append(index);
             environments.append('}');
             environmentCount++;
@@ -785,7 +785,7 @@ final class RegistryDumper {
         w.endObject();
     }
 
-    private static void meta(Phase2Dumper.JsonWriter w, Path root) {
+    private static void meta(JsonWriter w, Path root) {
         w.name("class").value("com.hypixel.hytale.server.core.asset.AssetRegistryLoader");
         w.name("pack").value(PACK_PATH);
         w.name("packFormat").value("zip");
