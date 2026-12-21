@@ -48,10 +48,10 @@ use hytale_protocol::generated::common::ServerPlayerListPlayer;
 use hytale_protocol::generated::common::{
     BenchType, BlockFace, BlockPosition, BlockRotation, ChatType, ComponentUpdate, DisconnectType,
     EntityEffectsUpdate, EntityStatUpdate, EntityStatsUpdate, FlyMode, FormattedMessage, GameMode,
-    HudComponent, InstantData, InteractionState, InteractionSyncData, InteractionType, MapChunk,
-    MapMarker, MapMarkerIconSize, MouseButtonEvent, MouseButtonState, MouseButtonType,
-    MovementSettings, MovementStates, MovementStatesUpdate, PlaceMode, PlayerSkin, PongType,
-    Position as ProtocolPosition, Rotation as BlockRotationAxis, SmartMoveType,
+    HudComponent, InputActionTrigger, InstantData, InteractionState, InteractionSyncData,
+    InteractionType, MapChunk, MapMarker, MapMarkerIconSize, MouseButtonEvent, MouseButtonState,
+    MouseButtonType, MovementSettings, MovementStates, MovementStatesUpdate, PlaceMode, PlayerSkin,
+    PongType, Position as ProtocolPosition, Rotation as BlockRotationAxis, SmartMoveType,
     SyncInteractionChain, Transform as ProtocolTransform, UpdateType, WindowAction,
     WorldInteraction,
 };
@@ -1588,8 +1588,6 @@ async fn enter_game(
                 clear_world: false,
                 fade_in_out: false,
                 world_uuid,
-                min_section_y: Some(0),
-                max_section_y: Some(9),
             },
             options.chunk_compression_level,
         )
@@ -1758,9 +1756,7 @@ async fn enter_game(
         let known_map = recipes.known_for(&crafting.learned, crafting.memories_level);
         writer
             .write_packet(
-                &UpdateKnownRecipes {
-                    known: Some(known_map),
-                },
+                &UpdateKnownRecipes { known: known_map },
                 options.chunk_compression_level,
             )
             .await?;
@@ -1785,10 +1781,10 @@ async fn enter_game(
     writer
         .write_packet(
             &UpdateTime {
-                game_time: Some(InstantData {
+                game_time: InstantData {
                     seconds: world_time.game_time_seconds,
                     nanos: world_time.game_time_nanos,
-                }),
+                },
             },
             options.chunk_compression_level,
         )
@@ -1993,10 +1989,10 @@ async fn send_server_message(
         .write_packet(
             &ServerMessage {
                 r#type: ChatType::Chat,
-                message: Some(FormattedMessage {
+                message: FormattedMessage {
                     raw_text: Some(message.to_string()),
                     ..FormattedMessage::default()
-                }),
+                },
             },
             options.chunk_compression_level,
         )
@@ -2505,6 +2501,7 @@ fn encounter_boss_bar_packet(
                 }),
                 hide: false,
                 hard_mode: *hard_mode,
+                progress: None,
             })
         }
         hytale_npc::encounter::EncounterAction::ClearBossBar => Some(UpdateBossBar {
@@ -2512,6 +2509,7 @@ fn encounter_boss_bar_packet(
             name: None,
             hide: true,
             hard_mode: false,
+            progress: None,
         }),
         _ => None,
     }
@@ -2555,6 +2553,7 @@ fn encounter_particle_packet(
     };
     Some(SpawnParticleSystem {
         particle_system_id: Some(particle_system.clone()),
+        attached_chunk_grid_network_id: None,
         position: Some(position),
         rotation: None,
         scale: 1.0,
@@ -2574,6 +2573,7 @@ fn encounter_sound_packet(
     Some(PlaySoundEvent3D {
         sound_event_index,
         category: hytale_protocol::generated::common::SoundCategory::SFX,
+        attached_chunk_grid_network_id: None,
         position: Some(position),
         volume_modifier: 1.0,
         pitch_modifier: 1.0,
@@ -2873,6 +2873,7 @@ async fn open_container_window(
     if let Ok(Some((before, after))) = thread.set_block_state(x, y, z, "OpenWindow") {
         if before != after {
             players.broadcast_block(ServerSetBlock {
+                chunk_grid_network_id: 0,
                 x,
                 y,
                 z,
@@ -2981,6 +2982,7 @@ async fn open_bench_window(
     if let Ok(Some((before, after))) = thread.set_block_state(x, y, z, "OpenWindow") {
         if before != after {
             players.broadcast_block(ServerSetBlock {
+                chunk_grid_network_id: 0,
                 x,
                 y,
                 z,
@@ -3038,6 +3040,7 @@ async fn close_container_window(
         if let Ok(Some((before, after))) = thread.set_block_state(x, y, z, "CloseWindow") {
             if before != after {
                 players.broadcast_block(ServerSetBlock {
+                    chunk_grid_network_id: 0,
                     x,
                     y,
                     z,
@@ -3255,8 +3258,6 @@ pub async fn switch_session_world(
                 clear_world: true,
                 fade_in_out: false,
                 world_uuid: packet_uuid,
-                min_section_y: Some(0),
-                max_section_y: Some(9),
             },
             compression_level,
         )
@@ -3730,6 +3731,7 @@ async fn run_game_loop(
                     NpcPresentationKind::Particles => {
                         let packet = SpawnParticleSystem {
                             particle_system_id: Some(event.key),
+                            attached_chunk_grid_network_id: None,
                             position: Some(position),
                             rotation: None,
                             scale: 1.0,
@@ -3746,6 +3748,7 @@ async fn run_game_loop(
                             let packet = PlaySoundEvent3D {
                                 sound_event_index: index,
                                 category: hytale_protocol::generated::common::SoundCategory::SFX,
+                                attached_chunk_grid_network_id: None,
                                 position: Some(position),
                                 volume_modifier: 1.0,
                                 pitch_modifier: 1.0,
@@ -3762,6 +3765,7 @@ async fn run_game_loop(
         for event in active_thread.take_block_change_events()? {
             if event.before != event.after {
                 players.broadcast_block(ServerSetBlock {
+                    chunk_grid_network_id: 0,
                     x: event.x,
                     y: event.y,
                     z: event.z,
@@ -4155,6 +4159,7 @@ async fn run_game_loop(
                                             {
                                                 if before != 0 && before != after {
                                                     players.broadcast_block(ServerSetBlock {
+                                                        chunk_grid_network_id: 0,
                                                         x: block.x,
                                                         y: block.y,
                                                         z: block.z,
@@ -4871,6 +4876,7 @@ async fn run_game_loop(
                                             {
                                                 Ok((before, after)) => {
                                                     players.broadcast_block(ServerSetBlock {
+                                                        chunk_grid_network_id: 0,
                                                         x,
                                                         y,
                                                         z,
@@ -5237,6 +5243,7 @@ async fn run_game_loop(
             for change in simulation.block_changes {
                 report.simulation_block_changes += 1;
                 players.broadcast_block(ServerSetBlock {
+                    chunk_grid_network_id: 0,
                     x: change.x,
                     y: change.y,
                     z: change.z,
@@ -5248,6 +5255,7 @@ async fn run_game_loop(
             for change in simulation.fluid_changes {
                 report.simulation_fluid_changes += 1;
                 players.broadcast_fluid(ServerSetFluid {
+                    chunk_grid_network_id: 0,
                     x: change.x,
                     y: change.y,
                     z: change.z,
@@ -5389,10 +5397,10 @@ async fn run_game_loop(
                 writer
                     .write_packet(
                         &UpdateTime {
-                            game_time: Some(InstantData {
+                            game_time: InstantData {
                                 seconds: world_time.game_time_seconds,
                                 nanos: world_time.game_time_nanos,
-                            }),
+                            },
                         },
                         options.chunk_compression_level,
                     )
@@ -5867,6 +5875,8 @@ fn interaction_chain_ack(
         new_forks: None,
         operation_base_index: update.operation_base_index,
         interaction_data: None,
+        input_action_id: None,
+        input_action_trigger: InputActionTrigger::Started,
     }
 }
 
@@ -6059,6 +6069,7 @@ fn handle_block_interaction(
                 return BlockInteractionOutcome::Rejected;
             }
             players.broadcast_block(ServerSetBlock {
+                chunk_grid_network_id: 0,
                 x,
                 y,
                 z,
@@ -6169,6 +6180,7 @@ fn handle_block_interaction(
                 return BlockInteractionOutcome::Rejected;
             }
             players.broadcast_block(ServerSetBlock {
+                chunk_grid_network_id: 0,
                 x: target.0,
                 y: target.1,
                 z: target.2,
@@ -6253,6 +6265,7 @@ fn try_block_use(
             WorldAction::Door { .. } => {
                 if let Some((before, after)) = toggle_door(thread, transform, &block_key, x, y, z) {
                     players.broadcast_block(ServerSetBlock {
+                        chunk_grid_network_id: 0,
                         x,
                         y,
                         z,
@@ -6272,6 +6285,7 @@ fn try_block_use(
                 };
                 if let Ok(Some((before, after))) = thread.set_block_state(x, y, z, state) {
                     players.broadcast_block(ServerSetBlock {
+                        chunk_grid_network_id: 0,
                         x,
                         y,
                         z,
@@ -6294,6 +6308,7 @@ fn try_block_use(
                 if let Ok((before, after)) = thread.set_block(x, y, z, 0) {
                     if before != 0 && before != after {
                         players.broadcast_block(ServerSetBlock {
+                            chunk_grid_network_id: 0,
                             x,
                             y,
                             z,
@@ -6385,6 +6400,7 @@ async fn send_client_teleport(
                 relative_transform_fields: 0,
                 model_transform: players::model_transform(transform),
                 reset_velocity: true,
+                is_mounted_teleport: false,
             },
             options.chunk_compression_level,
         )
@@ -6412,6 +6428,7 @@ async fn send_client_teleport_correction(
                 relative_transform_fields: 0,
                 model_transform: players::model_transform(transform),
                 reset_velocity: true,
+                is_mounted_teleport: false,
             },
             options.chunk_compression_level,
         )
@@ -6487,8 +6504,8 @@ async fn expect<T: Packet + Wire>(
 mod tests {
     use super::*;
     use hytale_protocol::generated::common::{
-        BlockPosition, ComponentUpdate, InteractionChainData, InteractionSyncData,
-        MouseButtonEvent, WorldInteraction,
+        BlockPosition, ComponentUpdate, EntityStatInitUpdate, InteractionChainData,
+        InteractionSyncData, MouseButtonEvent, WorldInteraction,
     };
     use hytale_protocol::generated::wire::{Vector2f, Vector3f};
     use hytale_world::player_data::{
@@ -7032,11 +7049,10 @@ mod tests {
     fn self_spawn_carries_stats_effects_and_movement_states() {
         let stats = vec![(
             0,
-            EntityStatUpdate {
-                op: hytale_protocol::generated::common::EntityStatOp::Init,
+            EntityStatUpdate::EntityStatInitUpdate(EntityStatInitUpdate {
                 value: 100.0,
-                ..EntityStatUpdate::default()
-            },
+                ..EntityStatInitUpdate::default()
+            }),
         )];
         let packet = self_spawn_packet(1, transform(), &PlayerAppearance::default(), None, &stats);
         let updates = updates(&packet);

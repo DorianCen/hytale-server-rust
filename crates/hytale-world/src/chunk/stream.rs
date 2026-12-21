@@ -144,6 +144,7 @@ impl ChunkPacketBatch {
                         x: column.x(),
                         z: column.z(),
                         ys: Some(vec![section_y]),
+                        chunk_grid_network_id: 0,
                     },
                     &mut packets,
                 )?;
@@ -198,6 +199,7 @@ pub fn unload_chunk(x: i32, z: i32) -> Result<StreamPacket, ChunkStreamError> {
         &UnloadChunk {
             chunk_x: x,
             chunk_z: z,
+            chunk_grid_network_id: 0,
         },
         &mut packets,
     )?;

@@ -565,7 +565,6 @@ impl AssetRegistry {
         }
         let packet = UpdateInteractions {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.interactions, "Interaction")?,
             interactions: Some(interactions),
         };
         AssetPacket::encode("Interaction", &packet)
@@ -583,7 +582,6 @@ impl AssetRegistry {
         }
         let packet = UpdateRootInteractions {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.root_interactions, "RootInteraction")?,
             interactions: Some(interactions),
         };
         AssetPacket::encode("RootInteraction", &packet)
@@ -641,7 +639,6 @@ impl AssetRegistry {
         }
         let packet = UpdateStingers {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.stingers, "Stinger")?,
             stingers: Some(stingers),
         };
         AssetPacket::encode("Stinger", &packet)
@@ -659,7 +656,6 @@ impl AssetRegistry {
         }
         let packet = UpdateMusicContainers {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.music_containers, "MusicContainer")?,
             music_containers: Some(containers),
         };
         AssetPacket::encode("MusicContainer", &packet)
@@ -677,7 +673,6 @@ impl AssetRegistry {
         }
         let packet = UpdateAmbienceFX {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.ambience_fxs, "AmbienceFX")?,
             ambience_fx: Some(ambience),
         };
         AssetPacket::encode("AmbienceFX", &packet)
@@ -712,7 +707,6 @@ impl AssetRegistry {
         }
         let packet = UpdateMusicTransitions {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.music_transitions, "MusicTransition")?,
             music_transitions: Some(transitions),
         };
         AssetPacket::encode("MusicTransition", &packet)
@@ -878,7 +872,6 @@ impl AssetRegistry {
         }
         let packet = UpdateEntityUIComponents {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.entity_ui_components, "EntityUIComponent")?,
             components: Some(components),
         };
         AssetPacket::encode("EntityUIComponent", &packet)
@@ -961,7 +954,6 @@ impl AssetRegistry {
         }
         let packet = UpdateModelvfxs {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.model_vfxs, "ModelVFX")?,
             model_vf_xs: Some(model_vfxs),
         };
         AssetPacket::encode("ModelVFX", &packet)
@@ -1058,7 +1050,6 @@ impl AssetRegistry {
         }
         let packet = UpdateHitboxCollisionConfig {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.hitbox_collision_configs, "HitboxCollisionConfig")?,
             hitbox_collision_configs: Some(configs),
         };
         AssetPacket::encode("HitboxCollisionConfig", &packet)
@@ -1084,7 +1075,6 @@ impl AssetRegistry {
         }
         let packet = UpdateRepulsionConfig {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.repulsion_configs, "RepulsionConfig")?,
             repulsion_configs: Some(configs),
         };
         AssetPacket::encode("RepulsionConfig", &packet)
@@ -1160,7 +1150,6 @@ impl AssetRegistry {
         }
         let packet = UpdateReverbEffects {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.reverb_effects, "ReverbEffect")?,
             effects: Some(effects),
         };
         AssetPacket::encode("ReverbEffect", &packet)
@@ -1194,7 +1183,6 @@ impl AssetRegistry {
         }
         let packet = UpdateEqualizerEffects {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.equalizer_effects, "EqualizerEffect")?,
             effects: Some(effects),
         };
         AssetPacket::encode("EqualizerEffect", &packet)
@@ -1240,7 +1228,6 @@ impl AssetRegistry {
         }
         let packet = UpdateSoundSets {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.sound_sets, "SoundSet")?,
             sound_sets: Some(sound_sets),
         };
         AssetPacket::encode("SoundSet", &packet)
@@ -1275,7 +1262,7 @@ impl AssetRegistry {
             .fieldcraft_categories
             .iter()
             .map(|record| ItemCategory {
-                id: Some(record.key.clone()),
+                id: record.key.clone(),
                 name: record
                     .value
                     .get("Name")
@@ -1374,14 +1361,13 @@ impl AssetRegistry {
                 ItemSoundSet {
                     // Java `processConfig` always assigns a (possibly empty)
                     // index map.
-                    id: Some(record.key.clone()),
-                    sound_event_indices: Some(indices),
+                    id: record.key.clone(),
+                    sound_event_indices: indices,
                 },
             );
         }
         let packet = UpdateItemSoundSets {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.item_sound_sets, "ItemSoundSet")?,
             item_sound_sets: Some(sets),
         };
         AssetPacket::encode("ItemSoundSet", &packet)
@@ -1415,7 +1401,6 @@ impl AssetRegistry {
         }
         let packet = UpdateItemQualities {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.item_qualities, "ItemQuality")?,
             item_qualities: Some(qualities),
         };
         AssetPacket::encode("ItemQuality", &packet)
@@ -1488,7 +1473,6 @@ impl AssetRegistry {
         }
         let packet = UpdateItemReticles {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.item_reticles, "ItemReticleConfig")?,
             item_reticle_configs: Some(reticles),
         };
         AssetPacket::encode("ItemReticleConfig", &packet)
@@ -1506,7 +1490,7 @@ impl AssetRegistry {
             .collect::<Result<Vec<_>>>()?;
         let packet = UpdateItemCategories {
             r#type: UpdateType::Init,
-            item_categories: Some(categories),
+            item_categories: categories,
         };
         AssetPacket::encode("ItemCategory", &packet)
     }
@@ -1565,7 +1549,6 @@ impl AssetRegistry {
         }
         let packet = UpdateEntityStatTypes {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.entity_stat_types, "EntityStatType")?,
             types: Some(types),
         };
         AssetPacket::encode("EntityStatType", &packet)
@@ -1634,7 +1617,6 @@ impl AssetRegistry {
         }
         let packet = UpdateEntityEffects {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.entity_effects, "EntityEffect")?,
             entity_effects: Some(effects),
         };
         AssetPacket::encode("EntityEffect", &packet)
@@ -1881,7 +1863,6 @@ impl AssetRegistry {
         }
         let packet = UpdateWeathers {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.weathers, "Weather")?,
             weathers: Some(weathers),
         };
         AssetPacket::encode("Weather", &packet)
@@ -1947,7 +1928,6 @@ impl AssetRegistry {
         }
         let packet = UpdateFluids {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.fluids, "Fluid")?,
             fluids: Some(fluids),
         };
         AssetPacket::encode("Fluid", &packet)
@@ -1976,7 +1956,6 @@ impl AssetRegistry {
         }
         let packet = UpdateEnvironments {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.environments, "Environment")?,
             environments: Some(environments),
             rebuild_map_geometry: true,
         };
@@ -2011,7 +1990,6 @@ impl AssetRegistry {
         }
         let packet = UpdatePhysicalMaterials {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.physical_materials, "PhysicalMaterial")?,
             physical_materials: Some(materials),
         };
         AssetPacket::encode("PhysicalMaterial", &packet)
@@ -2058,7 +2036,6 @@ impl AssetRegistry {
         }
         let packet = UpdateBlockHitboxes {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.block_bounding_boxes, "BlockBoundingBoxes")?,
             block_base_hitboxes: Some(hitboxes),
         };
         AssetPacket::encode("BlockBoundingBoxes", &packet)
@@ -4731,7 +4708,7 @@ fn ambience_fx_conditions(
                             .and_then(Value::as_str)
                             .and_then(|id| registry.block_sound_sets.id_of(id))
                             .unwrap_or(0),
-                        percent: ranged_f32(entry.get("Percent")),
+                        percent: ranged_f32(entry.get("Percent")).unwrap_or_default(),
                     })
                 })
                 .collect::<Vec<_>>()
@@ -4749,7 +4726,7 @@ fn ambience_fx_conditions(
                         .and_then(Value::as_str)
                         .and_then(|id| registry.physical_materials.id_of(id))
                         .unwrap_or(0),
-                    percent: ranged_f32(entry.get("Percent")),
+                    percent: ranged_f32(entry.get("Percent")).unwrap_or_default(),
                 })
             })
             .collect();
@@ -4911,7 +4888,8 @@ fn ambience_fx(registry: &AssetRegistry, key: &str, json: &Value) -> AmbienceFX 
             track: bed
                 .get("Track")
                 .and_then(Value::as_str)
-                .map(ToOwned::to_owned),
+                .map(ToOwned::to_owned)
+                .unwrap_or_default(),
             volume: decibels_to_linear(map_number(bed, "Volume") as f32),
             transition_speed: match bed.get("TransitionSpeed").and_then(Value::as_str) {
                 Some("Fast") => AmbienceTransitionSpeed::Fast,
@@ -5164,6 +5142,14 @@ fn ranged_i32(value: Option<&Value>) -> Option<Range> {
     })
 }
 
+fn ranged_rangeb(value: Option<&Value>) -> Option<Rangeb> {
+    let object = value?.as_object()?;
+    Some(Rangeb {
+        min: object.get("Min").and_then(Value::as_i64).unwrap_or(0) as i8,
+        max: object.get("Max").and_then(Value::as_i64).unwrap_or(0) as i8,
+    })
+}
+
 fn range_vector2f(value: Option<&Value>) -> Option<RangeVector2f> {
     let object = value?.as_object()?;
     Some(RangeVector2f {
@@ -5205,7 +5191,7 @@ fn map_number(object: &serde_json::Map<String, Value>, name: &str) -> f64 {
 fn particle_animation_frame(value: &Value) -> Option<ParticleAnimationFrame> {
     let object = value.as_object()?;
     Some(ParticleAnimationFrame {
-        frame_index: ranged_i32(object.get("FrameIndex")),
+        frame_index: ranged_rangeb(object.get("FrameIndex")),
         scale: range_vector2f(object.get("Scale")),
         rotation: range_vector3f(object.get("Rotation")),
         color: color(object.get("Color")),
@@ -5230,7 +5216,7 @@ fn particle(value: Option<&Value>) -> Option<Particle> {
                 })
                 .collect::<BTreeMap<_, _>>()
         })
-        .filter(|frames| !frames.is_empty());
+        .unwrap_or_default();
     Some(Particle {
         texture_path: object
             .get("Texture")
@@ -5563,7 +5549,8 @@ fn item_category(key: &str, value: &Value, top_level: bool) -> Result<ItemCatego
         .get("Id")
         .and_then(Value::as_str)
         .map(ToOwned::to_owned)
-        .or_else(|| top_level.then(|| key.to_string()));
+        .or_else(|| top_level.then(|| key.to_string()))
+        .unwrap_or_default();
     let info_display_mode = match value.get("InfoDisplayMode").and_then(Value::as_str) {
         None | Some("Tooltip") => ItemGridInfoDisplayMode::Tooltip,
         Some("Adjacent") => ItemGridInfoDisplayMode::Adjacent,
@@ -5600,7 +5587,11 @@ fn item_category(key: &str, value: &Value, top_level: bool) -> Result<ItemCatego
             values
                 .iter()
                 .map(|sub| SubCategoryDefinition {
-                    id: sub.get("Id").and_then(Value::as_str).map(ToOwned::to_owned),
+                    id: sub
+                        .get("Id")
+                        .and_then(Value::as_str)
+                        .map(ToOwned::to_owned)
+                        .unwrap_or_default(),
                     name: sub
                         .get("Name")
                         .and_then(Value::as_str)

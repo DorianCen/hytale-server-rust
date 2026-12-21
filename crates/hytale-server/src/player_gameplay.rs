@@ -15,8 +15,9 @@ use hytale_entities::stats::{StatOp, StatUpdate};
 use hytale_interactions::combat::DamageCalculator;
 use hytale_npc::combat::npc_stat_map;
 use hytale_protocol::generated::common::{
-    ComponentUpdate, EffectOp, EntityEffectUpdate, EntityEffectsUpdate, EntityStatOp,
-    EntityStatUpdate, EntityStatsUpdate, EntityUpdate,
+    ComponentUpdate, EffectOp, EntityEffectUpdate, EntityEffectsUpdate, EntityStatAddUpdate,
+    EntityStatInitUpdate, EntityStatMaximizeUpdate, EntityStatMinimizeUpdate,
+    EntityStatResetUpdate, EntityStatSetUpdate, EntityStatUpdate, EntityStatsUpdate, EntityUpdate,
 };
 use hytale_protocol::generated::entities::EntityUpdates;
 
@@ -223,14 +224,11 @@ impl PlayerGameplay {
             .map(|(index, stat)| {
                 (
                     index,
-                    EntityStatUpdate {
-                        op: EntityStatOp::Init,
+                    EntityStatUpdate::EntityStatInitUpdate(EntityStatInitUpdate {
                         predictable: false,
                         value: stat.get(),
-                        modifiers: None,
-                        modifier_key: None,
-                        modifier: None,
-                    },
+                        modifiers: BTreeMap::new(),
+                    }),
                 )
             })
             .collect()
@@ -276,20 +274,30 @@ impl PlayerGameplay {
 
 /// Convert one internal replication delta into the wire packet.
 pub fn stat_update_packet(update: StatUpdate) -> EntityStatUpdate {
-    EntityStatUpdate {
-        op: match update.op {
-            StatOp::Init => EntityStatOp::Init,
-            StatOp::Add => EntityStatOp::Add,
-            StatOp::Set => EntityStatOp::Set,
-            StatOp::Minimize => EntityStatOp::Minimize,
-            StatOp::Maximize => EntityStatOp::Maximize,
-            StatOp::Reset => EntityStatOp::Reset,
-        },
-        predictable: false,
-        value: f32::from_bits(update.value),
-        modifiers: None,
-        modifier_key: None,
-        modifier: None,
+    let value = f32::from_bits(update.value);
+    match update.op {
+        StatOp::Init => EntityStatUpdate::EntityStatInitUpdate(EntityStatInitUpdate {
+            predictable: false,
+            value,
+            modifiers: BTreeMap::new(),
+        }),
+        StatOp::Add => EntityStatUpdate::EntityStatAddUpdate(EntityStatAddUpdate {
+            predictable: false,
+            amount: value,
+        }),
+        StatOp::Set => EntityStatUpdate::EntityStatSetUpdate(EntityStatSetUpdate {
+            predictable: false,
+            value,
+        }),
+        StatOp::Minimize => EntityStatUpdate::EntityStatMinimizeUpdate(EntityStatMinimizeUpdate {
+            predictable: false,
+        }),
+        StatOp::Maximize => EntityStatUpdate::EntityStatMaximizeUpdate(EntityStatMaximizeUpdate {
+            predictable: false,
+        }),
+        StatOp::Reset => {
+            EntityStatUpdate::EntityStatResetUpdate(EntityStatResetUpdate { predictable: false })
+        }
     }
 }
 
@@ -308,8 +316,10 @@ mod tests {
             value: (-15.0f32).to_bits(),
         };
         let packet = stat_update_packet(update);
-        assert_eq!(packet.op, EntityStatOp::Add);
-        assert_eq!(packet.value, -15.0);
+        let EntityStatUpdate::EntityStatAddUpdate(add) = packet else {
+            panic!("expected EntityStatAddUpdate");
+        };
+        assert_eq!(add.amount, -15.0);
     }
 
     #[test]
@@ -318,11 +328,10 @@ mod tests {
             7,
             vec![(
                 1,
-                EntityStatUpdate {
-                    op: EntityStatOp::Set,
+                EntityStatUpdate::EntityStatSetUpdate(EntityStatSetUpdate {
                     value: 50.0,
-                    ..EntityStatUpdate::default()
-                },
+                    ..EntityStatSetUpdate::default()
+                }),
             )],
         );
         let update = &packet.updates.unwrap()[0];
@@ -331,7 +340,11 @@ mod tests {
         let ComponentUpdate::EntityStatsUpdate(stats) = component else {
             panic!("expected EntityStatsUpdate");
         };
-        assert_eq!(stats.entity_stat_updates[&1][0].value, 50.0);
+        let EntityStatUpdate::EntityStatSetUpdate(update) = &stats.entity_stat_updates[&1][0]
+        else {
+            panic!("expected EntityStatSetUpdate");
+        };
+        assert_eq!(update.value, 50.0);
         assert!(!stats.entity_stat_updates.contains_key(&7));
     }
 

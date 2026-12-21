@@ -25,7 +25,7 @@ pub struct BuilderToolArgUpdate {
     /// `slot`.
     pub slot: i32,
     /// `id`.
-    pub id: Option<String>,
+    pub id: String,
     /// `value`.
     pub value: Option<String>,
 }
@@ -36,7 +36,7 @@ impl Default for BuilderToolArgUpdate {
             token: 0,
             section: 0,
             slot: 0,
-            id: None,
+            id: String::new(),
             value: None,
         }
     }
@@ -46,23 +46,16 @@ impl Wire for BuilderToolArgUpdate {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
         let mut fixed = vec![0u8; 21usize];
         let mut bits = NullableBitset::new(1usize);
-        if self.id.is_some() {
-            bits.set(0, true)?;
-        }
         if self.value.is_some() {
-            bits.set(1, true)?;
+            bits.set(0, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         write_i32_at(&mut fixed, 1, self.token)?;
         write_i32_at(&mut fixed, 5, self.section)?;
         write_i32_at(&mut fixed, 9, self.slot)?;
-        if let Some(value) = &self.id {
-            write_i32_at(&mut fixed, 13, vars.len() as i32)?;
-            vars.write_var_string("id", value.as_str(), 4096000usize)?;
-        } else {
-            write_i32_at(&mut fixed, 13, -1)?;
-        }
+        write_i32_at(&mut fixed, 13, vars.len() as i32)?;
+        vars.write_var_string("id", self.id.as_str(), 4096000usize)?;
         if let Some(value) = &self.value {
             write_i32_at(&mut fixed, 17, vars.len() as i32)?;
             vars.write_var_string("value", value.as_str(), 4096000usize)?;
@@ -83,32 +76,19 @@ impl Wire for BuilderToolArgUpdate {
             section: read_at(&fixed, 5, |reader| reader.read_i32())?,
             slot: read_at(&fixed, 9, |reader| reader.read_i32())?,
             id: {
-                if bits.is_set(0)? {
-                    let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 13, |reader| reader.read_i32())?;
-                    if found != expected {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "id",
-                            found,
-                            expected,
-                        });
-                    }
-                    let value = reader.read_var_string("id", 4096000usize)?;
-                    Some(value)
-                } else {
-                    let found = read_at(&fixed, 13, |reader| reader.read_i32())?;
-                    if found != -1 {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "id",
-                            found,
-                            expected: -1,
-                        });
-                    }
-                    None
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 13, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "id",
+                        found,
+                        expected,
+                    });
                 }
+                reader.read_var_string("id", 4096000usize)?
             },
             value: {
-                if bits.is_set(1)? {
+                if bits.is_set(0)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 17, |reader| reader.read_i32())?;
                     if found != expected {
@@ -336,9 +316,9 @@ impl Packet for BuilderToolExtrudeAction {
 #[derive(Debug, Clone, PartialEq)]
 pub struct BuilderToolStackArea {
     /// `selectionMin`.
-    pub selection_min: Option<BlockPosition>,
+    pub selection_min: BlockPosition,
     /// `selectionMax`.
-    pub selection_max: Option<BlockPosition>,
+    pub selection_max: BlockPosition,
     /// `xNormal`.
     pub x_normal: i32,
     /// `yNormal`.
@@ -352,8 +332,8 @@ pub struct BuilderToolStackArea {
 impl Default for BuilderToolStackArea {
     fn default() -> Self {
         Self {
-            selection_min: None,
-            selection_max: None,
+            selection_min: Default::default(),
+            selection_max: Default::default(),
             x_normal: 0,
             y_normal: 0,
             z_normal: 0,
@@ -364,51 +344,31 @@ impl Default for BuilderToolStackArea {
 
 impl Wire for BuilderToolStackArea {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 41usize];
-        let mut bits = NullableBitset::new(1usize);
-        if self.selection_min.is_some() {
-            bits.set(0, true)?;
-        }
-        if self.selection_max.is_some() {
-            bits.set(1, true)?;
-        }
-        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
-        if let Some(value) = &self.selection_min {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 1, nested.as_slice())?;
-        }
-        if let Some(value) = &self.selection_max {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 13, nested.as_slice())?;
-        }
-        write_i32_at(&mut fixed, 25, self.x_normal)?;
-        write_i32_at(&mut fixed, 29, self.y_normal)?;
-        write_i32_at(&mut fixed, 33, self.z_normal)?;
-        write_i32_at(&mut fixed, 37, self.num_stacks)?;
+        let mut fixed = vec![0u8; 40usize];
+        let mut nested = Writer::new();
+        self.selection_min.encode(&mut nested)?;
+        write_slice_at(&mut fixed, 0, nested.as_slice())?;
+        let mut nested = Writer::new();
+        self.selection_max.encode(&mut nested)?;
+        write_slice_at(&mut fixed, 12, nested.as_slice())?;
+        write_i32_at(&mut fixed, 24, self.x_normal)?;
+        write_i32_at(&mut fixed, 28, self.y_normal)?;
+        write_i32_at(&mut fixed, 32, self.z_normal)?;
+        write_i32_at(&mut fixed, 36, self.num_stacks)?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(41usize)?.to_vec();
-        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let fixed = reader.read_slice(40usize)?.to_vec();
+        let bits = NullableBitset::default();
         Ok(Self {
-            selection_min: if bits.is_set(0)? {
-                Some(read_at(&fixed, 1, |reader| BlockPosition::decode(reader))?)
-            } else {
-                None
-            },
-            selection_max: if bits.is_set(1)? {
-                Some(read_at(&fixed, 13, |reader| BlockPosition::decode(reader))?)
-            } else {
-                None
-            },
-            x_normal: read_at(&fixed, 25, |reader| reader.read_i32())?,
-            y_normal: read_at(&fixed, 29, |reader| reader.read_i32())?,
-            z_normal: read_at(&fixed, 33, |reader| reader.read_i32())?,
-            num_stacks: read_at(&fixed, 37, |reader| reader.read_i32())?,
+            selection_min: read_at(&fixed, 0, |reader| BlockPosition::decode(reader))?,
+            selection_max: read_at(&fixed, 12, |reader| BlockPosition::decode(reader))?,
+            x_normal: read_at(&fixed, 24, |reader| reader.read_i32())?,
+            y_normal: read_at(&fixed, 28, |reader| reader.read_i32())?,
+            z_normal: read_at(&fixed, 32, |reader| reader.read_i32())?,
+            num_stacks: read_at(&fixed, 36, |reader| reader.read_i32())?,
         })
     }
 }
@@ -418,20 +378,20 @@ impl Packet for BuilderToolStackArea {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToServer;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 41;
+    const MAX_SIZE: u32 = 40;
 }
 
 /// Java `BuilderToolSelectionTransform`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct BuilderToolSelectionTransform {
     /// `rotation`.
-    pub rotation: Option<Quaternionf>,
+    pub rotation: Quaternionf,
     /// `translationOffset`.
-    pub translation_offset: Option<BlockPosition>,
+    pub translation_offset: BlockPosition,
     /// `initialSelectionMin`.
-    pub initial_selection_min: Option<BlockPosition>,
+    pub initial_selection_min: BlockPosition,
     /// `initialSelectionMax`.
-    pub initial_selection_max: Option<BlockPosition>,
+    pub initial_selection_max: BlockPosition,
     /// `initialRotationOrigin`.
     pub initial_rotation_origin: Vector3f,
     /// `cutOriginal`.
@@ -447,10 +407,10 @@ pub struct BuilderToolSelectionTransform {
 impl Default for BuilderToolSelectionTransform {
     fn default() -> Self {
         Self {
-            rotation: None,
-            translation_offset: None,
-            initial_selection_min: None,
-            initial_selection_max: None,
+            rotation: Quaternionf::default(),
+            translation_offset: Default::default(),
+            initial_selection_min: Default::default(),
+            initial_selection_max: Default::default(),
             initial_rotation_origin: Vector3f::default(),
             cut_original: false,
             apply_transformation_to_selection_min_max: false,
@@ -464,20 +424,8 @@ impl Wire for BuilderToolSelectionTransform {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
         let mut fixed = vec![0u8; 78usize];
         let mut bits = NullableBitset::new(1usize);
-        if self.rotation.is_some() {
-            bits.set(0, true)?;
-        }
-        if self.translation_offset.is_some() {
-            bits.set(1, true)?;
-        }
-        if self.initial_selection_min.is_some() {
-            bits.set(2, true)?;
-        }
-        if self.initial_selection_max.is_some() {
-            bits.set(3, true)?;
-        }
         if self.initial_paste_point_for_clipboard_paste.is_some() {
-            bits.set(4, true)?;
+            bits.set(0, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut bool_byte_65 = 0u8;
@@ -491,24 +439,16 @@ impl Wire for BuilderToolSelectionTransform {
             bool_byte_65 |= 0x04;
         }
         write_u8_at(&mut fixed, 65usize, bool_byte_65)?;
-        if let Some(value) = &self.rotation {
-            write_quaternionf_at(&mut fixed, 1, *value)?;
-        }
-        if let Some(value) = &self.translation_offset {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 17, nested.as_slice())?;
-        }
-        if let Some(value) = &self.initial_selection_min {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 29, nested.as_slice())?;
-        }
-        if let Some(value) = &self.initial_selection_max {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 41, nested.as_slice())?;
-        }
+        write_quaternionf_at(&mut fixed, 1, self.rotation)?;
+        let mut nested = Writer::new();
+        self.translation_offset.encode(&mut nested)?;
+        write_slice_at(&mut fixed, 17, nested.as_slice())?;
+        let mut nested = Writer::new();
+        self.initial_selection_min.encode(&mut nested)?;
+        write_slice_at(&mut fixed, 29, nested.as_slice())?;
+        let mut nested = Writer::new();
+        self.initial_selection_max.encode(&mut nested)?;
+        write_slice_at(&mut fixed, 41, nested.as_slice())?;
         write_vector3f_at(&mut fixed, 53, self.initial_rotation_origin)?;
         if let Some(value) = &self.initial_paste_point_for_clipboard_paste {
             let mut nested = Writer::new();
@@ -523,26 +463,10 @@ impl Wire for BuilderToolSelectionTransform {
         let fixed = reader.read_slice(78usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         Ok(Self {
-            rotation: if bits.is_set(0)? {
-                Some(read_quaternionf(&fixed, 1)?)
-            } else {
-                None
-            },
-            translation_offset: if bits.is_set(1)? {
-                Some(read_at(&fixed, 17, |reader| BlockPosition::decode(reader))?)
-            } else {
-                None
-            },
-            initial_selection_min: if bits.is_set(2)? {
-                Some(read_at(&fixed, 29, |reader| BlockPosition::decode(reader))?)
-            } else {
-                None
-            },
-            initial_selection_max: if bits.is_set(3)? {
-                Some(read_at(&fixed, 41, |reader| BlockPosition::decode(reader))?)
-            } else {
-                None
-            },
+            rotation: read_quaternionf(&fixed, 1)?,
+            translation_offset: read_at(&fixed, 17, |reader| BlockPosition::decode(reader))?,
+            initial_selection_min: read_at(&fixed, 29, |reader| BlockPosition::decode(reader))?,
+            initial_selection_max: read_at(&fixed, 41, |reader| BlockPosition::decode(reader))?,
             initial_rotation_origin: read_vector3f(&fixed, 53)?,
             cut_original: (read_at(&fixed, 65, |reader| reader.read_u8())? & 0x01) != 0,
             apply_transformation_to_selection_min_max: (read_at(&fixed, 65, |reader| {
@@ -551,7 +475,7 @@ impl Wire for BuilderToolSelectionTransform {
                 != 0,
             is_exiting_transform_mode: (read_at(&fixed, 65, |reader| reader.read_u8())? & 0x04)
                 != 0,
-            initial_paste_point_for_clipboard_paste: if bits.is_set(4)? {
+            initial_paste_point_for_clipboard_paste: if bits.is_set(0)? {
                 Some(read_at(&fixed, 66, |reader| BlockPosition::decode(reader))?)
             } else {
                 None

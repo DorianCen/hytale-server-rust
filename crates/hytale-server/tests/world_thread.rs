@@ -183,11 +183,12 @@ fn block_health_load_and_delta_packets_use_absolute_health() {
         panic!("one damaged block must use UpdateBlockDamage");
     };
     assert_eq!(
-        packet
-            .block_position
-            .as_ref()
-            .map(|position| (position.x, position.y, position.z)),
-        Some((4, 200, 4))
+        (
+            packet.block_position.x,
+            packet.block_position.y,
+            packet.block_position.z,
+        ),
+        (4, 200, 4)
     );
     assert!((packet.damage - 0.75).abs() < 1e-6);
     assert_eq!(packet.delta, 0.0);

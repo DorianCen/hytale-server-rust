@@ -23,8 +23,8 @@ use hytale_protocol::generated::wire::Vector3f;
 use serde_json::Value;
 
 use crate::packets::{
-    block_textures, color, color_light, invalid, model_particles, next_id, shader_effects,
-    AssetPacket, AssetPacketError, Result, TagRegistry, INTERACTION_NOT_FOUND, UNKNOWN_TEXTURE,
+    block_textures, color, color_light, invalid, model_particles, shader_effects, AssetPacket,
+    AssetPacketError, Result, TagRegistry, INTERACTION_NOT_FOUND, UNKNOWN_TEXTURE,
 };
 use crate::registry::{AssetRegistry, Face};
 
@@ -248,7 +248,6 @@ pub(crate) fn block_type_packet(
 
     let packet = UpdateBlockTypes {
         r#type: UpdateType::Init,
-        max_id: next_id(&registry.block_types, "BlockType")?,
         block_types: Some(block_types),
         update_block_textures: true,
         update_model_textures: true,

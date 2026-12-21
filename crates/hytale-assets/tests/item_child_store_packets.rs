@@ -210,22 +210,19 @@ fn item_child_packets_round_trip_through_the_generated_codecs() {
     let sound: UpdateItemSoundSets =
         UpdateItemSoundSets::decode(&mut Reader::new(&packets[0].payload)).expect("ItemSoundSet");
     assert_eq!(sound.item_sound_sets.as_ref().unwrap().len(), 36);
-    assert_eq!(sound.max_id, 36);
 
     let quality: UpdateItemQualities =
         UpdateItemQualities::decode(&mut Reader::new(&packets[1].payload)).expect("ItemQuality");
     assert_eq!(quality.item_qualities.as_ref().unwrap().len(), 12);
-    assert_eq!(quality.max_id, 12);
 
     let reticles: UpdateItemReticles =
         UpdateItemReticles::decode(&mut Reader::new(&packets[2].payload))
             .expect("ItemReticleConfig");
     assert_eq!(reticles.item_reticle_configs.as_ref().unwrap().len(), 3);
-    assert_eq!(reticles.max_id, 3);
 
     let categories: UpdateItemCategories =
         UpdateItemCategories::decode(&mut Reader::new(&packets[3].payload)).expect("ItemCategory");
-    assert_eq!(categories.item_categories.as_ref().unwrap().len(), 4);
+    assert_eq!(categories.item_categories.len(), 4);
 
     let animations: UpdateItemPlayerAnimations =
         UpdateItemPlayerAnimations::decode(&mut Reader::new(&packets[4].payload))

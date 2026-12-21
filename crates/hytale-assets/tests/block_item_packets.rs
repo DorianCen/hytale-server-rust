@@ -267,7 +267,6 @@ fn block_type_packet_matches_the_java_golden() {
     assert!(decoded.update_model_textures);
     assert!(decoded.update_models);
     assert!(decoded.update_map_geometry);
-    assert_eq!(decoded.max_id, registry.block_types.len() as i32);
 
     let actual = decoded.block_types.expect("block map");
     assert_eq!(actual.len(), registry.block_types.len());
@@ -1035,7 +1034,6 @@ fn music_transitions_are_materialized() {
     ))
     .expect("decode music transitions");
     assert_eq!(decoded.r#type, UpdateType::Init);
-    assert_eq!(decoded.max_id, 6);
     assert_eq!(
         decoded.music_transitions.as_ref().map(BTreeMap::len),
         Some(registry.music_transitions.len())
@@ -1174,7 +1172,6 @@ fn ambience_fx_is_materialized() {
     ))
     .expect("decode ambience");
     assert_eq!(decoded.r#type, UpdateType::Init);
-    assert_eq!(decoded.max_id, 233);
     let ambience = decoded.ambience_fx.expect("ambience map");
     assert_eq!(ambience.len(), registry.ambience_fxs.len());
     assert_eq!(ambience.len(), 233);
@@ -1207,10 +1204,7 @@ fn ambience_fx_is_materialized() {
     );
 
     let bed = room.ambient_bed.as_ref().expect("room ambient bed");
-    assert!(bed
-        .track
-        .as_deref()
-        .is_some_and(|track| track.ends_with("Room_Tone_Generic_Loop_Stereo_01.ogg")));
+    assert!(bed.track.ends_with("Room_Tone_Generic_Loop_Stereo_01.ogg"));
     assert!(
         (bed.volume - 0.158_489).abs() < 0.001,
         "volume: {}",
@@ -1285,7 +1279,6 @@ fn music_containers_and_stingers_are_materialized() {
     ))
     .expect("decode music containers");
     assert_eq!(decoded.r#type, UpdateType::Init);
-    assert_eq!(decoded.max_id, 674);
     let containers = decoded.music_containers.expect("container map");
     assert_eq!(containers.len(), registry.music_containers.len());
     assert_eq!(containers.len(), 674);
@@ -1402,7 +1395,6 @@ fn music_containers_and_stingers_are_materialized() {
         &packet(&packets, UpdateStingers::ID).payload,
     ))
     .expect("decode stingers");
-    assert_eq!(stingers.max_id, 3);
     let stingers = stingers.stingers.expect("stinger map");
     assert_eq!(stingers.len(), 3);
     assert!(stingers.values().all(|stinger| {
@@ -1516,7 +1508,6 @@ fn interaction_graph_is_materialized() {
     ))
     .expect("decode interactions");
     assert_eq!(decoded.r#type, UpdateType::Init);
-    assert_eq!(decoded.max_id, registry.interactions.len() as i32);
     let interactions = decoded.interactions.expect("interaction map");
     assert_eq!(interactions.len(), registry.interactions.len());
     assert!(interactions.len() > 2000);
@@ -1775,7 +1766,6 @@ fn interaction_graph_is_materialized() {
         &packet(&packets, UpdateRootInteractions::ID).payload,
     ))
     .expect("decode roots");
-    assert_eq!(roots.max_id, registry.root_interactions.len() as i32);
     let roots = roots.interactions.expect("root map");
     assert_eq!(roots.len(), registry.root_interactions.len());
     assert_eq!(

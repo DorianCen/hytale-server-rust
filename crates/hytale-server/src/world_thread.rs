@@ -6338,12 +6338,14 @@ fn group_block_damage(
             if entries.len() == 1 {
                 let (x, y, z, command) = entries.into_iter().next().expect("one entry");
                 BlockDamagePacket::Single(UpdateBlockDamage {
-                    block_position: Some(BlockPosition { x, y, z }),
+                    chunk_grid_network_id: 0,
+                    block_position: BlockPosition { x, y, z },
                     damage: command.damage,
                     delta: command.delta,
                 })
             } else {
                 BlockDamagePacket::Section(UpdateBlockDamages {
+                    chunk_grid_network_id: 0,
                     x: section_x,
                     y: section_y,
                     z: section_z,
@@ -7554,11 +7556,12 @@ mod tests {
             panic!("one entry must use UpdateBlockDamage");
         };
         assert_eq!(
-            packet
-                .block_position
-                .as_ref()
-                .map(|position| (position.x, position.y, position.z)),
-            Some((3, 64, 1))
+            (
+                packet.block_position.x,
+                packet.block_position.y,
+                packet.block_position.z,
+            ),
+            (3, 64, 1)
         );
         assert_eq!(packet.damage, 0.5);
         assert_eq!(packet.delta, 0.5);

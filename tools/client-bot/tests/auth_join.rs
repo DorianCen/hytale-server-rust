@@ -150,6 +150,34 @@ async fn the_bot_authenticates_streams_assets_and_reaches_game() {
             85, // UpdateProjectileConfigs
             47, // UpdateWeathers
             54, // UpdateItems
+            46, // UpdateBlockSets
+            78, // UpdateBlockGroups
+            48, // UpdateTrails
+            49, // UpdateParticleSystems
+            50, // UpdateParticleSpawners
+            53, // UpdateModelvfxs
+            58, // UpdateFieldcraftCategories
+            59, // UpdateResourceTypes
+            60, // UpdateRecipes
+            62, // UpdateAmbienceFX
+            66, // UpdateInteractions
+            67, // UpdateRootInteractions
+            95, // UpdateInputActionConfigs
+            68, // UpdateUnarmedInteractions
+            73, // UpdateEntityUIComponents
+            74, // UpdateHitboxCollisionConfig
+            75, // UpdateRepulsionConfig
+            79, // UpdateSoundSets
+            80, // UpdateAudioCategories
+            81, // UpdateReverbEffects
+            82, // UpdateEqualizerEffects
+            88, // UpdateMusicContainers
+            89, // UpdateAudioStates
+            90, // UpdateConnectedBlockRuleSets
+            91, // UpdateMusicTransitions
+            92, // UpdateStingers
+            93, // UpdateBeamConfigs
+            94, // UpdateAbilityKeywords
         ],
         "config packets must arrive in dependency order"
     );

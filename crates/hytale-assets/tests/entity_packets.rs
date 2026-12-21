@@ -41,7 +41,6 @@ fn entity_stat_and_effect_packets_decode_and_carry_the_store() {
     let stats = UpdateEntityStatTypes::decode(&mut Reader::new(&stat_bytes.payload))
         .expect("decode stat types");
     let types = stats.types.expect("stat map");
-    assert_eq!(stats.max_id, 13);
     assert_eq!(types.len(), 13);
     let health = types
         .values()
@@ -58,7 +57,6 @@ fn entity_stat_and_effect_packets_decode_and_carry_the_store() {
     let effects = UpdateEntityEffects::decode(&mut Reader::new(&effect_bytes.payload))
         .expect("decode effects");
     let effects_map = effects.entity_effects.expect("effect map");
-    assert_eq!(effects.max_id, 260);
     assert_eq!(effects_map.len(), 260);
     assert!(effects_map
         .values()

@@ -123,6 +123,112 @@ impl Default for AbilityCostType {
     }
 }
 
+/// Java `AbilityDescriptionScaling`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum AbilityDescriptionScaling {
+    /// Wire value 0.
+    Replace = 0,
+    /// Wire value 1.
+    Multiply = 1,
+}
+
+impl AbilityDescriptionScaling {
+    /// Wire value.
+    pub const fn value(self) -> i64 {
+        match self {
+            Self::Replace => 0,
+            Self::Multiply => 1,
+        }
+    }
+
+    /// Decode a wire value.
+    pub fn from_value(value: i64) -> Result<Self> {
+        match value {
+            0 => Ok(Self::Replace),
+            1 => Ok(Self::Multiply),
+            other => Err(crate::io::ProtocolError::InvalidEnum {
+                type_name: "AbilityDescriptionScaling",
+                value: other,
+            }),
+        }
+    }
+
+    /// Write this value into a fixed block.
+    pub fn write_at(self, fixed: &mut [u8], offset: usize, size: usize) -> Result<()> {
+        match size {
+            1 => write_u8_at(fixed, offset, self.value() as u8),
+            2 => write_u16_at(fixed, offset, self.value() as u16),
+            4 => write_i32_at(fixed, offset, self.value() as i32),
+            8 => write_i64_at(fixed, offset, self.value()),
+            other => Err(crate::io::ProtocolError::LengthTooLarge {
+                field: "enum size",
+                length: other,
+                max: 8,
+            }),
+        }
+    }
+
+    /// Write this value into a variable block.
+    pub fn write(self, writer: &mut Writer, size: usize) -> Result<()> {
+        match size {
+            1 => writer.write_u8(self.value() as u8),
+            2 => writer.write_u16(self.value() as u16),
+            4 => writer.write_i32(self.value() as i32),
+            8 => writer.write_i64(self.value()),
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        }
+        Ok(())
+    }
+
+    /// Read this value from a variable block.
+    pub fn read(reader: &mut Reader<'_>, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => reader.read_u8()? as i64,
+            2 => reader.read_u16()? as i64,
+            4 => reader.read_i32()? as i64,
+            8 => reader.read_i64()?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+
+    /// Read this value from a fixed block.
+    pub fn read_at(fixed: &[u8], offset: usize, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => read_at(fixed, offset, |reader| reader.read_u8())? as i64,
+            2 => read_at(fixed, offset, |reader| reader.read_u16())? as i64,
+            4 => read_at(fixed, offset, |reader| reader.read_i32())? as i64,
+            8 => read_at(fixed, offset, |reader| reader.read_i64())?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+}
+
+impl Default for AbilityDescriptionScaling {
+    fn default() -> Self {
+        Self::Replace
+    }
+}
+
 /// Java `AbilitySlot`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum AbilitySlot {
@@ -1695,6 +1801,160 @@ impl Default for AssetEditorPopupNotificationType {
     }
 }
 
+/// Java `AssetEditorWorkspaceInsertLocation`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum AssetEditorWorkspaceInsertLocation {
+    /// Wire value 0.
+    TabPanel = 0,
+    /// Wire value 1.
+    Center = 1,
+    /// Wire value 2.
+    Top = 2,
+    /// Wire value 3.
+    Left = 3,
+    /// Wire value 4.
+    Right = 4,
+    /// Wire value 5.
+    Bottom = 5,
+    /// Wire value 6.
+    DocumentTop = 6,
+    /// Wire value 7.
+    DocumentLeft = 7,
+    /// Wire value 8.
+    DocumentRight = 8,
+    /// Wire value 9.
+    DocumentBottom = 9,
+    /// Wire value 10.
+    RootTop = 10,
+    /// Wire value 11.
+    RootLeft = 11,
+    /// Wire value 12.
+    RootRight = 12,
+    /// Wire value 13.
+    RootBottom = 13,
+}
+
+impl AssetEditorWorkspaceInsertLocation {
+    /// Wire value.
+    pub const fn value(self) -> i64 {
+        match self {
+            Self::TabPanel => 0,
+            Self::Center => 1,
+            Self::Top => 2,
+            Self::Left => 3,
+            Self::Right => 4,
+            Self::Bottom => 5,
+            Self::DocumentTop => 6,
+            Self::DocumentLeft => 7,
+            Self::DocumentRight => 8,
+            Self::DocumentBottom => 9,
+            Self::RootTop => 10,
+            Self::RootLeft => 11,
+            Self::RootRight => 12,
+            Self::RootBottom => 13,
+        }
+    }
+
+    /// Decode a wire value.
+    pub fn from_value(value: i64) -> Result<Self> {
+        match value {
+            0 => Ok(Self::TabPanel),
+            1 => Ok(Self::Center),
+            2 => Ok(Self::Top),
+            3 => Ok(Self::Left),
+            4 => Ok(Self::Right),
+            5 => Ok(Self::Bottom),
+            6 => Ok(Self::DocumentTop),
+            7 => Ok(Self::DocumentLeft),
+            8 => Ok(Self::DocumentRight),
+            9 => Ok(Self::DocumentBottom),
+            10 => Ok(Self::RootTop),
+            11 => Ok(Self::RootLeft),
+            12 => Ok(Self::RootRight),
+            13 => Ok(Self::RootBottom),
+            other => Err(crate::io::ProtocolError::InvalidEnum {
+                type_name: "AssetEditorWorkspaceInsertLocation",
+                value: other,
+            }),
+        }
+    }
+
+    /// Write this value into a fixed block.
+    pub fn write_at(self, fixed: &mut [u8], offset: usize, size: usize) -> Result<()> {
+        match size {
+            1 => write_u8_at(fixed, offset, self.value() as u8),
+            2 => write_u16_at(fixed, offset, self.value() as u16),
+            4 => write_i32_at(fixed, offset, self.value() as i32),
+            8 => write_i64_at(fixed, offset, self.value()),
+            other => Err(crate::io::ProtocolError::LengthTooLarge {
+                field: "enum size",
+                length: other,
+                max: 8,
+            }),
+        }
+    }
+
+    /// Write this value into a variable block.
+    pub fn write(self, writer: &mut Writer, size: usize) -> Result<()> {
+        match size {
+            1 => writer.write_u8(self.value() as u8),
+            2 => writer.write_u16(self.value() as u16),
+            4 => writer.write_i32(self.value() as i32),
+            8 => writer.write_i64(self.value()),
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        }
+        Ok(())
+    }
+
+    /// Read this value from a variable block.
+    pub fn read(reader: &mut Reader<'_>, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => reader.read_u8()? as i64,
+            2 => reader.read_u16()? as i64,
+            4 => reader.read_i32()? as i64,
+            8 => reader.read_i64()?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+
+    /// Read this value from a fixed block.
+    pub fn read_at(fixed: &[u8], offset: usize, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => read_at(fixed, offset, |reader| reader.read_u8())? as i64,
+            2 => read_at(fixed, offset, |reader| reader.read_u16())? as i64,
+            4 => read_at(fixed, offset, |reader| reader.read_i32())? as i64,
+            8 => read_at(fixed, offset, |reader| reader.read_i64())?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+}
+
+impl Default for AssetEditorWorkspaceInsertLocation {
+    fn default() -> Self {
+        Self::TabPanel
+    }
+}
+
 /// Java `AttachedToType`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum AttachedToType {
@@ -2135,6 +2395,112 @@ impl Default for BenchType {
     }
 }
 
+/// Java `BlockCollisionContact`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum BlockCollisionContact {
+    /// Wire value 0.
+    Fluid = 0,
+    /// Wire value 1.
+    Block = 1,
+}
+
+impl BlockCollisionContact {
+    /// Wire value.
+    pub const fn value(self) -> i64 {
+        match self {
+            Self::Fluid => 0,
+            Self::Block => 1,
+        }
+    }
+
+    /// Decode a wire value.
+    pub fn from_value(value: i64) -> Result<Self> {
+        match value {
+            0 => Ok(Self::Fluid),
+            1 => Ok(Self::Block),
+            other => Err(crate::io::ProtocolError::InvalidEnum {
+                type_name: "BlockCollisionContact",
+                value: other,
+            }),
+        }
+    }
+
+    /// Write this value into a fixed block.
+    pub fn write_at(self, fixed: &mut [u8], offset: usize, size: usize) -> Result<()> {
+        match size {
+            1 => write_u8_at(fixed, offset, self.value() as u8),
+            2 => write_u16_at(fixed, offset, self.value() as u16),
+            4 => write_i32_at(fixed, offset, self.value() as i32),
+            8 => write_i64_at(fixed, offset, self.value()),
+            other => Err(crate::io::ProtocolError::LengthTooLarge {
+                field: "enum size",
+                length: other,
+                max: 8,
+            }),
+        }
+    }
+
+    /// Write this value into a variable block.
+    pub fn write(self, writer: &mut Writer, size: usize) -> Result<()> {
+        match size {
+            1 => writer.write_u8(self.value() as u8),
+            2 => writer.write_u16(self.value() as u16),
+            4 => writer.write_i32(self.value() as i32),
+            8 => writer.write_i64(self.value()),
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        }
+        Ok(())
+    }
+
+    /// Read this value from a variable block.
+    pub fn read(reader: &mut Reader<'_>, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => reader.read_u8()? as i64,
+            2 => reader.read_u16()? as i64,
+            4 => reader.read_i32()? as i64,
+            8 => reader.read_i64()?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+
+    /// Read this value from a fixed block.
+    pub fn read_at(fixed: &[u8], offset: usize, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => read_at(fixed, offset, |reader| reader.read_u8())? as i64,
+            2 => read_at(fixed, offset, |reader| reader.read_u16())? as i64,
+            4 => read_at(fixed, offset, |reader| reader.read_i32())? as i64,
+            8 => read_at(fixed, offset, |reader| reader.read_i64())?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+}
+
+impl Default for BlockCollisionContact {
+    fn default() -> Self {
+        Self::Fluid
+    }
+}
+
 /// Java `BlockFace`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum BlockFace {
@@ -2367,112 +2733,6 @@ impl Default for BlockMaterial {
     }
 }
 
-/// Java `BlockMountType`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum BlockMountType {
-    /// Wire value 0.
-    Seat = 0,
-    /// Wire value 1.
-    Bed = 1,
-}
-
-impl BlockMountType {
-    /// Wire value.
-    pub const fn value(self) -> i64 {
-        match self {
-            Self::Seat => 0,
-            Self::Bed => 1,
-        }
-    }
-
-    /// Decode a wire value.
-    pub fn from_value(value: i64) -> Result<Self> {
-        match value {
-            0 => Ok(Self::Seat),
-            1 => Ok(Self::Bed),
-            other => Err(crate::io::ProtocolError::InvalidEnum {
-                type_name: "BlockMountType",
-                value: other,
-            }),
-        }
-    }
-
-    /// Write this value into a fixed block.
-    pub fn write_at(self, fixed: &mut [u8], offset: usize, size: usize) -> Result<()> {
-        match size {
-            1 => write_u8_at(fixed, offset, self.value() as u8),
-            2 => write_u16_at(fixed, offset, self.value() as u16),
-            4 => write_i32_at(fixed, offset, self.value() as i32),
-            8 => write_i64_at(fixed, offset, self.value()),
-            other => Err(crate::io::ProtocolError::LengthTooLarge {
-                field: "enum size",
-                length: other,
-                max: 8,
-            }),
-        }
-    }
-
-    /// Write this value into a variable block.
-    pub fn write(self, writer: &mut Writer, size: usize) -> Result<()> {
-        match size {
-            1 => writer.write_u8(self.value() as u8),
-            2 => writer.write_u16(self.value() as u16),
-            4 => writer.write_i32(self.value() as i32),
-            8 => writer.write_i64(self.value()),
-            other => {
-                return Err(crate::io::ProtocolError::LengthTooLarge {
-                    field: "enum size",
-                    length: other,
-                    max: 8,
-                })
-            }
-        }
-        Ok(())
-    }
-
-    /// Read this value from a variable block.
-    pub fn read(reader: &mut Reader<'_>, size: usize) -> Result<Self> {
-        let value = match size {
-            1 => reader.read_u8()? as i64,
-            2 => reader.read_u16()? as i64,
-            4 => reader.read_i32()? as i64,
-            8 => reader.read_i64()?,
-            other => {
-                return Err(crate::io::ProtocolError::LengthTooLarge {
-                    field: "enum size",
-                    length: other,
-                    max: 8,
-                })
-            }
-        };
-        Self::from_value(value)
-    }
-
-    /// Read this value from a fixed block.
-    pub fn read_at(fixed: &[u8], offset: usize, size: usize) -> Result<Self> {
-        let value = match size {
-            1 => read_at(fixed, offset, |reader| reader.read_u8())? as i64,
-            2 => read_at(fixed, offset, |reader| reader.read_u16())? as i64,
-            4 => read_at(fixed, offset, |reader| reader.read_i32())? as i64,
-            8 => read_at(fixed, offset, |reader| reader.read_i64())?,
-            other => {
-                return Err(crate::io::ProtocolError::LengthTooLarge {
-                    field: "enum size",
-                    length: other,
-                    max: 8,
-                })
-            }
-        };
-        Self::from_value(value)
-    }
-}
-
-impl Default for BlockMountType {
-    fn default() -> Self {
-        Self::Seat
-    }
-}
-
 /// Java `BlockNeighbor`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum BlockNeighbor {
@@ -2698,6 +2958,8 @@ pub enum BlockParticleEvent {
     Build = 8,
     /// Wire value 9.
     Physics = 9,
+    /// Wire value 10.
+    SourceGeneration = 10,
 }
 
 impl BlockParticleEvent {
@@ -2714,6 +2976,7 @@ impl BlockParticleEvent {
             Self::Break => 7,
             Self::Build => 8,
             Self::Physics => 9,
+            Self::SourceGeneration => 10,
         }
     }
 
@@ -2730,6 +2993,7 @@ impl BlockParticleEvent {
             7 => Ok(Self::Break),
             8 => Ok(Self::Build),
             9 => Ok(Self::Physics),
+            10 => Ok(Self::SourceGeneration),
             other => Err(crate::io::ProtocolError::InvalidEnum {
                 type_name: "BlockParticleEvent",
                 value: other,
@@ -7274,6 +7538,8 @@ pub enum DebugShape {
     Disc = 6,
     /// Wire value 7.
     Donut = 7,
+    /// Wire value 8.
+    Text = 8,
 }
 
 impl DebugShape {
@@ -7288,6 +7554,7 @@ impl DebugShape {
             Self::Sector => 5,
             Self::Disc => 6,
             Self::Donut => 7,
+            Self::Text => 8,
         }
     }
 
@@ -7302,6 +7569,7 @@ impl DebugShape {
             5 => Ok(Self::Sector),
             6 => Ok(Self::Disc),
             7 => Ok(Self::Donut),
+            8 => Ok(Self::Text),
             other => Err(crate::io::ProtocolError::InvalidEnum {
                 type_name: "DebugShape",
                 value: other,
@@ -8492,148 +8760,6 @@ impl EntityPart {
 impl Default for EntityPart {
     fn default() -> Self {
         Self::Self_
-    }
-}
-
-/// Java `EntityStatOp`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum EntityStatOp {
-    /// Wire value 0.
-    Init = 0,
-    /// Wire value 1.
-    Remove = 1,
-    /// Wire value 2.
-    PutModifier = 2,
-    /// Wire value 3.
-    RemoveModifier = 3,
-    /// Wire value 4.
-    Add = 4,
-    /// Wire value 5.
-    Set = 5,
-    /// Wire value 6.
-    Minimize = 6,
-    /// Wire value 7.
-    Maximize = 7,
-    /// Wire value 8.
-    Reset = 8,
-    /// Wire value 9.
-    Min = 9,
-    /// Wire value 10.
-    Max = 10,
-}
-
-impl EntityStatOp {
-    /// Wire value.
-    pub const fn value(self) -> i64 {
-        match self {
-            Self::Init => 0,
-            Self::Remove => 1,
-            Self::PutModifier => 2,
-            Self::RemoveModifier => 3,
-            Self::Add => 4,
-            Self::Set => 5,
-            Self::Minimize => 6,
-            Self::Maximize => 7,
-            Self::Reset => 8,
-            Self::Min => 9,
-            Self::Max => 10,
-        }
-    }
-
-    /// Decode a wire value.
-    pub fn from_value(value: i64) -> Result<Self> {
-        match value {
-            0 => Ok(Self::Init),
-            1 => Ok(Self::Remove),
-            2 => Ok(Self::PutModifier),
-            3 => Ok(Self::RemoveModifier),
-            4 => Ok(Self::Add),
-            5 => Ok(Self::Set),
-            6 => Ok(Self::Minimize),
-            7 => Ok(Self::Maximize),
-            8 => Ok(Self::Reset),
-            9 => Ok(Self::Min),
-            10 => Ok(Self::Max),
-            other => Err(crate::io::ProtocolError::InvalidEnum {
-                type_name: "EntityStatOp",
-                value: other,
-            }),
-        }
-    }
-
-    /// Write this value into a fixed block.
-    pub fn write_at(self, fixed: &mut [u8], offset: usize, size: usize) -> Result<()> {
-        match size {
-            1 => write_u8_at(fixed, offset, self.value() as u8),
-            2 => write_u16_at(fixed, offset, self.value() as u16),
-            4 => write_i32_at(fixed, offset, self.value() as i32),
-            8 => write_i64_at(fixed, offset, self.value()),
-            other => Err(crate::io::ProtocolError::LengthTooLarge {
-                field: "enum size",
-                length: other,
-                max: 8,
-            }),
-        }
-    }
-
-    /// Write this value into a variable block.
-    pub fn write(self, writer: &mut Writer, size: usize) -> Result<()> {
-        match size {
-            1 => writer.write_u8(self.value() as u8),
-            2 => writer.write_u16(self.value() as u16),
-            4 => writer.write_i32(self.value() as i32),
-            8 => writer.write_i64(self.value()),
-            other => {
-                return Err(crate::io::ProtocolError::LengthTooLarge {
-                    field: "enum size",
-                    length: other,
-                    max: 8,
-                })
-            }
-        }
-        Ok(())
-    }
-
-    /// Read this value from a variable block.
-    pub fn read(reader: &mut Reader<'_>, size: usize) -> Result<Self> {
-        let value = match size {
-            1 => reader.read_u8()? as i64,
-            2 => reader.read_u16()? as i64,
-            4 => reader.read_i32()? as i64,
-            8 => reader.read_i64()?,
-            other => {
-                return Err(crate::io::ProtocolError::LengthTooLarge {
-                    field: "enum size",
-                    length: other,
-                    max: 8,
-                })
-            }
-        };
-        Self::from_value(value)
-    }
-
-    /// Read this value from a fixed block.
-    pub fn read_at(fixed: &[u8], offset: usize, size: usize) -> Result<Self> {
-        let value = match size {
-            1 => read_at(fixed, offset, |reader| reader.read_u8())? as i64,
-            2 => read_at(fixed, offset, |reader| reader.read_u16())? as i64,
-            4 => read_at(fixed, offset, |reader| reader.read_i32())? as i64,
-            8 => read_at(fixed, offset, |reader| reader.read_i64())?,
-            other => {
-                return Err(crate::io::ProtocolError::LengthTooLarge {
-                    field: "enum size",
-                    length: other,
-                    max: 8,
-                })
-            }
-        };
-        Self::from_value(value)
-    }
-}
-
-impl Default for EntityStatOp {
-    fn default() -> Self {
-        Self::Init
     }
 }
 
@@ -10521,6 +10647,784 @@ impl Default for HudWidgetSlot {
     }
 }
 
+/// Java `InputActionTrigger`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum InputActionTrigger {
+    /// Wire value 0.
+    Started = 0,
+    /// Wire value 1.
+    Completed = 1,
+    /// Wire value 2.
+    Canceled = 2,
+}
+
+impl InputActionTrigger {
+    /// Wire value.
+    pub const fn value(self) -> i64 {
+        match self {
+            Self::Started => 0,
+            Self::Completed => 1,
+            Self::Canceled => 2,
+        }
+    }
+
+    /// Decode a wire value.
+    pub fn from_value(value: i64) -> Result<Self> {
+        match value {
+            0 => Ok(Self::Started),
+            1 => Ok(Self::Completed),
+            2 => Ok(Self::Canceled),
+            other => Err(crate::io::ProtocolError::InvalidEnum {
+                type_name: "InputActionTrigger",
+                value: other,
+            }),
+        }
+    }
+
+    /// Write this value into a fixed block.
+    pub fn write_at(self, fixed: &mut [u8], offset: usize, size: usize) -> Result<()> {
+        match size {
+            1 => write_u8_at(fixed, offset, self.value() as u8),
+            2 => write_u16_at(fixed, offset, self.value() as u16),
+            4 => write_i32_at(fixed, offset, self.value() as i32),
+            8 => write_i64_at(fixed, offset, self.value()),
+            other => Err(crate::io::ProtocolError::LengthTooLarge {
+                field: "enum size",
+                length: other,
+                max: 8,
+            }),
+        }
+    }
+
+    /// Write this value into a variable block.
+    pub fn write(self, writer: &mut Writer, size: usize) -> Result<()> {
+        match size {
+            1 => writer.write_u8(self.value() as u8),
+            2 => writer.write_u16(self.value() as u16),
+            4 => writer.write_i32(self.value() as i32),
+            8 => writer.write_i64(self.value()),
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        }
+        Ok(())
+    }
+
+    /// Read this value from a variable block.
+    pub fn read(reader: &mut Reader<'_>, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => reader.read_u8()? as i64,
+            2 => reader.read_u16()? as i64,
+            4 => reader.read_i32()? as i64,
+            8 => reader.read_i64()?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+
+    /// Read this value from a fixed block.
+    pub fn read_at(fixed: &[u8], offset: usize, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => read_at(fixed, offset, |reader| reader.read_u8())? as i64,
+            2 => read_at(fixed, offset, |reader| reader.read_u16())? as i64,
+            4 => read_at(fixed, offset, |reader| reader.read_i32())? as i64,
+            8 => read_at(fixed, offset, |reader| reader.read_i64())?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+}
+
+impl Default for InputActionTrigger {
+    fn default() -> Self {
+        Self::Started
+    }
+}
+
+/// Java `InputGamepadButton`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum InputGamepadButton {
+    /// Wire value 0.
+    South = 0,
+    /// Wire value 1.
+    East = 1,
+    /// Wire value 2.
+    West = 2,
+    /// Wire value 3.
+    North = 3,
+    /// Wire value 4.
+    Back = 4,
+    /// Wire value 5.
+    Guide = 5,
+    /// Wire value 6.
+    Start = 6,
+    /// Wire value 7.
+    LeftStick = 7,
+    /// Wire value 8.
+    RightStick = 8,
+    /// Wire value 9.
+    LeftShoulder = 9,
+    /// Wire value 10.
+    RightShoulder = 10,
+    /// Wire value 11.
+    DpadUp = 11,
+    /// Wire value 12.
+    DpadDown = 12,
+    /// Wire value 13.
+    DpadLeft = 13,
+    /// Wire value 14.
+    DpadRight = 14,
+    /// Wire value 15.
+    Misc1 = 15,
+    /// Wire value 16.
+    RightPaddle1 = 16,
+    /// Wire value 17.
+    LeftPaddle1 = 17,
+    /// Wire value 18.
+    RightPaddle2 = 18,
+    /// Wire value 19.
+    LeftPaddle2 = 19,
+    /// Wire value 20.
+    Touchpad = 20,
+}
+
+impl InputGamepadButton {
+    /// Wire value.
+    pub const fn value(self) -> i64 {
+        match self {
+            Self::South => 0,
+            Self::East => 1,
+            Self::West => 2,
+            Self::North => 3,
+            Self::Back => 4,
+            Self::Guide => 5,
+            Self::Start => 6,
+            Self::LeftStick => 7,
+            Self::RightStick => 8,
+            Self::LeftShoulder => 9,
+            Self::RightShoulder => 10,
+            Self::DpadUp => 11,
+            Self::DpadDown => 12,
+            Self::DpadLeft => 13,
+            Self::DpadRight => 14,
+            Self::Misc1 => 15,
+            Self::RightPaddle1 => 16,
+            Self::LeftPaddle1 => 17,
+            Self::RightPaddle2 => 18,
+            Self::LeftPaddle2 => 19,
+            Self::Touchpad => 20,
+        }
+    }
+
+    /// Decode a wire value.
+    pub fn from_value(value: i64) -> Result<Self> {
+        match value {
+            0 => Ok(Self::South),
+            1 => Ok(Self::East),
+            2 => Ok(Self::West),
+            3 => Ok(Self::North),
+            4 => Ok(Self::Back),
+            5 => Ok(Self::Guide),
+            6 => Ok(Self::Start),
+            7 => Ok(Self::LeftStick),
+            8 => Ok(Self::RightStick),
+            9 => Ok(Self::LeftShoulder),
+            10 => Ok(Self::RightShoulder),
+            11 => Ok(Self::DpadUp),
+            12 => Ok(Self::DpadDown),
+            13 => Ok(Self::DpadLeft),
+            14 => Ok(Self::DpadRight),
+            15 => Ok(Self::Misc1),
+            16 => Ok(Self::RightPaddle1),
+            17 => Ok(Self::LeftPaddle1),
+            18 => Ok(Self::RightPaddle2),
+            19 => Ok(Self::LeftPaddle2),
+            20 => Ok(Self::Touchpad),
+            other => Err(crate::io::ProtocolError::InvalidEnum {
+                type_name: "InputGamepadButton",
+                value: other,
+            }),
+        }
+    }
+
+    /// Write this value into a fixed block.
+    pub fn write_at(self, fixed: &mut [u8], offset: usize, size: usize) -> Result<()> {
+        match size {
+            1 => write_u8_at(fixed, offset, self.value() as u8),
+            2 => write_u16_at(fixed, offset, self.value() as u16),
+            4 => write_i32_at(fixed, offset, self.value() as i32),
+            8 => write_i64_at(fixed, offset, self.value()),
+            other => Err(crate::io::ProtocolError::LengthTooLarge {
+                field: "enum size",
+                length: other,
+                max: 8,
+            }),
+        }
+    }
+
+    /// Write this value into a variable block.
+    pub fn write(self, writer: &mut Writer, size: usize) -> Result<()> {
+        match size {
+            1 => writer.write_u8(self.value() as u8),
+            2 => writer.write_u16(self.value() as u16),
+            4 => writer.write_i32(self.value() as i32),
+            8 => writer.write_i64(self.value()),
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        }
+        Ok(())
+    }
+
+    /// Read this value from a variable block.
+    pub fn read(reader: &mut Reader<'_>, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => reader.read_u8()? as i64,
+            2 => reader.read_u16()? as i64,
+            4 => reader.read_i32()? as i64,
+            8 => reader.read_i64()?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+
+    /// Read this value from a fixed block.
+    pub fn read_at(fixed: &[u8], offset: usize, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => read_at(fixed, offset, |reader| reader.read_u8())? as i64,
+            2 => read_at(fixed, offset, |reader| reader.read_u16())? as i64,
+            4 => read_at(fixed, offset, |reader| reader.read_i32())? as i64,
+            8 => read_at(fixed, offset, |reader| reader.read_i64())?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+}
+
+impl Default for InputGamepadButton {
+    fn default() -> Self {
+        Self::South
+    }
+}
+
+/// Java `InputKey`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum InputKey {
+    /// Wire value 0.
+    A = 0,
+    /// Wire value 1.
+    B = 1,
+    /// Wire value 2.
+    C = 2,
+    /// Wire value 3.
+    D = 3,
+    /// Wire value 4.
+    E = 4,
+    /// Wire value 5.
+    F = 5,
+    /// Wire value 6.
+    G = 6,
+    /// Wire value 7.
+    H = 7,
+    /// Wire value 8.
+    I = 8,
+    /// Wire value 9.
+    J = 9,
+    /// Wire value 10.
+    K = 10,
+    /// Wire value 11.
+    L = 11,
+    /// Wire value 12.
+    M = 12,
+    /// Wire value 13.
+    N = 13,
+    /// Wire value 14.
+    O = 14,
+    /// Wire value 15.
+    P = 15,
+    /// Wire value 16.
+    Q = 16,
+    /// Wire value 17.
+    R = 17,
+    /// Wire value 18.
+    S = 18,
+    /// Wire value 19.
+    T = 19,
+    /// Wire value 20.
+    U = 20,
+    /// Wire value 21.
+    V = 21,
+    /// Wire value 22.
+    W = 22,
+    /// Wire value 23.
+    X = 23,
+    /// Wire value 24.
+    Y = 24,
+    /// Wire value 25.
+    Z = 25,
+    /// Wire value 26.
+    Number1 = 26,
+    /// Wire value 27.
+    Number2 = 27,
+    /// Wire value 28.
+    Number3 = 28,
+    /// Wire value 29.
+    Number4 = 29,
+    /// Wire value 30.
+    Number5 = 30,
+    /// Wire value 31.
+    Number6 = 31,
+    /// Wire value 32.
+    Number7 = 32,
+    /// Wire value 33.
+    Number8 = 33,
+    /// Wire value 34.
+    Number9 = 34,
+    /// Wire value 35.
+    Number0 = 35,
+    /// Wire value 36.
+    Return = 36,
+    /// Wire value 37.
+    Backspace = 37,
+    /// Wire value 38.
+    Tab = 38,
+    /// Wire value 39.
+    Space = 39,
+    /// Wire value 40.
+    Minus = 40,
+    /// Wire value 41.
+    Equals = 41,
+    /// Wire value 42.
+    LeftBracket = 42,
+    /// Wire value 43.
+    RightBracket = 43,
+    /// Wire value 44.
+    Backslash = 44,
+    /// Wire value 45.
+    Semicolon = 45,
+    /// Wire value 46.
+    Apostrophe = 46,
+    /// Wire value 47.
+    Comma = 47,
+    /// Wire value 48.
+    Period = 48,
+    /// Wire value 49.
+    CapsLock = 49,
+    /// Wire value 50.
+    F1 = 50,
+    /// Wire value 51.
+    F2 = 51,
+    /// Wire value 52.
+    F3 = 52,
+    /// Wire value 53.
+    F4 = 53,
+    /// Wire value 54.
+    F5 = 54,
+    /// Wire value 55.
+    F6 = 55,
+    /// Wire value 56.
+    F7 = 56,
+    /// Wire value 57.
+    F8 = 57,
+    /// Wire value 58.
+    F9 = 58,
+    /// Wire value 59.
+    F10 = 59,
+    /// Wire value 60.
+    F11 = 60,
+    /// Wire value 61.
+    F12 = 61,
+    /// Wire value 62.
+    Insert = 62,
+    /// Wire value 63.
+    Home = 63,
+    /// Wire value 64.
+    PageUp = 64,
+    /// Wire value 65.
+    Delete = 65,
+    /// Wire value 66.
+    End = 66,
+    /// Wire value 67.
+    PageDown = 67,
+    /// Wire value 68.
+    Right = 68,
+    /// Wire value 69.
+    Left = 69,
+    /// Wire value 70.
+    Down = 70,
+    /// Wire value 71.
+    Up = 71,
+    /// Wire value 72.
+    NumLockClear = 72,
+    /// Wire value 73.
+    KpDivide = 73,
+    /// Wire value 74.
+    KpMultiply = 74,
+    /// Wire value 75.
+    KpMinus = 75,
+    /// Wire value 76.
+    KpPlus = 76,
+    /// Wire value 77.
+    KpEnter = 77,
+    /// Wire value 78.
+    Kp1 = 78,
+    /// Wire value 79.
+    Kp2 = 79,
+    /// Wire value 80.
+    Kp3 = 80,
+    /// Wire value 81.
+    Kp4 = 81,
+    /// Wire value 82.
+    Kp5 = 82,
+    /// Wire value 83.
+    Kp6 = 83,
+    /// Wire value 84.
+    Kp7 = 84,
+    /// Wire value 85.
+    Kp8 = 85,
+    /// Wire value 86.
+    Kp9 = 86,
+    /// Wire value 87.
+    Kp0 = 87,
+    /// Wire value 88.
+    KpPeriod = 88,
+    /// Wire value 89.
+    LCtrl = 89,
+    /// Wire value 90.
+    LShift = 90,
+    /// Wire value 91.
+    LAlt = 91,
+    /// Wire value 92.
+    LGui = 92,
+    /// Wire value 93.
+    RCtrl = 93,
+    /// Wire value 94.
+    RShift = 94,
+    /// Wire value 95.
+    RAlt = 95,
+    /// Wire value 96.
+    RGui = 96,
+}
+
+impl InputKey {
+    /// Wire value.
+    pub const fn value(self) -> i64 {
+        match self {
+            Self::A => 0,
+            Self::B => 1,
+            Self::C => 2,
+            Self::D => 3,
+            Self::E => 4,
+            Self::F => 5,
+            Self::G => 6,
+            Self::H => 7,
+            Self::I => 8,
+            Self::J => 9,
+            Self::K => 10,
+            Self::L => 11,
+            Self::M => 12,
+            Self::N => 13,
+            Self::O => 14,
+            Self::P => 15,
+            Self::Q => 16,
+            Self::R => 17,
+            Self::S => 18,
+            Self::T => 19,
+            Self::U => 20,
+            Self::V => 21,
+            Self::W => 22,
+            Self::X => 23,
+            Self::Y => 24,
+            Self::Z => 25,
+            Self::Number1 => 26,
+            Self::Number2 => 27,
+            Self::Number3 => 28,
+            Self::Number4 => 29,
+            Self::Number5 => 30,
+            Self::Number6 => 31,
+            Self::Number7 => 32,
+            Self::Number8 => 33,
+            Self::Number9 => 34,
+            Self::Number0 => 35,
+            Self::Return => 36,
+            Self::Backspace => 37,
+            Self::Tab => 38,
+            Self::Space => 39,
+            Self::Minus => 40,
+            Self::Equals => 41,
+            Self::LeftBracket => 42,
+            Self::RightBracket => 43,
+            Self::Backslash => 44,
+            Self::Semicolon => 45,
+            Self::Apostrophe => 46,
+            Self::Comma => 47,
+            Self::Period => 48,
+            Self::CapsLock => 49,
+            Self::F1 => 50,
+            Self::F2 => 51,
+            Self::F3 => 52,
+            Self::F4 => 53,
+            Self::F5 => 54,
+            Self::F6 => 55,
+            Self::F7 => 56,
+            Self::F8 => 57,
+            Self::F9 => 58,
+            Self::F10 => 59,
+            Self::F11 => 60,
+            Self::F12 => 61,
+            Self::Insert => 62,
+            Self::Home => 63,
+            Self::PageUp => 64,
+            Self::Delete => 65,
+            Self::End => 66,
+            Self::PageDown => 67,
+            Self::Right => 68,
+            Self::Left => 69,
+            Self::Down => 70,
+            Self::Up => 71,
+            Self::NumLockClear => 72,
+            Self::KpDivide => 73,
+            Self::KpMultiply => 74,
+            Self::KpMinus => 75,
+            Self::KpPlus => 76,
+            Self::KpEnter => 77,
+            Self::Kp1 => 78,
+            Self::Kp2 => 79,
+            Self::Kp3 => 80,
+            Self::Kp4 => 81,
+            Self::Kp5 => 82,
+            Self::Kp6 => 83,
+            Self::Kp7 => 84,
+            Self::Kp8 => 85,
+            Self::Kp9 => 86,
+            Self::Kp0 => 87,
+            Self::KpPeriod => 88,
+            Self::LCtrl => 89,
+            Self::LShift => 90,
+            Self::LAlt => 91,
+            Self::LGui => 92,
+            Self::RCtrl => 93,
+            Self::RShift => 94,
+            Self::RAlt => 95,
+            Self::RGui => 96,
+        }
+    }
+
+    /// Decode a wire value.
+    pub fn from_value(value: i64) -> Result<Self> {
+        match value {
+            0 => Ok(Self::A),
+            1 => Ok(Self::B),
+            2 => Ok(Self::C),
+            3 => Ok(Self::D),
+            4 => Ok(Self::E),
+            5 => Ok(Self::F),
+            6 => Ok(Self::G),
+            7 => Ok(Self::H),
+            8 => Ok(Self::I),
+            9 => Ok(Self::J),
+            10 => Ok(Self::K),
+            11 => Ok(Self::L),
+            12 => Ok(Self::M),
+            13 => Ok(Self::N),
+            14 => Ok(Self::O),
+            15 => Ok(Self::P),
+            16 => Ok(Self::Q),
+            17 => Ok(Self::R),
+            18 => Ok(Self::S),
+            19 => Ok(Self::T),
+            20 => Ok(Self::U),
+            21 => Ok(Self::V),
+            22 => Ok(Self::W),
+            23 => Ok(Self::X),
+            24 => Ok(Self::Y),
+            25 => Ok(Self::Z),
+            26 => Ok(Self::Number1),
+            27 => Ok(Self::Number2),
+            28 => Ok(Self::Number3),
+            29 => Ok(Self::Number4),
+            30 => Ok(Self::Number5),
+            31 => Ok(Self::Number6),
+            32 => Ok(Self::Number7),
+            33 => Ok(Self::Number8),
+            34 => Ok(Self::Number9),
+            35 => Ok(Self::Number0),
+            36 => Ok(Self::Return),
+            37 => Ok(Self::Backspace),
+            38 => Ok(Self::Tab),
+            39 => Ok(Self::Space),
+            40 => Ok(Self::Minus),
+            41 => Ok(Self::Equals),
+            42 => Ok(Self::LeftBracket),
+            43 => Ok(Self::RightBracket),
+            44 => Ok(Self::Backslash),
+            45 => Ok(Self::Semicolon),
+            46 => Ok(Self::Apostrophe),
+            47 => Ok(Self::Comma),
+            48 => Ok(Self::Period),
+            49 => Ok(Self::CapsLock),
+            50 => Ok(Self::F1),
+            51 => Ok(Self::F2),
+            52 => Ok(Self::F3),
+            53 => Ok(Self::F4),
+            54 => Ok(Self::F5),
+            55 => Ok(Self::F6),
+            56 => Ok(Self::F7),
+            57 => Ok(Self::F8),
+            58 => Ok(Self::F9),
+            59 => Ok(Self::F10),
+            60 => Ok(Self::F11),
+            61 => Ok(Self::F12),
+            62 => Ok(Self::Insert),
+            63 => Ok(Self::Home),
+            64 => Ok(Self::PageUp),
+            65 => Ok(Self::Delete),
+            66 => Ok(Self::End),
+            67 => Ok(Self::PageDown),
+            68 => Ok(Self::Right),
+            69 => Ok(Self::Left),
+            70 => Ok(Self::Down),
+            71 => Ok(Self::Up),
+            72 => Ok(Self::NumLockClear),
+            73 => Ok(Self::KpDivide),
+            74 => Ok(Self::KpMultiply),
+            75 => Ok(Self::KpMinus),
+            76 => Ok(Self::KpPlus),
+            77 => Ok(Self::KpEnter),
+            78 => Ok(Self::Kp1),
+            79 => Ok(Self::Kp2),
+            80 => Ok(Self::Kp3),
+            81 => Ok(Self::Kp4),
+            82 => Ok(Self::Kp5),
+            83 => Ok(Self::Kp6),
+            84 => Ok(Self::Kp7),
+            85 => Ok(Self::Kp8),
+            86 => Ok(Self::Kp9),
+            87 => Ok(Self::Kp0),
+            88 => Ok(Self::KpPeriod),
+            89 => Ok(Self::LCtrl),
+            90 => Ok(Self::LShift),
+            91 => Ok(Self::LAlt),
+            92 => Ok(Self::LGui),
+            93 => Ok(Self::RCtrl),
+            94 => Ok(Self::RShift),
+            95 => Ok(Self::RAlt),
+            96 => Ok(Self::RGui),
+            other => Err(crate::io::ProtocolError::InvalidEnum {
+                type_name: "InputKey",
+                value: other,
+            }),
+        }
+    }
+
+    /// Write this value into a fixed block.
+    pub fn write_at(self, fixed: &mut [u8], offset: usize, size: usize) -> Result<()> {
+        match size {
+            1 => write_u8_at(fixed, offset, self.value() as u8),
+            2 => write_u16_at(fixed, offset, self.value() as u16),
+            4 => write_i32_at(fixed, offset, self.value() as i32),
+            8 => write_i64_at(fixed, offset, self.value()),
+            other => Err(crate::io::ProtocolError::LengthTooLarge {
+                field: "enum size",
+                length: other,
+                max: 8,
+            }),
+        }
+    }
+
+    /// Write this value into a variable block.
+    pub fn write(self, writer: &mut Writer, size: usize) -> Result<()> {
+        match size {
+            1 => writer.write_u8(self.value() as u8),
+            2 => writer.write_u16(self.value() as u16),
+            4 => writer.write_i32(self.value() as i32),
+            8 => writer.write_i64(self.value()),
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        }
+        Ok(())
+    }
+
+    /// Read this value from a variable block.
+    pub fn read(reader: &mut Reader<'_>, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => reader.read_u8()? as i64,
+            2 => reader.read_u16()? as i64,
+            4 => reader.read_i32()? as i64,
+            8 => reader.read_i64()?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+
+    /// Read this value from a fixed block.
+    pub fn read_at(fixed: &[u8], offset: usize, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => read_at(fixed, offset, |reader| reader.read_u8())? as i64,
+            2 => read_at(fixed, offset, |reader| reader.read_u16())? as i64,
+            4 => read_at(fixed, offset, |reader| reader.read_i32())? as i64,
+            8 => read_at(fixed, offset, |reader| reader.read_i64())?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+}
+
+impl Default for InputKey {
+    fn default() -> Self {
+        Self::A
+    }
+}
+
 /// Java `InteractionItemChangeBehavior`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum InteractionItemChangeBehavior {
@@ -10922,6 +11826,8 @@ pub enum InteractionType {
     OnBreak = 26,
     /// Wire value 27.
     OnBreakImpact = 27,
+    /// Wire value 28.
+    ServerInputAction = 28,
 }
 
 impl InteractionType {
@@ -10956,6 +11862,7 @@ impl InteractionType {
             Self::GameModeSwap => 25,
             Self::OnBreak => 26,
             Self::OnBreakImpact => 27,
+            Self::ServerInputAction => 28,
         }
     }
 
@@ -10990,6 +11897,7 @@ impl InteractionType {
             25 => Ok(Self::GameModeSwap),
             26 => Ok(Self::OnBreak),
             27 => Ok(Self::OnBreakImpact),
+            28 => Ok(Self::ServerInputAction),
             other => Err(crate::io::ProtocolError::InvalidEnum {
                 type_name: "InteractionType",
                 value: other,
@@ -12279,112 +13187,6 @@ impl Default for ModifierTarget {
     }
 }
 
-/// Java `MountController`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum MountController {
-    /// Wire value 0.
-    Minecart = 0,
-    /// Wire value 1.
-    BlockMount = 1,
-}
-
-impl MountController {
-    /// Wire value.
-    pub const fn value(self) -> i64 {
-        match self {
-            Self::Minecart => 0,
-            Self::BlockMount => 1,
-        }
-    }
-
-    /// Decode a wire value.
-    pub fn from_value(value: i64) -> Result<Self> {
-        match value {
-            0 => Ok(Self::Minecart),
-            1 => Ok(Self::BlockMount),
-            other => Err(crate::io::ProtocolError::InvalidEnum {
-                type_name: "MountController",
-                value: other,
-            }),
-        }
-    }
-
-    /// Write this value into a fixed block.
-    pub fn write_at(self, fixed: &mut [u8], offset: usize, size: usize) -> Result<()> {
-        match size {
-            1 => write_u8_at(fixed, offset, self.value() as u8),
-            2 => write_u16_at(fixed, offset, self.value() as u16),
-            4 => write_i32_at(fixed, offset, self.value() as i32),
-            8 => write_i64_at(fixed, offset, self.value()),
-            other => Err(crate::io::ProtocolError::LengthTooLarge {
-                field: "enum size",
-                length: other,
-                max: 8,
-            }),
-        }
-    }
-
-    /// Write this value into a variable block.
-    pub fn write(self, writer: &mut Writer, size: usize) -> Result<()> {
-        match size {
-            1 => writer.write_u8(self.value() as u8),
-            2 => writer.write_u16(self.value() as u16),
-            4 => writer.write_i32(self.value() as i32),
-            8 => writer.write_i64(self.value()),
-            other => {
-                return Err(crate::io::ProtocolError::LengthTooLarge {
-                    field: "enum size",
-                    length: other,
-                    max: 8,
-                })
-            }
-        }
-        Ok(())
-    }
-
-    /// Read this value from a variable block.
-    pub fn read(reader: &mut Reader<'_>, size: usize) -> Result<Self> {
-        let value = match size {
-            1 => reader.read_u8()? as i64,
-            2 => reader.read_u16()? as i64,
-            4 => reader.read_i32()? as i64,
-            8 => reader.read_i64()?,
-            other => {
-                return Err(crate::io::ProtocolError::LengthTooLarge {
-                    field: "enum size",
-                    length: other,
-                    max: 8,
-                })
-            }
-        };
-        Self::from_value(value)
-    }
-
-    /// Read this value from a fixed block.
-    pub fn read_at(fixed: &[u8], offset: usize, size: usize) -> Result<Self> {
-        let value = match size {
-            1 => read_at(fixed, offset, |reader| reader.read_u8())? as i64,
-            2 => read_at(fixed, offset, |reader| reader.read_u16())? as i64,
-            4 => read_at(fixed, offset, |reader| reader.read_i32())? as i64,
-            8 => read_at(fixed, offset, |reader| reader.read_i64())?,
-            other => {
-                return Err(crate::io::ProtocolError::LengthTooLarge {
-                    field: "enum size",
-                    length: other,
-                    max: 8,
-                })
-            }
-        };
-        Self::from_value(value)
-    }
-}
-
-impl Default for MountController {
-    fn default() -> Self {
-        Self::Minecart
-    }
-}
-
 /// Java `MouseButtonState`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum MouseButtonState {
@@ -12834,6 +13636,136 @@ impl MouseInputType {
 impl Default for MouseInputType {
     fn default() -> Self {
         Self::LookAtTarget
+    }
+}
+
+/// Java `MovementControllerType`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum MovementControllerType {
+    /// Wire value 0.
+    Default = 0,
+    /// Wire value 1.
+    Glider = 1,
+    /// Wire value 2.
+    Mount = 2,
+    /// Wire value 3.
+    Seat = 3,
+    /// Wire value 4.
+    Bed = 4,
+    /// Wire value 5.
+    Minecart = 5,
+    /// Wire value 6.
+    Boat = 6,
+    /// Wire value 7.
+    Passenger = 7,
+}
+
+impl MovementControllerType {
+    /// Wire value.
+    pub const fn value(self) -> i64 {
+        match self {
+            Self::Default => 0,
+            Self::Glider => 1,
+            Self::Mount => 2,
+            Self::Seat => 3,
+            Self::Bed => 4,
+            Self::Minecart => 5,
+            Self::Boat => 6,
+            Self::Passenger => 7,
+        }
+    }
+
+    /// Decode a wire value.
+    pub fn from_value(value: i64) -> Result<Self> {
+        match value {
+            0 => Ok(Self::Default),
+            1 => Ok(Self::Glider),
+            2 => Ok(Self::Mount),
+            3 => Ok(Self::Seat),
+            4 => Ok(Self::Bed),
+            5 => Ok(Self::Minecart),
+            6 => Ok(Self::Boat),
+            7 => Ok(Self::Passenger),
+            other => Err(crate::io::ProtocolError::InvalidEnum {
+                type_name: "MovementControllerType",
+                value: other,
+            }),
+        }
+    }
+
+    /// Write this value into a fixed block.
+    pub fn write_at(self, fixed: &mut [u8], offset: usize, size: usize) -> Result<()> {
+        match size {
+            1 => write_u8_at(fixed, offset, self.value() as u8),
+            2 => write_u16_at(fixed, offset, self.value() as u16),
+            4 => write_i32_at(fixed, offset, self.value() as i32),
+            8 => write_i64_at(fixed, offset, self.value()),
+            other => Err(crate::io::ProtocolError::LengthTooLarge {
+                field: "enum size",
+                length: other,
+                max: 8,
+            }),
+        }
+    }
+
+    /// Write this value into a variable block.
+    pub fn write(self, writer: &mut Writer, size: usize) -> Result<()> {
+        match size {
+            1 => writer.write_u8(self.value() as u8),
+            2 => writer.write_u16(self.value() as u16),
+            4 => writer.write_i32(self.value() as i32),
+            8 => writer.write_i64(self.value()),
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        }
+        Ok(())
+    }
+
+    /// Read this value from a variable block.
+    pub fn read(reader: &mut Reader<'_>, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => reader.read_u8()? as i64,
+            2 => reader.read_u16()? as i64,
+            4 => reader.read_i32()? as i64,
+            8 => reader.read_i64()?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+
+    /// Read this value from a fixed block.
+    pub fn read_at(fixed: &[u8], offset: usize, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => read_at(fixed, offset, |reader| reader.read_u8())? as i64,
+            2 => read_at(fixed, offset, |reader| reader.read_u16())? as i64,
+            4 => read_at(fixed, offset, |reader| reader.read_i32())? as i64,
+            8 => read_at(fixed, offset, |reader| reader.read_i64())?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+}
+
+impl Default for MovementControllerType {
+    fn default() -> Self {
+        Self::Default
     }
 }
 
@@ -19155,6 +20087,112 @@ impl Default for TriggerVolumeConditionTiming {
     }
 }
 
+/// Java `TriggerVolumeCooldownMode`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum TriggerVolumeCooldownMode {
+    /// Wire value 0.
+    PerEntity = 0,
+    /// Wire value 1.
+    Total = 1,
+}
+
+impl TriggerVolumeCooldownMode {
+    /// Wire value.
+    pub const fn value(self) -> i64 {
+        match self {
+            Self::PerEntity => 0,
+            Self::Total => 1,
+        }
+    }
+
+    /// Decode a wire value.
+    pub fn from_value(value: i64) -> Result<Self> {
+        match value {
+            0 => Ok(Self::PerEntity),
+            1 => Ok(Self::Total),
+            other => Err(crate::io::ProtocolError::InvalidEnum {
+                type_name: "TriggerVolumeCooldownMode",
+                value: other,
+            }),
+        }
+    }
+
+    /// Write this value into a fixed block.
+    pub fn write_at(self, fixed: &mut [u8], offset: usize, size: usize) -> Result<()> {
+        match size {
+            1 => write_u8_at(fixed, offset, self.value() as u8),
+            2 => write_u16_at(fixed, offset, self.value() as u16),
+            4 => write_i32_at(fixed, offset, self.value() as i32),
+            8 => write_i64_at(fixed, offset, self.value()),
+            other => Err(crate::io::ProtocolError::LengthTooLarge {
+                field: "enum size",
+                length: other,
+                max: 8,
+            }),
+        }
+    }
+
+    /// Write this value into a variable block.
+    pub fn write(self, writer: &mut Writer, size: usize) -> Result<()> {
+        match size {
+            1 => writer.write_u8(self.value() as u8),
+            2 => writer.write_u16(self.value() as u16),
+            4 => writer.write_i32(self.value() as i32),
+            8 => writer.write_i64(self.value()),
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        }
+        Ok(())
+    }
+
+    /// Read this value from a variable block.
+    pub fn read(reader: &mut Reader<'_>, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => reader.read_u8()? as i64,
+            2 => reader.read_u16()? as i64,
+            4 => reader.read_i32()? as i64,
+            8 => reader.read_i64()?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+
+    /// Read this value from a fixed block.
+    pub fn read_at(fixed: &[u8], offset: usize, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => read_at(fixed, offset, |reader| reader.read_u8())? as i64,
+            2 => read_at(fixed, offset, |reader| reader.read_u16())? as i64,
+            4 => read_at(fixed, offset, |reader| reader.read_i32())? as i64,
+            8 => read_at(fixed, offset, |reader| reader.read_i64())?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+}
+
+impl Default for TriggerVolumeCooldownMode {
+    fn default() -> Self {
+        Self::PerEntity
+    }
+}
+
 /// Java `TriggerVolumeShapeType`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum TriggerVolumeShapeType {
@@ -19262,6 +20300,112 @@ impl TriggerVolumeShapeType {
 impl Default for TriggerVolumeShapeType {
     fn default() -> Self {
         Self::Box
+    }
+}
+
+/// Java `UISurfaceKind`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum UISurfaceKind {
+    /// Wire value 0.
+    Page = 0,
+    /// Wire value 1.
+    Hud = 1,
+}
+
+impl UISurfaceKind {
+    /// Wire value.
+    pub const fn value(self) -> i64 {
+        match self {
+            Self::Page => 0,
+            Self::Hud => 1,
+        }
+    }
+
+    /// Decode a wire value.
+    pub fn from_value(value: i64) -> Result<Self> {
+        match value {
+            0 => Ok(Self::Page),
+            1 => Ok(Self::Hud),
+            other => Err(crate::io::ProtocolError::InvalidEnum {
+                type_name: "UISurfaceKind",
+                value: other,
+            }),
+        }
+    }
+
+    /// Write this value into a fixed block.
+    pub fn write_at(self, fixed: &mut [u8], offset: usize, size: usize) -> Result<()> {
+        match size {
+            1 => write_u8_at(fixed, offset, self.value() as u8),
+            2 => write_u16_at(fixed, offset, self.value() as u16),
+            4 => write_i32_at(fixed, offset, self.value() as i32),
+            8 => write_i64_at(fixed, offset, self.value()),
+            other => Err(crate::io::ProtocolError::LengthTooLarge {
+                field: "enum size",
+                length: other,
+                max: 8,
+            }),
+        }
+    }
+
+    /// Write this value into a variable block.
+    pub fn write(self, writer: &mut Writer, size: usize) -> Result<()> {
+        match size {
+            1 => writer.write_u8(self.value() as u8),
+            2 => writer.write_u16(self.value() as u16),
+            4 => writer.write_i32(self.value() as i32),
+            8 => writer.write_i64(self.value()),
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        }
+        Ok(())
+    }
+
+    /// Read this value from a variable block.
+    pub fn read(reader: &mut Reader<'_>, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => reader.read_u8()? as i64,
+            2 => reader.read_u16()? as i64,
+            4 => reader.read_i32()? as i64,
+            8 => reader.read_i64()?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+
+    /// Read this value from a fixed block.
+    pub fn read_at(fixed: &[u8], offset: usize, size: usize) -> Result<Self> {
+        let value = match size {
+            1 => read_at(fixed, offset, |reader| reader.read_u8())? as i64,
+            2 => read_at(fixed, offset, |reader| reader.read_u16())? as i64,
+            4 => read_at(fixed, offset, |reader| reader.read_i32())? as i64,
+            8 => read_at(fixed, offset, |reader| reader.read_i64())?,
+            other => {
+                return Err(crate::io::ProtocolError::LengthTooLarge {
+                    field: "enum size",
+                    length: other,
+                    max: 8,
+                })
+            }
+        };
+        Self::from_value(value)
+    }
+}
+
+impl Default for UISurfaceKind {
+    fn default() -> Self {
+        Self::Page
     }
 }
 
@@ -20535,6 +21679,66 @@ impl Wire for AOECylinderSelector {
     }
 }
 
+/// Java `AbilityDescriptionValue`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AbilityDescriptionValue {
+    /// `attribute`.
+    pub attribute: Option<String>,
+    /// `value`.
+    pub value: f32,
+    /// `scaling`.
+    pub scaling: AbilityDescriptionScaling,
+}
+
+impl Default for AbilityDescriptionValue {
+    fn default() -> Self {
+        Self {
+            attribute: None,
+            value: 0.0,
+            scaling: Default::default(),
+        }
+    }
+}
+
+impl Wire for AbilityDescriptionValue {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 6usize];
+        let mut bits = NullableBitset::new(1usize);
+        if self.attribute.is_some() {
+            bits.set(0, true)?;
+        }
+        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        let mut vars = Writer::new();
+        write_f32_at(&mut fixed, 1, self.value)?;
+        self.scaling.write_at(&mut fixed, 5, 1)?;
+        if let Some(value) = &self.attribute {
+            vars.write_var_string("attribute", value.as_str(), 4096000usize)?;
+        } else {
+        }
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(6usize)?.to_vec();
+        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let var_start = reader.position();
+        Ok(Self {
+            value: read_at(&fixed, 1, |reader| reader.read_f32())?,
+            scaling: AbilityDescriptionScaling::read_at(&fixed, 5, 1)?,
+            attribute: {
+                if bits.is_set(0)? {
+                    let value = reader.read_var_string("attribute", 4096000usize)?;
+                    Some(value)
+                } else {
+                    None
+                }
+            },
+        })
+    }
+}
+
 /// Java `AbilityEffects`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct AbilityEffects {
@@ -21065,7 +22269,7 @@ impl Wire for AmbienceFX {
 #[derive(Debug, Clone, PartialEq)]
 pub struct AmbienceFXAmbientBed {
     /// `track`.
-    pub track: Option<String>,
+    pub track: String,
     /// `volume`.
     pub volume: f32,
     /// `transitionSpeed`.
@@ -21077,7 +22281,7 @@ pub struct AmbienceFXAmbientBed {
 impl Default for AmbienceFXAmbientBed {
     fn default() -> Self {
         Self {
-            track: None,
+            track: String::new(),
             volume: 0.0,
             transition_speed: Default::default(),
             state_bindings: None,
@@ -21089,22 +22293,15 @@ impl Wire for AmbienceFXAmbientBed {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
         let mut fixed = vec![0u8; 14usize];
         let mut bits = NullableBitset::new(1usize);
-        if self.track.is_some() {
-            bits.set(0, true)?;
-        }
         if self.state_bindings.is_some() {
-            bits.set(1, true)?;
+            bits.set(0, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         write_f32_at(&mut fixed, 1, self.volume)?;
         self.transition_speed.write_at(&mut fixed, 5, 1)?;
-        if let Some(value) = &self.track {
-            write_i32_at(&mut fixed, 6, vars.len() as i32)?;
-            vars.write_var_string("track", value.as_str(), 4096000usize)?;
-        } else {
-            write_i32_at(&mut fixed, 6, -1)?;
-        }
+        write_i32_at(&mut fixed, 6, vars.len() as i32)?;
+        vars.write_var_string("track", self.track.as_str(), 4096000usize)?;
         if let Some(value) = &self.state_bindings {
             write_i32_at(&mut fixed, 10, vars.len() as i32)?;
             vars.write_varint(value.len() as u32)?;
@@ -21127,32 +22324,19 @@ impl Wire for AmbienceFXAmbientBed {
             volume: read_at(&fixed, 1, |reader| reader.read_f32())?,
             transition_speed: AmbienceTransitionSpeed::read_at(&fixed, 5, 1)?,
             track: {
-                if bits.is_set(0)? {
-                    let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 6, |reader| reader.read_i32())?;
-                    if found != expected {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "track",
-                            found,
-                            expected,
-                        });
-                    }
-                    let value = reader.read_var_string("track", 4096000usize)?;
-                    Some(value)
-                } else {
-                    let found = read_at(&fixed, 6, |reader| reader.read_i32())?;
-                    if found != -1 {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "track",
-                            found,
-                            expected: -1,
-                        });
-                    }
-                    None
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 6, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "track",
+                        found,
+                        expected,
+                    });
                 }
+                reader.read_var_string("track", 4096000usize)?
             },
             state_bindings: {
-                if bits.is_set(1)? {
+                if bits.is_set(0)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 10, |reader| reader.read_i32())?;
                     if found != expected {
@@ -21188,46 +22372,35 @@ pub struct AmbienceFXBlockSoundSet {
     /// `blockSoundSetIndex`.
     pub block_sound_set_index: i32,
     /// `percent`.
-    pub percent: Option<Rangef>,
+    pub percent: Rangef,
 }
 
 impl Default for AmbienceFXBlockSoundSet {
     fn default() -> Self {
         Self {
             block_sound_set_index: 0,
-            percent: None,
+            percent: Default::default(),
         }
     }
 }
 
 impl Wire for AmbienceFXBlockSoundSet {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 13usize];
-        let mut bits = NullableBitset::new(1usize);
-        if self.percent.is_some() {
-            bits.set(0, true)?;
-        }
-        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
-        write_i32_at(&mut fixed, 1, self.block_sound_set_index)?;
-        if let Some(value) = &self.percent {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 5, nested.as_slice())?;
-        }
+        let mut fixed = vec![0u8; 12usize];
+        write_i32_at(&mut fixed, 0, self.block_sound_set_index)?;
+        let mut nested = Writer::new();
+        self.percent.encode(&mut nested)?;
+        write_slice_at(&mut fixed, 4, nested.as_slice())?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(13usize)?.to_vec();
-        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let fixed = reader.read_slice(12usize)?.to_vec();
+        let bits = NullableBitset::default();
         Ok(Self {
-            block_sound_set_index: read_at(&fixed, 1, |reader| reader.read_i32())?,
-            percent: if bits.is_set(0)? {
-                Some(read_at(&fixed, 5, |reader| Rangef::decode(reader))?)
-            } else {
-                None
-            },
+            block_sound_set_index: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            percent: read_at(&fixed, 4, |reader| Rangef::decode(reader))?,
         })
     }
 }
@@ -21858,46 +23031,35 @@ pub struct AmbienceFXPhysicalMaterial {
     /// `physicalMaterialIndex`.
     pub physical_material_index: i32,
     /// `percent`.
-    pub percent: Option<Rangef>,
+    pub percent: Rangef,
 }
 
 impl Default for AmbienceFXPhysicalMaterial {
     fn default() -> Self {
         Self {
             physical_material_index: 0,
-            percent: None,
+            percent: Default::default(),
         }
     }
 }
 
 impl Wire for AmbienceFXPhysicalMaterial {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 13usize];
-        let mut bits = NullableBitset::new(1usize);
-        if self.percent.is_some() {
-            bits.set(0, true)?;
-        }
-        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
-        write_i32_at(&mut fixed, 1, self.physical_material_index)?;
-        if let Some(value) = &self.percent {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 5, nested.as_slice())?;
-        }
+        let mut fixed = vec![0u8; 12usize];
+        write_i32_at(&mut fixed, 0, self.physical_material_index)?;
+        let mut nested = Writer::new();
+        self.percent.encode(&mut nested)?;
+        write_slice_at(&mut fixed, 4, nested.as_slice())?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(13usize)?.to_vec();
-        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let fixed = reader.read_slice(12usize)?.to_vec();
+        let bits = NullableBitset::default();
         Ok(Self {
-            physical_material_index: read_at(&fixed, 1, |reader| reader.read_i32())?,
-            percent: if bits.is_set(0)? {
-                Some(read_at(&fixed, 5, |reader| Rangef::decode(reader))?)
-            } else {
-                None
-            },
+            physical_material_index: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            percent: read_at(&fixed, 4, |reader| Rangef::decode(reader))?,
         })
     }
 }
@@ -24030,6 +25192,341 @@ impl Wire for AssetEditorRebuildCaches {
             map_geometry: (read_at(&fixed, 0, |reader| reader.read_u8())? & 0x08) != 0,
             item_icons: (read_at(&fixed, 0, |reader| reader.read_u8())? & 0x10) != 0,
         })
+    }
+}
+
+/// Java `AssetEditorWorkspaceDefinition`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AssetEditorWorkspaceDefinition {
+    /// `id`.
+    pub id: String,
+    /// `titleKey`.
+    pub title_key: String,
+    /// `dockItems`.
+    pub dock_items: Vec<AssetEditorWorkspaceDockItem>,
+}
+
+impl Default for AssetEditorWorkspaceDefinition {
+    fn default() -> Self {
+        Self {
+            id: String::new(),
+            title_key: String::new(),
+            dock_items: Vec::new(),
+        }
+    }
+}
+
+impl Wire for AssetEditorWorkspaceDefinition {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 12usize];
+        let mut vars = Writer::new();
+        write_i32_at(&mut fixed, 0, vars.len() as i32)?;
+        vars.write_var_string("id", self.id.as_str(), 4096000usize)?;
+        write_i32_at(&mut fixed, 4, vars.len() as i32)?;
+        vars.write_var_string("titleKey", self.title_key.as_str(), 4096000usize)?;
+        write_i32_at(&mut fixed, 8, vars.len() as i32)?;
+        vars.write_varint(self.dock_items.len() as u32)?;
+        for element in self.dock_items.iter() {
+            element.encode(&mut vars)?;
+        }
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(12usize)?.to_vec();
+        let bits = NullableBitset::default();
+        let var_start = reader.position();
+        Ok(Self {
+            id: {
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 0, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "id",
+                        found,
+                        expected,
+                    });
+                }
+                reader.read_var_string("id", 4096000usize)?
+            },
+            title_key: {
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 4, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "titleKey",
+                        found,
+                        expected,
+                    });
+                }
+                reader.read_var_string("titleKey", 4096000usize)?
+            },
+            dock_items: {
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 8, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "dockItems",
+                        found,
+                        expected,
+                    });
+                }
+                reader.read_array("dockItems", 4096000usize, |reader| {
+                    Ok(AssetEditorWorkspaceDockItem::decode(reader)?)
+                })?
+            },
+        })
+    }
+}
+
+/// Java `AssetEditorWorkspaceDockItem`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AssetEditorWorkspaceDockItem {
+    /// `id`.
+    pub id: String,
+    /// `titleKey`.
+    pub title_key: String,
+    /// `location`.
+    pub location: Vec<AssetEditorWorkspaceInsertLocation>,
+    /// `relativeSize`.
+    pub relative_size: f32,
+    /// `index`.
+    pub index: i32,
+    /// `window`.
+    pub window: AssetEditorWorkspaceWindow,
+}
+
+impl Default for AssetEditorWorkspaceDockItem {
+    fn default() -> Self {
+        Self {
+            id: String::new(),
+            title_key: String::new(),
+            location: Vec::new(),
+            relative_size: 0.0,
+            index: 0,
+            window: Default::default(),
+        }
+    }
+}
+
+impl Wire for AssetEditorWorkspaceDockItem {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 24usize];
+        let mut vars = Writer::new();
+        write_f32_at(&mut fixed, 0, self.relative_size)?;
+        write_i32_at(&mut fixed, 4, self.index)?;
+        write_i32_at(&mut fixed, 8, vars.len() as i32)?;
+        vars.write_var_string("id", self.id.as_str(), 4096000usize)?;
+        write_i32_at(&mut fixed, 12, vars.len() as i32)?;
+        vars.write_var_string("titleKey", self.title_key.as_str(), 4096000usize)?;
+        write_i32_at(&mut fixed, 16, vars.len() as i32)?;
+        vars.write_varint(self.location.len() as u32)?;
+        for element in self.location.iter() {
+            element.write(&mut vars, 1)?;
+        }
+        write_i32_at(&mut fixed, 20, vars.len() as i32)?;
+        self.window.encode(&mut vars)?;
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(24usize)?.to_vec();
+        let bits = NullableBitset::default();
+        let var_start = reader.position();
+        Ok(Self {
+            relative_size: read_at(&fixed, 0, |reader| reader.read_f32())?,
+            index: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            id: {
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 8, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "id",
+                        found,
+                        expected,
+                    });
+                }
+                reader.read_var_string("id", 4096000usize)?
+            },
+            title_key: {
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 12, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "titleKey",
+                        found,
+                        expected,
+                    });
+                }
+                reader.read_var_string("titleKey", 4096000usize)?
+            },
+            location: {
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 16, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "location",
+                        found,
+                        expected,
+                    });
+                }
+                reader.read_array("location", 4096000usize, |reader| {
+                    Ok(AssetEditorWorkspaceInsertLocation::read(reader, 1)?)
+                })?
+            },
+            window: {
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 20, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "window",
+                        found,
+                        expected,
+                    });
+                }
+                AssetEditorWorkspaceWindow::decode(reader)?
+            },
+        })
+    }
+}
+
+/// Java `AssetEditorWorkspacePreviewWindow`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AssetEditorWorkspacePreviewWindow {}
+
+impl Default for AssetEditorWorkspacePreviewWindow {
+    fn default() -> Self {
+        Self {}
+    }
+}
+
+impl Wire for AssetEditorWorkspacePreviewWindow {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let fixed = vec![0u8; 0usize];
+        writer.write_slice(&fixed);
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(0usize)?.to_vec();
+        let bits = NullableBitset::default();
+        Ok(Self {})
+    }
+}
+
+/// Java `AssetEditorWorkspacePropertiesWindow`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AssetEditorWorkspacePropertiesWindow {}
+
+impl Default for AssetEditorWorkspacePropertiesWindow {
+    fn default() -> Self {
+        Self {}
+    }
+}
+
+impl Wire for AssetEditorWorkspacePropertiesWindow {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let fixed = vec![0u8; 0usize];
+        writer.write_slice(&fixed);
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(0usize)?.to_vec();
+        let bits = NullableBitset::default();
+        Ok(Self {})
+    }
+}
+
+/// Java `AssetEditorWorkspaceTextEditorWindow`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AssetEditorWorkspaceTextEditorWindow {}
+
+impl Default for AssetEditorWorkspaceTextEditorWindow {
+    fn default() -> Self {
+        Self {}
+    }
+}
+
+impl Wire for AssetEditorWorkspaceTextEditorWindow {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let fixed = vec![0u8; 0usize];
+        writer.write_slice(&fixed);
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(0usize)?.to_vec();
+        let bits = NullableBitset::default();
+        Ok(Self {})
+    }
+}
+
+/// Java `AssetEditorWorkspaceWindow` polymorphic value.
+#[derive(Debug, Clone, PartialEq)]
+pub enum AssetEditorWorkspaceWindow {
+    /// Type id 0.
+    AssetEditorWorkspaceTextEditorWindow(AssetEditorWorkspaceTextEditorWindow),
+    /// Type id 1.
+    AssetEditorWorkspacePropertiesWindow(AssetEditorWorkspacePropertiesWindow),
+    /// Type id 2.
+    AssetEditorWorkspacePreviewWindow(AssetEditorWorkspacePreviewWindow),
+}
+
+impl AssetEditorWorkspaceWindow {
+    /// Type id written before the body.
+    pub const fn type_id(&self) -> u32 {
+        match self {
+            Self::AssetEditorWorkspaceTextEditorWindow(_) => 0,
+            Self::AssetEditorWorkspacePropertiesWindow(_) => 1,
+            Self::AssetEditorWorkspacePreviewWindow(_) => 2,
+        }
+    }
+
+    /// Encode the type id and body.
+    pub fn encode(&self, writer: &mut Writer) -> Result<()> {
+        writer.write_varint(self.type_id())?;
+        match self {
+            Self::AssetEditorWorkspaceTextEditorWindow(value) => value.encode(writer),
+            Self::AssetEditorWorkspacePropertiesWindow(value) => value.encode(writer),
+            Self::AssetEditorWorkspacePreviewWindow(value) => value.encode(writer),
+        }
+    }
+
+    /// Decode a type id and body.
+    pub fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        match reader.read_varint()? {
+            0 => Ok(Self::AssetEditorWorkspaceTextEditorWindow(
+                AssetEditorWorkspaceTextEditorWindow::decode(reader)?,
+            )),
+            1 => Ok(Self::AssetEditorWorkspacePropertiesWindow(
+                AssetEditorWorkspacePropertiesWindow::decode(reader)?,
+            )),
+            2 => Ok(Self::AssetEditorWorkspacePreviewWindow(
+                AssetEditorWorkspacePreviewWindow::decode(reader)?,
+            )),
+            other => Err(crate::io::ProtocolError::InvalidEnum {
+                type_name: "AssetEditorWorkspaceWindow",
+                value: i64::from(other),
+            }),
+        }
+    }
+
+    /// Encoded size.
+    pub fn compute_size(&self) -> Result<usize> {
+        let mut writer = Writer::new();
+        self.encode(&mut writer)?;
+        Ok(writer.len())
+    }
+}
+
+impl Default for AssetEditorWorkspaceWindow {
+    fn default() -> Self {
+        Self::AssetEditorWorkspaceTextEditorWindow(Default::default())
     }
 }
 
@@ -26481,6 +27978,224 @@ impl Wire for BlockChange {
     }
 }
 
+/// Java `BlockCollisionEffect`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BlockCollisionEffect {
+    /// `targetNodeName`.
+    pub target_node_name: Option<String>,
+    /// `radius`.
+    pub radius: f32,
+    /// `positionOffset`.
+    pub position_offset: Option<Vector3f>,
+    /// `rules`.
+    pub rules: Option<Vec<BlockCollisionEffectRule>>,
+}
+
+impl Default for BlockCollisionEffect {
+    fn default() -> Self {
+        Self {
+            target_node_name: None,
+            radius: 0.0,
+            position_offset: None,
+            rules: None,
+        }
+    }
+}
+
+impl Wire for BlockCollisionEffect {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 25usize];
+        let mut bits = NullableBitset::new(1usize);
+        if self.target_node_name.is_some() {
+            bits.set(1, true)?;
+        }
+        if self.position_offset.is_some() {
+            bits.set(0, true)?;
+        }
+        if self.rules.is_some() {
+            bits.set(2, true)?;
+        }
+        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        let mut vars = Writer::new();
+        write_f32_at(&mut fixed, 1, self.radius)?;
+        if let Some(value) = &self.position_offset {
+            write_vector3f_at(&mut fixed, 5, *value)?;
+        }
+        if let Some(value) = &self.target_node_name {
+            write_i32_at(&mut fixed, 17, vars.len() as i32)?;
+            vars.write_var_string("targetNodeName", value.as_str(), 4096000usize)?;
+        } else {
+            write_i32_at(&mut fixed, 17, -1)?;
+        }
+        if let Some(value) = &self.rules {
+            write_i32_at(&mut fixed, 21, vars.len() as i32)?;
+            vars.write_varint(value.len() as u32)?;
+            for element in value.iter() {
+                element.encode(&mut vars)?;
+            }
+        } else {
+            write_i32_at(&mut fixed, 21, -1)?;
+        }
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(25usize)?.to_vec();
+        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let var_start = reader.position();
+        Ok(Self {
+            radius: read_at(&fixed, 1, |reader| reader.read_f32())?,
+            position_offset: if bits.is_set(0)? {
+                Some(read_vector3f(&fixed, 5)?)
+            } else {
+                None
+            },
+            target_node_name: {
+                if bits.is_set(1)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 17, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "targetNodeName",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = reader.read_var_string("targetNodeName", 4096000usize)?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 17, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "targetNodeName",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
+            rules: {
+                if bits.is_set(2)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 21, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "rules",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = reader.read_array("rules", 4096000usize, |reader| {
+                        Ok(BlockCollisionEffectRule::decode(reader)?)
+                    })?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 21, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "rules",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
+        })
+    }
+}
+
+/// Java `BlockCollisionEffectRule`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BlockCollisionEffectRule {
+    /// `contact`.
+    pub contact: BlockCollisionContact,
+    /// `particleEvent`.
+    pub particle_event: Option<BlockParticleEvent>,
+    /// `particleSystemId`.
+    pub particle_system_id: Option<String>,
+    /// `soundEvent`.
+    pub sound_event: Option<BlockSoundEvent>,
+    /// `soundEventIndex`.
+    pub sound_event_index: i32,
+}
+
+impl Default for BlockCollisionEffectRule {
+    fn default() -> Self {
+        Self {
+            contact: Default::default(),
+            particle_event: None,
+            particle_system_id: None,
+            sound_event: None,
+            sound_event_index: 0,
+        }
+    }
+}
+
+impl Wire for BlockCollisionEffectRule {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 8usize];
+        let mut bits = NullableBitset::new(1usize);
+        if self.particle_event.is_some() {
+            bits.set(0, true)?;
+        }
+        if self.particle_system_id.is_some() {
+            bits.set(2, true)?;
+        }
+        if self.sound_event.is_some() {
+            bits.set(1, true)?;
+        }
+        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        let mut vars = Writer::new();
+        self.contact.write_at(&mut fixed, 1, 1)?;
+        if let Some(value) = &self.particle_event {
+            value.write_at(&mut fixed, 2, 1)?;
+        }
+        if let Some(value) = &self.sound_event {
+            value.write_at(&mut fixed, 3, 1)?;
+        }
+        write_i32_at(&mut fixed, 4, self.sound_event_index)?;
+        if let Some(value) = &self.particle_system_id {
+            vars.write_var_string("particleSystemId", value.as_str(), 4096000usize)?;
+        } else {
+        }
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(8usize)?.to_vec();
+        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let var_start = reader.position();
+        Ok(Self {
+            contact: BlockCollisionContact::read_at(&fixed, 1, 1)?,
+            particle_event: if bits.is_set(0)? {
+                Some(BlockParticleEvent::read_at(&fixed, 2, 1)?)
+            } else {
+                None
+            },
+            sound_event: if bits.is_set(1)? {
+                Some(BlockSoundEvent::read_at(&fixed, 3, 1)?)
+            } else {
+                None
+            },
+            sound_event_index: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            particle_system_id: {
+                if bits.is_set(2)? {
+                    let value = reader.read_var_string("particleSystemId", 4096000usize)?;
+                    Some(value)
+                } else {
+                    None
+                }
+            },
+        })
+    }
+}
+
 /// Java `BlockConditionInteraction`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct BlockConditionInteraction {
@@ -27300,8 +29015,6 @@ impl Wire for BlockMatcher {
 /// Java `BlockMount`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct BlockMount {
-    /// `type`.
-    pub r#type: BlockMountType,
     /// `position`.
     pub position: Vector3f,
     /// `orientation`.
@@ -27313,7 +29026,6 @@ pub struct BlockMount {
 impl Default for BlockMount {
     fn default() -> Self {
         Self {
-            r#type: Default::default(),
             position: Vector3f::default(),
             orientation: Vector3f::default(),
             block_type_id: 0,
@@ -27323,23 +29035,21 @@ impl Default for BlockMount {
 
 impl Wire for BlockMount {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 29usize];
-        self.r#type.write_at(&mut fixed, 0, 1)?;
-        write_vector3f_at(&mut fixed, 1, self.position)?;
-        write_vector3f_at(&mut fixed, 13, self.orientation)?;
-        write_i32_at(&mut fixed, 25, self.block_type_id)?;
+        let mut fixed = vec![0u8; 28usize];
+        write_vector3f_at(&mut fixed, 0, self.position)?;
+        write_vector3f_at(&mut fixed, 12, self.orientation)?;
+        write_i32_at(&mut fixed, 24, self.block_type_id)?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(29usize)?.to_vec();
+        let fixed = reader.read_slice(28usize)?.to_vec();
         let bits = NullableBitset::default();
         Ok(Self {
-            r#type: BlockMountType::read_at(&fixed, 0, 1)?,
-            position: read_vector3f(&fixed, 1)?,
-            orientation: read_vector3f(&fixed, 13)?,
-            block_type_id: read_at(&fixed, 25, |reader| reader.read_i32())?,
+            position: read_vector3f(&fixed, 0)?,
+            orientation: read_vector3f(&fixed, 12)?,
+            block_type_id: read_at(&fixed, 24, |reader| reader.read_i32())?,
         })
     }
 }
@@ -31193,7 +32903,7 @@ impl Wire for BuilderToolRotationArg {
 #[derive(Debug, Clone, PartialEq)]
 pub struct BuilderToolState {
     /// `id`.
-    pub id: Option<String>,
+    pub id: String,
     /// `isBrush`.
     pub is_brush: bool,
     /// `args`.
@@ -31203,7 +32913,7 @@ pub struct BuilderToolState {
 impl Default for BuilderToolState {
     fn default() -> Self {
         Self {
-            id: None,
+            id: String::new(),
             is_brush: false,
             args: None,
         }
@@ -31214,21 +32924,14 @@ impl Wire for BuilderToolState {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
         let mut fixed = vec![0u8; 10usize];
         let mut bits = NullableBitset::new(1usize);
-        if self.id.is_some() {
-            bits.set(0, true)?;
-        }
         if self.args.is_some() {
-            bits.set(1, true)?;
+            bits.set(0, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         write_bool_at(&mut fixed, 1, self.is_brush)?;
-        if let Some(value) = &self.id {
-            write_i32_at(&mut fixed, 2, vars.len() as i32)?;
-            vars.write_var_string("id", value.as_str(), 4096000usize)?;
-        } else {
-            write_i32_at(&mut fixed, 2, -1)?;
-        }
+        write_i32_at(&mut fixed, 2, vars.len() as i32)?;
+        vars.write_var_string("id", self.id.as_str(), 4096000usize)?;
         if let Some(value) = &self.args {
             write_i32_at(&mut fixed, 6, vars.len() as i32)?;
             vars.write_varint(value.len() as u32)?;
@@ -31250,32 +32953,19 @@ impl Wire for BuilderToolState {
         Ok(Self {
             is_brush: read_at(&fixed, 1, |reader| reader.read_bool())?,
             id: {
-                if bits.is_set(0)? {
-                    let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 2, |reader| reader.read_i32())?;
-                    if found != expected {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "id",
-                            found,
-                            expected,
-                        });
-                    }
-                    let value = reader.read_var_string("id", 4096000usize)?;
-                    Some(value)
-                } else {
-                    let found = read_at(&fixed, 2, |reader| reader.read_i32())?;
-                    if found != -1 {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "id",
-                            found,
-                            expected: -1,
-                        });
-                    }
-                    None
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 2, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "id",
+                        found,
+                        expected,
+                    });
                 }
+                reader.read_var_string("id", 4096000usize)?
             },
             args: {
-                if bits.is_set(1)? {
+                if bits.is_set(0)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 6, |reader| reader.read_i32())?;
                     if found != expected {
@@ -41876,6 +43566,112 @@ impl Wire for EffectConditionInteraction {
     }
 }
 
+/// Java `EmoteItemAttachment`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EmoteItemAttachment {
+    /// `itemId`.
+    pub item_id: Option<String>,
+    /// `attachmentPoint`.
+    pub attachment_point: Option<String>,
+}
+
+impl Default for EmoteItemAttachment {
+    fn default() -> Self {
+        Self {
+            item_id: None,
+            attachment_point: None,
+        }
+    }
+}
+
+impl Wire for EmoteItemAttachment {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 9usize];
+        let mut bits = NullableBitset::new(1usize);
+        if self.item_id.is_some() {
+            bits.set(0, true)?;
+        }
+        if self.attachment_point.is_some() {
+            bits.set(1, true)?;
+        }
+        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        let mut vars = Writer::new();
+        if let Some(value) = &self.item_id {
+            write_i32_at(&mut fixed, 1, vars.len() as i32)?;
+            vars.write_var_string("itemId", value.as_str(), 4096000usize)?;
+        } else {
+            write_i32_at(&mut fixed, 1, -1)?;
+        }
+        if let Some(value) = &self.attachment_point {
+            write_i32_at(&mut fixed, 5, vars.len() as i32)?;
+            vars.write_var_string("attachmentPoint", value.as_str(), 4096000usize)?;
+        } else {
+            write_i32_at(&mut fixed, 5, -1)?;
+        }
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(9usize)?.to_vec();
+        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let var_start = reader.position();
+        Ok(Self {
+            item_id: {
+                if bits.is_set(0)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 1, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "itemId",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = reader.read_var_string("itemId", 4096000usize)?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 1, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "itemId",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
+            attachment_point: {
+                if bits.is_set(1)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "attachmentPoint",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = reader.read_var_string("attachmentPoint", 4096000usize)?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "attachmentPoint",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
+        })
+    }
+}
+
 /// Java `EntityEffect`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct EntityEffect {
@@ -41891,6 +43687,10 @@ pub struct EntityEffect {
     pub local_removal_sound_event_index: i32,
     /// `modelOverride`.
     pub model_override: Option<ModelOverride>,
+    /// `modelAttachments`.
+    pub model_attachments: Option<Vec<ModelAttachment>>,
+    /// `cosmeticsToHide`.
+    pub cosmetics_to_hide: Option<Vec<Cosmetic>>,
     /// `duration`.
     pub duration: f32,
     /// `infinite`.
@@ -41918,6 +43718,8 @@ impl Default for EntityEffect {
             world_removal_sound_event_index: 0,
             local_removal_sound_event_index: 0,
             model_override: None,
+            model_attachments: None,
+            cosmetics_to_hide: None,
             duration: 0.0,
             infinite: false,
             debuff: false,
@@ -41932,7 +43734,7 @@ impl Default for EntityEffect {
 
 impl Wire for EntityEffect {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 48usize];
+        let mut fixed = vec![0u8; 56usize];
         let mut bits = NullableBitset::new(1usize);
         if self.id.is_some() {
             bits.set(0, true)?;
@@ -41946,11 +43748,17 @@ impl Wire for EntityEffect {
         if self.model_override.is_some() {
             bits.set(3, true)?;
         }
-        if self.status_effect_icon.is_some() {
+        if self.model_attachments.is_some() {
             bits.set(4, true)?;
         }
-        if self.stat_modifiers.is_some() {
+        if self.cosmetics_to_hide.is_some() {
             bits.set(5, true)?;
+        }
+        if self.status_effect_icon.is_some() {
+            bits.set(6, true)?;
+        }
+        if self.stat_modifiers.is_some() {
+            bits.set(7, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
@@ -41992,21 +43800,39 @@ impl Wire for EntityEffect {
         } else {
             write_i32_at(&mut fixed, 36, -1)?;
         }
-        if let Some(value) = &self.status_effect_icon {
+        if let Some(value) = &self.model_attachments {
             write_i32_at(&mut fixed, 40, vars.len() as i32)?;
-            vars.write_var_string("statusEffectIcon", value.as_str(), 4096000usize)?;
+            vars.write_varint(value.len() as u32)?;
+            for element in value.iter() {
+                element.encode(&mut vars)?;
+            }
         } else {
             write_i32_at(&mut fixed, 40, -1)?;
         }
-        if let Some(value) = &self.stat_modifiers {
+        if let Some(value) = &self.cosmetics_to_hide {
             write_i32_at(&mut fixed, 44, vars.len() as i32)?;
+            vars.write_varint(value.len() as u32)?;
+            for element in value.iter() {
+                element.write(&mut vars, 1)?;
+            }
+        } else {
+            write_i32_at(&mut fixed, 44, -1)?;
+        }
+        if let Some(value) = &self.status_effect_icon {
+            write_i32_at(&mut fixed, 48, vars.len() as i32)?;
+            vars.write_var_string("statusEffectIcon", value.as_str(), 4096000usize)?;
+        } else {
+            write_i32_at(&mut fixed, 48, -1)?;
+        }
+        if let Some(value) = &self.stat_modifiers {
+            write_i32_at(&mut fixed, 52, vars.len() as i32)?;
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
                 vars.write_i32(*key);
                 vars.write_f32(*map_value);
             }
         } else {
-            write_i32_at(&mut fixed, 44, -1)?;
+            write_i32_at(&mut fixed, 52, -1)?;
         }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -42014,7 +43840,7 @@ impl Wire for EntityEffect {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(48usize)?.to_vec();
+        let fixed = reader.read_slice(56usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
@@ -42126,10 +43952,64 @@ impl Wire for EntityEffect {
                     None
                 }
             },
-            status_effect_icon: {
+            model_attachments: {
                 if bits.is_set(4)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 40, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "modelAttachments",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = reader.read_array("modelAttachments", 4096000usize, |reader| {
+                        Ok(ModelAttachment::decode(reader)?)
+                    })?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 40, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "modelAttachments",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
+            cosmetics_to_hide: {
+                if bits.is_set(5)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 44, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "cosmeticsToHide",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = reader.read_array("cosmeticsToHide", 4096000usize, |reader| {
+                        Ok(Cosmetic::read(reader, 1)?)
+                    })?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 44, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "cosmeticsToHide",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
+            status_effect_icon: {
+                if bits.is_set(6)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 48, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "statusEffectIcon",
@@ -42140,7 +44020,7 @@ impl Wire for EntityEffect {
                     let value = reader.read_var_string("statusEffectIcon", 4096000usize)?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 40, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 48, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "statusEffectIcon",
@@ -42152,9 +44032,9 @@ impl Wire for EntityEffect {
                 }
             },
             stat_modifiers: {
-                if bits.is_set(5)? {
+                if bits.is_set(7)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 44, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 52, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "statModifiers",
@@ -42179,7 +44059,7 @@ impl Wire for EntityEffect {
                     };
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 44, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 52, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "statModifiers",
@@ -42354,6 +44234,43 @@ impl Wire for EntityMatcher {
     }
 }
 
+/// Java `EntityStatAddUpdate`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EntityStatAddUpdate {
+    /// `predictable`.
+    pub predictable: bool,
+    /// `amount`.
+    pub amount: f32,
+}
+
+impl Default for EntityStatAddUpdate {
+    fn default() -> Self {
+        Self {
+            predictable: false,
+            amount: 0.0,
+        }
+    }
+}
+
+impl Wire for EntityStatAddUpdate {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 5usize];
+        write_bool_at(&mut fixed, 0, self.predictable)?;
+        write_f32_at(&mut fixed, 1, self.amount)?;
+        writer.write_slice(&fixed);
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(5usize)?.to_vec();
+        let bits = NullableBitset::default();
+        Ok(Self {
+            predictable: read_at(&fixed, 0, |reader| reader.read_bool())?,
+            amount: read_at(&fixed, 1, |reader| reader.read_f32())?,
+        })
+    }
+}
+
 /// Java `EntityStatEffects`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct EntityStatEffects {
@@ -42419,6 +44336,205 @@ impl Wire for EntityStatEffects {
     }
 }
 
+/// Java `EntityStatInitUpdate`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EntityStatInitUpdate {
+    /// `predictable`.
+    pub predictable: bool,
+    /// `value`.
+    pub value: f32,
+    /// `modifiers`.
+    pub modifiers: BTreeMap<String, Modifier>,
+}
+
+impl Default for EntityStatInitUpdate {
+    fn default() -> Self {
+        Self {
+            predictable: false,
+            value: 0.0,
+            modifiers: BTreeMap::new(),
+        }
+    }
+}
+
+impl Wire for EntityStatInitUpdate {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 5usize];
+        let mut vars = Writer::new();
+        write_bool_at(&mut fixed, 0, self.predictable)?;
+        write_f32_at(&mut fixed, 1, self.value)?;
+        vars.write_varint(self.modifiers.len() as u32)?;
+        for (key, map_value) in self.modifiers.iter() {
+            vars.write_var_string("key", key, 4_096_000usize)?;
+            map_value.encode(&mut vars)?;
+        }
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(5usize)?.to_vec();
+        let bits = NullableBitset::default();
+        let var_start = reader.position();
+        Ok(Self {
+            predictable: read_at(&fixed, 0, |reader| reader.read_bool())?,
+            value: read_at(&fixed, 1, |reader| reader.read_f32())?,
+            modifiers: {
+                {
+                    let count = reader.read_length("modifiers", 4096000usize)?;
+                    let mut mapped = BTreeMap::new();
+                    for _ in 0..count {
+                        let key = reader.read_var_string("key", 4_096_000usize)?;
+                        let map_value = Modifier::decode(reader)?;
+                        if mapped.insert(key.clone(), map_value).is_some() {
+                            return Err(crate::io::ProtocolError::DuplicateMapKey {
+                                field: "modifiers",
+                                key: format!("{:?}", key),
+                            });
+                        }
+                    }
+                    mapped
+                }
+            },
+        })
+    }
+}
+
+/// Java `EntityStatMaxUpdate`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EntityStatMaxUpdate {
+    /// `predictable`.
+    pub predictable: bool,
+    /// `value`.
+    pub value: f32,
+}
+
+impl Default for EntityStatMaxUpdate {
+    fn default() -> Self {
+        Self {
+            predictable: false,
+            value: 0.0,
+        }
+    }
+}
+
+impl Wire for EntityStatMaxUpdate {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 5usize];
+        write_bool_at(&mut fixed, 0, self.predictable)?;
+        write_f32_at(&mut fixed, 1, self.value)?;
+        writer.write_slice(&fixed);
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(5usize)?.to_vec();
+        let bits = NullableBitset::default();
+        Ok(Self {
+            predictable: read_at(&fixed, 0, |reader| reader.read_bool())?,
+            value: read_at(&fixed, 1, |reader| reader.read_f32())?,
+        })
+    }
+}
+
+/// Java `EntityStatMaximizeUpdate`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EntityStatMaximizeUpdate {
+    /// `predictable`.
+    pub predictable: bool,
+}
+
+impl Default for EntityStatMaximizeUpdate {
+    fn default() -> Self {
+        Self { predictable: false }
+    }
+}
+
+impl Wire for EntityStatMaximizeUpdate {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 1usize];
+        write_bool_at(&mut fixed, 0, self.predictable)?;
+        writer.write_slice(&fixed);
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(1usize)?.to_vec();
+        let bits = NullableBitset::default();
+        Ok(Self {
+            predictable: read_at(&fixed, 0, |reader| reader.read_bool())?,
+        })
+    }
+}
+
+/// Java `EntityStatMinUpdate`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EntityStatMinUpdate {
+    /// `predictable`.
+    pub predictable: bool,
+    /// `value`.
+    pub value: f32,
+}
+
+impl Default for EntityStatMinUpdate {
+    fn default() -> Self {
+        Self {
+            predictable: false,
+            value: 0.0,
+        }
+    }
+}
+
+impl Wire for EntityStatMinUpdate {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 5usize];
+        write_bool_at(&mut fixed, 0, self.predictable)?;
+        write_f32_at(&mut fixed, 1, self.value)?;
+        writer.write_slice(&fixed);
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(5usize)?.to_vec();
+        let bits = NullableBitset::default();
+        Ok(Self {
+            predictable: read_at(&fixed, 0, |reader| reader.read_bool())?,
+            value: read_at(&fixed, 1, |reader| reader.read_f32())?,
+        })
+    }
+}
+
+/// Java `EntityStatMinimizeUpdate`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EntityStatMinimizeUpdate {
+    /// `predictable`.
+    pub predictable: bool,
+}
+
+impl Default for EntityStatMinimizeUpdate {
+    fn default() -> Self {
+        Self { predictable: false }
+    }
+}
+
+impl Wire for EntityStatMinimizeUpdate {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 1usize];
+        write_bool_at(&mut fixed, 0, self.predictable)?;
+        writer.write_slice(&fixed);
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(1usize)?.to_vec();
+        let bits = NullableBitset::default();
+        Ok(Self {
+            predictable: read_at(&fixed, 0, |reader| reader.read_bool())?,
+        })
+    }
+}
+
 /// Java `EntityStatOnHit`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct EntityStatOnHit {
@@ -42472,6 +44588,160 @@ impl Wire for EntityStatOnHit {
                     Ok(reader.read_f32()?)
                 })?
             },
+        })
+    }
+}
+
+/// Java `EntityStatPutModifierUpdate`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EntityStatPutModifierUpdate {
+    /// `predictable`.
+    pub predictable: bool,
+    /// `key`.
+    pub key: String,
+    /// `modifier`.
+    pub modifier: Modifier,
+}
+
+impl Default for EntityStatPutModifierUpdate {
+    fn default() -> Self {
+        Self {
+            predictable: false,
+            key: String::new(),
+            modifier: Default::default(),
+        }
+    }
+}
+
+impl Wire for EntityStatPutModifierUpdate {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 7usize];
+        let mut vars = Writer::new();
+        write_bool_at(&mut fixed, 0, self.predictable)?;
+        let mut nested = Writer::new();
+        self.modifier.encode(&mut nested)?;
+        write_slice_at(&mut fixed, 1, nested.as_slice())?;
+        vars.write_var_string("key", self.key.as_str(), 4096000usize)?;
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(7usize)?.to_vec();
+        let bits = NullableBitset::default();
+        let var_start = reader.position();
+        Ok(Self {
+            predictable: read_at(&fixed, 0, |reader| reader.read_bool())?,
+            modifier: read_at(&fixed, 1, |reader| Modifier::decode(reader))?,
+            key: { reader.read_var_string("key", 4096000usize)? },
+        })
+    }
+}
+
+/// Java `EntityStatRemoveModifierUpdate`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EntityStatRemoveModifierUpdate {
+    /// `predictable`.
+    pub predictable: bool,
+    /// `key`.
+    pub key: String,
+}
+
+impl Default for EntityStatRemoveModifierUpdate {
+    fn default() -> Self {
+        Self {
+            predictable: false,
+            key: String::new(),
+        }
+    }
+}
+
+impl Wire for EntityStatRemoveModifierUpdate {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 1usize];
+        let mut vars = Writer::new();
+        write_bool_at(&mut fixed, 0, self.predictable)?;
+        vars.write_var_string("key", self.key.as_str(), 4096000usize)?;
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(1usize)?.to_vec();
+        let bits = NullableBitset::default();
+        let var_start = reader.position();
+        Ok(Self {
+            predictable: read_at(&fixed, 0, |reader| reader.read_bool())?,
+            key: { reader.read_var_string("key", 4096000usize)? },
+        })
+    }
+}
+
+/// Java `EntityStatResetUpdate`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EntityStatResetUpdate {
+    /// `predictable`.
+    pub predictable: bool,
+}
+
+impl Default for EntityStatResetUpdate {
+    fn default() -> Self {
+        Self { predictable: false }
+    }
+}
+
+impl Wire for EntityStatResetUpdate {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 1usize];
+        write_bool_at(&mut fixed, 0, self.predictable)?;
+        writer.write_slice(&fixed);
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(1usize)?.to_vec();
+        let bits = NullableBitset::default();
+        Ok(Self {
+            predictable: read_at(&fixed, 0, |reader| reader.read_bool())?,
+        })
+    }
+}
+
+/// Java `EntityStatSetUpdate`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EntityStatSetUpdate {
+    /// `predictable`.
+    pub predictable: bool,
+    /// `value`.
+    pub value: f32,
+}
+
+impl Default for EntityStatSetUpdate {
+    fn default() -> Self {
+        Self {
+            predictable: false,
+            value: 0.0,
+        }
+    }
+}
+
+impl Wire for EntityStatSetUpdate {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 5usize];
+        write_bool_at(&mut fixed, 0, self.predictable)?;
+        write_f32_at(&mut fixed, 1, self.value)?;
+        writer.write_slice(&fixed);
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(5usize)?.to_vec();
+        let bits = NullableBitset::default();
+        Ok(Self {
+            predictable: read_at(&fixed, 0, |reader| reader.read_bool())?,
+            value: read_at(&fixed, 1, |reader| reader.read_f32())?,
         })
     }
 }
@@ -42644,158 +44914,116 @@ impl Wire for EntityStatType {
     }
 }
 
-/// Java `EntityStatUpdate`.
+/// Java `EntityStatUpdate` polymorphic value.
 #[derive(Debug, Clone, PartialEq)]
-pub struct EntityStatUpdate {
-    /// `op`.
-    pub op: EntityStatOp,
-    /// `predictable`.
-    pub predictable: bool,
-    /// `value`.
-    pub value: f32,
-    /// `modifiers`.
-    pub modifiers: Option<BTreeMap<String, Modifier>>,
-    /// `modifierKey`.
-    pub modifier_key: Option<String>,
-    /// `modifier`.
-    pub modifier: Option<Modifier>,
+pub enum EntityStatUpdate {
+    /// Type id 0.
+    EntityStatInitUpdate(EntityStatInitUpdate),
+    /// Type id 1.
+    EntityStatPutModifierUpdate(EntityStatPutModifierUpdate),
+    /// Type id 2.
+    EntityStatRemoveModifierUpdate(EntityStatRemoveModifierUpdate),
+    /// Type id 3.
+    EntityStatAddUpdate(EntityStatAddUpdate),
+    /// Type id 4.
+    EntityStatSetUpdate(EntityStatSetUpdate),
+    /// Type id 5.
+    EntityStatMinimizeUpdate(EntityStatMinimizeUpdate),
+    /// Type id 6.
+    EntityStatMaximizeUpdate(EntityStatMaximizeUpdate),
+    /// Type id 7.
+    EntityStatResetUpdate(EntityStatResetUpdate),
+    /// Type id 8.
+    EntityStatMinUpdate(EntityStatMinUpdate),
+    /// Type id 9.
+    EntityStatMaxUpdate(EntityStatMaxUpdate),
+}
+
+impl EntityStatUpdate {
+    /// Type id written before the body.
+    pub const fn type_id(&self) -> u32 {
+        match self {
+            Self::EntityStatInitUpdate(_) => 0,
+            Self::EntityStatPutModifierUpdate(_) => 1,
+            Self::EntityStatRemoveModifierUpdate(_) => 2,
+            Self::EntityStatAddUpdate(_) => 3,
+            Self::EntityStatSetUpdate(_) => 4,
+            Self::EntityStatMinimizeUpdate(_) => 5,
+            Self::EntityStatMaximizeUpdate(_) => 6,
+            Self::EntityStatResetUpdate(_) => 7,
+            Self::EntityStatMinUpdate(_) => 8,
+            Self::EntityStatMaxUpdate(_) => 9,
+        }
+    }
+
+    /// Encode the type id and body.
+    pub fn encode(&self, writer: &mut Writer) -> Result<()> {
+        writer.write_varint(self.type_id())?;
+        match self {
+            Self::EntityStatInitUpdate(value) => value.encode(writer),
+            Self::EntityStatPutModifierUpdate(value) => value.encode(writer),
+            Self::EntityStatRemoveModifierUpdate(value) => value.encode(writer),
+            Self::EntityStatAddUpdate(value) => value.encode(writer),
+            Self::EntityStatSetUpdate(value) => value.encode(writer),
+            Self::EntityStatMinimizeUpdate(value) => value.encode(writer),
+            Self::EntityStatMaximizeUpdate(value) => value.encode(writer),
+            Self::EntityStatResetUpdate(value) => value.encode(writer),
+            Self::EntityStatMinUpdate(value) => value.encode(writer),
+            Self::EntityStatMaxUpdate(value) => value.encode(writer),
+        }
+    }
+
+    /// Decode a type id and body.
+    pub fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        match reader.read_varint()? {
+            0 => Ok(Self::EntityStatInitUpdate(EntityStatInitUpdate::decode(
+                reader,
+            )?)),
+            1 => Ok(Self::EntityStatPutModifierUpdate(
+                EntityStatPutModifierUpdate::decode(reader)?,
+            )),
+            2 => Ok(Self::EntityStatRemoveModifierUpdate(
+                EntityStatRemoveModifierUpdate::decode(reader)?,
+            )),
+            3 => Ok(Self::EntityStatAddUpdate(EntityStatAddUpdate::decode(
+                reader,
+            )?)),
+            4 => Ok(Self::EntityStatSetUpdate(EntityStatSetUpdate::decode(
+                reader,
+            )?)),
+            5 => Ok(Self::EntityStatMinimizeUpdate(
+                EntityStatMinimizeUpdate::decode(reader)?,
+            )),
+            6 => Ok(Self::EntityStatMaximizeUpdate(
+                EntityStatMaximizeUpdate::decode(reader)?,
+            )),
+            7 => Ok(Self::EntityStatResetUpdate(EntityStatResetUpdate::decode(
+                reader,
+            )?)),
+            8 => Ok(Self::EntityStatMinUpdate(EntityStatMinUpdate::decode(
+                reader,
+            )?)),
+            9 => Ok(Self::EntityStatMaxUpdate(EntityStatMaxUpdate::decode(
+                reader,
+            )?)),
+            other => Err(crate::io::ProtocolError::InvalidEnum {
+                type_name: "EntityStatUpdate",
+                value: i64::from(other),
+            }),
+        }
+    }
+
+    /// Encoded size.
+    pub fn compute_size(&self) -> Result<usize> {
+        let mut writer = Writer::new();
+        self.encode(&mut writer)?;
+        Ok(writer.len())
+    }
 }
 
 impl Default for EntityStatUpdate {
     fn default() -> Self {
-        Self {
-            op: Default::default(),
-            predictable: false,
-            value: 0.0,
-            modifiers: None,
-            modifier_key: None,
-            modifier: None,
-        }
-    }
-}
-
-impl Wire for EntityStatUpdate {
-    fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 21usize];
-        let mut bits = NullableBitset::new(1usize);
-        if self.modifiers.is_some() {
-            bits.set(1, true)?;
-        }
-        if self.modifier_key.is_some() {
-            bits.set(2, true)?;
-        }
-        if self.modifier.is_some() {
-            bits.set(0, true)?;
-        }
-        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
-        let mut vars = Writer::new();
-        self.op.write_at(&mut fixed, 1, 1)?;
-        write_bool_at(&mut fixed, 2, self.predictable)?;
-        write_f32_at(&mut fixed, 3, self.value)?;
-        if let Some(value) = &self.modifier {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 7, nested.as_slice())?;
-        }
-        if let Some(value) = &self.modifiers {
-            write_i32_at(&mut fixed, 13, vars.len() as i32)?;
-            vars.write_varint(value.len() as u32)?;
-            for (key, map_value) in value.iter() {
-                vars.write_var_string("key", key, 4_096_000usize)?;
-                map_value.encode(&mut vars)?;
-            }
-        } else {
-            write_i32_at(&mut fixed, 13, -1)?;
-        }
-        if let Some(value) = &self.modifier_key {
-            write_i32_at(&mut fixed, 17, vars.len() as i32)?;
-            vars.write_var_string("modifierKey", value.as_str(), 4096000usize)?;
-        } else {
-            write_i32_at(&mut fixed, 17, -1)?;
-        }
-        writer.write_slice(&fixed);
-        writer.write_slice(vars.as_slice());
-        Ok(())
-    }
-
-    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(21usize)?.to_vec();
-        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
-        let var_start = reader.position();
-        Ok(Self {
-            op: EntityStatOp::read_at(&fixed, 1, 1)?,
-            predictable: read_at(&fixed, 2, |reader| reader.read_bool())?,
-            value: read_at(&fixed, 3, |reader| reader.read_f32())?,
-            modifier: if bits.is_set(0)? {
-                Some(read_at(&fixed, 7, |reader| Modifier::decode(reader))?)
-            } else {
-                None
-            },
-            modifiers: {
-                if bits.is_set(1)? {
-                    let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 13, |reader| reader.read_i32())?;
-                    if found != expected {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "modifiers",
-                            found,
-                            expected,
-                        });
-                    }
-                    let value = {
-                        let count = reader.read_length("modifiers", 4096000usize)?;
-                        let mut mapped = BTreeMap::new();
-                        for _ in 0..count {
-                            let key = reader.read_var_string("key", 4_096_000usize)?;
-                            let map_value = Modifier::decode(reader)?;
-                            if mapped.insert(key.clone(), map_value).is_some() {
-                                return Err(crate::io::ProtocolError::DuplicateMapKey {
-                                    field: "modifiers",
-                                    key: format!("{:?}", key),
-                                });
-                            }
-                        }
-                        mapped
-                    };
-                    Some(value)
-                } else {
-                    let found = read_at(&fixed, 13, |reader| reader.read_i32())?;
-                    if found != -1 {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "modifiers",
-                            found,
-                            expected: -1,
-                        });
-                    }
-                    None
-                }
-            },
-            modifier_key: {
-                if bits.is_set(2)? {
-                    let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 17, |reader| reader.read_i32())?;
-                    if found != expected {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "modifierKey",
-                            found,
-                            expected,
-                        });
-                    }
-                    let value = reader.read_var_string("modifierKey", 4096000usize)?;
-                    Some(value)
-                } else {
-                    let found = read_at(&fixed, 17, |reader| reader.read_i32())?;
-                    if found != -1 {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "modifierKey",
-                            found,
-                            expected: -1,
-                        });
-                    }
-                    None
-                }
-            },
-        })
+        Self::EntityStatInitUpdate(Default::default())
     }
 }
 
@@ -44391,15 +46619,15 @@ pub struct FluidFX {
     /// `fogMode`.
     pub fog_mode: FluidFog,
     /// `fogColor`.
-    pub fog_color: Option<Color>,
+    pub fog_color: Color,
     /// `fogDistance`.
-    pub fog_distance: Option<NearFar>,
+    pub fog_distance: NearFar,
     /// `fogDepthStart`.
     pub fog_depth_start: f32,
     /// `fogDepthFalloff`.
     pub fog_depth_falloff: f32,
     /// `colorFilter`.
-    pub color_filter: Option<Color>,
+    pub color_filter: Color,
     /// `colorSaturation`.
     pub color_saturation: f32,
     /// `distortionAmplitude`.
@@ -44418,11 +46646,11 @@ impl Default for FluidFX {
             id: None,
             shader: Default::default(),
             fog_mode: Default::default(),
-            fog_color: None,
-            fog_distance: None,
+            fog_color: Default::default(),
+            fog_distance: Default::default(),
             fog_depth_start: 0.0,
             fog_depth_falloff: 0.0,
-            color_filter: None,
+            color_filter: Default::default(),
             color_saturation: 0.0,
             distortion_amplitude: 0.0,
             distortion_frequency: 0.0,
@@ -44437,44 +46665,29 @@ impl Wire for FluidFX {
         let mut fixed = vec![0u8; 69usize];
         let mut bits = NullableBitset::new(1usize);
         if self.id.is_some() {
-            bits.set(4, true)?;
-        }
-        if self.fog_color.is_some() {
-            bits.set(0, true)?;
-        }
-        if self.fog_distance.is_some() {
             bits.set(1, true)?;
         }
-        if self.color_filter.is_some() {
+        if self.particle.is_some() {
             bits.set(2, true)?;
         }
-        if self.particle.is_some() {
-            bits.set(5, true)?;
-        }
         if self.movement_settings.is_some() {
-            bits.set(3, true)?;
+            bits.set(0, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.shader.write_at(&mut fixed, 1, 1)?;
         self.fog_mode.write_at(&mut fixed, 2, 1)?;
-        if let Some(value) = &self.fog_color {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 3, nested.as_slice())?;
-        }
-        if let Some(value) = &self.fog_distance {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 6, nested.as_slice())?;
-        }
+        let mut nested = Writer::new();
+        self.fog_color.encode(&mut nested)?;
+        write_slice_at(&mut fixed, 3, nested.as_slice())?;
+        let mut nested = Writer::new();
+        self.fog_distance.encode(&mut nested)?;
+        write_slice_at(&mut fixed, 6, nested.as_slice())?;
         write_f32_at(&mut fixed, 14, self.fog_depth_start)?;
         write_f32_at(&mut fixed, 18, self.fog_depth_falloff)?;
-        if let Some(value) = &self.color_filter {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 22, nested.as_slice())?;
-        }
+        let mut nested = Writer::new();
+        self.color_filter.encode(&mut nested)?;
+        write_slice_at(&mut fixed, 22, nested.as_slice())?;
         write_f32_at(&mut fixed, 25, self.color_saturation)?;
         write_f32_at(&mut fixed, 29, self.distortion_amplitude)?;
         write_f32_at(&mut fixed, 33, self.distortion_frequency)?;
@@ -44507,27 +46720,15 @@ impl Wire for FluidFX {
         Ok(Self {
             shader: ShaderType::read_at(&fixed, 1, 1)?,
             fog_mode: FluidFog::read_at(&fixed, 2, 1)?,
-            fog_color: if bits.is_set(0)? {
-                Some(read_at(&fixed, 3, |reader| Color::decode(reader))?)
-            } else {
-                None
-            },
-            fog_distance: if bits.is_set(1)? {
-                Some(read_at(&fixed, 6, |reader| NearFar::decode(reader))?)
-            } else {
-                None
-            },
+            fog_color: read_at(&fixed, 3, |reader| Color::decode(reader))?,
+            fog_distance: read_at(&fixed, 6, |reader| NearFar::decode(reader))?,
             fog_depth_start: read_at(&fixed, 14, |reader| reader.read_f32())?,
             fog_depth_falloff: read_at(&fixed, 18, |reader| reader.read_f32())?,
-            color_filter: if bits.is_set(2)? {
-                Some(read_at(&fixed, 22, |reader| Color::decode(reader))?)
-            } else {
-                None
-            },
+            color_filter: read_at(&fixed, 22, |reader| Color::decode(reader))?,
             color_saturation: read_at(&fixed, 25, |reader| reader.read_f32())?,
             distortion_amplitude: read_at(&fixed, 29, |reader| reader.read_f32())?,
             distortion_frequency: read_at(&fixed, 33, |reader| reader.read_f32())?,
-            movement_settings: if bits.is_set(3)? {
+            movement_settings: if bits.is_set(0)? {
                 Some(read_at(&fixed, 37, |reader| {
                     FluidFXMovementSettings::decode(reader)
                 })?)
@@ -44535,7 +46736,7 @@ impl Wire for FluidFX {
                 None
             },
             id: {
-                if bits.is_set(4)? {
+                if bits.is_set(1)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 61, |reader| reader.read_i32())?;
                     if found != expected {
@@ -44560,7 +46761,7 @@ impl Wire for FluidFX {
                 }
             },
             particle: {
-                if bits.is_set(5)? {
+                if bits.is_set(2)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 65, |reader| reader.read_i32())?;
                     if found != expected {
@@ -45883,6 +48084,36 @@ impl Wire for HitEntity {
     }
 }
 
+/// Java `HitSphere`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HitSphere {
+    /// `radius`.
+    pub radius: f64,
+}
+
+impl Default for HitSphere {
+    fn default() -> Self {
+        Self { radius: 0.0 }
+    }
+}
+
+impl Wire for HitSphere {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 8usize];
+        write_f64_at(&mut fixed, 0, self.radius)?;
+        writer.write_slice(&fixed);
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(8usize)?.to_vec();
+        let bits = NullableBitset::default();
+        Ok(Self {
+            radius: read_at(&fixed, 0, |reader| reader.read_f64())?,
+        })
+    }
+}
+
 /// Java `Hitbox`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Hitbox {
@@ -46920,7 +49151,7 @@ impl Wire for IncrementCooldownInteraction {
 #[derive(Debug, Clone, PartialEq)]
 pub struct InitServersideUICommand {
     /// `filePath`.
-    pub file_path: String,
+    pub file_path: Option<String>,
     /// `slot`.
     pub slot: Option<HudWidgetSlot>,
     /// `order`.
@@ -46928,17 +49159,17 @@ pub struct InitServersideUICommand {
     /// `lifetime`.
     pub lifetime: Option<ServersidePageLifetime>,
     /// `dataContext`.
-    pub data_context: Option<UIObjectDataValue>,
+    pub data_context: UIObjectDataValue,
 }
 
 impl Default for InitServersideUICommand {
     fn default() -> Self {
         Self {
-            file_path: String::new(),
+            file_path: None,
             slot: None,
             order: None,
             lifetime: None,
-            data_context: None,
+            data_context: Default::default(),
         }
     }
 }
@@ -46947,6 +49178,9 @@ impl Wire for InitServersideUICommand {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
         let mut fixed = vec![0u8; 15usize];
         let mut bits = NullableBitset::new(1usize);
+        if self.file_path.is_some() {
+            bits.set(3, true)?;
+        }
         if self.slot.is_some() {
             bits.set(0, true)?;
         }
@@ -46955,9 +49189,6 @@ impl Wire for InitServersideUICommand {
         }
         if self.lifetime.is_some() {
             bits.set(2, true)?;
-        }
-        if self.data_context.is_some() {
-            bits.set(3, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
@@ -46970,14 +49201,14 @@ impl Wire for InitServersideUICommand {
         if let Some(value) = &self.lifetime {
             value.write_at(&mut fixed, 6, 1)?;
         }
-        write_i32_at(&mut fixed, 7, vars.len() as i32)?;
-        vars.write_var_string("filePath", self.file_path.as_str(), 512usize)?;
-        if let Some(value) = &self.data_context {
-            write_i32_at(&mut fixed, 11, vars.len() as i32)?;
-            value.encode(&mut vars)?;
+        if let Some(value) = &self.file_path {
+            write_i32_at(&mut fixed, 7, vars.len() as i32)?;
+            vars.write_var_string("filePath", value.as_str(), 512usize)?;
         } else {
-            write_i32_at(&mut fixed, 11, -1)?;
+            write_i32_at(&mut fixed, 7, -1)?;
         }
+        write_i32_at(&mut fixed, 11, vars.len() as i32)?;
+        self.data_context.encode(&mut vars)?;
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
         Ok(())
@@ -47004,41 +49235,41 @@ impl Wire for InitServersideUICommand {
                 None
             },
             file_path: {
-                let expected = (reader.position() - var_start) as i32;
-                let found = read_at(&fixed, 7, |reader| reader.read_i32())?;
-                if found != expected {
-                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                        field: "filePath",
-                        found,
-                        expected,
-                    });
-                }
-                reader.read_var_string("filePath", 512usize)?
-            },
-            data_context: {
                 if bits.is_set(3)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 11, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 7, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "dataContext",
+                            field: "filePath",
                             found,
                             expected,
                         });
                     }
-                    let value = UIObjectDataValue::decode(reader)?;
+                    let value = reader.read_var_string("filePath", 512usize)?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 11, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 7, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "dataContext",
+                            field: "filePath",
                             found,
                             expected: -1,
                         });
                     }
                     None
                 }
+            },
+            data_context: {
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 11, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "dataContext",
+                        found,
+                        expected,
+                    });
+                }
+                UIObjectDataValue::decode(reader)?
             },
         })
     }
@@ -47116,6 +49347,288 @@ impl Wire for InitialVelocity {
                 Some(read_at(&fixed, 17, |reader| Rangef::decode(reader))?)
             } else {
                 None
+            },
+        })
+    }
+}
+
+/// Java `InputActionConfig`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct InputActionConfig {
+    /// `id`.
+    pub id: Option<String>,
+    /// `settingNameLocKey`.
+    pub setting_name_loc_key: Option<String>,
+    /// `settingDescriptionLocKey`.
+    pub setting_description_loc_key: Option<String>,
+    /// `packName`.
+    pub pack_name: Option<String>,
+    /// `scancode`.
+    pub scancode: Option<InputKey>,
+    /// `keycode`.
+    pub keycode: Option<InputKey>,
+    /// `modifiers`.
+    pub modifiers: i8,
+    /// `gamepadButton`.
+    pub gamepad_button: Option<InputGamepadButton>,
+    /// `interactions`.
+    pub interactions: Option<BTreeMap<InputActionTrigger, i32>>,
+}
+
+impl Default for InputActionConfig {
+    fn default() -> Self {
+        Self {
+            id: None,
+            setting_name_loc_key: None,
+            setting_description_loc_key: None,
+            pack_name: None,
+            scancode: None,
+            keycode: None,
+            modifiers: 0,
+            gamepad_button: None,
+            interactions: None,
+        }
+    }
+}
+
+impl Wire for InputActionConfig {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 27usize];
+        let mut bits = NullableBitset::new(1usize);
+        if self.id.is_some() {
+            bits.set(3, true)?;
+        }
+        if self.setting_name_loc_key.is_some() {
+            bits.set(4, true)?;
+        }
+        if self.setting_description_loc_key.is_some() {
+            bits.set(5, true)?;
+        }
+        if self.pack_name.is_some() {
+            bits.set(6, true)?;
+        }
+        if self.scancode.is_some() {
+            bits.set(0, true)?;
+        }
+        if self.keycode.is_some() {
+            bits.set(1, true)?;
+        }
+        if self.gamepad_button.is_some() {
+            bits.set(2, true)?;
+        }
+        if self.interactions.is_some() {
+            bits.set(7, true)?;
+        }
+        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        let mut vars = Writer::new();
+        if let Some(value) = &self.scancode {
+            value.write_at(&mut fixed, 1, 2)?;
+        }
+        if let Some(value) = &self.keycode {
+            value.write_at(&mut fixed, 3, 2)?;
+        }
+        write_i8_at(&mut fixed, 5, self.modifiers)?;
+        if let Some(value) = &self.gamepad_button {
+            value.write_at(&mut fixed, 6, 1)?;
+        }
+        if let Some(value) = &self.id {
+            write_i32_at(&mut fixed, 7, vars.len() as i32)?;
+            vars.write_var_string("id", value.as_str(), 128usize)?;
+        } else {
+            write_i32_at(&mut fixed, 7, -1)?;
+        }
+        if let Some(value) = &self.setting_name_loc_key {
+            write_i32_at(&mut fixed, 11, vars.len() as i32)?;
+            vars.write_var_string("settingNameLocKey", value.as_str(), 128usize)?;
+        } else {
+            write_i32_at(&mut fixed, 11, -1)?;
+        }
+        if let Some(value) = &self.setting_description_loc_key {
+            write_i32_at(&mut fixed, 15, vars.len() as i32)?;
+            vars.write_var_string("settingDescriptionLocKey", value.as_str(), 128usize)?;
+        } else {
+            write_i32_at(&mut fixed, 15, -1)?;
+        }
+        if let Some(value) = &self.pack_name {
+            write_i32_at(&mut fixed, 19, vars.len() as i32)?;
+            vars.write_var_string("packName", value.as_str(), 128usize)?;
+        } else {
+            write_i32_at(&mut fixed, 19, -1)?;
+        }
+        if let Some(value) = &self.interactions {
+            write_i32_at(&mut fixed, 23, vars.len() as i32)?;
+            vars.write_varint(value.len() as u32)?;
+            for (key, map_value) in value.iter() {
+                key.write(&mut vars, 1)?;
+                vars.write_i32(*map_value);
+            }
+        } else {
+            write_i32_at(&mut fixed, 23, -1)?;
+        }
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(27usize)?.to_vec();
+        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let var_start = reader.position();
+        Ok(Self {
+            scancode: if bits.is_set(0)? {
+                Some(InputKey::read_at(&fixed, 1, 2)?)
+            } else {
+                None
+            },
+            keycode: if bits.is_set(1)? {
+                Some(InputKey::read_at(&fixed, 3, 2)?)
+            } else {
+                None
+            },
+            modifiers: read_at(&fixed, 5, |reader| reader.read_i8())?,
+            gamepad_button: if bits.is_set(2)? {
+                Some(InputGamepadButton::read_at(&fixed, 6, 1)?)
+            } else {
+                None
+            },
+            id: {
+                if bits.is_set(3)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 7, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "id",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = reader.read_var_string("id", 128usize)?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 7, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "id",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
+            setting_name_loc_key: {
+                if bits.is_set(4)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 11, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "settingNameLocKey",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = reader.read_var_string("settingNameLocKey", 128usize)?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 11, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "settingNameLocKey",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
+            setting_description_loc_key: {
+                if bits.is_set(5)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 15, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "settingDescriptionLocKey",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = reader.read_var_string("settingDescriptionLocKey", 128usize)?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 15, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "settingDescriptionLocKey",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
+            pack_name: {
+                if bits.is_set(6)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 19, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "packName",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = reader.read_var_string("packName", 128usize)?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 19, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "packName",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
+            interactions: {
+                if bits.is_set(7)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 23, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "interactions",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = {
+                        let count = reader.read_length("interactions", 4096000usize)?;
+                        let mut mapped = BTreeMap::new();
+                        for _ in 0..count {
+                            let key = InputActionTrigger::read(reader, 1)?;
+                            let map_value = reader.read_i32()?;
+                            if mapped.insert(key.clone(), map_value).is_some() {
+                                return Err(crate::io::ProtocolError::DuplicateMapKey {
+                                    field: "interactions",
+                                    key: format!("{:?}", key),
+                                });
+                            }
+                        }
+                        mapped
+                    };
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 23, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "interactions",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
             },
         })
     }
@@ -47903,6 +50416,8 @@ pub struct InteractionChainData {
     pub hit_location: Option<Vector3f>,
     /// `hitDetail`.
     pub hit_detail: Option<String>,
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `blockPosition`.
     pub block_position: Option<BlockPosition>,
     /// `targetSlot`.
@@ -47918,6 +50433,7 @@ impl Default for InteractionChainData {
             proxy_id: Uuid::default(),
             hit_location: None,
             hit_detail: None,
+            chunk_grid_network_id: 0,
             block_position: None,
             target_slot: 0,
             hit_normal: None,
@@ -47927,7 +50443,7 @@ impl Default for InteractionChainData {
 
 impl Wire for InteractionChainData {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 61usize];
+        let mut fixed = vec![0u8; 65usize];
         let mut bits = NullableBitset::new(1usize);
         if self.hit_location.is_some() {
             bits.set(0, true)?;
@@ -47948,14 +50464,15 @@ impl Wire for InteractionChainData {
         if let Some(value) = &self.hit_location {
             write_vector3f_at(&mut fixed, 21, *value)?;
         }
+        write_i32_at(&mut fixed, 33, self.chunk_grid_network_id)?;
         if let Some(value) = &self.block_position {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 33, nested.as_slice())?;
+            write_slice_at(&mut fixed, 37, nested.as_slice())?;
         }
-        write_i32_at(&mut fixed, 45, self.target_slot)?;
+        write_i32_at(&mut fixed, 49, self.target_slot)?;
         if let Some(value) = &self.hit_normal {
-            write_vector3f_at(&mut fixed, 49, *value)?;
+            write_vector3f_at(&mut fixed, 53, *value)?;
         }
         if let Some(value) = &self.hit_detail {
             vars.write_var_string("hitDetail", value.as_str(), 4096000usize)?;
@@ -47967,7 +50484,7 @@ impl Wire for InteractionChainData {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(61usize)?.to_vec();
+        let fixed = reader.read_slice(65usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
@@ -47978,14 +50495,15 @@ impl Wire for InteractionChainData {
             } else {
                 None
             },
+            chunk_grid_network_id: read_at(&fixed, 33, |reader| reader.read_i32())?,
             block_position: if bits.is_set(1)? {
-                Some(read_at(&fixed, 33, |reader| BlockPosition::decode(reader))?)
+                Some(read_at(&fixed, 37, |reader| BlockPosition::decode(reader))?)
             } else {
                 None
             },
-            target_slot: read_at(&fixed, 45, |reader| reader.read_i32())?,
+            target_slot: read_at(&fixed, 49, |reader| reader.read_i32())?,
             hit_normal: if bits.is_set(2)? {
-                Some(read_vector3f(&fixed, 49)?)
+                Some(read_vector3f(&fixed, 53)?)
             } else {
                 None
             },
@@ -48992,6 +51510,8 @@ pub struct InteractionSyncData {
     pub entity_id: i32,
     /// `enteredRootInteraction`.
     pub entered_root_interaction: i32,
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `blockPosition`.
     pub block_position: Option<BlockPosition>,
     /// `blockFace`.
@@ -49040,6 +51560,7 @@ impl Default for InteractionSyncData {
             total_forks: 0,
             entity_id: 0,
             entered_root_interaction: 0,
+            chunk_grid_network_id: 0,
             block_position: None,
             block_face: Default::default(),
             block_rotation: None,
@@ -49064,7 +51585,7 @@ impl Default for InteractionSyncData {
 
 impl Wire for InteractionSyncData {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 165usize];
+        let mut fixed = vec![0u8; 169usize];
         let mut bits = NullableBitset::new(2usize);
         if self.block_position.is_some() {
             bits.set(0, true)?;
@@ -49102,64 +51623,65 @@ impl Wire for InteractionSyncData {
         write_i32_at(&mut fixed, 15, self.total_forks)?;
         write_i32_at(&mut fixed, 19, self.entity_id)?;
         write_i32_at(&mut fixed, 23, self.entered_root_interaction)?;
+        write_i32_at(&mut fixed, 27, self.chunk_grid_network_id)?;
         if let Some(value) = &self.block_position {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 27, nested.as_slice())?;
+            write_slice_at(&mut fixed, 31, nested.as_slice())?;
         }
-        self.block_face.write_at(&mut fixed, 39, 1)?;
+        self.block_face.write_at(&mut fixed, 43, 1)?;
         if let Some(value) = &self.block_rotation {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 40, nested.as_slice())?;
+            write_slice_at(&mut fixed, 44, nested.as_slice())?;
         }
-        write_i32_at(&mut fixed, 43, self.placed_block_id)?;
-        write_f32_at(&mut fixed, 47, self.charge_value)?;
-        write_i32_at(&mut fixed, 51, self.chaining_index)?;
-        write_i32_at(&mut fixed, 55, self.flag_index)?;
+        write_i32_at(&mut fixed, 47, self.placed_block_id)?;
+        write_f32_at(&mut fixed, 51, self.charge_value)?;
+        write_i32_at(&mut fixed, 55, self.chaining_index)?;
+        write_i32_at(&mut fixed, 59, self.flag_index)?;
         if let Some(value) = &self.attacker_pos {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 59, nested.as_slice())?;
+            write_slice_at(&mut fixed, 63, nested.as_slice())?;
         }
         if let Some(value) = &self.attacker_rot {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 83, nested.as_slice())?;
+            write_slice_at(&mut fixed, 87, nested.as_slice())?;
         }
         if let Some(value) = &self.raycast_hit {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 95, nested.as_slice())?;
+            write_slice_at(&mut fixed, 99, nested.as_slice())?;
         }
-        write_f32_at(&mut fixed, 119, self.raycast_distance)?;
+        write_f32_at(&mut fixed, 123, self.raycast_distance)?;
         if let Some(value) = &self.raycast_normal {
-            write_vector3f_at(&mut fixed, 123, *value)?;
+            write_vector3f_at(&mut fixed, 127, *value)?;
         }
-        self.movement_direction.write_at(&mut fixed, 135, 1)?;
-        self.apply_force_state.write_at(&mut fixed, 136, 1)?;
-        write_i32_at(&mut fixed, 137, self.next_label)?;
+        self.movement_direction.write_at(&mut fixed, 139, 1)?;
+        self.apply_force_state.write_at(&mut fixed, 140, 1)?;
+        write_i32_at(&mut fixed, 141, self.next_label)?;
         if let Some(value) = &self.generated_uuid {
-            write_uuid_at(&mut fixed, 141, *value)?;
+            write_uuid_at(&mut fixed, 145, *value)?;
         }
         if let Some(value) = &self.fork_counts {
-            write_i32_at(&mut fixed, 157, vars.len() as i32)?;
+            write_i32_at(&mut fixed, 161, vars.len() as i32)?;
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
                 key.write(&mut vars, 1)?;
                 vars.write_i32(*map_value);
             }
         } else {
-            write_i32_at(&mut fixed, 157, -1)?;
+            write_i32_at(&mut fixed, 161, -1)?;
         }
         if let Some(value) = &self.hit_entities {
-            write_i32_at(&mut fixed, 161, vars.len() as i32)?;
+            write_i32_at(&mut fixed, 165, vars.len() as i32)?;
             vars.write_varint(value.len() as u32)?;
             for element in value.iter() {
                 element.encode(&mut vars)?;
             }
         } else {
-            write_i32_at(&mut fixed, 161, -1)?;
+            write_i32_at(&mut fixed, 165, -1)?;
         }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -49167,7 +51689,7 @@ impl Wire for InteractionSyncData {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(165usize)?.to_vec();
+        let fixed = reader.read_slice(169usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..2usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
@@ -49178,54 +51700,55 @@ impl Wire for InteractionSyncData {
             total_forks: read_at(&fixed, 15, |reader| reader.read_i32())?,
             entity_id: read_at(&fixed, 19, |reader| reader.read_i32())?,
             entered_root_interaction: read_at(&fixed, 23, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 27, |reader| reader.read_i32())?,
             block_position: if bits.is_set(0)? {
-                Some(read_at(&fixed, 27, |reader| BlockPosition::decode(reader))?)
+                Some(read_at(&fixed, 31, |reader| BlockPosition::decode(reader))?)
             } else {
                 None
             },
-            block_face: BlockFace::read_at(&fixed, 39, 1)?,
+            block_face: BlockFace::read_at(&fixed, 43, 1)?,
             block_rotation: if bits.is_set(1)? {
-                Some(read_at(&fixed, 40, |reader| BlockRotation::decode(reader))?)
+                Some(read_at(&fixed, 44, |reader| BlockRotation::decode(reader))?)
             } else {
                 None
             },
-            placed_block_id: read_at(&fixed, 43, |reader| reader.read_i32())?,
-            charge_value: read_at(&fixed, 47, |reader| reader.read_f32())?,
-            chaining_index: read_at(&fixed, 51, |reader| reader.read_i32())?,
-            flag_index: read_at(&fixed, 55, |reader| reader.read_i32())?,
+            placed_block_id: read_at(&fixed, 47, |reader| reader.read_i32())?,
+            charge_value: read_at(&fixed, 51, |reader| reader.read_f32())?,
+            chaining_index: read_at(&fixed, 55, |reader| reader.read_i32())?,
+            flag_index: read_at(&fixed, 59, |reader| reader.read_i32())?,
             attacker_pos: if bits.is_set(2)? {
-                Some(read_at(&fixed, 59, |reader| Position::decode(reader))?)
+                Some(read_at(&fixed, 63, |reader| Position::decode(reader))?)
             } else {
                 None
             },
             attacker_rot: if bits.is_set(3)? {
-                Some(read_at(&fixed, 83, |reader| Direction::decode(reader))?)
+                Some(read_at(&fixed, 87, |reader| Direction::decode(reader))?)
             } else {
                 None
             },
             raycast_hit: if bits.is_set(4)? {
-                Some(read_at(&fixed, 95, |reader| Position::decode(reader))?)
+                Some(read_at(&fixed, 99, |reader| Position::decode(reader))?)
             } else {
                 None
             },
-            raycast_distance: read_at(&fixed, 119, |reader| reader.read_f32())?,
+            raycast_distance: read_at(&fixed, 123, |reader| reader.read_f32())?,
             raycast_normal: if bits.is_set(5)? {
-                Some(read_vector3f(&fixed, 123)?)
+                Some(read_vector3f(&fixed, 127)?)
             } else {
                 None
             },
-            movement_direction: MovementDirection::read_at(&fixed, 135, 1)?,
-            apply_force_state: ApplyForceState::read_at(&fixed, 136, 1)?,
-            next_label: read_at(&fixed, 137, |reader| reader.read_i32())?,
+            movement_direction: MovementDirection::read_at(&fixed, 139, 1)?,
+            apply_force_state: ApplyForceState::read_at(&fixed, 140, 1)?,
+            next_label: read_at(&fixed, 141, |reader| reader.read_i32())?,
             generated_uuid: if bits.is_set(6)? {
-                Some(read_at(&fixed, 141, |reader| reader.read_uuid())?)
+                Some(read_at(&fixed, 145, |reader| reader.read_uuid())?)
             } else {
                 None
             },
             fork_counts: {
                 if bits.is_set(7)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 157, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 161, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "forkCounts",
@@ -49250,7 +51773,7 @@ impl Wire for InteractionSyncData {
                     };
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 157, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 161, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "forkCounts",
@@ -49264,7 +51787,7 @@ impl Wire for InteractionSyncData {
             hit_entities: {
                 if bits.is_set(8)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 161, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 165, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "hitEntities",
@@ -49277,7 +51800,7 @@ impl Wire for InteractionSyncData {
                     })?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 161, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 165, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "hitEntities",
@@ -49575,6 +52098,8 @@ pub struct ItemAbility {
     pub on_hit_effects: Option<Vec<String>>,
     /// `attributes`.
     pub attributes: Option<BTreeMap<String, f32>>,
+    /// `descriptionValues`.
+    pub description_values: Option<BTreeMap<String, AbilityDescriptionValue>>,
     /// `attributeModifiers`.
     pub attribute_modifiers: Option<BTreeMap<String, Vec<Modifier>>>,
     /// `cast`.
@@ -49596,6 +52121,7 @@ impl Default for ItemAbility {
             excludes_any_ability_keyword_indexes: None,
             on_hit_effects: None,
             attributes: None,
+            description_values: None,
             attribute_modifiers: None,
             cast: 0,
         }
@@ -49604,7 +52130,7 @@ impl Default for ItemAbility {
 
 impl Wire for ItemAbility {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 52usize];
+        let mut fixed = vec![0u8; 56usize];
         let mut bits = NullableBitset::new(2usize);
         if self.weapons.is_some() {
             bits.set(0, true)?;
@@ -49630,8 +52156,11 @@ impl Wire for ItemAbility {
         if self.attributes.is_some() {
             bits.set(7, true)?;
         }
-        if self.attribute_modifiers.is_some() {
+        if self.description_values.is_some() {
             bits.set(8, true)?;
+        }
+        if self.attribute_modifiers.is_some() {
+            bits.set(9, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
@@ -49713,8 +52242,18 @@ impl Wire for ItemAbility {
         } else {
             write_i32_at(&mut fixed, 44, -1)?;
         }
-        if let Some(value) = &self.attribute_modifiers {
+        if let Some(value) = &self.description_values {
             write_i32_at(&mut fixed, 48, vars.len() as i32)?;
+            vars.write_varint(value.len() as u32)?;
+            for (key, map_value) in value.iter() {
+                vars.write_var_string("key", key, 4_096_000usize)?;
+                map_value.encode(&mut vars)?;
+            }
+        } else {
+            write_i32_at(&mut fixed, 48, -1)?;
+        }
+        if let Some(value) = &self.attribute_modifiers {
+            write_i32_at(&mut fixed, 52, vars.len() as i32)?;
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
                 vars.write_var_string("key", key, 4_096_000usize)?;
@@ -49724,7 +52263,7 @@ impl Wire for ItemAbility {
                 }
             }
         } else {
-            write_i32_at(&mut fixed, 48, -1)?;
+            write_i32_at(&mut fixed, 52, -1)?;
         }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -49732,7 +52271,7 @@ impl Wire for ItemAbility {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(52usize)?.to_vec();
+        let fixed = reader.read_slice(56usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..2usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
@@ -49976,10 +52515,49 @@ impl Wire for ItemAbility {
                     None
                 }
             },
-            attribute_modifiers: {
+            description_values: {
                 if bits.is_set(8)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 48, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "descriptionValues",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = {
+                        let count = reader.read_length("descriptionValues", 4096000usize)?;
+                        let mut mapped = BTreeMap::new();
+                        for _ in 0..count {
+                            let key = reader.read_var_string("key", 4_096_000usize)?;
+                            let map_value = AbilityDescriptionValue::decode(reader)?;
+                            if mapped.insert(key.clone(), map_value).is_some() {
+                                return Err(crate::io::ProtocolError::DuplicateMapKey {
+                                    field: "descriptionValues",
+                                    key: format!("{:?}", key),
+                                });
+                            }
+                        }
+                        mapped
+                    };
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 48, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "descriptionValues",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
+            attribute_modifiers: {
+                if bits.is_set(9)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 52, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "attributeModifiers",
@@ -50007,7 +52585,7 @@ impl Wire for ItemAbility {
                     };
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 48, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 52, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "attributeModifiers",
@@ -50997,6 +53575,8 @@ pub struct ItemBase {
     pub hud_ui: Option<Vec<ItemHudUI>>,
     /// `ability`.
     pub ability: Option<ItemAbility>,
+    /// `effectsTooltip`.
+    pub effects_tooltip: Option<ItemEffectsTooltip>,
 }
 
 impl Default for ItemBase {
@@ -51052,13 +53632,14 @@ impl Default for ItemBase {
             render_deployable_preview: false,
             hud_ui: None,
             ability: None,
+            effects_tooltip: None,
         }
     }
 }
 
 impl Wire for ItemBase {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 294usize];
+        let mut fixed = vec![0u8; 298usize];
         let mut bits = NullableBitset::new(5usize);
         if self.id.is_some() {
             bits.set(5, true)?;
@@ -51167,6 +53748,9 @@ impl Wire for ItemBase {
         }
         if self.ability.is_some() {
             bits.set(35, true)?;
+        }
+        if self.effects_tooltip.is_some() {
+            bits.set(36, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
@@ -51454,13 +54038,19 @@ impl Wire for ItemBase {
         } else {
             write_i32_at(&mut fixed, 290, -1)?;
         }
+        if let Some(value) = &self.effects_tooltip {
+            write_i32_at(&mut fixed, 294, vars.len() as i32)?;
+            value.encode(&mut vars)?;
+        } else {
+            write_i32_at(&mut fixed, 294, -1)?;
+        }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(294usize)?.to_vec();
+        let fixed = reader.read_slice(298usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..5usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
@@ -52375,6 +54965,31 @@ impl Wire for ItemBase {
                     None
                 }
             },
+            effects_tooltip: {
+                if bits.is_set(36)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 294, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "effectsTooltip",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = ItemEffectsTooltip::decode(reader)?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 294, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "effectsTooltip",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
         })
     }
 }
@@ -52383,7 +54998,7 @@ impl Wire for ItemBase {
 #[derive(Debug, Clone, PartialEq)]
 pub struct ItemCategory {
     /// `id`.
-    pub id: Option<String>,
+    pub id: String,
     /// `name`.
     pub name: Option<String>,
     /// `icon`.
@@ -52401,7 +55016,7 @@ pub struct ItemCategory {
 impl Default for ItemCategory {
     fn default() -> Self {
         Self {
-            id: None,
+            id: String::new(),
             name: None,
             icon: None,
             order: 0,
@@ -52416,31 +55031,24 @@ impl Wire for ItemCategory {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
         let mut fixed = vec![0u8; 26usize];
         let mut bits = NullableBitset::new(1usize);
-        if self.id.is_some() {
+        if self.name.is_some() {
             bits.set(0, true)?;
         }
-        if self.name.is_some() {
+        if self.icon.is_some() {
             bits.set(1, true)?;
         }
-        if self.icon.is_some() {
+        if self.children.is_some() {
             bits.set(2, true)?;
         }
-        if self.children.is_some() {
-            bits.set(3, true)?;
-        }
         if self.sub_categories.is_some() {
-            bits.set(4, true)?;
+            bits.set(3, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         write_i32_at(&mut fixed, 1, self.order)?;
         self.info_display_mode.write_at(&mut fixed, 5, 1)?;
-        if let Some(value) = &self.id {
-            write_i32_at(&mut fixed, 6, vars.len() as i32)?;
-            vars.write_var_string("id", value.as_str(), 4096000usize)?;
-        } else {
-            write_i32_at(&mut fixed, 6, -1)?;
-        }
+        write_i32_at(&mut fixed, 6, vars.len() as i32)?;
+        vars.write_var_string("id", self.id.as_str(), 4096000usize)?;
         if let Some(value) = &self.name {
             write_i32_at(&mut fixed, 10, vars.len() as i32)?;
             vars.write_var_string("name", value.as_str(), 4096000usize)?;
@@ -52484,32 +55092,19 @@ impl Wire for ItemCategory {
             order: read_at(&fixed, 1, |reader| reader.read_i32())?,
             info_display_mode: ItemGridInfoDisplayMode::read_at(&fixed, 5, 1)?,
             id: {
-                if bits.is_set(0)? {
-                    let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 6, |reader| reader.read_i32())?;
-                    if found != expected {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "id",
-                            found,
-                            expected,
-                        });
-                    }
-                    let value = reader.read_var_string("id", 4096000usize)?;
-                    Some(value)
-                } else {
-                    let found = read_at(&fixed, 6, |reader| reader.read_i32())?;
-                    if found != -1 {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "id",
-                            found,
-                            expected: -1,
-                        });
-                    }
-                    None
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 6, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "id",
+                        found,
+                        expected,
+                    });
                 }
+                reader.read_var_string("id", 4096000usize)?
             },
             name: {
-                if bits.is_set(1)? {
+                if bits.is_set(0)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 10, |reader| reader.read_i32())?;
                     if found != expected {
@@ -52534,7 +55129,7 @@ impl Wire for ItemCategory {
                 }
             },
             icon: {
-                if bits.is_set(2)? {
+                if bits.is_set(1)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 14, |reader| reader.read_i32())?;
                     if found != expected {
@@ -52559,7 +55154,7 @@ impl Wire for ItemCategory {
                 }
             },
             children: {
-                if bits.is_set(3)? {
+                if bits.is_set(2)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 18, |reader| reader.read_i32())?;
                     if found != expected {
@@ -52586,7 +55181,7 @@ impl Wire for ItemCategory {
                 }
             },
             sub_categories: {
-                if bits.is_set(4)? {
+                if bits.is_set(3)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 22, |reader| reader.read_i32())?;
                     if found != expected {
@@ -52611,6 +55206,53 @@ impl Wire for ItemCategory {
                     }
                     None
                 }
+            },
+        })
+    }
+}
+
+/// Java `ItemEffectsTooltip`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ItemEffectsTooltip {
+    /// `effects`.
+    pub effects: Vec<FormattedMessage>,
+    /// `cooldownS`.
+    pub cooldown_s: f32,
+}
+
+impl Default for ItemEffectsTooltip {
+    fn default() -> Self {
+        Self {
+            effects: Vec::new(),
+            cooldown_s: 0.0,
+        }
+    }
+}
+
+impl Wire for ItemEffectsTooltip {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 4usize];
+        let mut vars = Writer::new();
+        write_f32_at(&mut fixed, 0, self.cooldown_s)?;
+        vars.write_varint(self.effects.len() as u32)?;
+        for element in self.effects.iter() {
+            element.encode(&mut vars)?;
+        }
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(4usize)?.to_vec();
+        let bits = NullableBitset::default();
+        let var_start = reader.position();
+        Ok(Self {
+            cooldown_s: read_at(&fixed, 0, |reader| reader.read_f32())?,
+            effects: {
+                reader.read_array("effects", 4096000usize, |reader| {
+                    Ok(FormattedMessage::decode(reader)?)
+                })?
             },
         })
     }
@@ -53998,47 +56640,31 @@ impl Wire for ItemReticleConfig {
 #[derive(Debug, Clone, PartialEq)]
 pub struct ItemSoundSet {
     /// `id`.
-    pub id: Option<String>,
+    pub id: String,
     /// `soundEventIndices`.
-    pub sound_event_indices: Option<BTreeMap<ItemSoundEvent, i32>>,
+    pub sound_event_indices: BTreeMap<ItemSoundEvent, i32>,
 }
 
 impl Default for ItemSoundSet {
     fn default() -> Self {
         Self {
-            id: None,
-            sound_event_indices: None,
+            id: String::new(),
+            sound_event_indices: BTreeMap::new(),
         }
     }
 }
 
 impl Wire for ItemSoundSet {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 9usize];
-        let mut bits = NullableBitset::new(1usize);
-        if self.id.is_some() {
-            bits.set(0, true)?;
-        }
-        if self.sound_event_indices.is_some() {
-            bits.set(1, true)?;
-        }
-        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        let mut fixed = vec![0u8; 8usize];
         let mut vars = Writer::new();
-        if let Some(value) = &self.id {
-            write_i32_at(&mut fixed, 1, vars.len() as i32)?;
-            vars.write_var_string("id", value.as_str(), 4096000usize)?;
-        } else {
-            write_i32_at(&mut fixed, 1, -1)?;
-        }
-        if let Some(value) = &self.sound_event_indices {
-            write_i32_at(&mut fixed, 5, vars.len() as i32)?;
-            vars.write_varint(value.len() as u32)?;
-            for (key, map_value) in value.iter() {
-                key.write(&mut vars, 1)?;
-                vars.write_i32(*map_value);
-            }
-        } else {
-            write_i32_at(&mut fixed, 5, -1)?;
+        write_i32_at(&mut fixed, 0, vars.len() as i32)?;
+        vars.write_var_string("id", self.id.as_str(), 4096000usize)?;
+        write_i32_at(&mut fixed, 4, vars.len() as i32)?;
+        vars.write_varint(self.sound_event_indices.len() as u32)?;
+        for (key, map_value) in self.sound_event_indices.iter() {
+            key.write(&mut vars, 1)?;
+            vars.write_i32(*map_value);
         }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -54046,72 +56672,46 @@ impl Wire for ItemSoundSet {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(9usize)?.to_vec();
-        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let fixed = reader.read_slice(8usize)?.to_vec();
+        let bits = NullableBitset::default();
         let var_start = reader.position();
         Ok(Self {
             id: {
-                if bits.is_set(0)? {
-                    let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 1, |reader| reader.read_i32())?;
-                    if found != expected {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "id",
-                            found,
-                            expected,
-                        });
-                    }
-                    let value = reader.read_var_string("id", 4096000usize)?;
-                    Some(value)
-                } else {
-                    let found = read_at(&fixed, 1, |reader| reader.read_i32())?;
-                    if found != -1 {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "id",
-                            found,
-                            expected: -1,
-                        });
-                    }
-                    None
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 0, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "id",
+                        found,
+                        expected,
+                    });
                 }
+                reader.read_var_string("id", 4096000usize)?
             },
             sound_event_indices: {
-                if bits.is_set(1)? {
-                    let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
-                    if found != expected {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "soundEventIndices",
-                            found,
-                            expected,
-                        });
-                    }
-                    let value = {
-                        let count = reader.read_length("soundEventIndices", 4096000usize)?;
-                        let mut mapped = BTreeMap::new();
-                        for _ in 0..count {
-                            let key = ItemSoundEvent::read(reader, 1)?;
-                            let map_value = reader.read_i32()?;
-                            if mapped.insert(key.clone(), map_value).is_some() {
-                                return Err(crate::io::ProtocolError::DuplicateMapKey {
-                                    field: "soundEventIndices",
-                                    key: format!("{:?}", key),
-                                });
-                            }
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 4, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "soundEventIndices",
+                        found,
+                        expected,
+                    });
+                }
+                {
+                    let count = reader.read_length("soundEventIndices", 4096000usize)?;
+                    let mut mapped = BTreeMap::new();
+                    for _ in 0..count {
+                        let key = ItemSoundEvent::read(reader, 1)?;
+                        let map_value = reader.read_i32()?;
+                        if mapped.insert(key.clone(), map_value).is_some() {
+                            return Err(crate::io::ProtocolError::DuplicateMapKey {
+                                field: "soundEventIndices",
+                                key: format!("{:?}", key),
+                            });
                         }
-                        mapped
-                    };
-                    Some(value)
-                } else {
-                    let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
-                    if found != -1 {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "soundEventIndices",
-                            found,
-                            expected: -1,
-                        });
                     }
-                    None
+                    mapped
                 }
             },
         })
@@ -56338,6 +58938,8 @@ pub struct Model {
     pub particles: Option<Vec<ModelParticle>>,
     /// `trails`.
     pub trails: Option<Vec<ModelTrail>>,
+    /// `blockCollisionEffects`.
+    pub block_collision_effects: Option<Vec<BlockCollisionEffect>>,
     /// `light`.
     pub light: Option<ColorLight>,
     /// `detailBoxes`.
@@ -56367,6 +58969,7 @@ impl Default for Model {
             hitbox: None,
             particles: None,
             trails: None,
+            block_collision_effects: None,
             light: None,
             detail_boxes: None,
             phobia: Default::default(),
@@ -56377,7 +58980,7 @@ impl Default for Model {
 
 impl Wire for Model {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 99usize];
+        let mut fixed = vec![0u8; 103usize];
         let mut bits = NullableBitset::new(2usize);
         if self.asset_id.is_some() {
             bits.set(2, true)?;
@@ -56412,14 +59015,17 @@ impl Wire for Model {
         if self.trails.is_some() {
             bits.set(11, true)?;
         }
+        if self.block_collision_effects.is_some() {
+            bits.set(12, true)?;
+        }
         if self.light.is_some() {
             bits.set(1, true)?;
         }
         if self.detail_boxes.is_some() {
-            bits.set(12, true)?;
+            bits.set(13, true)?;
         }
         if self.phobia_model.is_some() {
-            bits.set(13, true)?;
+            bits.set(14, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
@@ -56512,8 +59118,17 @@ impl Wire for Model {
         } else {
             write_i32_at(&mut fixed, 87, -1)?;
         }
-        if let Some(value) = &self.detail_boxes {
+        if let Some(value) = &self.block_collision_effects {
             write_i32_at(&mut fixed, 91, vars.len() as i32)?;
+            vars.write_varint(value.len() as u32)?;
+            for element in value.iter() {
+                element.encode(&mut vars)?;
+            }
+        } else {
+            write_i32_at(&mut fixed, 91, -1)?;
+        }
+        if let Some(value) = &self.detail_boxes {
+            write_i32_at(&mut fixed, 95, vars.len() as i32)?;
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
                 vars.write_var_string("key", key, 4_096_000usize)?;
@@ -56523,13 +59138,13 @@ impl Wire for Model {
                 }
             }
         } else {
-            write_i32_at(&mut fixed, 91, -1)?;
+            write_i32_at(&mut fixed, 95, -1)?;
         }
         if let Some(value) = &self.phobia_model {
-            write_i32_at(&mut fixed, 95, vars.len() as i32)?;
+            write_i32_at(&mut fixed, 99, vars.len() as i32)?;
             value.encode(&mut vars)?;
         } else {
-            write_i32_at(&mut fixed, 95, -1)?;
+            write_i32_at(&mut fixed, 99, -1)?;
         }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -56537,7 +59152,7 @@ impl Wire for Model {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(99usize)?.to_vec();
+        let fixed = reader.read_slice(103usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..2usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
@@ -56827,10 +59442,38 @@ impl Wire for Model {
                     None
                 }
             },
-            detail_boxes: {
+            block_collision_effects: {
                 if bits.is_set(12)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 91, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "blockCollisionEffects",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value =
+                        reader.read_array("blockCollisionEffects", 4096000usize, |reader| {
+                            Ok(BlockCollisionEffect::decode(reader)?)
+                        })?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 91, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "blockCollisionEffects",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
+            detail_boxes: {
+                if bits.is_set(13)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 95, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "detailBoxes",
@@ -56858,7 +59501,7 @@ impl Wire for Model {
                     };
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 91, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 95, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "detailBoxes",
@@ -56870,9 +59513,9 @@ impl Wire for Model {
                 }
             },
             phobia_model: {
-                if bits.is_set(13)? {
+                if bits.is_set(14)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 95, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 99, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "phobiaModel",
@@ -56883,7 +59526,7 @@ impl Wire for Model {
                     let value = Box::new(Model::decode(reader)?);
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 95, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 99, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "phobiaModel",
@@ -58512,8 +61155,10 @@ pub struct MountedUpdate {
     pub mounted_to_entity: i32,
     /// `attachmentOffset`.
     pub attachment_offset: Vector3f,
-    /// `controller`.
-    pub controller: MountController,
+    /// `anchorNodeName`.
+    pub anchor_node_name: Option<String>,
+    /// `movementControllerType`.
+    pub movement_controller_type: MovementControllerType,
     /// `block`.
     pub block: Option<BlockMount>,
 }
@@ -58523,7 +61168,8 @@ impl Default for MountedUpdate {
         Self {
             mounted_to_entity: 0,
             attachment_offset: Vector3f::default(),
-            controller: Default::default(),
+            anchor_node_name: None,
+            movement_controller_type: Default::default(),
             block: None,
         }
     }
@@ -58531,35 +61177,53 @@ impl Default for MountedUpdate {
 
 impl Wire for MountedUpdate {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 47usize];
+        let mut fixed = vec![0u8; 46usize];
         let mut bits = NullableBitset::new(1usize);
+        if self.anchor_node_name.is_some() {
+            bits.set(1, true)?;
+        }
         if self.block.is_some() {
             bits.set(0, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        let mut vars = Writer::new();
         write_i32_at(&mut fixed, 1, self.mounted_to_entity)?;
         write_vector3f_at(&mut fixed, 5, self.attachment_offset)?;
-        self.controller.write_at(&mut fixed, 17, 1)?;
+        self.movement_controller_type.write_at(&mut fixed, 17, 1)?;
         if let Some(value) = &self.block {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
             write_slice_at(&mut fixed, 18, nested.as_slice())?;
         }
+        if let Some(value) = &self.anchor_node_name {
+            vars.write_var_string("anchorNodeName", value.as_str(), 4096000usize)?;
+        } else {
+        }
         writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(47usize)?.to_vec();
+        let fixed = reader.read_slice(46usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let var_start = reader.position();
         Ok(Self {
             mounted_to_entity: read_at(&fixed, 1, |reader| reader.read_i32())?,
             attachment_offset: read_vector3f(&fixed, 5)?,
-            controller: MountController::read_at(&fixed, 17, 1)?,
+            movement_controller_type: MovementControllerType::read_at(&fixed, 17, 1)?,
             block: if bits.is_set(0)? {
                 Some(read_at(&fixed, 18, |reader| BlockMount::decode(reader))?)
             } else {
                 None
+            },
+            anchor_node_name: {
+                if bits.is_set(1)? {
+                    let value = reader.read_var_string("anchorNodeName", 4096000usize)?;
+                    Some(value)
+                } else {
+                    None
+                }
             },
         })
     }
@@ -59467,6 +62131,12 @@ pub struct MovementStates {
     pub gliding: bool,
     /// `sleeping`.
     pub sleeping: bool,
+    /// `passenger`.
+    pub passenger: bool,
+    /// `turningLeft`.
+    pub turning_left: bool,
+    /// `turningRight`.
+    pub turning_right: bool,
     /// `extraJumpsUsed`.
     pub extra_jumps_used: i8,
 }
@@ -59497,6 +62167,9 @@ impl Default for MovementStates {
             sitting: false,
             gliding: false,
             sleeping: false,
+            passenger: false,
+            turning_left: false,
+            turning_right: false,
             extra_jumps_used: 0,
         }
     }
@@ -59504,7 +62177,7 @@ impl Default for MovementStates {
 
 impl Wire for MovementStates {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 4usize];
+        let mut fixed = vec![0u8; 5usize];
         let mut bool_byte_0 = 0u8;
         if self.idle {
             bool_byte_0 |= 0x01;
@@ -59579,14 +62252,25 @@ impl Wire for MovementStates {
         if self.sleeping {
             bool_byte_2 |= 0x40;
         }
+        if self.passenger {
+            bool_byte_2 |= 0x80;
+        }
         write_u8_at(&mut fixed, 2usize, bool_byte_2)?;
-        write_i8_at(&mut fixed, 3, self.extra_jumps_used)?;
+        let mut bool_byte_3 = 0u8;
+        if self.turning_left {
+            bool_byte_3 |= 0x01;
+        }
+        if self.turning_right {
+            bool_byte_3 |= 0x02;
+        }
+        write_u8_at(&mut fixed, 3usize, bool_byte_3)?;
+        write_i8_at(&mut fixed, 4, self.extra_jumps_used)?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(4usize)?.to_vec();
+        let fixed = reader.read_slice(5usize)?.to_vec();
         let bits = NullableBitset::default();
         Ok(Self {
             idle: (read_at(&fixed, 0, |reader| reader.read_u8())? & 0x01) != 0,
@@ -59612,7 +62296,10 @@ impl Wire for MovementStates {
             sitting: (read_at(&fixed, 2, |reader| reader.read_u8())? & 0x10) != 0,
             gliding: (read_at(&fixed, 2, |reader| reader.read_u8())? & 0x20) != 0,
             sleeping: (read_at(&fixed, 2, |reader| reader.read_u8())? & 0x40) != 0,
-            extra_jumps_used: read_at(&fixed, 3, |reader| reader.read_i8())?,
+            passenger: (read_at(&fixed, 2, |reader| reader.read_u8())? & 0x80) != 0,
+            turning_left: (read_at(&fixed, 3, |reader| reader.read_u8())? & 0x01) != 0,
+            turning_right: (read_at(&fixed, 3, |reader| reader.read_u8())? & 0x02) != 0,
+            extra_jumps_used: read_at(&fixed, 4, |reader| reader.read_i8())?,
         })
     }
 }
@@ -59634,7 +62321,7 @@ impl Default for MovementStatesUpdate {
 
 impl Wire for MovementStatesUpdate {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 4usize];
+        let mut fixed = vec![0u8; 5usize];
         let mut nested = Writer::new();
         self.movement_states.encode(&mut nested)?;
         write_slice_at(&mut fixed, 0, nested.as_slice())?;
@@ -59643,7 +62330,7 @@ impl Wire for MovementStatesUpdate {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(4usize)?.to_vec();
+        let fixed = reader.read_slice(5usize)?.to_vec();
         let bits = NullableBitset::default();
         Ok(Self {
             movement_states: read_at(&fixed, 0, |reader| MovementStates::decode(reader))?,
@@ -60297,20 +62984,33 @@ impl Wire for MusicTransition {
 pub struct NameplateUpdate {
     /// `text`.
     pub text: String,
+    /// `color`.
+    pub color: Option<Color>,
 }
 
 impl Default for NameplateUpdate {
     fn default() -> Self {
         Self {
             text: String::new(),
+            color: None,
         }
     }
 }
 
 impl Wire for NameplateUpdate {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let fixed = vec![0u8; 0usize];
+        let mut fixed = vec![0u8; 4usize];
+        let mut bits = NullableBitset::new(1usize);
+        if self.color.is_some() {
+            bits.set(0, true)?;
+        }
+        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
+        if let Some(value) = &self.color {
+            let mut nested = Writer::new();
+            value.encode(&mut nested)?;
+            write_slice_at(&mut fixed, 1, nested.as_slice())?;
+        }
         vars.write_var_string("text", self.text.as_str(), 4096000usize)?;
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -60318,10 +63018,15 @@ impl Wire for NameplateUpdate {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(0usize)?.to_vec();
-        let bits = NullableBitset::default();
+        let fixed = reader.read_slice(4usize)?.to_vec();
+        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
+            color: if bits.is_set(0)? {
+                Some(read_at(&fixed, 1, |reader| Color::decode(reader))?)
+            } else {
+                None
+            },
             text: { reader.read_var_string("text", 4096000usize)? },
         })
     }
@@ -61227,7 +63932,7 @@ pub struct Particle {
     /// `collisionAnimationFrame`.
     pub collision_animation_frame: Option<ParticleAnimationFrame>,
     /// `animationFrames`.
-    pub animation_frames: Option<BTreeMap<i32, ParticleAnimationFrame>>,
+    pub animation_frames: BTreeMap<i32, ParticleAnimationFrame>,
 }
 
 impl Default for Particle {
@@ -61246,14 +63951,14 @@ impl Default for Particle {
             use_sprite_blending: false,
             initial_animation_frame: None,
             collision_animation_frame: None,
-            animation_frames: None,
+            animation_frames: BTreeMap::new(),
         }
     }
 }
 
 impl Wire for Particle {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 157usize];
+        let mut fixed = vec![0u8; 145usize];
         let mut bits = NullableBitset::new(1usize);
         if self.texture_path.is_some() {
             bits.set(3, true)?;
@@ -61266,9 +63971,6 @@ impl Wire for Particle {
         }
         if self.collision_animation_frame.is_some() {
             bits.set(2, true)?;
-        }
-        if self.animation_frames.is_some() {
-            bits.set(4, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
@@ -61294,23 +63996,19 @@ impl Wire for Particle {
         if let Some(value) = &self.collision_animation_frame {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 91, nested.as_slice())?;
+            write_slice_at(&mut fixed, 85, nested.as_slice())?;
         }
         if let Some(value) = &self.texture_path {
-            write_i32_at(&mut fixed, 149, vars.len() as i32)?;
+            write_i32_at(&mut fixed, 137, vars.len() as i32)?;
             vars.write_var_string("texturePath", value.as_str(), 4096000usize)?;
         } else {
-            write_i32_at(&mut fixed, 149, -1)?;
+            write_i32_at(&mut fixed, 137, -1)?;
         }
-        if let Some(value) = &self.animation_frames {
-            write_i32_at(&mut fixed, 153, vars.len() as i32)?;
-            vars.write_varint(value.len() as u32)?;
-            for (key, map_value) in value.iter() {
-                vars.write_i32(*key);
-                map_value.encode(&mut vars)?;
-            }
-        } else {
-            write_i32_at(&mut fixed, 153, -1)?;
+        write_i32_at(&mut fixed, 141, vars.len() as i32)?;
+        vars.write_varint(self.animation_frames.len() as u32)?;
+        for (key, map_value) in self.animation_frames.iter() {
+            vars.write_i32(*key);
+            map_value.encode(&mut vars)?;
         }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -61318,7 +64016,7 @@ impl Wire for Particle {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(157usize)?.to_vec();
+        let fixed = reader.read_slice(145usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
@@ -61344,7 +64042,7 @@ impl Wire for Particle {
                 None
             },
             collision_animation_frame: if bits.is_set(2)? {
-                Some(read_at(&fixed, 91, |reader| {
+                Some(read_at(&fixed, 85, |reader| {
                     ParticleAnimationFrame::decode(reader)
                 })?)
             } else {
@@ -61353,7 +64051,7 @@ impl Wire for Particle {
             texture_path: {
                 if bits.is_set(3)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 149, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 137, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "texturePath",
@@ -61364,7 +64062,7 @@ impl Wire for Particle {
                     let value = reader.read_var_string("texturePath", 4096000usize)?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 149, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 137, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "texturePath",
@@ -61376,42 +64074,29 @@ impl Wire for Particle {
                 }
             },
             animation_frames: {
-                if bits.is_set(4)? {
-                    let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 153, |reader| reader.read_i32())?;
-                    if found != expected {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "animationFrames",
-                            found,
-                            expected,
-                        });
-                    }
-                    let value = {
-                        let count = reader.read_length("animationFrames", 4096000usize)?;
-                        let mut mapped = BTreeMap::new();
-                        for _ in 0..count {
-                            let key = reader.read_i32()?;
-                            let map_value = ParticleAnimationFrame::decode(reader)?;
-                            if mapped.insert(key.clone(), map_value).is_some() {
-                                return Err(crate::io::ProtocolError::DuplicateMapKey {
-                                    field: "animationFrames",
-                                    key: format!("{:?}", key),
-                                });
-                            }
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 141, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "animationFrames",
+                        found,
+                        expected,
+                    });
+                }
+                {
+                    let count = reader.read_length("animationFrames", 4096000usize)?;
+                    let mut mapped = BTreeMap::new();
+                    for _ in 0..count {
+                        let key = reader.read_i32()?;
+                        let map_value = ParticleAnimationFrame::decode(reader)?;
+                        if mapped.insert(key.clone(), map_value).is_some() {
+                            return Err(crate::io::ProtocolError::DuplicateMapKey {
+                                field: "animationFrames",
+                                key: format!("{:?}", key),
+                            });
                         }
-                        mapped
-                    };
-                    Some(value)
-                } else {
-                    let found = read_at(&fixed, 153, |reader| reader.read_i32())?;
-                    if found != -1 {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "animationFrames",
-                            found,
-                            expected: -1,
-                        });
                     }
-                    None
+                    mapped
                 }
             },
         })
@@ -61422,7 +64107,7 @@ impl Wire for Particle {
 #[derive(Debug, Clone, PartialEq)]
 pub struct ParticleAnimationFrame {
     /// `frameIndex`.
-    pub frame_index: Option<Range>,
+    pub frame_index: Option<Rangeb>,
     /// `scale`.
     pub scale: Option<RangeVector2f>,
     /// `rotation`.
@@ -61447,7 +64132,7 @@ impl Default for ParticleAnimationFrame {
 
 impl Wire for ParticleAnimationFrame {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 58usize];
+        let mut fixed = vec![0u8; 52usize];
         let mut bits = NullableBitset::new(1usize);
         if self.frame_index.is_some() {
             bits.set(0, true)?;
@@ -61470,48 +64155,48 @@ impl Wire for ParticleAnimationFrame {
         if let Some(value) = &self.scale {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 9, nested.as_slice())?;
+            write_slice_at(&mut fixed, 3, nested.as_slice())?;
         }
         if let Some(value) = &self.rotation {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 26, nested.as_slice())?;
+            write_slice_at(&mut fixed, 20, nested.as_slice())?;
         }
         if let Some(value) = &self.color {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 51, nested.as_slice())?;
+            write_slice_at(&mut fixed, 45, nested.as_slice())?;
         }
-        write_f32_at(&mut fixed, 54, self.opacity)?;
+        write_f32_at(&mut fixed, 48, self.opacity)?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(58usize)?.to_vec();
+        let fixed = reader.read_slice(52usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         Ok(Self {
             frame_index: if bits.is_set(0)? {
-                Some(read_at(&fixed, 1, |reader| Range::decode(reader))?)
+                Some(read_at(&fixed, 1, |reader| Rangeb::decode(reader))?)
             } else {
                 None
             },
             scale: if bits.is_set(1)? {
-                Some(read_at(&fixed, 9, |reader| RangeVector2f::decode(reader))?)
+                Some(read_at(&fixed, 3, |reader| RangeVector2f::decode(reader))?)
             } else {
                 None
             },
             rotation: if bits.is_set(2)? {
-                Some(read_at(&fixed, 26, |reader| RangeVector3f::decode(reader))?)
+                Some(read_at(&fixed, 20, |reader| RangeVector3f::decode(reader))?)
             } else {
                 None
             },
             color: if bits.is_set(3)? {
-                Some(read_at(&fixed, 51, |reader| Color::decode(reader))?)
+                Some(read_at(&fixed, 45, |reader| Color::decode(reader))?)
             } else {
                 None
             },
-            opacity: read_at(&fixed, 54, |reader| reader.read_f32())?,
+            opacity: read_at(&fixed, 48, |reader| reader.read_f32())?,
         })
     }
 }
@@ -65078,6 +67763,12 @@ pub struct ProjectileConfig {
     pub min_scale: f32,
     /// `maxScale`.
     pub max_scale: f32,
+    /// `hitSphere`.
+    pub hit_sphere: Option<HitSphere>,
+    /// `hitBoxScale`.
+    pub hit_box_scale: f32,
+    /// `minimumHitBoxDimension`.
+    pub minimum_hit_box_dimension: f32,
 }
 
 impl Default for ProjectileConfig {
@@ -65096,19 +67787,22 @@ impl Default for ProjectileConfig {
             projectile_sound_event_index: 0,
             min_scale: 0.0,
             max_scale: 0.0,
+            hit_sphere: None,
+            hit_box_scale: 0.0,
+            minimum_hit_box_dimension: 0.0,
         }
     }
 }
 
 impl Wire for ProjectileConfig {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 182usize];
+        let mut fixed = vec![0u8; 198usize];
         let mut bits = NullableBitset::new(1usize);
         if self.physics_config.is_some() {
             bits.set(0, true)?;
         }
         if self.model.is_some() {
-            bits.set(3, true)?;
+            bits.set(4, true)?;
         }
         if self.spawn_offset.is_some() {
             bits.set(1, true)?;
@@ -65117,7 +67811,10 @@ impl Wire for ProjectileConfig {
             bits.set(2, true)?;
         }
         if self.interactions.is_some() {
-            bits.set(4, true)?;
+            bits.set(5, true)?;
+        }
+        if self.hit_sphere.is_some() {
+            bits.set(3, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
@@ -65148,21 +67845,28 @@ impl Wire for ProjectileConfig {
         write_i32_at(&mut fixed, 162, self.projectile_sound_event_index)?;
         write_f32_at(&mut fixed, 166, self.min_scale)?;
         write_f32_at(&mut fixed, 170, self.max_scale)?;
+        if let Some(value) = &self.hit_sphere {
+            let mut nested = Writer::new();
+            value.encode(&mut nested)?;
+            write_slice_at(&mut fixed, 174, nested.as_slice())?;
+        }
+        write_f32_at(&mut fixed, 182, self.hit_box_scale)?;
+        write_f32_at(&mut fixed, 186, self.minimum_hit_box_dimension)?;
         if let Some(value) = &self.model {
-            write_i32_at(&mut fixed, 174, vars.len() as i32)?;
+            write_i32_at(&mut fixed, 190, vars.len() as i32)?;
             value.encode(&mut vars)?;
         } else {
-            write_i32_at(&mut fixed, 174, -1)?;
+            write_i32_at(&mut fixed, 190, -1)?;
         }
         if let Some(value) = &self.interactions {
-            write_i32_at(&mut fixed, 178, vars.len() as i32)?;
+            write_i32_at(&mut fixed, 194, vars.len() as i32)?;
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
                 key.write(&mut vars, 1)?;
                 vars.write_i32(*map_value);
             }
         } else {
-            write_i32_at(&mut fixed, 178, -1)?;
+            write_i32_at(&mut fixed, 194, -1)?;
         }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -65170,7 +67874,7 @@ impl Wire for ProjectileConfig {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(182usize)?.to_vec();
+        let fixed = reader.read_slice(198usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
@@ -65199,10 +67903,17 @@ impl Wire for ProjectileConfig {
             projectile_sound_event_index: read_at(&fixed, 162, |reader| reader.read_i32())?,
             min_scale: read_at(&fixed, 166, |reader| reader.read_f32())?,
             max_scale: read_at(&fixed, 170, |reader| reader.read_f32())?,
+            hit_sphere: if bits.is_set(3)? {
+                Some(read_at(&fixed, 174, |reader| HitSphere::decode(reader))?)
+            } else {
+                None
+            },
+            hit_box_scale: read_at(&fixed, 182, |reader| reader.read_f32())?,
+            minimum_hit_box_dimension: read_at(&fixed, 186, |reader| reader.read_f32())?,
             model: {
-                if bits.is_set(3)? {
+                if bits.is_set(4)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 174, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 190, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "model",
@@ -65213,7 +67924,7 @@ impl Wire for ProjectileConfig {
                     let value = Model::decode(reader)?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 174, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 190, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "model",
@@ -65225,9 +67936,9 @@ impl Wire for ProjectileConfig {
                 }
             },
             interactions: {
-                if bits.is_set(4)? {
+                if bits.is_set(5)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 178, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 194, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "interactions",
@@ -65252,7 +67963,7 @@ impl Wire for ProjectileConfig {
                     };
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 178, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 194, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "interactions",
@@ -65615,6 +68326,8 @@ pub struct ProtocolEmote {
     pub is_looping: bool,
     /// `hideItemInHand`.
     pub hide_item_in_hand: bool,
+    /// `itemAttachments`.
+    pub item_attachments: Option<Vec<EmoteItemAttachment>>,
 }
 
 impl Default for ProtocolEmote {
@@ -65626,13 +68339,14 @@ impl Default for ProtocolEmote {
             icon: None,
             is_looping: false,
             hide_item_in_hand: false,
+            item_attachments: None,
         }
     }
 }
 
 impl Wire for ProtocolEmote {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 18usize];
+        let mut fixed = vec![0u8; 22usize];
         let mut bits = NullableBitset::new(1usize);
         if self.id.is_some() {
             bits.set(0, true)?;
@@ -65645,6 +68359,9 @@ impl Wire for ProtocolEmote {
         }
         if self.icon.is_some() {
             bits.set(3, true)?;
+        }
+        if self.item_attachments.is_some() {
+            bits.set(4, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
@@ -65680,13 +68397,22 @@ impl Wire for ProtocolEmote {
         } else {
             write_i32_at(&mut fixed, 14, -1)?;
         }
+        if let Some(value) = &self.item_attachments {
+            write_i32_at(&mut fixed, 18, vars.len() as i32)?;
+            vars.write_varint(value.len() as u32)?;
+            for element in value.iter() {
+                element.encode(&mut vars)?;
+            }
+        } else {
+            write_i32_at(&mut fixed, 18, -1)?;
+        }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(18usize)?.to_vec();
+        let fixed = reader.read_slice(22usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
@@ -65785,6 +68511,33 @@ impl Wire for ProtocolEmote {
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "icon",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
+            item_attachments: {
+                if bits.is_set(4)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 18, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "itemAttachments",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = reader.read_array("itemAttachments", 4096000usize, |reader| {
+                        Ok(EmoteItemAttachment::decode(reader)?)
+                    })?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 18, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "itemAttachments",
                             found,
                             expected: -1,
                         });
@@ -71412,6 +74165,8 @@ pub struct ServerPlayerListPlayer {
     pub spectating: bool,
     /// `livesRemaining`.
     pub lives_remaining: Option<i32>,
+    /// `nameColor`.
+    pub name_color: Option<Color>,
 }
 
 impl Default for ServerPlayerListPlayer {
@@ -71423,22 +74178,26 @@ impl Default for ServerPlayerListPlayer {
             ping: 0,
             spectating: false,
             lives_remaining: None,
+            name_color: None,
         }
     }
 }
 
 impl Wire for ServerPlayerListPlayer {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 42usize];
+        let mut fixed = vec![0u8; 45usize];
         let mut bits = NullableBitset::new(1usize);
         if self.username.is_some() {
-            bits.set(2, true)?;
+            bits.set(3, true)?;
         }
         if self.world_uuid.is_some() {
             bits.set(0, true)?;
         }
         if self.lives_remaining.is_some() {
             bits.set(1, true)?;
+        }
+        if self.name_color.is_some() {
+            bits.set(2, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
@@ -71451,6 +74210,11 @@ impl Wire for ServerPlayerListPlayer {
         if let Some(value) = &self.lives_remaining {
             write_i32_at(&mut fixed, 38, *value)?;
         }
+        if let Some(value) = &self.name_color {
+            let mut nested = Writer::new();
+            value.encode(&mut nested)?;
+            write_slice_at(&mut fixed, 42, nested.as_slice())?;
+        }
         if let Some(value) = &self.username {
             vars.write_var_string("username", value.as_str(), 4096000usize)?;
         } else {
@@ -71461,7 +74225,7 @@ impl Wire for ServerPlayerListPlayer {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(42usize)?.to_vec();
+        let fixed = reader.read_slice(45usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
@@ -71478,8 +74242,13 @@ impl Wire for ServerPlayerListPlayer {
             } else {
                 None
             },
+            name_color: if bits.is_set(2)? {
+                Some(read_at(&fixed, 42, |reader| Color::decode(reader))?)
+            } else {
+                None
+            },
             username: {
-                if bits.is_set(2)? {
+                if bits.is_set(3)? {
                     let value = reader.read_var_string("username", 4096000usize)?;
                     Some(value)
                 } else {
@@ -75294,7 +78063,7 @@ impl Wire for StringParamValue {
 #[derive(Debug, Clone, PartialEq)]
 pub struct SubCategoryDefinition {
     /// `id`.
-    pub id: Option<String>,
+    pub id: String,
     /// `name`.
     pub name: Option<String>,
     /// `description`.
@@ -75306,7 +78075,7 @@ pub struct SubCategoryDefinition {
 impl Default for SubCategoryDefinition {
     fn default() -> Self {
         Self {
-            id: None,
+            id: String::new(),
             name: None,
             description: None,
             order: 0,
@@ -75318,24 +78087,17 @@ impl Wire for SubCategoryDefinition {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
         let mut fixed = vec![0u8; 17usize];
         let mut bits = NullableBitset::new(1usize);
-        if self.id.is_some() {
+        if self.name.is_some() {
             bits.set(0, true)?;
         }
-        if self.name.is_some() {
-            bits.set(1, true)?;
-        }
         if self.description.is_some() {
-            bits.set(2, true)?;
+            bits.set(1, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         write_i32_at(&mut fixed, 1, self.order)?;
-        if let Some(value) = &self.id {
-            write_i32_at(&mut fixed, 5, vars.len() as i32)?;
-            vars.write_var_string("id", value.as_str(), 4096000usize)?;
-        } else {
-            write_i32_at(&mut fixed, 5, -1)?;
-        }
+        write_i32_at(&mut fixed, 5, vars.len() as i32)?;
+        vars.write_var_string("id", self.id.as_str(), 4096000usize)?;
         if let Some(value) = &self.name {
             write_i32_at(&mut fixed, 9, vars.len() as i32)?;
             vars.write_var_string("name", value.as_str(), 4096000usize)?;
@@ -75360,32 +78122,19 @@ impl Wire for SubCategoryDefinition {
         Ok(Self {
             order: read_at(&fixed, 1, |reader| reader.read_i32())?,
             id: {
-                if bits.is_set(0)? {
-                    let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
-                    if found != expected {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "id",
-                            found,
-                            expected,
-                        });
-                    }
-                    let value = reader.read_var_string("id", 4096000usize)?;
-                    Some(value)
-                } else {
-                    let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
-                    if found != -1 {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "id",
-                            found,
-                            expected: -1,
-                        });
-                    }
-                    None
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "id",
+                        found,
+                        expected,
+                    });
                 }
+                reader.read_var_string("id", 4096000usize)?
             },
             name: {
-                if bits.is_set(1)? {
+                if bits.is_set(0)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 9, |reader| reader.read_i32())?;
                     if found != expected {
@@ -75410,7 +78159,7 @@ impl Wire for SubCategoryDefinition {
                 }
             },
             description: {
-                if bits.is_set(2)? {
+                if bits.is_set(1)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 13, |reader| reader.read_i32())?;
                     if found != expected {
@@ -75741,6 +78490,10 @@ pub struct SyncInteractionChain {
     pub operation_base_index: i32,
     /// `interactionData`.
     pub interaction_data: Option<Vec<Option<InteractionSyncData>>>,
+    /// `inputActionId`.
+    pub input_action_id: Option<String>,
+    /// `inputActionTrigger`.
+    pub input_action_trigger: InputActionTrigger,
 }
 
 impl Default for SyncInteractionChain {
@@ -75764,13 +78517,15 @@ impl Default for SyncInteractionChain {
             new_forks: None,
             operation_base_index: 0,
             interaction_data: None,
+            input_action_id: None,
+            input_action_trigger: Default::default(),
         }
     }
 }
 
 impl Wire for SyncInteractionChain {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 60usize];
+        let mut fixed = vec![0u8; 65usize];
         let mut bits = NullableBitset::new(1usize);
         if self.item_in_hand_id.is_some() {
             bits.set(0, true)?;
@@ -75793,6 +78548,9 @@ impl Wire for SyncInteractionChain {
         if self.interaction_data.is_some() {
             bits.set(6, true)?;
         }
+        if self.input_action_id.is_some() {
+            bits.set(7, true)?;
+        }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         let mut bool_byte_13 = 0u8;
@@ -75812,47 +78570,48 @@ impl Wire for SyncInteractionChain {
         write_i32_at(&mut fixed, 23, self.chain_id)?;
         self.state.write_at(&mut fixed, 27, 1)?;
         write_i32_at(&mut fixed, 28, self.operation_base_index)?;
+        self.input_action_trigger.write_at(&mut fixed, 32, 1)?;
         if let Some(value) = &self.item_in_hand_id {
-            write_i32_at(&mut fixed, 32, vars.len() as i32)?;
+            write_i32_at(&mut fixed, 33, vars.len() as i32)?;
             vars.write_var_string("itemInHandId", value.as_str(), 4096000usize)?;
         } else {
-            write_i32_at(&mut fixed, 32, -1)?;
+            write_i32_at(&mut fixed, 33, -1)?;
         }
         if let Some(value) = &self.utility_item_id {
-            write_i32_at(&mut fixed, 36, vars.len() as i32)?;
+            write_i32_at(&mut fixed, 37, vars.len() as i32)?;
             vars.write_var_string("utilityItemId", value.as_str(), 4096000usize)?;
         } else {
-            write_i32_at(&mut fixed, 36, -1)?;
+            write_i32_at(&mut fixed, 37, -1)?;
         }
         if let Some(value) = &self.tools_item_id {
-            write_i32_at(&mut fixed, 40, vars.len() as i32)?;
+            write_i32_at(&mut fixed, 41, vars.len() as i32)?;
             vars.write_var_string("toolsItemId", value.as_str(), 4096000usize)?;
         } else {
-            write_i32_at(&mut fixed, 40, -1)?;
+            write_i32_at(&mut fixed, 41, -1)?;
         }
         if let Some(value) = &self.forked_id {
-            write_i32_at(&mut fixed, 44, vars.len() as i32)?;
+            write_i32_at(&mut fixed, 45, vars.len() as i32)?;
             value.encode(&mut vars)?;
         } else {
-            write_i32_at(&mut fixed, 44, -1)?;
+            write_i32_at(&mut fixed, 45, -1)?;
         }
         if let Some(value) = &self.data {
-            write_i32_at(&mut fixed, 48, vars.len() as i32)?;
+            write_i32_at(&mut fixed, 49, vars.len() as i32)?;
             value.encode(&mut vars)?;
         } else {
-            write_i32_at(&mut fixed, 48, -1)?;
+            write_i32_at(&mut fixed, 49, -1)?;
         }
         if let Some(value) = &self.new_forks {
-            write_i32_at(&mut fixed, 52, vars.len() as i32)?;
+            write_i32_at(&mut fixed, 53, vars.len() as i32)?;
             vars.write_varint(value.len() as u32)?;
             for element in value.iter() {
                 element.encode(&mut vars)?;
             }
         } else {
-            write_i32_at(&mut fixed, 52, -1)?;
+            write_i32_at(&mut fixed, 53, -1)?;
         }
         if let Some(value) = &self.interaction_data {
-            write_i32_at(&mut fixed, 56, vars.len() as i32)?;
+            write_i32_at(&mut fixed, 57, vars.len() as i32)?;
             vars.write_varint(value.len() as u32)?;
             let mut element_bits = NullableBitset::new((value.len() + 7) / 8);
             for (index, element) in value.iter().enumerate() {
@@ -75865,7 +78624,13 @@ impl Wire for SyncInteractionChain {
                 element.encode(&mut vars)?;
             }
         } else {
-            write_i32_at(&mut fixed, 56, -1)?;
+            write_i32_at(&mut fixed, 57, -1)?;
+        }
+        if let Some(value) = &self.input_action_id {
+            write_i32_at(&mut fixed, 61, vars.len() as i32)?;
+            vars.write_var_string("inputActionId", value.as_str(), 128usize)?;
+        } else {
+            write_i32_at(&mut fixed, 61, -1)?;
         }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -75873,7 +78638,7 @@ impl Wire for SyncInteractionChain {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(60usize)?.to_vec();
+        let fixed = reader.read_slice(65usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
@@ -75888,10 +78653,11 @@ impl Wire for SyncInteractionChain {
             chain_id: read_at(&fixed, 23, |reader| reader.read_i32())?,
             state: InteractionState::read_at(&fixed, 27, 1)?,
             operation_base_index: read_at(&fixed, 28, |reader| reader.read_i32())?,
+            input_action_trigger: InputActionTrigger::read_at(&fixed, 32, 1)?,
             item_in_hand_id: {
                 if bits.is_set(0)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 32, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 33, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "itemInHandId",
@@ -75902,7 +78668,7 @@ impl Wire for SyncInteractionChain {
                     let value = reader.read_var_string("itemInHandId", 4096000usize)?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 32, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 33, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "itemInHandId",
@@ -75916,7 +78682,7 @@ impl Wire for SyncInteractionChain {
             utility_item_id: {
                 if bits.is_set(1)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 36, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 37, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "utilityItemId",
@@ -75927,7 +78693,7 @@ impl Wire for SyncInteractionChain {
                     let value = reader.read_var_string("utilityItemId", 4096000usize)?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 36, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 37, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "utilityItemId",
@@ -75941,7 +78707,7 @@ impl Wire for SyncInteractionChain {
             tools_item_id: {
                 if bits.is_set(2)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 40, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 41, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "toolsItemId",
@@ -75952,7 +78718,7 @@ impl Wire for SyncInteractionChain {
                     let value = reader.read_var_string("toolsItemId", 4096000usize)?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 40, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 41, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "toolsItemId",
@@ -75966,7 +78732,7 @@ impl Wire for SyncInteractionChain {
             forked_id: {
                 if bits.is_set(3)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 44, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 45, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "forkedId",
@@ -75977,7 +78743,7 @@ impl Wire for SyncInteractionChain {
                     let value = ForkedChainId::decode(reader)?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 44, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 45, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "forkedId",
@@ -75991,7 +78757,7 @@ impl Wire for SyncInteractionChain {
             data: {
                 if bits.is_set(4)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 48, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 49, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "data",
@@ -76002,7 +78768,7 @@ impl Wire for SyncInteractionChain {
                     let value = InteractionChainData::decode(reader)?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 48, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 49, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "data",
@@ -76016,7 +78782,7 @@ impl Wire for SyncInteractionChain {
             new_forks: {
                 if bits.is_set(5)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 52, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 53, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "newForks",
@@ -76029,7 +78795,7 @@ impl Wire for SyncInteractionChain {
                     })?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 52, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 53, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "newForks",
@@ -76043,7 +78809,7 @@ impl Wire for SyncInteractionChain {
             interaction_data: {
                 if bits.is_set(6)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 56, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 57, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "interactionData",
@@ -76066,10 +78832,35 @@ impl Wire for SyncInteractionChain {
                     };
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 56, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 57, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "interactionData",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
+            input_action_id: {
+                if bits.is_set(7)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 61, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "inputActionId",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = reader.read_var_string("inputActionId", 128usize)?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 61, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "inputActionId",
                             found,
                             expected: -1,
                         });
@@ -77662,7 +80453,7 @@ pub struct TriggerVolumeDisplayEntry {
     /// `cooldown`.
     pub cooldown: f32,
     /// `cooldownMode`.
-    pub cooldown_mode: i8,
+    pub cooldown_mode: TriggerVolumeCooldownMode,
     /// `activationDelay`.
     pub activation_delay: f32,
     /// `conditionTiming`.
@@ -77688,7 +80479,7 @@ impl Default for TriggerVolumeDisplayEntry {
             keep_loaded: false,
             cancel_delayed_on_exit: false,
             cooldown: 0.0,
-            cooldown_mode: 0,
+            cooldown_mode: Default::default(),
             activation_delay: 0.0,
             condition_timing: Default::default(),
             rotation: Vector3f::default(),
@@ -77727,7 +80518,7 @@ impl Wire for TriggerVolumeDisplayEntry {
         write_i32_at(&mut fixed, 42, self.group_color)?;
         write_i8_at(&mut fixed, 46, self.target_types)?;
         write_f32_at(&mut fixed, 48, self.cooldown)?;
-        write_i8_at(&mut fixed, 52, self.cooldown_mode)?;
+        self.cooldown_mode.write_at(&mut fixed, 52, 1)?;
         write_f32_at(&mut fixed, 53, self.activation_delay)?;
         self.condition_timing.write_at(&mut fixed, 57, 1)?;
         write_vector3f_at(&mut fixed, 58, self.rotation)?;
@@ -77771,7 +80562,7 @@ impl Wire for TriggerVolumeDisplayEntry {
             keep_loaded: (read_at(&fixed, 47, |reader| reader.read_u8())? & 0x01) != 0,
             cancel_delayed_on_exit: (read_at(&fixed, 47, |reader| reader.read_u8())? & 0x02) != 0,
             cooldown: read_at(&fixed, 48, |reader| reader.read_f32())?,
-            cooldown_mode: read_at(&fixed, 52, |reader| reader.read_i8())?,
+            cooldown_mode: TriggerVolumeCooldownMode::read_at(&fixed, 52, 1)?,
             activation_delay: read_at(&fixed, 53, |reader| reader.read_f32())?,
             condition_timing: TriggerVolumeConditionTiming::read_at(&fixed, 57, 1)?,
             rotation: read_vector3f(&fixed, 58)?,
@@ -78446,6 +81237,8 @@ pub struct UIObjectDataValue {
     pub type_name: String,
     /// `properties`.
     pub properties: BTreeMap<String, UIDataValue>,
+    /// `propertyChangedNotificationContext`.
+    pub property_changed_notification_context: Option<String>,
 }
 
 impl Default for UIObjectDataValue {
@@ -78453,21 +81246,37 @@ impl Default for UIObjectDataValue {
         Self {
             type_name: String::new(),
             properties: BTreeMap::new(),
+            property_changed_notification_context: None,
         }
     }
 }
 
 impl Wire for UIObjectDataValue {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 8usize];
+        let mut fixed = vec![0u8; 13usize];
+        let mut bits = NullableBitset::new(1usize);
+        if self.property_changed_notification_context.is_some() {
+            bits.set(0, true)?;
+        }
+        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 0, vars.len() as i32)?;
+        write_i32_at(&mut fixed, 1, vars.len() as i32)?;
         vars.write_var_string("typeName", self.type_name.as_str(), 255usize)?;
-        write_i32_at(&mut fixed, 4, vars.len() as i32)?;
+        write_i32_at(&mut fixed, 5, vars.len() as i32)?;
         vars.write_varint(self.properties.len() as u32)?;
         for (key, map_value) in self.properties.iter() {
             vars.write_var_string("key", key, 4_096_000usize)?;
             map_value.encode(&mut vars)?;
+        }
+        if let Some(value) = &self.property_changed_notification_context {
+            write_i32_at(&mut fixed, 9, vars.len() as i32)?;
+            vars.write_var_string(
+                "propertyChangedNotificationContext",
+                value.as_str(),
+                128usize,
+            )?;
+        } else {
+            write_i32_at(&mut fixed, 9, -1)?;
         }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -78475,13 +81284,13 @@ impl Wire for UIObjectDataValue {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(8usize)?.to_vec();
-        let bits = NullableBitset::default();
+        let fixed = reader.read_slice(13usize)?.to_vec();
+        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             type_name: {
                 let expected = (reader.position() - var_start) as i32;
-                let found = read_at(&fixed, 0, |reader| reader.read_i32())?;
+                let found = read_at(&fixed, 1, |reader| reader.read_i32())?;
                 if found != expected {
                     return Err(crate::io::ProtocolError::NonCanonicalOffset {
                         field: "typeName",
@@ -78493,7 +81302,7 @@ impl Wire for UIObjectDataValue {
             },
             properties: {
                 let expected = (reader.position() - var_start) as i32;
-                let found = read_at(&fixed, 4, |reader| reader.read_i32())?;
+                let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
                 if found != expected {
                     return Err(crate::io::ProtocolError::NonCanonicalOffset {
                         field: "properties",
@@ -78515,6 +81324,32 @@ impl Wire for UIObjectDataValue {
                         }
                     }
                     mapped
+                }
+            },
+            property_changed_notification_context: {
+                if bits.is_set(0)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 9, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "propertyChangedNotificationContext",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value =
+                        reader.read_var_string("propertyChangedNotificationContext", 128usize)?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 9, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "propertyChangedNotificationContext",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
                 }
             },
         })

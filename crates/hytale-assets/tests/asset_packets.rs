@@ -73,7 +73,6 @@ fn physical_material_packet_matches_java() {
         .expect("decode the packet");
     let materials = decoded.physical_materials.expect("material map");
     assert_eq!(materials.len(), registry.physical_materials.len());
-    assert_eq!(decoded.max_id, 12);
     assert_eq!(
         materials
             .get(&0)
@@ -104,7 +103,6 @@ fn block_hitbox_packet_matches_java() {
         UpdateBlockHitboxes::decode(&mut Reader::new(&packet.payload)).expect("decode the packet");
     let hitboxes = decoded.block_base_hitboxes.expect("hitbox map");
     assert_eq!(hitboxes.len(), registry.block_bounding_boxes.len());
-    assert_eq!(decoded.max_id, 259);
     // The Java unit box for `Arcade_Machine` is [0,0,0]..[1,1,1].
     let machine = hitboxes
         .values()

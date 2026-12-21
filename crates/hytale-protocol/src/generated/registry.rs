@@ -805,6 +805,15 @@ pub static PACKETS: &[PacketInfo] = &[
         max_size: UpdateAbilityKeywords::MAX_SIZE,
     },
     PacketInfo {
+        id: UpdateInputActionConfigs::ID,
+        name: "UpdateInputActionConfigs",
+        family: "assets",
+        direction: UpdateInputActionConfigs::DIRECTION,
+        channel: UpdateInputActionConfigs::CHANNEL,
+        compressed: UpdateInputActionConfigs::COMPRESSED,
+        max_size: UpdateInputActionConfigs::MAX_SIZE,
+    },
+    PacketInfo {
         id: SetClientId::ID,
         name: "SetClientId",
         family: "player",
@@ -1019,6 +1028,33 @@ pub static PACKETS: &[PacketInfo] = &[
         channel: SelfGrantEntitlement::CHANNEL,
         compressed: SelfGrantEntitlement::COMPRESSED,
         max_size: SelfGrantEntitlement::MAX_SIZE,
+    },
+    PacketInfo {
+        id: AddBoundedChunkGrid::ID,
+        name: "AddBoundedChunkGrid",
+        family: "world",
+        direction: AddBoundedChunkGrid::DIRECTION,
+        channel: AddBoundedChunkGrid::CHANNEL,
+        compressed: AddBoundedChunkGrid::COMPRESSED,
+        max_size: AddBoundedChunkGrid::MAX_SIZE,
+    },
+    PacketInfo {
+        id: RemoveChunkGrid::ID,
+        name: "RemoveChunkGrid",
+        family: "world",
+        direction: RemoveChunkGrid::DIRECTION,
+        channel: RemoveChunkGrid::CHANNEL,
+        compressed: RemoveChunkGrid::COMPRESSED,
+        max_size: RemoveChunkGrid::MAX_SIZE,
+    },
+    PacketInfo {
+        id: ClientInputAction::ID,
+        name: "ClientInputAction",
+        family: "player",
+        direction: ClientInputAction::DIRECTION,
+        channel: ClientInputAction::CHANNEL,
+        compressed: ClientInputAction::COMPRESSED,
+        max_size: ClientInputAction::MAX_SIZE,
     },
     PacketInfo {
         id: SetChunk::ID,
@@ -1318,15 +1354,6 @@ pub static PACKETS: &[PacketInfo] = &[
         max_size: ChangeVelocity::MAX_SIZE,
     },
     PacketInfo {
-        id: ApplyKnockback::ID,
-        name: "ApplyKnockback",
-        family: "entities",
-        direction: ApplyKnockback::DIRECTION,
-        channel: ApplyKnockback::CHANNEL,
-        compressed: ApplyKnockback::COMPRESSED,
-        max_size: ApplyKnockback::MAX_SIZE,
-    },
-    PacketInfo {
         id: SpawnModelParticles::ID,
         name: "SpawnModelParticles",
         family: "entities",
@@ -1516,6 +1543,15 @@ pub static PACKETS: &[PacketInfo] = &[
         max_size: WorldGameplayConfig::MAX_SIZE,
     },
     PacketInfo {
+        id: SpawnFluidParticleSystem::ID,
+        name: "SpawnFluidParticleSystem",
+        family: "world",
+        direction: SpawnFluidParticleSystem::DIRECTION,
+        channel: SpawnFluidParticleSystem::CHANNEL,
+        compressed: SpawnFluidParticleSystem::COMPRESSED,
+        max_size: SpawnFluidParticleSystem::MAX_SIZE,
+    },
+    PacketInfo {
         id: OpenWindow::ID,
         name: "OpenWindow",
         family: "window",
@@ -1570,22 +1606,22 @@ pub static PACKETS: &[PacketInfo] = &[
         max_size: UpdateServersideUIPage::MAX_SIZE,
     },
     PacketInfo {
-        id: ExecuteServersidePageCommand::ID,
-        name: "ExecuteServersidePageCommand",
+        id: NotifyServersideUIPropertyChanged::ID,
+        name: "NotifyServersideUIPropertyChanged",
         family: "interface_",
-        direction: ExecuteServersidePageCommand::DIRECTION,
-        channel: ExecuteServersidePageCommand::CHANNEL,
-        compressed: ExecuteServersidePageCommand::COMPRESSED,
-        max_size: ExecuteServersidePageCommand::MAX_SIZE,
+        direction: NotifyServersideUIPropertyChanged::DIRECTION,
+        channel: NotifyServersideUIPropertyChanged::CHANNEL,
+        compressed: NotifyServersideUIPropertyChanged::COMPRESSED,
+        max_size: NotifyServersideUIPropertyChanged::MAX_SIZE,
     },
     PacketInfo {
-        id: ExecuteServersideHudCommand::ID,
-        name: "ExecuteServersideHudCommand",
+        id: ExecuteServersideUICommand::ID,
+        name: "ExecuteServersideUICommand",
         family: "interface_",
-        direction: ExecuteServersideHudCommand::DIRECTION,
-        channel: ExecuteServersideHudCommand::CHANNEL,
-        compressed: ExecuteServersideHudCommand::COMPRESSED,
-        max_size: ExecuteServersideHudCommand::MAX_SIZE,
+        direction: ExecuteServersideUICommand::DIRECTION,
+        channel: ExecuteServersideUICommand::CHANNEL,
+        compressed: ExecuteServersideUICommand::COMPRESSED,
+        max_size: ExecuteServersideUICommand::MAX_SIZE,
     },
     PacketInfo {
         id: InitViewModelTypes::ID,
@@ -1849,6 +1885,15 @@ pub static PACKETS: &[PacketInfo] = &[
         max_size: UpdateBossBar::MAX_SIZE,
     },
     PacketInfo {
+        id: RegisterServersideGlobalResources::ID,
+        name: "RegisterServersideGlobalResources",
+        family: "interface_",
+        direction: RegisterServersideGlobalResources::DIRECTION,
+        channel: RegisterServersideGlobalResources::CHANNEL,
+        compressed: RegisterServersideGlobalResources::COMPRESSED,
+        max_size: RegisterServersideGlobalResources::MAX_SIZE,
+    },
+    PacketInfo {
         id: CommandTreeSync::ID,
         name: "CommandTreeSync",
         family: "interface_",
@@ -2092,6 +2137,15 @@ pub static PACKETS: &[PacketInfo] = &[
         max_size: OpenPortalErrorPage::MAX_SIZE,
     },
     PacketInfo {
+        id: UnregisterServersideGlobalResources::ID,
+        name: "UnregisterServersideGlobalResources",
+        family: "interface_",
+        direction: UnregisterServersideGlobalResources::DIRECTION,
+        channel: UnregisterServersideGlobalResources::CHANNEL,
+        compressed: UnregisterServersideGlobalResources::COMPRESSED,
+        max_size: UnregisterServersideGlobalResources::MAX_SIZE,
+    },
+    PacketInfo {
         id: SetServerCamera::ID,
         name: "SetServerCamera",
         family: "camera",
@@ -2200,13 +2254,13 @@ pub static PACKETS: &[PacketInfo] = &[
         max_size: MountNPC::MAX_SIZE,
     },
     PacketInfo {
-        id: DismountNPC::ID,
-        name: "DismountNPC",
+        id: Dismount::ID,
+        name: "Dismount",
         family: "interaction",
-        direction: DismountNPC::DIRECTION,
-        channel: DismountNPC::CHANNEL,
-        compressed: DismountNPC::COMPRESSED,
-        max_size: DismountNPC::MAX_SIZE,
+        direction: Dismount::DIRECTION,
+        channel: Dismount::CHANNEL,
+        compressed: Dismount::COMPRESSED,
+        max_size: Dismount::MAX_SIZE,
     },
     PacketInfo {
         id: FailureReply::ID,
@@ -3693,6 +3747,7 @@ pub fn check_all_samples() -> Result<()> {
     check_sample::<super::assets::UpdateStingers>()?;
     check_sample::<super::assets::UpdateBeamConfigs>()?;
     check_sample::<super::assets::UpdateAbilityKeywords>()?;
+    check_sample::<super::assets::UpdateInputActionConfigs>()?;
     check_sample::<super::player::SetClientId>()?;
     check_sample::<super::player::SetGameMode>()?;
     check_sample::<super::player::SetMovementStates>()?;
@@ -3717,6 +3772,9 @@ pub fn check_all_samples() -> Result<()> {
     check_sample::<super::player::SetNoClip>()?;
     check_sample::<super::player::RequestNoClip>()?;
     check_sample::<super::player::SelfGrantEntitlement>()?;
+    check_sample::<super::world::AddBoundedChunkGrid>()?;
+    check_sample::<super::world::RemoveChunkGrid>()?;
+    check_sample::<super::player::ClientInputAction>()?;
     check_sample::<super::world::SetChunk>()?;
     check_sample::<super::world::SetChunkHeightmap>()?;
     check_sample::<super::world::SetChunkTintmap>()?;
@@ -3750,7 +3808,6 @@ pub fn check_all_samples() -> Result<()> {
     check_sample::<super::entities::EntityUpdates>()?;
     check_sample::<super::entities::PlayAnimation>()?;
     check_sample::<super::entities::ChangeVelocity>()?;
-    check_sample::<super::entities::ApplyKnockback>()?;
     check_sample::<super::entities::SpawnModelParticles>()?;
     check_sample::<super::entities::MountMovement>()?;
     check_sample::<super::entities::PlayEmote>()?;
@@ -3772,14 +3829,15 @@ pub fn check_all_samples() -> Result<()> {
     check_sample::<super::world::ServerSetHeight>()?;
     check_sample::<super::world::ServerSetHeights>()?;
     check_sample::<super::world::WorldGameplayConfig>()?;
+    check_sample::<super::world::SpawnFluidParticleSystem>()?;
     check_sample::<super::window::OpenWindow>()?;
     check_sample::<super::window::UpdateWindow>()?;
     check_sample::<super::window::CloseWindow>()?;
     check_sample::<super::window::SendWindowAction>()?;
     check_sample::<super::window::ClientOpenWindow>()?;
     check_sample::<super::interface_::UpdateServersideUIPage>()?;
-    check_sample::<super::interface_::ExecuteServersidePageCommand>()?;
-    check_sample::<super::interface_::ExecuteServersideHudCommand>()?;
+    check_sample::<super::interface_::NotifyServersideUIPropertyChanged>()?;
+    check_sample::<super::interface_::ExecuteServersideUICommand>()?;
     check_sample::<super::interface_::InitViewModelTypes>()?;
     check_sample::<super::interface_::UpdateServersideHud>()?;
     check_sample::<super::interface_::ServerMessage>()?;
@@ -3809,6 +3867,7 @@ pub fn check_all_samples() -> Result<()> {
     check_sample::<super::interface_::OpenChatWithCommand>()?;
     check_sample::<super::interface_::UpdateAnchorUI>()?;
     check_sample::<super::interface_::UpdateBossBar>()?;
+    check_sample::<super::interface_::RegisterServersideGlobalResources>()?;
     check_sample::<super::interface_::CommandTreeSync>()?;
     check_sample::<super::interface_::ArgValuesRequest>()?;
     check_sample::<super::worldmap::UpdateWorldMapSettings>()?;
@@ -3836,6 +3895,7 @@ pub fn check_all_samples() -> Result<()> {
     check_sample::<super::machinima::UpdateMachinimaScene>()?;
     check_sample::<super::interface_::PortalActivePageResult>()?;
     check_sample::<super::interface_::OpenPortalErrorPage>()?;
+    check_sample::<super::interface_::UnregisterServersideGlobalResources>()?;
     check_sample::<super::camera::SetServerCamera>()?;
     check_sample::<super::camera::CameraShakeEffect>()?;
     check_sample::<super::camera::RequestFlyCameraMode>()?;
@@ -3848,7 +3908,7 @@ pub fn check_all_samples() -> Result<()> {
     check_sample::<super::interaction::CancelInteractionChain>()?;
     check_sample::<super::interaction::PlayInteractionFor>()?;
     check_sample::<super::interaction::MountNPC>()?;
-    check_sample::<super::interaction::DismountNPC>()?;
+    check_sample::<super::interaction::Dismount>()?;
     check_sample::<super::asseteditor::FailureReply>()?;
     check_sample::<super::asseteditor::SuccessReply>()?;
     check_sample::<super::asseteditor::AssetEditorInitialize>()?;
@@ -4030,17 +4090,17 @@ fn check_sample<T: Wire + Default + PartialEq + std::fmt::Debug>() -> Result<()>
 /// Protocol constants from `ProtocolSettings.java`.
 pub mod settings {
     /// Protocol CRC expected in `Connect`.
-    pub const CRC: i32 = -386561135;
+    pub const CRC: i32 = 2063586476;
     /// Protocol version.
     pub const VERSION: u32 = 3;
     /// Protocol build number.
-    pub const BUILD_NUMBER: u32 = 258;
+    pub const BUILD_NUMBER: u32 = 299;
     /// Declared packet count.
-    pub const PACKET_COUNT: usize = 389;
+    pub const PACKET_COUNT: usize = 395;
     /// Declared struct count.
-    pub const STRUCT_COUNT: usize = 445;
+    pub const STRUCT_COUNT: usize = 466;
     /// Declared enum count.
-    pub const ENUM_COUNT: usize = 177;
+    pub const ENUM_COUNT: usize = 186;
     /// Maximum packet payload size.
     pub const MAX_PACKET_SIZE: u32 = 1677721600;
 }

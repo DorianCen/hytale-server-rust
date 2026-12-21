@@ -172,7 +172,6 @@ fn tag_pattern_store_matches_the_java_index() {
         &packet(&config.packets, UpdateTagPatterns::ID).payload,
     ))
     .expect("decode UpdateTagPatterns");
-    assert_eq!(decoded.max_id, 196, "TagPattern maxId");
     assert_eq!(
         decoded.patterns.expect("patterns map").len(),
         expected.len(),
@@ -196,7 +195,6 @@ fn update_tag_patterns_matches_the_java_op_trees() {
         .expect("decode the Rust TagPattern payload");
 
     assert_eq!(rust.r#type, golden.r#type);
-    assert_eq!(rust.max_id, golden.max_id);
     // The payloads have the same op trees and i32-width indexes; only the
     // Rust-owned tag index values differ, so the sizes must agree.
     assert_eq!(rust_packet.payload.len(), golden_bytes.len());

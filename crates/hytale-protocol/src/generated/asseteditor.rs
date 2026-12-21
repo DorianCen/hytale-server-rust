@@ -11,8 +11,8 @@ use super::common::*;
 use super::wire::*;
 
 pub use super::common::{
-    AssetEditorEditorType, AssetEditorFileTree, AssetEditorPopupNotificationType, JsonUpdateType,
-    WriteUpdateType,
+    AssetEditorEditorType, AssetEditorFileTree, AssetEditorPopupNotificationType,
+    AssetEditorWorkspaceInsertLocation, JsonUpdateType, WriteUpdateType,
 };
 
 /// Java `FailureReply`.
@@ -21,51 +21,36 @@ pub struct FailureReply {
     /// `token`.
     pub token: i32,
     /// `message`.
-    pub message: Option<FormattedMessage>,
+    pub message: FormattedMessage,
 }
 
 impl Default for FailureReply {
     fn default() -> Self {
         Self {
             token: 0,
-            message: None,
+            message: Default::default(),
         }
     }
 }
 
 impl Wire for FailureReply {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 5usize];
-        let mut bits = NullableBitset::new(1usize);
-        if self.message.is_some() {
-            bits.set(0, true)?;
-        }
-        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        let mut fixed = vec![0u8; 4usize];
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 1, self.token)?;
-        if let Some(value) = &self.message {
-            value.encode(&mut vars)?;
-        } else {
-        }
+        write_i32_at(&mut fixed, 0, self.token)?;
+        self.message.encode(&mut vars)?;
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(5usize)?.to_vec();
-        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let fixed = reader.read_slice(4usize)?.to_vec();
+        let bits = NullableBitset::default();
         let var_start = reader.position();
         Ok(Self {
-            token: read_at(&fixed, 1, |reader| reader.read_i32())?,
-            message: {
-                if bits.is_set(0)? {
-                    let value = FormattedMessage::decode(reader)?;
-                    Some(value)
-                } else {
-                    None
-                }
-            },
+            token: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            message: { FormattedMessage::decode(reader)? },
         })
     }
 }
@@ -2854,46 +2839,33 @@ impl Packet for AssetEditorFetchAutoCompleteDataReply {
 #[derive(Debug, Clone, PartialEq)]
 pub struct AssetEditorRequestDataset {
     /// `name`.
-    pub name: Option<String>,
+    pub name: String,
 }
 
 impl Default for AssetEditorRequestDataset {
     fn default() -> Self {
-        Self { name: None }
+        Self {
+            name: String::new(),
+        }
     }
 }
 
 impl Wire for AssetEditorRequestDataset {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 1usize];
-        let mut bits = NullableBitset::new(1usize);
-        if self.name.is_some() {
-            bits.set(0, true)?;
-        }
-        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        let fixed = vec![0u8; 0usize];
         let mut vars = Writer::new();
-        if let Some(value) = &self.name {
-            vars.write_var_string("name", value.as_str(), 4096000usize)?;
-        } else {
-        }
+        vars.write_var_string("name", self.name.as_str(), 4096000usize)?;
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(1usize)?.to_vec();
-        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let fixed = reader.read_slice(0usize)?.to_vec();
+        let bits = NullableBitset::default();
         let var_start = reader.position();
         Ok(Self {
-            name: {
-                if bits.is_set(0)? {
-                    let value = reader.read_var_string("name", 4096000usize)?;
-                    Some(value)
-                } else {
-                    None
-                }
-            },
+            name: { reader.read_var_string("name", 4096000usize)? },
         })
     }
 }
@@ -2903,14 +2875,14 @@ impl Packet for AssetEditorRequestDataset {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToServer;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 16384006;
+    const MAX_SIZE: u32 = 16384005;
 }
 
 /// Java `AssetEditorRequestDatasetReply`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct AssetEditorRequestDatasetReply {
     /// `name`.
-    pub name: Option<String>,
+    pub name: String,
     /// `ids`.
     pub ids: Option<Vec<String>>,
 }
@@ -2918,7 +2890,7 @@ pub struct AssetEditorRequestDatasetReply {
 impl Default for AssetEditorRequestDatasetReply {
     fn default() -> Self {
         Self {
-            name: None,
+            name: String::new(),
             ids: None,
         }
     }
@@ -2928,20 +2900,13 @@ impl Wire for AssetEditorRequestDatasetReply {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
         let mut fixed = vec![0u8; 9usize];
         let mut bits = NullableBitset::new(1usize);
-        if self.name.is_some() {
-            bits.set(0, true)?;
-        }
         if self.ids.is_some() {
-            bits.set(1, true)?;
+            bits.set(0, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
-        if let Some(value) = &self.name {
-            write_i32_at(&mut fixed, 1, vars.len() as i32)?;
-            vars.write_var_string("name", value.as_str(), 4096000usize)?;
-        } else {
-            write_i32_at(&mut fixed, 1, -1)?;
-        }
+        write_i32_at(&mut fixed, 1, vars.len() as i32)?;
+        vars.write_var_string("name", self.name.as_str(), 4096000usize)?;
         if let Some(value) = &self.ids {
             write_i32_at(&mut fixed, 5, vars.len() as i32)?;
             vars.write_varint(value.len() as u32)?;
@@ -2962,32 +2927,19 @@ impl Wire for AssetEditorRequestDatasetReply {
         let var_start = reader.position();
         Ok(Self {
             name: {
-                if bits.is_set(0)? {
-                    let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 1, |reader| reader.read_i32())?;
-                    if found != expected {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "name",
-                            found,
-                            expected,
-                        });
-                    }
-                    let value = reader.read_var_string("name", 4096000usize)?;
-                    Some(value)
-                } else {
-                    let found = read_at(&fixed, 1, |reader| reader.read_i32())?;
-                    if found != -1 {
-                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "name",
-                            found,
-                            expected: -1,
-                        });
-                    }
-                    None
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 1, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "name",
+                        found,
+                        expected,
+                    });
                 }
+                reader.read_var_string("name", 4096000usize)?
             },
             ids: {
-                if bits.is_set(1)? {
+                if bits.is_set(0)? {
                     let expected = (reader.position() - var_start) as i32;
                     let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
                     if found != expected {

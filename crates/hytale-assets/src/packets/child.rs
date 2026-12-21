@@ -23,9 +23,7 @@ use hytale_protocol::generated::common::{
 use hytale_protocol::generated::wire::Vector3f;
 use serde_json::Value;
 
-use crate::packets::{
-    color, invalid, next_id, AssetPacket, AssetPacketError, Result, ASSET_NOT_FOUND,
-};
+use crate::packets::{color, invalid, AssetPacket, AssetPacketError, Result, ASSET_NOT_FOUND};
 use crate::registry::AssetRegistry;
 
 /// Java `AssetMapWithIndexes.NOT_FOUND`.
@@ -183,7 +181,6 @@ impl AssetRegistry {
         }
         let packet = UpdateBlockSoundSets {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.block_sound_sets, "BlockSoundSet")?,
             block_sound_sets: Some(sets),
         };
         AssetPacket::encode("BlockSoundSet", &packet)
@@ -201,7 +198,6 @@ impl AssetRegistry {
         }
         let packet = UpdateFluidFX {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.fluid_fx, "FluidFX")?,
             fluid_fx: Some(effects),
         };
         AssetPacket::encode("FluidFX", &packet)
@@ -246,7 +242,6 @@ impl AssetRegistry {
         }
         let packet = UpdateAudioCategories {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.audio_categories, "AudioCategory")?,
             categories: Some(categories),
         };
         AssetPacket::encode("AudioCategory", &packet)
@@ -302,7 +297,6 @@ impl AssetRegistry {
         }
         let packet = UpdateAudioStates {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.audio_states, "AudioState")?,
             audio_states: Some(states),
         };
         AssetPacket::encode("AudioState", &packet)
@@ -320,7 +314,6 @@ impl AssetRegistry {
         }
         let packet = UpdateSoundEvents {
             r#type: UpdateType::Init,
-            max_id: next_id(&self.sound_events, "SoundEvent")?,
             sound_events: Some(events),
         };
         AssetPacket::encode("SoundEvent", &packet)
@@ -481,21 +474,21 @@ fn fluid_fx_value(key: &str, json: &Value) -> Result<FluidFX> {
         id: Some(key.to_string()),
         shader: ShaderType::None,
         fog_mode: fluid_fog(json.get("Fog")),
-        fog_color: Some(color(json.get("FogColor")).unwrap_or(
+        fog_color: color(json.get("FogColor")).unwrap_or(
             hytale_protocol::generated::common::Color {
                 red: -1,
                 green: -1,
                 blue: -1,
             },
-        )),
-        fog_distance: Some(fog_distance),
+        ),
+        fog_distance,
         fog_depth_start: f32_field(json, "FogDepthStart", 40.0),
         fog_depth_falloff: f32_field(json, "FogDepthFalloff", 10.0),
-        color_filter: Some(hytale_protocol::generated::common::Color {
+        color_filter: hytale_protocol::generated::common::Color {
             red: color_byte(filter(0, 1.0)),
             green: color_byte(filter(1, 1.0)),
             blue: color_byte(filter(2, 1.0)),
-        }),
+        },
         color_saturation: f32_field(json, "ColorsSaturation", 1.0),
         distortion_amplitude: f32_field(json, "DistortionAmplitude", 8.0),
         distortion_frequency: f32_field(json, "DistortionFrequency", 4.0),

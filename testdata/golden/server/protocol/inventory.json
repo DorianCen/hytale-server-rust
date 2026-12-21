@@ -1,24 +1,24 @@
 {
   "meta": {
-    "source": ".hytale-source/hytale-shared-source/HytaleServer/Protocol/target/generated-sources/java/com/hypixel/hytale/protocol",
+    "source": "HytaleServer/Protocol/target/generated-sources/java/com/hypixel/hytale/protocol",
     "generator": "protocol-dumper 0.1.0",
     "counts": {
-      "packets": 389,
-      "structs": 443,
-      "enums": 175,
-      "other": 18,
-      "total": 1025
+      "packets": 395,
+      "structs": 464,
+      "enums": 181,
+      "other": 23,
+      "total": 1063
     },
     "expected": {
-      "packets": 389,
-      "structs": 445,
-      "enums": 177,
+      "packets": 395,
+      "structs": 466,
+      "enums": 186,
       "other": 0,
       "total": 0
     },
     "discrepancies": [
-      "structs: parsed 443, ProtocolSettings declares 445",
-      "enums: parsed 175, ProtocolSettings declares 177",
+      "structs: parsed 464, ProtocolSettings declares 466",
+      "enums: parsed 181, ProtocolSettings declares 186",
       "Struct/enum deltas are source-shape notes, not silent skips: `other` lists the interfaces and constant/registry helpers that are not wire structs."
     ]
   },
@@ -40,6 +40,18 @@
       "package": "com.hypixel.hytale.protocol",
       "kind": "enum",
       "path": "AbilityCostType.java"
+    },
+    {
+      "name": "AbilityDescriptionScaling",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "enum",
+      "path": "AbilityDescriptionScaling.java"
+    },
+    {
+      "name": "AbilityDescriptionValue",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "AbilityDescriptionValue.java"
     },
     {
       "name": "AbilityEffects",
@@ -336,6 +348,24 @@
       "path": "BlockBreakingDecal.java"
     },
     {
+      "name": "BlockCollisionContact",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "enum",
+      "path": "BlockCollisionContact.java"
+    },
+    {
+      "name": "BlockCollisionEffect",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "BlockCollisionEffect.java"
+    },
+    {
+      "name": "BlockCollisionEffectRule",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "BlockCollisionEffectRule.java"
+    },
+    {
       "name": "BlockConditionInteraction",
       "package": "com.hypixel.hytale.protocol",
       "kind": "struct",
@@ -388,12 +418,6 @@
       "package": "com.hypixel.hytale.protocol",
       "kind": "struct",
       "path": "BlockMount.java"
-    },
-    {
-      "name": "BlockMountType",
-      "package": "com.hypixel.hytale.protocol",
-      "kind": "enum",
-      "path": "BlockMountType.java"
     },
     {
       "name": "BlockMovementSettings",
@@ -1020,6 +1044,12 @@
       "path": "EmitShape.java"
     },
     {
+      "name": "EmoteItemAttachment",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "EmoteItemAttachment.java"
+    },
+    {
       "name": "EntityEffect",
       "package": "com.hypixel.hytale.protocol",
       "kind": "struct",
@@ -1056,10 +1086,46 @@
       "path": "EntityPart.java"
     },
     {
+      "name": "EntityStatAddUpdate",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "EntityStatAddUpdate.java"
+    },
+    {
       "name": "EntityStatEffects",
       "package": "com.hypixel.hytale.protocol",
       "kind": "struct",
       "path": "EntityStatEffects.java"
+    },
+    {
+      "name": "EntityStatInitUpdate",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "EntityStatInitUpdate.java"
+    },
+    {
+      "name": "EntityStatMaxUpdate",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "EntityStatMaxUpdate.java"
+    },
+    {
+      "name": "EntityStatMaximizeUpdate",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "EntityStatMaximizeUpdate.java"
+    },
+    {
+      "name": "EntityStatMinUpdate",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "EntityStatMinUpdate.java"
+    },
+    {
+      "name": "EntityStatMinimizeUpdate",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "EntityStatMinimizeUpdate.java"
     },
     {
       "name": "EntityStatOnHit",
@@ -1068,16 +1134,34 @@
       "path": "EntityStatOnHit.java"
     },
     {
-      "name": "EntityStatOp",
+      "name": "EntityStatPutModifierUpdate",
       "package": "com.hypixel.hytale.protocol",
-      "kind": "enum",
-      "path": "EntityStatOp.java"
+      "kind": "struct",
+      "path": "EntityStatPutModifierUpdate.java"
+    },
+    {
+      "name": "EntityStatRemoveModifierUpdate",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "EntityStatRemoveModifierUpdate.java"
     },
     {
       "name": "EntityStatResetBehavior",
       "package": "com.hypixel.hytale.protocol",
       "kind": "enum",
       "path": "EntityStatResetBehavior.java"
+    },
+    {
+      "name": "EntityStatResetUpdate",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "EntityStatResetUpdate.java"
+    },
+    {
+      "name": "EntityStatSetUpdate",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "EntityStatSetUpdate.java"
     },
     {
       "name": "EntityStatType",
@@ -1088,7 +1172,7 @@
     {
       "name": "EntityStatUpdate",
       "package": "com.hypixel.hytale.protocol",
-      "kind": "struct",
+      "kind": "other",
       "path": "EntityStatUpdate.java"
     },
     {
@@ -1278,6 +1362,12 @@
       "path": "HitEntity.java"
     },
     {
+      "name": "HitSphere",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "HitSphere.java"
+    },
+    {
       "name": "Hitbox",
       "package": "com.hypixel.hytale.protocol",
       "kind": "struct",
@@ -1330,6 +1420,36 @@
       "package": "com.hypixel.hytale.protocol",
       "kind": "struct",
       "path": "InitialVelocity.java"
+    },
+    {
+      "name": "InputActionConfig",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "InputActionConfig.java"
+    },
+    {
+      "name": "InputActionTrigger",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "enum",
+      "path": "InputActionTrigger.java"
+    },
+    {
+      "name": "InputGamepadButton",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "enum",
+      "path": "InputGamepadButton.java"
+    },
+    {
+      "name": "InputKey",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "enum",
+      "path": "InputKey.java"
+    },
+    {
+      "name": "InputKeyModifiers",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "other",
+      "path": "InputKeyModifiers.java"
     },
     {
       "name": "InstantData",
@@ -1516,6 +1636,12 @@
       "package": "com.hypixel.hytale.protocol",
       "kind": "struct",
       "path": "ItemCategory.java"
+    },
+    {
+      "name": "ItemEffectsTooltip",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "struct",
+      "path": "ItemEffectsTooltip.java"
     },
     {
       "name": "ItemEntityConfig",
@@ -1782,12 +1908,6 @@
       "path": "ModifyInventoryInteraction.java"
     },
     {
-      "name": "MountController",
-      "package": "com.hypixel.hytale.protocol",
-      "kind": "enum",
-      "path": "MountController.java"
-    },
-    {
       "name": "MountedUpdate",
       "package": "com.hypixel.hytale.protocol",
       "kind": "struct",
@@ -1834,6 +1954,12 @@
       "package": "com.hypixel.hytale.protocol",
       "kind": "struct",
       "path": "MovementConditionInteraction.java"
+    },
+    {
+      "name": "MovementControllerType",
+      "package": "com.hypixel.hytale.protocol",
+      "kind": "enum",
+      "path": "MovementControllerType.java"
     },
     {
       "name": "MovementDirection",
@@ -3670,11 +3796,11 @@
         "direction": "ToServer",
         "channel": "Default",
         "compressed": false,
-        "nullable_bit_field_size": 1,
-        "fixed_block_size": 1,
+        "nullable_bit_field_size": 0,
+        "fixed_block_size": 0,
         "variable_field_count": 1,
-        "variable_block_start": 1,
-        "max_size": 16384006
+        "variable_block_start": 0,
+        "max_size": 16384005
       }
     },
     {
@@ -3916,6 +4042,48 @@
       }
     },
     {
+      "name": "AssetEditorWorkspaceDefinition",
+      "package": "com.hypixel.hytale.protocol.packets.asseteditor",
+      "kind": "struct",
+      "path": "packets/asseteditor/AssetEditorWorkspaceDefinition.java"
+    },
+    {
+      "name": "AssetEditorWorkspaceDockItem",
+      "package": "com.hypixel.hytale.protocol.packets.asseteditor",
+      "kind": "struct",
+      "path": "packets/asseteditor/AssetEditorWorkspaceDockItem.java"
+    },
+    {
+      "name": "AssetEditorWorkspaceInsertLocation",
+      "package": "com.hypixel.hytale.protocol.packets.asseteditor",
+      "kind": "enum",
+      "path": "packets/asseteditor/AssetEditorWorkspaceInsertLocation.java"
+    },
+    {
+      "name": "AssetEditorWorkspacePreviewWindow",
+      "package": "com.hypixel.hytale.protocol.packets.asseteditor",
+      "kind": "struct",
+      "path": "packets/asseteditor/AssetEditorWorkspacePreviewWindow.java"
+    },
+    {
+      "name": "AssetEditorWorkspacePropertiesWindow",
+      "package": "com.hypixel.hytale.protocol.packets.asseteditor",
+      "kind": "struct",
+      "path": "packets/asseteditor/AssetEditorWorkspacePropertiesWindow.java"
+    },
+    {
+      "name": "AssetEditorWorkspaceTextEditorWindow",
+      "package": "com.hypixel.hytale.protocol.packets.asseteditor",
+      "kind": "struct",
+      "path": "packets/asseteditor/AssetEditorWorkspaceTextEditorWindow.java"
+    },
+    {
+      "name": "AssetEditorWorkspaceWindow",
+      "package": "com.hypixel.hytale.protocol.packets.asseteditor",
+      "kind": "other",
+      "path": "packets/asseteditor/AssetEditorWorkspaceWindow.java"
+    },
+    {
       "name": "AssetInfo",
       "package": "com.hypixel.hytale.protocol.packets.asseteditor",
       "kind": "struct",
@@ -3961,10 +4129,10 @@
         "direction": "Both",
         "channel": "Default",
         "compressed": false,
-        "nullable_bit_field_size": 1,
-        "fixed_block_size": 5,
+        "nullable_bit_field_size": 0,
+        "fixed_block_size": 4,
         "variable_field_count": 1,
-        "variable_block_start": 5,
+        "variable_block_start": 4,
         "max_size": 1677721600
       }
     },
@@ -4077,9 +4245,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4094,9 +4262,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4111,9 +4279,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4179,9 +4347,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4230,9 +4398,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4247,9 +4415,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 7,
+        "fixed_block_size": 3,
         "variable_field_count": 1,
-        "variable_block_start": 7,
+        "variable_block_start": 3,
         "max_size": 1677721600
       }
     },
@@ -4298,9 +4466,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4315,9 +4483,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4332,9 +4500,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4349,9 +4517,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4366,9 +4534,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 7,
+        "fixed_block_size": 3,
         "variable_field_count": 1,
-        "variable_block_start": 7,
+        "variable_block_start": 3,
         "max_size": 1677721600
       }
     },
@@ -4383,9 +4551,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4417,9 +4585,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4434,9 +4602,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4451,10 +4619,27 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
+        "fixed_block_size": 2,
+        "variable_field_count": 1,
+        "variable_block_start": 2,
+        "max_size": 40960007
+      }
+    },
+    {
+      "name": "UpdateInputActionConfigs",
+      "package": "com.hypixel.hytale.protocol.packets.assets",
+      "kind": "packet",
+      "path": "packets/assets/UpdateInputActionConfigs.java",
+      "packet": {
+        "id": 95,
+        "direction": "ToClient",
+        "channel": "Default",
+        "compressed": true,
+        "nullable_bit_field_size": 1,
         "fixed_block_size": 6,
         "variable_field_count": 1,
         "variable_block_start": 6,
-        "max_size": 40960011
+        "max_size": 1677721600
       }
     },
     {
@@ -4468,9 +4653,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4484,10 +4669,10 @@
         "direction": "ToClient",
         "channel": "Default",
         "compressed": true,
-        "nullable_bit_field_size": 1,
-        "fixed_block_size": 2,
+        "nullable_bit_field_size": 0,
+        "fixed_block_size": 1,
         "variable_field_count": 1,
-        "variable_block_start": 2,
+        "variable_block_start": 1,
         "max_size": 1677721600
       }
     },
@@ -4519,9 +4704,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4536,9 +4721,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4553,9 +4738,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4587,9 +4772,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4604,9 +4789,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4621,9 +4806,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4689,9 +4874,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4740,10 +4925,10 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
-        "max_size": 65536011
+        "variable_block_start": 2,
+        "max_size": 65536007
       }
     },
     {
@@ -4774,9 +4959,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4791,9 +4976,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4808,9 +4993,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4825,9 +5010,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4842,9 +5027,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4859,9 +5044,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -4944,9 +5129,9 @@
         "channel": "Default",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 2,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 2,
         "max_size": 1677721600
       }
     },
@@ -5708,11 +5893,11 @@
         "direction": "ToServer",
         "channel": "Default",
         "compressed": false,
-        "nullable_bit_field_size": 1,
-        "fixed_block_size": 41,
+        "nullable_bit_field_size": 0,
+        "fixed_block_size": 40,
         "variable_field_count": 0,
-        "variable_block_start": 41,
-        "max_size": 41
+        "variable_block_start": 40,
+        "max_size": 40
       }
     },
     {
@@ -6128,23 +6313,6 @@
       }
     },
     {
-      "name": "ApplyKnockback",
-      "package": "com.hypixel.hytale.protocol.packets.entities",
-      "kind": "packet",
-      "path": "packets/entities/ApplyKnockback.java",
-      "packet": {
-        "id": 164,
-        "direction": "ToClient",
-        "channel": "Default",
-        "compressed": false,
-        "nullable_bit_field_size": 1,
-        "fixed_block_size": 38,
-        "variable_field_count": 0,
-        "variable_block_start": 38,
-        "max_size": 38
-      }
-    },
-    {
       "name": "ChangeVelocity",
       "package": "com.hypixel.hytale.protocol.packets.entities",
       "kind": "packet",
@@ -6189,10 +6357,10 @@
         "channel": "Default",
         "compressed": false,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 40,
+        "fixed_block_size": 41,
         "variable_field_count": 0,
-        "variable_block_start": 40,
-        "max_size": 40
+        "variable_block_start": 41,
+        "max_size": 41
       }
     },
     {
@@ -6281,10 +6449,10 @@
       }
     },
     {
-      "name": "DismountNPC",
+      "name": "Dismount",
       "package": "com.hypixel.hytale.protocol.packets.interaction",
       "kind": "packet",
-      "path": "packets/interaction/DismountNPC.java",
+      "path": "packets/interaction/Dismount.java",
       "packet": {
         "id": 294,
         "direction": "Both",
@@ -6307,11 +6475,11 @@
         "direction": "ToClient",
         "channel": "Default",
         "compressed": false,
-        "nullable_bit_field_size": 0,
-        "fixed_block_size": 16,
-        "variable_field_count": 0,
-        "variable_block_start": 16,
-        "max_size": 16
+        "nullable_bit_field_size": 1,
+        "fixed_block_size": 5,
+        "variable_field_count": 1,
+        "variable_block_start": 5,
+        "max_size": 16384010
       }
     },
     {
@@ -6655,36 +6823,19 @@
       "path": "packets/interface_/EventTitleStyle.java"
     },
     {
-      "name": "ExecuteServersideHudCommand",
+      "name": "ExecuteServersideUICommand",
       "package": "com.hypixel.hytale.protocol.packets.interface_",
       "kind": "packet",
-      "path": "packets/interface_/ExecuteServersideHudCommand.java",
+      "path": "packets/interface_/ExecuteServersideUICommand.java",
       "packet": {
         "id": 207,
         "direction": "ToServer",
         "channel": "Default",
         "compressed": false,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 1,
+        "fixed_block_size": 2,
         "variable_field_count": 3,
-        "variable_block_start": 13,
-        "max_size": 1677721600
-      }
-    },
-    {
-      "name": "ExecuteServersidePageCommand",
-      "package": "com.hypixel.hytale.protocol.packets.interface_",
-      "kind": "packet",
-      "path": "packets/interface_/ExecuteServersidePageCommand.java",
-      "packet": {
-        "id": 206,
-        "direction": "ToServer",
-        "channel": "Default",
-        "compressed": false,
-        "nullable_bit_field_size": 1,
-        "fixed_block_size": 1,
-        "variable_field_count": 3,
-        "variable_block_start": 13,
+        "variable_block_start": 14,
         "max_size": 1677721600
       }
     },
@@ -6791,6 +6942,23 @@
       "package": "com.hypixel.hytale.protocol.packets.interface_",
       "kind": "enum",
       "path": "packets/interface_/NotificationStyle.java"
+    },
+    {
+      "name": "NotifyServersideUIPropertyChanged",
+      "package": "com.hypixel.hytale.protocol.packets.interface_",
+      "kind": "packet",
+      "path": "packets/interface_/NotifyServersideUIPropertyChanged.java",
+      "packet": {
+        "id": 206,
+        "direction": "ToServer",
+        "channel": "Default",
+        "compressed": false,
+        "nullable_bit_field_size": 1,
+        "fixed_block_size": 2,
+        "variable_field_count": 4,
+        "variable_block_start": 18,
+        "max_size": 1677721600
+      }
     },
     {
       "name": "OpenChapterRewardsPage",
@@ -6936,6 +7104,23 @@
       "path": "packets/interface_/RecurringWorldEvent.java"
     },
     {
+      "name": "RegisterServersideGlobalResources",
+      "package": "com.hypixel.hytale.protocol.packets.interface_",
+      "kind": "packet",
+      "path": "packets/interface_/RegisterServersideGlobalResources.java",
+      "packet": {
+        "id": 237,
+        "direction": "ToClient",
+        "channel": "Default",
+        "compressed": false,
+        "nullable_bit_field_size": 0,
+        "fixed_block_size": 0,
+        "variable_field_count": 1,
+        "variable_block_start": 0,
+        "max_size": 1677721600
+      }
+    },
+    {
       "name": "RemoveCollectionItemServersideUICommand",
       "package": "com.hypixel.hytale.protocol.packets.interface_",
       "kind": "struct",
@@ -7025,10 +7210,10 @@
         "direction": "ToClient",
         "channel": "Default",
         "compressed": false,
-        "nullable_bit_field_size": 1,
-        "fixed_block_size": 2,
+        "nullable_bit_field_size": 0,
+        "fixed_block_size": 1,
         "variable_field_count": 1,
-        "variable_block_start": 2,
+        "variable_block_start": 1,
         "max_size": 1677721600
       }
     },
@@ -7205,6 +7390,12 @@
       "path": "packets/interface_/UIStringDataValue.java"
     },
     {
+      "name": "UISurfaceKind",
+      "package": "com.hypixel.hytale.protocol.packets.interface_",
+      "kind": "enum",
+      "path": "packets/interface_/UISurfaceKind.java"
+    },
+    {
       "name": "UIUIntDataValue",
       "package": "com.hypixel.hytale.protocol.packets.interface_",
       "kind": "struct",
@@ -7221,6 +7412,23 @@
       "package": "com.hypixel.hytale.protocol.packets.interface_",
       "kind": "struct",
       "path": "packets/interface_/UIUShortDataValue.java"
+    },
+    {
+      "name": "UnregisterServersideGlobalResources",
+      "package": "com.hypixel.hytale.protocol.packets.interface_",
+      "kind": "packet",
+      "path": "packets/interface_/UnregisterServersideGlobalResources.java",
+      "packet": {
+        "id": 265,
+        "direction": "ToClient",
+        "channel": "Default",
+        "compressed": false,
+        "nullable_bit_field_size": 0,
+        "fixed_block_size": 0,
+        "variable_field_count": 1,
+        "variable_block_start": 0,
+        "max_size": 1677721600
+      }
     },
     {
       "name": "UpdateAnchorUI",
@@ -7250,9 +7458,9 @@
         "channel": "Default",
         "compressed": false,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 6,
+        "fixed_block_size": 10,
         "variable_field_count": 1,
-        "variable_block_start": 6,
+        "variable_block_start": 10,
         "max_size": 1677721600
       }
     },
@@ -7266,10 +7474,10 @@
         "direction": "ToClient",
         "channel": "Default",
         "compressed": false,
-        "nullable_bit_field_size": 1,
-        "fixed_block_size": 1,
+        "nullable_bit_field_size": 0,
+        "fixed_block_size": 0,
         "variable_field_count": 1,
-        "variable_block_start": 1,
+        "variable_block_start": 0,
         "max_size": 1677721600
       }
     },
@@ -7734,6 +7942,23 @@
       }
     },
     {
+      "name": "ClientInputAction",
+      "package": "com.hypixel.hytale.protocol.packets.player",
+      "kind": "packet",
+      "path": "packets/player/ClientInputAction.java",
+      "packet": {
+        "id": 126,
+        "direction": "ToServer",
+        "channel": "Default",
+        "compressed": false,
+        "nullable_bit_field_size": 0,
+        "fixed_block_size": 1,
+        "variable_field_count": 1,
+        "variable_block_start": 1,
+        "max_size": 518
+      }
+    },
+    {
       "name": "ClientMovement",
       "package": "com.hypixel.hytale.protocol.packets.player",
       "kind": "packet",
@@ -7744,10 +7969,10 @@
         "channel": "Default",
         "compressed": false,
         "nullable_bit_field_size": 2,
-        "fixed_block_size": 117,
+        "fixed_block_size": 119,
         "variable_field_count": 0,
-        "variable_block_start": 117,
-        "max_size": 117
+        "variable_block_start": 119,
+        "max_size": 119
       }
     },
     {
@@ -7772,6 +7997,12 @@
       "package": "com.hypixel.hytale.protocol.packets.player",
       "kind": "struct",
       "path": "packets/player/ClientRuleVolume.java"
+    },
+    {
+      "name": "ClientRuleVolumeRule",
+      "package": "com.hypixel.hytale.protocol.packets.player",
+      "kind": "other",
+      "path": "packets/player/ClientRuleVolumeRule.java"
     },
     {
       "name": "ClientTeleport",
@@ -7819,9 +8050,9 @@
         "compressed": false,
         "nullable_bit_field_size": 1,
         "fixed_block_size": 23,
-        "variable_field_count": 2,
-        "variable_block_start": 31,
-        "max_size": 32768041
+        "variable_field_count": 3,
+        "variable_block_start": 35,
+        "max_size": 32784434
       }
     },
     {
@@ -7851,11 +8082,11 @@
         "direction": "ToClient",
         "channel": "Default",
         "compressed": false,
-        "nullable_bit_field_size": 1,
-        "fixed_block_size": 26,
+        "nullable_bit_field_size": 0,
+        "fixed_block_size": 17,
         "variable_field_count": 0,
-        "variable_block_start": 26,
-        "max_size": 26
+        "variable_block_start": 17,
+        "max_size": 17
       }
     },
     {
@@ -8340,10 +8571,10 @@
         "channel": "Default",
         "compressed": false,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 14,
+        "fixed_block_size": 15,
         "variable_field_count": 0,
-        "variable_block_start": 14,
-        "max_size": 14
+        "variable_block_start": 15,
+        "max_size": 15
       }
     },
     {
@@ -8353,10 +8584,22 @@
       "path": "packets/player/TriggerVolumeConditionTiming.java"
     },
     {
+      "name": "TriggerVolumeCooldownMode",
+      "package": "com.hypixel.hytale.protocol.packets.player",
+      "kind": "enum",
+      "path": "packets/player/TriggerVolumeCooldownMode.java"
+    },
+    {
       "name": "TriggerVolumeDisplayEntry",
       "package": "com.hypixel.hytale.protocol.packets.player",
       "kind": "struct",
       "path": "packets/player/TriggerVolumeDisplayEntry.java"
+    },
+    {
+      "name": "TriggerVolumeEntityTargetType",
+      "package": "com.hypixel.hytale.protocol.packets.player",
+      "kind": "other",
+      "path": "packets/player/TriggerVolumeEntityTargetType.java"
     },
     {
       "name": "TriggerVolumeShapeType",
@@ -8378,7 +8621,7 @@
         "fixed_block_size": 38,
         "variable_field_count": 1,
         "variable_block_start": 38,
-        "max_size": 16384043
+        "max_size": 1067
       }
     },
     {
@@ -8718,7 +8961,7 @@
         "fixed_block_size": 1,
         "variable_field_count": 2,
         "variable_block_start": 9,
-        "max_size": 32768019
+        "max_size": 16385043
       }
     },
     {
@@ -9447,6 +9690,23 @@
       "path": "packets/window/WindowType.java"
     },
     {
+      "name": "AddBoundedChunkGrid",
+      "package": "com.hypixel.hytale.protocol.packets.world",
+      "kind": "packet",
+      "path": "packets/world/AddBoundedChunkGrid.java",
+      "packet": {
+        "id": 124,
+        "direction": "ToClient",
+        "channel": "Chunks",
+        "compressed": false,
+        "nullable_bit_field_size": 0,
+        "fixed_block_size": 23,
+        "variable_field_count": 0,
+        "variable_block_start": 23,
+        "max_size": 23
+      }
+    },
+    {
       "name": "ArmorVisibilityOption",
       "package": "com.hypixel.hytale.protocol.packets.world",
       "kind": "enum",
@@ -9555,10 +9815,10 @@
         "channel": "Default",
         "compressed": false,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 38,
+        "fixed_block_size": 42,
         "variable_field_count": 0,
-        "variable_block_start": 38,
-        "max_size": 38
+        "variable_block_start": 42,
+        "max_size": 42
       }
     },
     {
@@ -9619,6 +9879,23 @@
       }
     },
     {
+      "name": "RemoveChunkGrid",
+      "package": "com.hypixel.hytale.protocol.packets.world",
+      "kind": "packet",
+      "path": "packets/world/RemoveChunkGrid.java",
+      "packet": {
+        "id": 125,
+        "direction": "ToClient",
+        "channel": "Chunks",
+        "compressed": false,
+        "nullable_bit_field_size": 0,
+        "fixed_block_size": 4,
+        "variable_field_count": 0,
+        "variable_block_start": 4,
+        "max_size": 4
+      }
+    },
+    {
       "name": "RotationAxis",
       "package": "com.hypixel.hytale.protocol.packets.world",
       "kind": "enum",
@@ -9647,10 +9924,10 @@
         "channel": "Chunks",
         "compressed": false,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 19,
+        "fixed_block_size": 23,
         "variable_field_count": 0,
-        "variable_block_start": 19,
-        "max_size": 19
+        "variable_block_start": 23,
+        "max_size": 23
       }
     },
     {
@@ -9664,10 +9941,10 @@
         "channel": "Chunks",
         "compressed": false,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 12,
+        "fixed_block_size": 16,
         "variable_field_count": 1,
-        "variable_block_start": 12,
-        "max_size": 36864017
+        "variable_block_start": 16,
+        "max_size": 36864021
       }
     },
     {
@@ -9681,10 +9958,10 @@
         "channel": "Chunks",
         "compressed": false,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 17,
+        "fixed_block_size": 21,
         "variable_field_count": 0,
-        "variable_block_start": 17,
-        "max_size": 17
+        "variable_block_start": 21,
+        "max_size": 21
       }
     },
     {
@@ -9698,10 +9975,10 @@
         "channel": "Chunks",
         "compressed": false,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 12,
+        "fixed_block_size": 16,
         "variable_field_count": 1,
-        "variable_block_start": 12,
-        "max_size": 28672017
+        "variable_block_start": 16,
+        "max_size": 28672021
       }
     },
     {
@@ -9715,10 +9992,10 @@
         "channel": "Chunks",
         "compressed": false,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 12,
+        "fixed_block_size": 16,
         "variable_field_count": 0,
-        "variable_block_start": 12,
-        "max_size": 12
+        "variable_block_start": 16,
+        "max_size": 16
       }
     },
     {
@@ -9732,10 +10009,10 @@
         "channel": "Chunks",
         "compressed": false,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 8,
+        "fixed_block_size": 12,
         "variable_field_count": 1,
-        "variable_block_start": 8,
-        "max_size": 6157
+        "variable_block_start": 12,
+        "max_size": 6161
       }
     },
     {
@@ -9766,10 +10043,10 @@
         "channel": "Chunks",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 9,
+        "fixed_block_size": 13,
         "variable_field_count": 1,
-        "variable_block_start": 9,
-        "max_size": 526
+        "variable_block_start": 13,
+        "max_size": 530
       }
     },
     {
@@ -9800,10 +10077,10 @@
         "channel": "Chunks",
         "compressed": true,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 20,
+        "fixed_block_size": 24,
         "variable_field_count": 1,
-        "variable_block_start": 20,
-        "max_size": 557081
+        "variable_block_start": 24,
+        "max_size": 557085
       }
     },
     {
@@ -9823,10 +10100,10 @@
         "channel": "Chunks",
         "compressed": false,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 50,
+        "fixed_block_size": 54,
         "variable_field_count": 0,
-        "variable_block_start": 50,
-        "max_size": 50
+        "variable_block_start": 54,
+        "max_size": 54
       }
     },
     {
@@ -9840,10 +10117,10 @@
         "channel": "Chunks",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 13,
+        "fixed_block_size": 17,
         "variable_field_count": 3,
-        "variable_block_start": 25,
-        "max_size": 12288040
+        "variable_block_start": 29,
+        "max_size": 12288044
       }
     },
     {
@@ -9857,10 +10134,10 @@
         "channel": "Chunks",
         "compressed": true,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 12,
+        "fixed_block_size": 16,
         "variable_field_count": 1,
-        "variable_block_start": 12,
-        "max_size": 196626
+        "variable_block_start": 16,
+        "max_size": 196630
       }
     },
     {
@@ -9874,10 +10151,10 @@
         "channel": "Chunks",
         "compressed": true,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 4104,
+        "fixed_block_size": 4108,
         "variable_field_count": 0,
-        "variable_block_start": 4104,
-        "max_size": 4104
+        "variable_block_start": 4108,
+        "max_size": 4108
       }
     },
     {
@@ -9891,10 +10168,10 @@
         "channel": "Chunks",
         "compressed": true,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 8,
+        "fixed_block_size": 12,
         "variable_field_count": 1,
-        "variable_block_start": 8,
-        "max_size": 4096013
+        "variable_block_start": 12,
+        "max_size": 4096017
       }
     },
     {
@@ -9908,10 +10185,10 @@
         "channel": "Chunks",
         "compressed": true,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 4104,
+        "fixed_block_size": 4108,
         "variable_field_count": 1,
-        "variable_block_start": 4104,
-        "max_size": 4100109
+        "variable_block_start": 4108,
+        "max_size": 4100113
       }
     },
     {
@@ -9931,10 +10208,10 @@
         "channel": "Chunks",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 13,
+        "fixed_block_size": 17,
         "variable_field_count": 1,
-        "variable_block_start": 13,
-        "max_size": 4096018
+        "variable_block_start": 17,
+        "max_size": 4096022
       }
     },
     {
@@ -9983,6 +10260,23 @@
         "channel": "Default",
         "compressed": false,
         "nullable_bit_field_size": 1,
+        "fixed_block_size": 34,
+        "variable_field_count": 0,
+        "variable_block_start": 34,
+        "max_size": 34
+      }
+    },
+    {
+      "name": "SpawnFluidParticleSystem",
+      "package": "com.hypixel.hytale.protocol.packets.world",
+      "kind": "packet",
+      "path": "packets/world/SpawnFluidParticleSystem.java",
+      "packet": {
+        "id": 186,
+        "direction": "ToClient",
+        "channel": "Default",
+        "compressed": false,
+        "nullable_bit_field_size": 1,
         "fixed_block_size": 30,
         "variable_field_count": 0,
         "variable_block_start": 30,
@@ -10000,10 +10294,10 @@
         "channel": "Default",
         "compressed": false,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 48,
+        "fixed_block_size": 52,
         "variable_field_count": 1,
-        "variable_block_start": 48,
-        "max_size": 16384053
+        "variable_block_start": 52,
+        "max_size": 16384057
       }
     },
     {
@@ -10017,10 +10311,10 @@
         "channel": "Chunks",
         "compressed": false,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 8,
+        "fixed_block_size": 12,
         "variable_field_count": 0,
-        "variable_block_start": 8,
-        "max_size": 8
+        "variable_block_start": 12,
+        "max_size": 12
       }
     },
     {
@@ -10034,10 +10328,10 @@
         "channel": "Chunks",
         "compressed": true,
         "nullable_bit_field_size": 1,
-        "fixed_block_size": 1,
+        "fixed_block_size": 5,
         "variable_field_count": 2,
-        "variable_block_start": 9,
-        "max_size": 81939
+        "variable_block_start": 13,
+        "max_size": 81943
       }
     },
     {
@@ -10051,10 +10345,10 @@
         "channel": "Chunks",
         "compressed": false,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 12,
+        "fixed_block_size": 16,
         "variable_field_count": 0,
-        "variable_block_start": 12,
-        "max_size": 12
+        "variable_block_start": 16,
+        "max_size": 16
       }
     },
     {
@@ -10067,11 +10361,11 @@
         "direction": "ToClient",
         "channel": "Chunks",
         "compressed": false,
-        "nullable_bit_field_size": 1,
-        "fixed_block_size": 21,
+        "nullable_bit_field_size": 0,
+        "fixed_block_size": 24,
         "variable_field_count": 0,
-        "variable_block_start": 21,
-        "max_size": 21
+        "variable_block_start": 24,
+        "max_size": 24
       }
     },
     {
@@ -10085,10 +10379,10 @@
         "channel": "Chunks",
         "compressed": false,
         "nullable_bit_field_size": 0,
-        "fixed_block_size": 12,
+        "fixed_block_size": 16,
         "variable_field_count": 1,
-        "variable_block_start": 12,
-        "max_size": 327697
+        "variable_block_start": 16,
+        "max_size": 327701
       }
     },
     {
@@ -10203,11 +10497,11 @@
         "direction": "ToClient",
         "channel": "Default",
         "compressed": false,
-        "nullable_bit_field_size": 1,
-        "fixed_block_size": 13,
+        "nullable_bit_field_size": 0,
+        "fixed_block_size": 12,
         "variable_field_count": 0,
-        "variable_block_start": 13,
-        "max_size": 13
+        "variable_block_start": 12,
+        "max_size": 12
       }
     },
     {

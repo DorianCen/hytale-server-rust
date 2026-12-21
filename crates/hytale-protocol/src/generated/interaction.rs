@@ -270,12 +270,8 @@ impl Packet for PlayInteractionFor {
 /// Java `MountNPC`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MountNPC {
-    /// `anchorX`.
-    pub anchor_x: f32,
-    /// `anchorY`.
-    pub anchor_y: f32,
-    /// `anchorZ`.
-    pub anchor_z: f32,
+    /// `anchorNodeName`.
+    pub anchor_node_name: Option<String>,
     /// `entityId`.
     pub entity_id: i32,
 }
@@ -283,9 +279,7 @@ pub struct MountNPC {
 impl Default for MountNPC {
     fn default() -> Self {
         Self {
-            anchor_x: 0.0,
-            anchor_y: 0.0,
-            anchor_z: 0.0,
+            anchor_node_name: None,
             entity_id: 0,
         }
     }
@@ -293,23 +287,37 @@ impl Default for MountNPC {
 
 impl Wire for MountNPC {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 16usize];
-        write_f32_at(&mut fixed, 0, self.anchor_x)?;
-        write_f32_at(&mut fixed, 4, self.anchor_y)?;
-        write_f32_at(&mut fixed, 8, self.anchor_z)?;
-        write_i32_at(&mut fixed, 12, self.entity_id)?;
+        let mut fixed = vec![0u8; 5usize];
+        let mut bits = NullableBitset::new(1usize);
+        if self.anchor_node_name.is_some() {
+            bits.set(0, true)?;
+        }
+        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        let mut vars = Writer::new();
+        write_i32_at(&mut fixed, 1, self.entity_id)?;
+        if let Some(value) = &self.anchor_node_name {
+            vars.write_var_string("anchorNodeName", value.as_str(), 4096000usize)?;
+        } else {
+        }
         writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(16usize)?.to_vec();
-        let bits = NullableBitset::default();
+        let fixed = reader.read_slice(5usize)?.to_vec();
+        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let var_start = reader.position();
         Ok(Self {
-            anchor_x: read_at(&fixed, 0, |reader| reader.read_f32())?,
-            anchor_y: read_at(&fixed, 4, |reader| reader.read_f32())?,
-            anchor_z: read_at(&fixed, 8, |reader| reader.read_f32())?,
-            entity_id: read_at(&fixed, 12, |reader| reader.read_i32())?,
+            entity_id: read_at(&fixed, 1, |reader| reader.read_i32())?,
+            anchor_node_name: {
+                if bits.is_set(0)? {
+                    let value = reader.read_var_string("anchorNodeName", 4096000usize)?;
+                    Some(value)
+                } else {
+                    None
+                }
+            },
         })
     }
 }
@@ -319,23 +327,23 @@ impl Packet for MountNPC {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 16;
+    const MAX_SIZE: u32 = 16384010;
 }
 
-/// Java `DismountNPC`.
+/// Java `Dismount`.
 #[derive(Debug, Clone, PartialEq)]
-pub struct DismountNPC {
+pub struct Dismount {
     /// `mountEntityId`.
     pub mount_entity_id: i32,
 }
 
-impl Default for DismountNPC {
+impl Default for Dismount {
     fn default() -> Self {
         Self { mount_entity_id: 0 }
     }
 }
 
-impl Wire for DismountNPC {
+impl Wire for Dismount {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
         let mut fixed = vec![0u8; 4usize];
         write_i32_at(&mut fixed, 0, self.mount_entity_id)?;
@@ -352,7 +360,7 @@ impl Wire for DismountNPC {
     }
 }
 
-impl Packet for DismountNPC {
+impl Packet for Dismount {
     const ID: u32 = 294;
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::Both;

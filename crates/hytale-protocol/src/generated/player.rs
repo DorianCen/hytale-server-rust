@@ -10,7 +10,9 @@ use crate::io::{NullableBitset, Reader, Result, Uuid, Writer};
 use super::common::*;
 use super::wire::*;
 
-pub use super::common::{PointShapeType, TriggerVolumeConditionTiming, TriggerVolumeShapeType};
+pub use super::common::{
+    PointShapeType, TriggerVolumeConditionTiming, TriggerVolumeCooldownMode, TriggerVolumeShapeType,
+};
 
 /// Java `SetClientId`.
 #[derive(Debug, Clone, PartialEq)]
@@ -192,10 +194,6 @@ pub struct JoinWorld {
     pub fade_in_out: bool,
     /// `worldUuid`.
     pub world_uuid: Uuid,
-    /// `minSectionY`.
-    pub min_section_y: Option<i32>,
-    /// `maxSectionY`.
-    pub max_section_y: Option<i32>,
 }
 
 impl Default for JoinWorld {
@@ -204,59 +202,33 @@ impl Default for JoinWorld {
             clear_world: false,
             fade_in_out: false,
             world_uuid: Uuid::default(),
-            min_section_y: None,
-            max_section_y: None,
         }
     }
 }
 
 impl Wire for JoinWorld {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 26usize];
-        let mut bits = NullableBitset::new(1usize);
-        if self.min_section_y.is_some() {
-            bits.set(0, true)?;
-        }
-        if self.max_section_y.is_some() {
-            bits.set(1, true)?;
-        }
-        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
-        let mut bool_byte_1 = 0u8;
+        let mut fixed = vec![0u8; 17usize];
+        let mut bool_byte_0 = 0u8;
         if self.clear_world {
-            bool_byte_1 |= 0x01;
+            bool_byte_0 |= 0x01;
         }
         if self.fade_in_out {
-            bool_byte_1 |= 0x02;
+            bool_byte_0 |= 0x02;
         }
-        write_u8_at(&mut fixed, 1usize, bool_byte_1)?;
-        write_uuid_at(&mut fixed, 2, self.world_uuid)?;
-        if let Some(value) = &self.min_section_y {
-            write_i32_at(&mut fixed, 18, *value)?;
-        }
-        if let Some(value) = &self.max_section_y {
-            write_i32_at(&mut fixed, 22, *value)?;
-        }
+        write_u8_at(&mut fixed, 0usize, bool_byte_0)?;
+        write_uuid_at(&mut fixed, 1, self.world_uuid)?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(26usize)?.to_vec();
-        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let fixed = reader.read_slice(17usize)?.to_vec();
+        let bits = NullableBitset::default();
         Ok(Self {
-            clear_world: (read_at(&fixed, 1, |reader| reader.read_u8())? & 0x01) != 0,
-            fade_in_out: (read_at(&fixed, 1, |reader| reader.read_u8())? & 0x02) != 0,
-            world_uuid: read_at(&fixed, 2, |reader| reader.read_uuid())?,
-            min_section_y: if bits.is_set(0)? {
-                Some(read_at(&fixed, 18, |reader| reader.read_i32())?)
-            } else {
-                None
-            },
-            max_section_y: if bits.is_set(1)? {
-                Some(read_at(&fixed, 22, |reader| reader.read_i32())?)
-            } else {
-                None
-            },
+            clear_world: (read_at(&fixed, 0, |reader| reader.read_u8())? & 0x01) != 0,
+            fade_in_out: (read_at(&fixed, 0, |reader| reader.read_u8())? & 0x02) != 0,
+            world_uuid: read_at(&fixed, 1, |reader| reader.read_uuid())?,
         })
     }
 }
@@ -266,7 +238,7 @@ impl Packet for JoinWorld {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 26;
+    const MAX_SIZE: u32 = 17;
 }
 
 /// Java `ClientReady`.
@@ -440,7 +412,7 @@ impl Default for ClientMovement {
 
 impl Wire for ClientMovement {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 117usize];
+        let mut fixed = vec![0u8; 119usize];
         let mut bits = NullableBitset::new(2usize);
         if self.movement_states.is_some() {
             bits.set(0, true)?;
@@ -478,50 +450,50 @@ impl Wire for ClientMovement {
         if let Some(value) = &self.relative_position {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 6, nested.as_slice())?;
+            write_slice_at(&mut fixed, 7, nested.as_slice())?;
         }
         if let Some(value) = &self.absolute_position {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 12, nested.as_slice())?;
+            write_slice_at(&mut fixed, 13, nested.as_slice())?;
         }
         if let Some(value) = &self.body_orientation {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 36, nested.as_slice())?;
+            write_slice_at(&mut fixed, 37, nested.as_slice())?;
         }
         if let Some(value) = &self.look_orientation {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 48, nested.as_slice())?;
+            write_slice_at(&mut fixed, 49, nested.as_slice())?;
         }
         if let Some(value) = &self.teleport_ack {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 60, nested.as_slice())?;
+            write_slice_at(&mut fixed, 61, nested.as_slice())?;
         }
         if let Some(value) = &self.wish_movement {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 61, nested.as_slice())?;
+            write_slice_at(&mut fixed, 62, nested.as_slice())?;
         }
         if let Some(value) = &self.velocity {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 85, nested.as_slice())?;
+            write_slice_at(&mut fixed, 86, nested.as_slice())?;
         }
-        write_i32_at(&mut fixed, 109, self.mounted_to)?;
+        write_i32_at(&mut fixed, 110, self.mounted_to)?;
         if let Some(value) = &self.rider_movement_states {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 113, nested.as_slice())?;
+            write_slice_at(&mut fixed, 114, nested.as_slice())?;
         }
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(117usize)?.to_vec();
+        let fixed = reader.read_slice(119usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..2usize].to_vec());
         Ok(Self {
             movement_states: if bits.is_set(0)? {
@@ -530,45 +502,45 @@ impl Wire for ClientMovement {
                 None
             },
             relative_position: if bits.is_set(1)? {
-                Some(read_at(&fixed, 6, |reader| {
+                Some(read_at(&fixed, 7, |reader| {
                     HalfFloatPosition::decode(reader)
                 })?)
             } else {
                 None
             },
             absolute_position: if bits.is_set(2)? {
-                Some(read_at(&fixed, 12, |reader| Position::decode(reader))?)
+                Some(read_at(&fixed, 13, |reader| Position::decode(reader))?)
             } else {
                 None
             },
             body_orientation: if bits.is_set(3)? {
-                Some(read_at(&fixed, 36, |reader| Direction::decode(reader))?)
+                Some(read_at(&fixed, 37, |reader| Direction::decode(reader))?)
             } else {
                 None
             },
             look_orientation: if bits.is_set(4)? {
-                Some(read_at(&fixed, 48, |reader| Direction::decode(reader))?)
+                Some(read_at(&fixed, 49, |reader| Direction::decode(reader))?)
             } else {
                 None
             },
             teleport_ack: if bits.is_set(5)? {
-                Some(read_at(&fixed, 60, |reader| TeleportAck::decode(reader))?)
+                Some(read_at(&fixed, 61, |reader| TeleportAck::decode(reader))?)
             } else {
                 None
             },
             wish_movement: if bits.is_set(6)? {
-                Some(read_at(&fixed, 61, |reader| Position::decode(reader))?)
+                Some(read_at(&fixed, 62, |reader| Position::decode(reader))?)
             } else {
                 None
             },
             velocity: if bits.is_set(7)? {
-                Some(read_at(&fixed, 85, |reader| Vector3d::decode(reader))?)
+                Some(read_at(&fixed, 86, |reader| Vector3d::decode(reader))?)
             } else {
                 None
             },
-            mounted_to: read_at(&fixed, 109, |reader| reader.read_i32())?,
+            mounted_to: read_at(&fixed, 110, |reader| reader.read_i32())?,
             rider_movement_states: if bits.is_set(8)? {
-                Some(read_at(&fixed, 113, |reader| {
+                Some(read_at(&fixed, 114, |reader| {
                     MovementStates::decode(reader)
                 })?)
             } else {
@@ -583,7 +555,7 @@ impl Packet for ClientMovement {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToServer;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 117;
+    const MAX_SIZE: u32 = 119;
 }
 
 /// Java `ClientTeleport`.
@@ -599,6 +571,8 @@ pub struct ClientTeleport {
     pub model_transform: ModelTransform,
     /// `resetVelocity`.
     pub reset_velocity: bool,
+    /// `isMountedTeleport`.
+    pub is_mounted_teleport: bool,
 }
 
 impl Default for ClientTeleport {
@@ -609,6 +583,7 @@ impl Default for ClientTeleport {
             relative_transform_fields: 0,
             model_transform: Default::default(),
             reset_velocity: false,
+            is_mounted_teleport: false,
         }
     }
 }
@@ -616,13 +591,20 @@ impl Default for ClientTeleport {
 impl Wire for ClientTeleport {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
         let mut fixed = vec![0u8; 55usize];
+        let mut bool_byte_54 = 0u8;
+        if self.reset_velocity {
+            bool_byte_54 |= 0x01;
+        }
+        if self.is_mounted_teleport {
+            bool_byte_54 |= 0x02;
+        }
+        write_u8_at(&mut fixed, 54usize, bool_byte_54)?;
         write_i8_at(&mut fixed, 0, self.teleport_id)?;
         write_i16_at(&mut fixed, 1, self.ignored_transform_fields)?;
         write_i16_at(&mut fixed, 3, self.relative_transform_fields)?;
         let mut nested = Writer::new();
         self.model_transform.encode(&mut nested)?;
         write_slice_at(&mut fixed, 5, nested.as_slice())?;
-        write_bool_at(&mut fixed, 54, self.reset_velocity)?;
         writer.write_slice(&fixed);
         Ok(())
     }
@@ -635,7 +617,8 @@ impl Wire for ClientTeleport {
             ignored_transform_fields: read_at(&fixed, 1, |reader| reader.read_i16())?,
             relative_transform_fields: read_at(&fixed, 3, |reader| reader.read_i16())?,
             model_transform: read_at(&fixed, 5, |reader| ModelTransform::decode(reader))?,
-            reset_velocity: read_at(&fixed, 54, |reader| reader.read_bool())?,
+            reset_velocity: (read_at(&fixed, 54, |reader| reader.read_u8())? & 0x01) != 0,
+            is_mounted_teleport: (read_at(&fixed, 54, |reader| reader.read_u8())? & 0x02) != 0,
         })
     }
 }
@@ -989,6 +972,8 @@ pub struct DisplayDebug {
     pub frustum_projection: Option<Vec<f32>>,
     /// `opacity`.
     pub opacity: f32,
+    /// `text`.
+    pub text: Option<String>,
 }
 
 impl Default for DisplayDebug {
@@ -1001,19 +986,23 @@ impl Default for DisplayDebug {
             flags: 0,
             frustum_projection: None,
             opacity: 0.0,
+            text: None,
         }
     }
 }
 
 impl Wire for DisplayDebug {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 31usize];
+        let mut fixed = vec![0u8; 35usize];
         let mut bits = NullableBitset::new(1usize);
         if self.matrix.is_some() {
             bits.set(0, true)?;
         }
         if self.frustum_projection.is_some() {
             bits.set(1, true)?;
+        }
+        if self.text.is_some() {
+            bits.set(2, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
@@ -1040,13 +1029,19 @@ impl Wire for DisplayDebug {
         } else {
             write_i32_at(&mut fixed, 27, -1)?;
         }
+        if let Some(value) = &self.text {
+            write_i32_at(&mut fixed, 31, vars.len() as i32)?;
+            vars.write_var_string("text", value.as_str(), 4096usize)?;
+        } else {
+            write_i32_at(&mut fixed, 31, -1)?;
+        }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(31usize)?.to_vec();
+        let fixed = reader.read_slice(35usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
@@ -1108,6 +1103,31 @@ impl Wire for DisplayDebug {
                     None
                 }
             },
+            text: {
+                if bits.is_set(2)? {
+                    let expected = (reader.position() - var_start) as i32;
+                    let found = read_at(&fixed, 31, |reader| reader.read_i32())?;
+                    if found != expected {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "text",
+                            found,
+                            expected,
+                        });
+                    }
+                    let value = reader.read_var_string("text", 4096usize)?;
+                    Some(value)
+                } else {
+                    let found = read_at(&fixed, 31, |reader| reader.read_i32())?;
+                    if found != -1 {
+                        return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                            field: "text",
+                            found,
+                            expected: -1,
+                        });
+                    }
+                    None
+                }
+            },
         })
     }
 }
@@ -1117,7 +1137,7 @@ impl Packet for DisplayDebug {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 32768041;
+    const MAX_SIZE: u32 = 32784434;
 }
 
 /// Java `ClearDebugShapes`.
@@ -1197,6 +1217,8 @@ pub struct SyncPlayerPreferences {
     pub voice_input: bool,
     /// `voiceInputMode`.
     pub voice_input_mode: VoiceInputMode,
+    /// `autoRefillHotbar`.
+    pub auto_refill_hotbar: bool,
 }
 
 impl Default for SyncPlayerPreferences {
@@ -1223,13 +1245,14 @@ impl Default for SyncPlayerPreferences {
             voice_chat: false,
             voice_input: false,
             voice_input_mode: Default::default(),
+            auto_refill_hotbar: false,
         }
     }
 }
 
 impl Wire for SyncPlayerPreferences {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 14usize];
+        let mut fixed = vec![0u8; 15usize];
         let mut bool_byte_6 = 0u8;
         if self.allow_npc_detection {
             bool_byte_6 |= 0x01;
@@ -1284,12 +1307,13 @@ impl Wire for SyncPlayerPreferences {
         self.place_mode.write_at(&mut fixed, 7, 1)?;
         write_i32_at(&mut fixed, 8, self.creative_interaction_distance)?;
         self.voice_input_mode.write_at(&mut fixed, 13, 1)?;
+        write_bool_at(&mut fixed, 14, self.auto_refill_hotbar)?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(14usize)?.to_vec();
+        let fixed = reader.read_slice(15usize)?.to_vec();
         let bits = NullableBitset::default();
         Ok(Self {
             show_entity_markers: read_at(&fixed, 0, |reader| reader.read_bool())?,
@@ -1315,6 +1339,7 @@ impl Wire for SyncPlayerPreferences {
             voice_chat: (read_at(&fixed, 12, |reader| reader.read_u8())? & 0x10) != 0,
             voice_input: (read_at(&fixed, 12, |reader| reader.read_u8())? & 0x20) != 0,
             voice_input_mode: VoiceInputMode::read_at(&fixed, 13, 1)?,
+            auto_refill_hotbar: read_at(&fixed, 14, |reader| reader.read_bool())?,
         })
     }
 }
@@ -1324,7 +1349,7 @@ impl Packet for SyncPlayerPreferences {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToServer;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 14;
+    const MAX_SIZE: u32 = 15;
 }
 
 /// Java `UpdateMemoriesFeatureStatus`.
@@ -1591,6 +1616,54 @@ impl Packet for SelfGrantEntitlement {
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
     const MAX_SIZE: u32 = 517;
+}
+
+/// Java `ClientInputAction`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ClientInputAction {
+    /// `actionId`.
+    pub action_id: String,
+    /// `trigger`.
+    pub trigger: InputActionTrigger,
+}
+
+impl Default for ClientInputAction {
+    fn default() -> Self {
+        Self {
+            action_id: String::new(),
+            trigger: Default::default(),
+        }
+    }
+}
+
+impl Wire for ClientInputAction {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 1usize];
+        let mut vars = Writer::new();
+        self.trigger.write_at(&mut fixed, 0, 1)?;
+        vars.write_var_string("actionId", self.action_id.as_str(), 128usize)?;
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(1usize)?.to_vec();
+        let bits = NullableBitset::default();
+        let var_start = reader.position();
+        Ok(Self {
+            trigger: InputActionTrigger::read_at(&fixed, 0, 1)?,
+            action_id: { reader.read_var_string("actionId", 128usize)? },
+        })
+    }
+}
+
+impl Packet for ClientInputAction {
+    const ID: u32 = 126;
+    const CHANNEL: NetworkChannel = NetworkChannel::Default;
+    const DIRECTION: PacketDirection = PacketDirection::ToServer;
+    const COMPRESSED: bool = false;
+    const MAX_SIZE: u32 = 518;
 }
 
 /// Java `UpdateTriggerVolumeDisplay`.
@@ -1871,7 +1944,7 @@ impl Wire for TriggerVolumeToolCreate {
         write_vector3f_at(&mut fixed, 14, self.param1)?;
         write_vector3f_at(&mut fixed, 26, self.param2)?;
         if let Some(value) = &self.name {
-            vars.write_var_string("name", value.as_str(), 4096000usize)?;
+            vars.write_var_string("name", value.as_str(), 256usize)?;
         } else {
         }
         writer.write_slice(&fixed);
@@ -1890,7 +1963,7 @@ impl Wire for TriggerVolumeToolCreate {
             param2: read_vector3f(&fixed, 26)?,
             name: {
                 if bits.is_set(0)? {
-                    let value = reader.read_var_string("name", 4096000usize)?;
+                    let value = reader.read_var_string("name", 256usize)?;
                     Some(value)
                 } else {
                     None
@@ -1905,7 +1978,7 @@ impl Packet for TriggerVolumeToolCreate {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToServer;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 16384043;
+    const MAX_SIZE: u32 = 1067;
 }
 
 /// Java `TriggerVolumeToolMove`.
@@ -2672,7 +2745,7 @@ pub struct TriggerVolumeToolSetCooldown {
     /// `cooldown`.
     pub cooldown: f32,
     /// `cooldownMode`.
-    pub cooldown_mode: i8,
+    pub cooldown_mode: TriggerVolumeCooldownMode,
 }
 
 impl Default for TriggerVolumeToolSetCooldown {
@@ -2680,7 +2753,7 @@ impl Default for TriggerVolumeToolSetCooldown {
         Self {
             volume_id: String::new(),
             cooldown: 0.0,
-            cooldown_mode: 0,
+            cooldown_mode: Default::default(),
         }
     }
 }
@@ -2690,7 +2763,7 @@ impl Wire for TriggerVolumeToolSetCooldown {
         let mut fixed = vec![0u8; 5usize];
         let mut vars = Writer::new();
         write_f32_at(&mut fixed, 0, self.cooldown)?;
-        write_i8_at(&mut fixed, 4, self.cooldown_mode)?;
+        self.cooldown_mode.write_at(&mut fixed, 4, 1)?;
         vars.write_var_string("volumeId", self.volume_id.as_str(), 4096000usize)?;
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -2703,7 +2776,7 @@ impl Wire for TriggerVolumeToolSetCooldown {
         let var_start = reader.position();
         Ok(Self {
             cooldown: read_at(&fixed, 0, |reader| reader.read_f32())?,
-            cooldown_mode: read_at(&fixed, 4, |reader| reader.read_i8())?,
+            cooldown_mode: TriggerVolumeCooldownMode::read_at(&fixed, 4, 1)?,
             volume_id: { reader.read_var_string("volumeId", 4096000usize)? },
         })
     }
@@ -4218,7 +4291,7 @@ impl Wire for TriggerVolumeToolSetName {
         vars.write_var_string("volumeId", self.volume_id.as_str(), 4096000usize)?;
         if let Some(value) = &self.name {
             write_i32_at(&mut fixed, 5, vars.len() as i32)?;
-            vars.write_var_string("name", value.as_str(), 4096000usize)?;
+            vars.write_var_string("name", value.as_str(), 256usize)?;
         } else {
             write_i32_at(&mut fixed, 5, -1)?;
         }
@@ -4255,7 +4328,7 @@ impl Wire for TriggerVolumeToolSetName {
                             expected,
                         });
                     }
-                    let value = reader.read_var_string("name", 4096000usize)?;
+                    let value = reader.read_var_string("name", 256usize)?;
                     Some(value)
                 } else {
                     let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
@@ -4278,5 +4351,5 @@ impl Packet for TriggerVolumeToolSetName {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToServer;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 32768019;
+    const MAX_SIZE: u32 = 16385043;
 }

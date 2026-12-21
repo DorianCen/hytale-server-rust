@@ -19,11 +19,11 @@ use std::sync::{Arc, Mutex};
 
 use hytale_npc::combat::NpcTarget;
 use hytale_protocol::generated::common::{
-    ComponentUpdate, Direction, EffectOp, EntityEffectUpdate, EntityEffectsUpdate, EntityStatOp,
-    EntityStatUpdate, EntityStatsUpdate, EntityUpdate, EquipmentUpdate, FormattedMessage,
-    ItemUpdate, ItemWithAllMetadata, MapMarker, MapMarkerComponent, MapMarkerIconSize, Model,
-    ModelTransform, ModelUpdate, NameplateUpdate, PlayerMarkerComponent, PlayerSkin,
-    PlayerSkinUpdate, Position as ProtocolPosition, ServerPlayerListPlayer,
+    ComponentUpdate, Direction, EffectOp, EntityEffectUpdate, EntityEffectsUpdate,
+    EntityStatInitUpdate, EntityStatUpdate, EntityStatsUpdate, EntityUpdate, EquipmentUpdate,
+    FormattedMessage, ItemUpdate, ItemWithAllMetadata, MapMarker, MapMarkerComponent,
+    MapMarkerIconSize, Model, ModelTransform, ModelUpdate, NameplateUpdate, PlayerMarkerComponent,
+    PlayerSkin, PlayerSkinUpdate, Position as ProtocolPosition, ServerPlayerListPlayer,
     Transform as ProtocolTransform, TransformUpdate,
 };
 use hytale_protocol::generated::entities::EntityUpdates;
@@ -196,6 +196,7 @@ impl PlayerEntry {
             ping: 0,
             spectating: false,
             lives_remaining: None,
+            name_color: None,
         }
     }
 }
@@ -488,9 +489,7 @@ impl PlayerRegistry {
 
     /// Broadcast one block-health change to viewers of its block.
     pub fn broadcast_block_damage(&self, packet: UpdateBlockDamage) {
-        let Some(position) = packet.block_position.as_ref() else {
-            return;
-        };
+        let position = &packet.block_position;
         let position = hytale_world::player_data::Position {
             x: f64::from(position.x) + 0.5,
             y: f64::from(position.y) + 0.5,
@@ -997,7 +996,10 @@ pub fn runtime_entity_updates(entity: &RuntimeEntity) -> EntityUpdates {
 
     if entity.kind != RuntimeEntityKind::Item {
         if let Some(text) = runtime_entity_name(entity) {
-            components.push(ComponentUpdate::NameplateUpdate(NameplateUpdate { text }));
+            components.push(ComponentUpdate::NameplateUpdate(NameplateUpdate {
+                text,
+                color: None,
+            }));
         }
     }
 
@@ -1079,14 +1081,13 @@ fn runtime_entity_stats(entity: &RuntimeEntity) -> Option<EntityStatsUpdate> {
             .unwrap_or(0.0) as f32;
         updates.insert(
             index,
-            vec![EntityStatUpdate {
-                op: EntityStatOp::Init,
-                predictable: false,
-                value,
-                modifiers: None,
-                modifier_key: None,
-                modifier: None,
-            }],
+            vec![EntityStatUpdate::EntityStatInitUpdate(
+                EntityStatInitUpdate {
+                    predictable: false,
+                    value,
+                    modifiers: BTreeMap::new(),
+                },
+            )],
         );
     }
     (!updates.is_empty()).then_some(EntityStatsUpdate {
@@ -1256,7 +1257,7 @@ pub async fn write_message(
                 .write_packet(
                     &ServerMessage {
                         r#type: ChatType::Chat,
-                        message: Some(message),
+                        message,
                     },
                     compression_level,
                 )
@@ -1340,6 +1341,7 @@ mod tests {
             .register(request(Uuid::new(4, 4), "Slow", (0, 0), tx))
             .expect("register");
         let packet = ServerSetBlock {
+            chunk_grid_network_id: 0,
             x: 0,
             y: 0,
             z: 0,
@@ -1593,8 +1595,10 @@ mod tests {
                 _ => None,
             })
             .expect("the NPC spawn carries EntityStatsUpdate");
-        assert_eq!(stats.entity_stat_updates[&1][0].value, 8.0);
-        assert_eq!(stats.entity_stat_updates[&1][0].op, EntityStatOp::Init);
+        let EntityStatUpdate::EntityStatInitUpdate(stat) = &stats.entity_stat_updates[&1][0] else {
+            panic!("expected EntityStatInitUpdate");
+        };
+        assert_eq!(stat.value, 8.0);
     }
 
     #[test]

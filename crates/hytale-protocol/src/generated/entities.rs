@@ -370,79 +370,6 @@ impl Packet for ChangeVelocity {
     const MAX_SIZE: u32 = 35;
 }
 
-/// Java `ApplyKnockback`.
-#[derive(Debug, Clone, PartialEq)]
-pub struct ApplyKnockback {
-    /// `hitPosition`.
-    pub hit_position: Option<Position>,
-    /// `x`.
-    pub x: f32,
-    /// `y`.
-    pub y: f32,
-    /// `z`.
-    pub z: f32,
-    /// `changeType`.
-    pub change_type: ChangeVelocityType,
-}
-
-impl Default for ApplyKnockback {
-    fn default() -> Self {
-        Self {
-            hit_position: None,
-            x: 0.0,
-            y: 0.0,
-            z: 0.0,
-            change_type: Default::default(),
-        }
-    }
-}
-
-impl Wire for ApplyKnockback {
-    fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 38usize];
-        let mut bits = NullableBitset::new(1usize);
-        if self.hit_position.is_some() {
-            bits.set(0, true)?;
-        }
-        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
-        if let Some(value) = &self.hit_position {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 1, nested.as_slice())?;
-        }
-        write_f32_at(&mut fixed, 25, self.x)?;
-        write_f32_at(&mut fixed, 29, self.y)?;
-        write_f32_at(&mut fixed, 33, self.z)?;
-        self.change_type.write_at(&mut fixed, 37, 1)?;
-        writer.write_slice(&fixed);
-        Ok(())
-    }
-
-    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(38usize)?.to_vec();
-        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
-        Ok(Self {
-            hit_position: if bits.is_set(0)? {
-                Some(read_at(&fixed, 1, |reader| Position::decode(reader))?)
-            } else {
-                None
-            },
-            x: read_at(&fixed, 25, |reader| reader.read_f32())?,
-            y: read_at(&fixed, 29, |reader| reader.read_f32())?,
-            z: read_at(&fixed, 33, |reader| reader.read_f32())?,
-            change_type: ChangeVelocityType::read_at(&fixed, 37, 1)?,
-        })
-    }
-}
-
-impl Packet for ApplyKnockback {
-    const ID: u32 = 164;
-    const CHANNEL: NetworkChannel = NetworkChannel::Default;
-    const DIRECTION: PacketDirection = PacketDirection::ToClient;
-    const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 38;
-}
-
 /// Java `SpawnModelParticles`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SpawnModelParticles {
@@ -534,7 +461,7 @@ impl Default for MountMovement {
 
 impl Wire for MountMovement {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 40usize];
+        let mut fixed = vec![0u8; 41usize];
         let mut nested = Writer::new();
         self.absolute_position.encode(&mut nested)?;
         write_slice_at(&mut fixed, 0, nested.as_slice())?;
@@ -549,7 +476,7 @@ impl Wire for MountMovement {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(40usize)?.to_vec();
+        let fixed = reader.read_slice(41usize)?.to_vec();
         let bits = NullableBitset::default();
         Ok(Self {
             absolute_position: read_at(&fixed, 0, |reader| Position::decode(reader))?,
@@ -564,7 +491,7 @@ impl Packet for MountMovement {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToServer;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 40;
+    const MAX_SIZE: u32 = 41;
 }
 
 /// Java `PlayEmote`.

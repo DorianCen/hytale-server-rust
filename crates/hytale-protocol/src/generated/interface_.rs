@@ -13,7 +13,7 @@ use super::wire::*;
 pub use super::common::{
     ChatTagType, ChatType, CustomPageEventType, CustomPageLifetime, CustomUICommandType,
     CustomUIEventBindingType, EventTitleStyle, HudComponent, HudWidgetSlot, NotificationStyle,
-    Page, ServersidePageLifetime,
+    Page, ServersidePageLifetime, UISurfaceKind,
 };
 
 /// Java `UpdateServersideUIPage`.
@@ -93,45 +93,54 @@ impl Packet for UpdateServersideUIPage {
     const MAX_SIZE: u32 = 1677721600;
 }
 
-/// Java `ExecuteServersidePageCommand`.
+/// Java `NotifyServersideUIPropertyChanged`.
 #[derive(Debug, Clone, PartialEq)]
-pub struct ExecuteServersidePageCommand {
+pub struct NotifyServersideUIPropertyChanged {
+    /// `kind`.
+    pub kind: UISurfaceKind,
     /// `id`.
     pub id: String,
-    /// `commandId`.
-    pub command_id: String,
-    /// `param`.
-    pub param: Option<UIDataValue>,
+    /// `propertyName`.
+    pub property_name: String,
+    /// `context`.
+    pub context: String,
+    /// `newValue`.
+    pub new_value: Option<UIDataValue>,
 }
 
-impl Default for ExecuteServersidePageCommand {
+impl Default for NotifyServersideUIPropertyChanged {
     fn default() -> Self {
         Self {
+            kind: Default::default(),
             id: String::new(),
-            command_id: String::new(),
-            param: None,
+            property_name: String::new(),
+            context: String::new(),
+            new_value: None,
         }
     }
 }
 
-impl Wire for ExecuteServersidePageCommand {
+impl Wire for NotifyServersideUIPropertyChanged {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 13usize];
+        let mut fixed = vec![0u8; 18usize];
         let mut bits = NullableBitset::new(1usize);
-        if self.param.is_some() {
+        if self.new_value.is_some() {
             bits.set(0, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 1, vars.len() as i32)?;
+        self.kind.write_at(&mut fixed, 1, 1)?;
+        write_i32_at(&mut fixed, 2, vars.len() as i32)?;
         vars.write_var_string("id", self.id.as_str(), 128usize)?;
-        write_i32_at(&mut fixed, 5, vars.len() as i32)?;
-        vars.write_var_string("commandId", self.command_id.as_str(), 128usize)?;
-        if let Some(value) = &self.param {
-            write_i32_at(&mut fixed, 9, vars.len() as i32)?;
+        write_i32_at(&mut fixed, 6, vars.len() as i32)?;
+        vars.write_var_string("propertyName", self.property_name.as_str(), 128usize)?;
+        write_i32_at(&mut fixed, 10, vars.len() as i32)?;
+        vars.write_var_string("context", self.context.as_str(), 128usize)?;
+        if let Some(value) = &self.new_value {
+            write_i32_at(&mut fixed, 14, vars.len() as i32)?;
             value.encode(&mut vars)?;
         } else {
-            write_i32_at(&mut fixed, 9, -1)?;
+            write_i32_at(&mut fixed, 14, -1)?;
         }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -139,13 +148,14 @@ impl Wire for ExecuteServersidePageCommand {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(13usize)?.to_vec();
+        let fixed = reader.read_slice(18usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
+            kind: UISurfaceKind::read_at(&fixed, 1, 1)?,
             id: {
                 let expected = (reader.position() - var_start) as i32;
-                let found = read_at(&fixed, 1, |reader| reader.read_i32())?;
+                let found = read_at(&fixed, 2, |reader| reader.read_i32())?;
                 if found != expected {
                     return Err(crate::io::ProtocolError::NonCanonicalOffset {
                         field: "id",
@@ -155,25 +165,37 @@ impl Wire for ExecuteServersidePageCommand {
                 }
                 reader.read_var_string("id", 128usize)?
             },
-            command_id: {
+            property_name: {
                 let expected = (reader.position() - var_start) as i32;
-                let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
+                let found = read_at(&fixed, 6, |reader| reader.read_i32())?;
                 if found != expected {
                     return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                        field: "commandId",
+                        field: "propertyName",
                         found,
                         expected,
                     });
                 }
-                reader.read_var_string("commandId", 128usize)?
+                reader.read_var_string("propertyName", 128usize)?
             },
-            param: {
+            context: {
+                let expected = (reader.position() - var_start) as i32;
+                let found = read_at(&fixed, 10, |reader| reader.read_i32())?;
+                if found != expected {
+                    return Err(crate::io::ProtocolError::NonCanonicalOffset {
+                        field: "context",
+                        found,
+                        expected,
+                    });
+                }
+                reader.read_var_string("context", 128usize)?
+            },
+            new_value: {
                 if bits.is_set(0)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 9, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 14, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "param",
+                            field: "newValue",
                             found,
                             expected,
                         });
@@ -181,10 +203,10 @@ impl Wire for ExecuteServersidePageCommand {
                     let value = UIDataValue::decode(reader)?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 9, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 14, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
-                            field: "param",
+                            field: "newValue",
                             found,
                             expected: -1,
                         });
@@ -196,7 +218,7 @@ impl Wire for ExecuteServersidePageCommand {
     }
 }
 
-impl Packet for ExecuteServersidePageCommand {
+impl Packet for NotifyServersideUIPropertyChanged {
     const ID: u32 = 206;
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToServer;
@@ -204,9 +226,11 @@ impl Packet for ExecuteServersidePageCommand {
     const MAX_SIZE: u32 = 1677721600;
 }
 
-/// Java `ExecuteServersideHudCommand`.
+/// Java `ExecuteServersideUICommand`.
 #[derive(Debug, Clone, PartialEq)]
-pub struct ExecuteServersideHudCommand {
+pub struct ExecuteServersideUICommand {
+    /// `kind`.
+    pub kind: UISurfaceKind,
     /// `id`.
     pub id: String,
     /// `commandId`.
@@ -215,9 +239,10 @@ pub struct ExecuteServersideHudCommand {
     pub param: Option<UIDataValue>,
 }
 
-impl Default for ExecuteServersideHudCommand {
+impl Default for ExecuteServersideUICommand {
     fn default() -> Self {
         Self {
+            kind: Default::default(),
             id: String::new(),
             command_id: String::new(),
             param: None,
@@ -225,24 +250,25 @@ impl Default for ExecuteServersideHudCommand {
     }
 }
 
-impl Wire for ExecuteServersideHudCommand {
+impl Wire for ExecuteServersideUICommand {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 13usize];
+        let mut fixed = vec![0u8; 14usize];
         let mut bits = NullableBitset::new(1usize);
         if self.param.is_some() {
             bits.set(0, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 1, vars.len() as i32)?;
+        self.kind.write_at(&mut fixed, 1, 1)?;
+        write_i32_at(&mut fixed, 2, vars.len() as i32)?;
         vars.write_var_string("id", self.id.as_str(), 128usize)?;
-        write_i32_at(&mut fixed, 5, vars.len() as i32)?;
+        write_i32_at(&mut fixed, 6, vars.len() as i32)?;
         vars.write_var_string("commandId", self.command_id.as_str(), 128usize)?;
         if let Some(value) = &self.param {
-            write_i32_at(&mut fixed, 9, vars.len() as i32)?;
+            write_i32_at(&mut fixed, 10, vars.len() as i32)?;
             value.encode(&mut vars)?;
         } else {
-            write_i32_at(&mut fixed, 9, -1)?;
+            write_i32_at(&mut fixed, 10, -1)?;
         }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -250,13 +276,14 @@ impl Wire for ExecuteServersideHudCommand {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(13usize)?.to_vec();
+        let fixed = reader.read_slice(14usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
+            kind: UISurfaceKind::read_at(&fixed, 1, 1)?,
             id: {
                 let expected = (reader.position() - var_start) as i32;
-                let found = read_at(&fixed, 1, |reader| reader.read_i32())?;
+                let found = read_at(&fixed, 2, |reader| reader.read_i32())?;
                 if found != expected {
                     return Err(crate::io::ProtocolError::NonCanonicalOffset {
                         field: "id",
@@ -268,7 +295,7 @@ impl Wire for ExecuteServersideHudCommand {
             },
             command_id: {
                 let expected = (reader.position() - var_start) as i32;
-                let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
+                let found = read_at(&fixed, 6, |reader| reader.read_i32())?;
                 if found != expected {
                     return Err(crate::io::ProtocolError::NonCanonicalOffset {
                         field: "commandId",
@@ -281,7 +308,7 @@ impl Wire for ExecuteServersideHudCommand {
             param: {
                 if bits.is_set(0)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 9, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 10, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "param",
@@ -292,7 +319,7 @@ impl Wire for ExecuteServersideHudCommand {
                     let value = UIDataValue::decode(reader)?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 9, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 10, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "param",
@@ -307,7 +334,7 @@ impl Wire for ExecuteServersideHudCommand {
     }
 }
 
-impl Packet for ExecuteServersideHudCommand {
+impl Packet for ExecuteServersideUICommand {
     const ID: u32 = 207;
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToServer;
@@ -480,51 +507,36 @@ pub struct ServerMessage {
     /// `type`.
     pub r#type: ChatType,
     /// `message`.
-    pub message: Option<FormattedMessage>,
+    pub message: FormattedMessage,
 }
 
 impl Default for ServerMessage {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            message: None,
+            message: Default::default(),
         }
     }
 }
 
 impl Wire for ServerMessage {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 2usize];
-        let mut bits = NullableBitset::new(1usize);
-        if self.message.is_some() {
-            bits.set(0, true)?;
-        }
-        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        let mut fixed = vec![0u8; 1usize];
         let mut vars = Writer::new();
-        self.r#type.write_at(&mut fixed, 1, 1)?;
-        if let Some(value) = &self.message {
-            value.encode(&mut vars)?;
-        } else {
-        }
+        self.r#type.write_at(&mut fixed, 0, 1)?;
+        self.message.encode(&mut vars)?;
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(2usize)?.to_vec();
-        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let fixed = reader.read_slice(1usize)?.to_vec();
+        let bits = NullableBitset::default();
         let var_start = reader.position();
         Ok(Self {
-            r#type: ChatType::read_at(&fixed, 1, 1)?,
-            message: {
-                if bits.is_set(0)? {
-                    let value = FormattedMessage::decode(reader)?;
-                    Some(value)
-                } else {
-                    None
-                }
-            },
+            r#type: ChatType::read_at(&fixed, 0, 1)?,
+            message: { FormattedMessage::decode(reader)? },
         })
     }
 }
@@ -2530,31 +2542,25 @@ impl Packet for UpdateServerPlayerListPing {
 #[derive(Debug, Clone, PartialEq)]
 pub struct UpdateKnownRecipes {
     /// `known`.
-    pub known: Option<BTreeMap<String, CraftingRecipe>>,
+    pub known: BTreeMap<String, CraftingRecipe>,
 }
 
 impl Default for UpdateKnownRecipes {
     fn default() -> Self {
-        Self { known: None }
+        Self {
+            known: BTreeMap::new(),
+        }
     }
 }
 
 impl Wire for UpdateKnownRecipes {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 1usize];
-        let mut bits = NullableBitset::new(1usize);
-        if self.known.is_some() {
-            bits.set(0, true)?;
-        }
-        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        let fixed = vec![0u8; 0usize];
         let mut vars = Writer::new();
-        if let Some(value) = &self.known {
-            vars.write_varint(value.len() as u32)?;
-            for (key, map_value) in value.iter() {
-                vars.write_var_string("key", key, 4_096_000usize)?;
-                map_value.encode(&mut vars)?;
-            }
-        } else {
+        vars.write_varint(self.known.len() as u32)?;
+        for (key, map_value) in self.known.iter() {
+            vars.write_var_string("key", key, 4_096_000usize)?;
+            map_value.encode(&mut vars)?;
         }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -2562,30 +2568,25 @@ impl Wire for UpdateKnownRecipes {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(1usize)?.to_vec();
-        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let fixed = reader.read_slice(0usize)?.to_vec();
+        let bits = NullableBitset::default();
         let var_start = reader.position();
         Ok(Self {
             known: {
-                if bits.is_set(0)? {
-                    let value = {
-                        let count = reader.read_length("known", 4096000usize)?;
-                        let mut mapped = BTreeMap::new();
-                        for _ in 0..count {
-                            let key = reader.read_var_string("key", 4_096_000usize)?;
-                            let map_value = CraftingRecipe::decode(reader)?;
-                            if mapped.insert(key.clone(), map_value).is_some() {
-                                return Err(crate::io::ProtocolError::DuplicateMapKey {
-                                    field: "known",
-                                    key: format!("{:?}", key),
-                                });
-                            }
+                {
+                    let count = reader.read_length("known", 4096000usize)?;
+                    let mut mapped = BTreeMap::new();
+                    for _ in 0..count {
+                        let key = reader.read_var_string("key", 4_096_000usize)?;
+                        let map_value = CraftingRecipe::decode(reader)?;
+                        if mapped.insert(key.clone(), map_value).is_some() {
+                            return Err(crate::io::ProtocolError::DuplicateMapKey {
+                                field: "known",
+                                key: format!("{:?}", key),
+                            });
                         }
-                        mapped
-                    };
-                    Some(value)
-                } else {
-                    None
+                    }
+                    mapped
                 }
             },
         })
@@ -3085,6 +3086,8 @@ pub struct UpdateBossBar {
     pub hide: bool,
     /// `hardMode`.
     pub hard_mode: bool,
+    /// `progress`.
+    pub progress: Option<f32>,
 }
 
 impl Default for UpdateBossBar {
@@ -3094,15 +3097,19 @@ impl Default for UpdateBossBar {
             name: None,
             hide: false,
             hard_mode: false,
+            progress: None,
         }
     }
 }
 
 impl Wire for UpdateBossBar {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 10usize];
         let mut bits = NullableBitset::new(1usize);
         if self.name.is_some() {
+            bits.set(1, true)?;
+        }
+        if self.progress.is_some() {
             bits.set(0, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
@@ -3116,6 +3123,9 @@ impl Wire for UpdateBossBar {
         }
         write_u8_at(&mut fixed, 5usize, bool_byte_5)?;
         write_i32_at(&mut fixed, 1, self.entity_network_id)?;
+        if let Some(value) = &self.progress {
+            write_f32_at(&mut fixed, 6, *value)?;
+        }
         if let Some(value) = &self.name {
             value.encode(&mut vars)?;
         } else {
@@ -3126,15 +3136,20 @@ impl Wire for UpdateBossBar {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(10usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             entity_network_id: read_at(&fixed, 1, |reader| reader.read_i32())?,
             hide: (read_at(&fixed, 5, |reader| reader.read_u8())? & 0x01) != 0,
             hard_mode: (read_at(&fixed, 5, |reader| reader.read_u8())? & 0x02) != 0,
+            progress: if bits.is_set(0)? {
+                Some(read_at(&fixed, 6, |reader| reader.read_f32())?)
+            } else {
+                None
+            },
             name: {
-                if bits.is_set(0)? {
+                if bits.is_set(1)? {
                     let value = FormattedMessage::decode(reader)?;
                     Some(value)
                 } else {
@@ -3147,6 +3162,56 @@ impl Wire for UpdateBossBar {
 
 impl Packet for UpdateBossBar {
     const ID: u32 = 236;
+    const CHANNEL: NetworkChannel = NetworkChannel::Default;
+    const DIRECTION: PacketDirection = PacketDirection::ToClient;
+    const COMPRESSED: bool = false;
+    const MAX_SIZE: u32 = 1677721600;
+}
+
+/// Java `RegisterServersideGlobalResources`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RegisterServersideGlobalResources {
+    /// `filePaths`.
+    pub file_paths: Vec<String>,
+}
+
+impl Default for RegisterServersideGlobalResources {
+    fn default() -> Self {
+        Self {
+            file_paths: Vec::new(),
+        }
+    }
+}
+
+impl Wire for RegisterServersideGlobalResources {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let fixed = vec![0u8; 0usize];
+        let mut vars = Writer::new();
+        vars.write_varint(self.file_paths.len() as u32)?;
+        for element in self.file_paths.iter() {
+            vars.write_var_string("value", element.as_str(), 4_096_000usize)?;
+        }
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(0usize)?.to_vec();
+        let bits = NullableBitset::default();
+        let var_start = reader.position();
+        Ok(Self {
+            file_paths: {
+                reader.read_array("filePaths", 256usize, |reader| {
+                    Ok(reader.read_var_string("value", 4_096_000usize)?)
+                })?
+            },
+        })
+    }
+}
+
+impl Packet for RegisterServersideGlobalResources {
+    const ID: u32 = 237;
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
@@ -4241,6 +4306,56 @@ impl Wire for OpenPortalErrorPage {
 
 impl Packet for OpenPortalErrorPage {
     const ID: u32 = 264;
+    const CHANNEL: NetworkChannel = NetworkChannel::Default;
+    const DIRECTION: PacketDirection = PacketDirection::ToClient;
+    const COMPRESSED: bool = false;
+    const MAX_SIZE: u32 = 1677721600;
+}
+
+/// Java `UnregisterServersideGlobalResources`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct UnregisterServersideGlobalResources {
+    /// `filePaths`.
+    pub file_paths: Vec<String>,
+}
+
+impl Default for UnregisterServersideGlobalResources {
+    fn default() -> Self {
+        Self {
+            file_paths: Vec::new(),
+        }
+    }
+}
+
+impl Wire for UnregisterServersideGlobalResources {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let fixed = vec![0u8; 0usize];
+        let mut vars = Writer::new();
+        vars.write_varint(self.file_paths.len() as u32)?;
+        for element in self.file_paths.iter() {
+            vars.write_var_string("value", element.as_str(), 4_096_000usize)?;
+        }
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(0usize)?.to_vec();
+        let bits = NullableBitset::default();
+        let var_start = reader.position();
+        Ok(Self {
+            file_paths: {
+                reader.read_array("filePaths", 256usize, |reader| {
+                    Ok(reader.read_var_string("value", 4_096_000usize)?)
+                })?
+            },
+        })
+    }
+}
+
+impl Packet for UnregisterServersideGlobalResources {
+    const ID: u32 = 265;
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;

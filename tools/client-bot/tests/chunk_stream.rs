@@ -56,6 +56,7 @@ async fn the_bot_decodes_a_chunk_stream() {
         let unload_frame = frame(&UnloadChunk {
             chunk_x: 4,
             chunk_z: -5,
+            chunk_grid_network_id: 0,
         });
 
         let server_task = tokio::spawn(async move {

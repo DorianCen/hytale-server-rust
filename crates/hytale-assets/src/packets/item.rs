@@ -193,6 +193,7 @@ fn item_base(
         render_deployable_preview: boolean(json, "RenderDeployablePreview", false),
         hud_ui: item_hud_ui(json.get("HudUI")),
         ability: item_ability(json.get("Ability")),
+        effects_tooltip: None,
     })
 }
 
@@ -497,7 +498,8 @@ fn builder_tool_data(value: Option<&Value>) -> Option<BuilderToolState> {
         id: object
             .get("Id")
             .and_then(Value::as_str)
-            .map(ToOwned::to_owned),
+            .map(ToOwned::to_owned)
+            .unwrap_or_default(),
         is_brush: object
             .get("IsBrush")
             .and_then(Value::as_bool)
@@ -661,6 +663,7 @@ fn item_ability(value: Option<&Value>) -> Option<ItemAbility> {
         excludes_any_ability_keyword_indexes: None,
         on_hit_effects: None,
         attributes,
+        description_values: None,
         attribute_modifiers: None,
         cast: 0,
     })

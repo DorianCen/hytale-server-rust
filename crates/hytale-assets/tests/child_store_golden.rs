@@ -148,7 +148,6 @@ fn child_packets_decode_with_the_generated_codec() {
         sounds.block_sound_sets.as_ref().map(BTreeMap::len),
         Some(registry.block_sound_sets.len())
     );
-    assert_eq!(sounds.max_id, registry.block_sound_sets.len() as i32);
 
     let effects = registry.fluid_fx_packet().expect("encode FluidFX");
     assert_eq!(effects.id, UpdateFluidFX::ID);
@@ -157,7 +156,6 @@ fn child_packets_decode_with_the_generated_codec() {
         effects.fluid_fx.as_ref().map(BTreeMap::len),
         Some(registry.fluid_fx.len())
     );
-    assert_eq!(effects.max_id, registry.fluid_fx.len() as i32);
 
     let events = registry.sound_event_packet().expect("encode SoundEvent");
     assert_eq!(events.id, UpdateSoundEvents::ID);
@@ -166,7 +164,6 @@ fn child_packets_decode_with_the_generated_codec() {
         events.sound_events.as_ref().map(BTreeMap::len),
         Some(registry.sound_events.len())
     );
-    assert_eq!(events.max_id, registry.sound_events.len() as i32);
 
     // Spot-check the Java defaults the generated structs cannot express.
     let empty = events

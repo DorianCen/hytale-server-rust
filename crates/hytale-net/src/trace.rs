@@ -25,6 +25,10 @@ use hytale_protocol::generated::wire::NetworkChannel;
 /// Current trace schema version.
 pub const TRACE_FORMAT_VERSION: u32 = 1;
 
+fn is_zero(value: &u64) -> bool {
+    *value == 0
+}
+
 /// Which QUIC stream a packet used.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -70,8 +74,9 @@ pub struct TraceRecord {
     /// Lowercase hex SHA-256 of the wire payload.
     pub payload_sha256: String,
     /// Unix wall-clock time in milliseconds when the frame crossed the stream
-    /// boundary. Zero for traces written before this field existed.
-    #[serde(default)]
+    /// boundary. Zero for traces written before this field existed (and for
+    /// normalized committed fixtures, where it is omitted from JSON).
+    #[serde(default, skip_serializing_if = "is_zero")]
     pub ts_ms: u64,
 }
 

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "source": ".hytale-source/hytale-shared-source/HytaleServer/Protocol/target/generated-sources/java/com/hypixel/hytale/protocol/packets/connection",
+    "source": "HytaleServer/Protocol/target/generated-sources/java/com/hypixel/hytale/protocol/packets/connection",
     "generator": "protocol-dumper 0.1.0",
     "counts": {
       "packets": 8,
@@ -241,7 +241,8 @@
           "string": null,
           "array": {
             "element_type": "FormattedMessage",
-            "max_length": 4096000
+            "max_length": 4096000,
+            "nullable_elements": false
           },
           "map": null,
           "enum_type": null,
@@ -1345,7 +1346,8 @@
           "string": null,
           "array": {
             "element_type": "byte",
-            "max_length": 4096
+            "max_length": 4096,
+            "nullable_elements": false
           },
           "map": null,
           "enum_type": null,

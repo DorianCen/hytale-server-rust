@@ -17,6 +17,8 @@ pub use super::common::{
 /// Java `UpdateBlockDamages`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct UpdateBlockDamages {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `y`.
@@ -30,6 +32,7 @@ pub struct UpdateBlockDamages {
 impl Default for UpdateBlockDamages {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             y: 0,
             z: 0,
@@ -40,11 +43,12 @@ impl Default for UpdateBlockDamages {
 
 impl Wire for UpdateBlockDamages {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 12usize];
+        let mut fixed = vec![0u8; 16usize];
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 0, self.x)?;
-        write_i32_at(&mut fixed, 4, self.y)?;
-        write_i32_at(&mut fixed, 8, self.z)?;
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 4, self.x)?;
+        write_i32_at(&mut fixed, 8, self.y)?;
+        write_i32_at(&mut fixed, 12, self.z)?;
         vars.write_varint(self.cmds.len() as u32)?;
         for element in self.cmds.iter() {
             element.encode(&mut vars)?;
@@ -55,13 +59,14 @@ impl Wire for UpdateBlockDamages {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(12usize)?.to_vec();
+        let fixed = reader.read_slice(16usize)?.to_vec();
         let bits = NullableBitset::default();
         let var_start = reader.position();
         Ok(Self {
-            x: read_at(&fixed, 0, |reader| reader.read_i32())?,
-            y: read_at(&fixed, 4, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            y: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 12, |reader| reader.read_i32())?,
             cmds: {
                 reader.read_array("cmds", 32768usize, |reader| {
                     Ok(BlockDamageCmd::decode(reader)?)
@@ -76,12 +81,119 @@ impl Packet for UpdateBlockDamages {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 327697;
+    const MAX_SIZE: u32 = 327701;
+}
+
+/// Java `AddBoundedChunkGrid`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AddBoundedChunkGrid {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
+    /// `xSize`.
+    pub x_size: i8,
+    /// `ySize`.
+    pub y_size: i8,
+    /// `zSize`.
+    pub z_size: i8,
+    /// `attachedEntityNetworkId`.
+    pub attached_entity_network_id: i32,
+    /// `localPivotPoint`.
+    pub local_pivot_point: Vector3f,
+}
+
+impl Default for AddBoundedChunkGrid {
+    fn default() -> Self {
+        Self {
+            chunk_grid_network_id: 0,
+            x_size: 0,
+            y_size: 0,
+            z_size: 0,
+            attached_entity_network_id: 0,
+            local_pivot_point: Vector3f::default(),
+        }
+    }
+}
+
+impl Wire for AddBoundedChunkGrid {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 23usize];
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i8_at(&mut fixed, 4, self.x_size)?;
+        write_i8_at(&mut fixed, 5, self.y_size)?;
+        write_i8_at(&mut fixed, 6, self.z_size)?;
+        write_i32_at(&mut fixed, 7, self.attached_entity_network_id)?;
+        write_vector3f_at(&mut fixed, 11, self.local_pivot_point)?;
+        writer.write_slice(&fixed);
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(23usize)?.to_vec();
+        let bits = NullableBitset::default();
+        Ok(Self {
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            x_size: read_at(&fixed, 4, |reader| reader.read_i8())?,
+            y_size: read_at(&fixed, 5, |reader| reader.read_i8())?,
+            z_size: read_at(&fixed, 6, |reader| reader.read_i8())?,
+            attached_entity_network_id: read_at(&fixed, 7, |reader| reader.read_i32())?,
+            local_pivot_point: read_vector3f(&fixed, 11)?,
+        })
+    }
+}
+
+impl Packet for AddBoundedChunkGrid {
+    const ID: u32 = 124;
+    const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
+    const DIRECTION: PacketDirection = PacketDirection::ToClient;
+    const COMPRESSED: bool = false;
+    const MAX_SIZE: u32 = 23;
+}
+
+/// Java `RemoveChunkGrid`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RemoveChunkGrid {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
+}
+
+impl Default for RemoveChunkGrid {
+    fn default() -> Self {
+        Self {
+            chunk_grid_network_id: 0,
+        }
+    }
+}
+
+impl Wire for RemoveChunkGrid {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 4usize];
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        writer.write_slice(&fixed);
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(4usize)?.to_vec();
+        let bits = NullableBitset::default();
+        Ok(Self {
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+        })
+    }
+}
+
+impl Packet for RemoveChunkGrid {
+    const ID: u32 = 125;
+    const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
+    const DIRECTION: PacketDirection = PacketDirection::ToClient;
+    const COMPRESSED: bool = false;
+    const MAX_SIZE: u32 = 4;
 }
 
 /// Java `SetChunk`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SetChunk {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `y`.
@@ -99,6 +211,7 @@ pub struct SetChunk {
 impl Default for SetChunk {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             y: 0,
             z: 0,
@@ -111,7 +224,7 @@ impl Default for SetChunk {
 
 impl Wire for SetChunk {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 25usize];
+        let mut fixed = vec![0u8; 29usize];
         let mut bits = NullableBitset::new(1usize);
         if self.local_light.is_some() {
             bits.set(0, true)?;
@@ -124,19 +237,11 @@ impl Wire for SetChunk {
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 1, self.x)?;
-        write_i32_at(&mut fixed, 5, self.y)?;
-        write_i32_at(&mut fixed, 9, self.z)?;
+        write_i32_at(&mut fixed, 1, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 5, self.x)?;
+        write_i32_at(&mut fixed, 9, self.y)?;
+        write_i32_at(&mut fixed, 13, self.z)?;
         if let Some(value) = &self.local_light {
-            write_i32_at(&mut fixed, 13, vars.len() as i32)?;
-            vars.write_varint(value.len() as u32)?;
-            for element in value.iter() {
-                vars.write_i8(*element);
-            }
-        } else {
-            write_i32_at(&mut fixed, 13, -1)?;
-        }
-        if let Some(value) = &self.global_light {
             write_i32_at(&mut fixed, 17, vars.len() as i32)?;
             vars.write_varint(value.len() as u32)?;
             for element in value.iter() {
@@ -145,7 +250,7 @@ impl Wire for SetChunk {
         } else {
             write_i32_at(&mut fixed, 17, -1)?;
         }
-        if let Some(value) = &self.data {
+        if let Some(value) = &self.global_light {
             write_i32_at(&mut fixed, 21, vars.len() as i32)?;
             vars.write_varint(value.len() as u32)?;
             for element in value.iter() {
@@ -154,23 +259,33 @@ impl Wire for SetChunk {
         } else {
             write_i32_at(&mut fixed, 21, -1)?;
         }
+        if let Some(value) = &self.data {
+            write_i32_at(&mut fixed, 25, vars.len() as i32)?;
+            vars.write_varint(value.len() as u32)?;
+            for element in value.iter() {
+                vars.write_i8(*element);
+            }
+        } else {
+            write_i32_at(&mut fixed, 25, -1)?;
+        }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(25usize)?.to_vec();
+        let fixed = reader.read_slice(29usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
-            x: read_at(&fixed, 1, |reader| reader.read_i32())?,
-            y: read_at(&fixed, 5, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 9, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 1, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 5, |reader| reader.read_i32())?,
+            y: read_at(&fixed, 9, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 13, |reader| reader.read_i32())?,
             local_light: {
                 if bits.is_set(0)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 13, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 17, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "localLight",
@@ -182,7 +297,7 @@ impl Wire for SetChunk {
                         .read_array("localLight", 4096000usize, |reader| Ok(reader.read_i8()?))?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 13, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 17, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "localLight",
@@ -196,7 +311,7 @@ impl Wire for SetChunk {
             global_light: {
                 if bits.is_set(1)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 17, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 21, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "globalLight",
@@ -208,7 +323,7 @@ impl Wire for SetChunk {
                         .read_array("globalLight", 4096000usize, |reader| Ok(reader.read_i8()?))?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 17, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 21, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "globalLight",
@@ -222,7 +337,7 @@ impl Wire for SetChunk {
             data: {
                 if bits.is_set(2)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 21, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 25, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "data",
@@ -234,7 +349,7 @@ impl Wire for SetChunk {
                         reader.read_array("data", 4096000usize, |reader| Ok(reader.read_i8()?))?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 21, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 25, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "data",
@@ -254,12 +369,14 @@ impl Packet for SetChunk {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = true;
-    const MAX_SIZE: u32 = 12288040;
+    const MAX_SIZE: u32 = 12288044;
 }
 
 /// Java `SetChunkHeightmap`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SetChunkHeightmap {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `z`.
@@ -271,6 +388,7 @@ pub struct SetChunkHeightmap {
 impl Default for SetChunkHeightmap {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             z: 0,
             heightmap: vec![0; 1024],
@@ -280,9 +398,10 @@ impl Default for SetChunkHeightmap {
 
 impl Wire for SetChunkHeightmap {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 4104usize];
-        write_i32_at(&mut fixed, 0, self.x)?;
-        write_i32_at(&mut fixed, 4, self.z)?;
+        let mut fixed = vec![0u8; 4108usize];
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 4, self.x)?;
+        write_i32_at(&mut fixed, 8, self.z)?;
         if self.heightmap.len() != 1024usize {
             return Err(crate::io::ProtocolError::FixedArrayLength {
                 field: "heightmap",
@@ -291,7 +410,7 @@ impl Wire for SetChunkHeightmap {
             });
         }
         for (index, element) in self.heightmap.iter().enumerate() {
-            let element_offset = 8usize + index * 4usize;
+            let element_offset = 12usize + index * 4usize;
             write_i32_at(&mut fixed, element_offset, *element)?;
         }
         writer.write_slice(&fixed);
@@ -299,16 +418,17 @@ impl Wire for SetChunkHeightmap {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(4104usize)?.to_vec();
+        let fixed = reader.read_slice(4108usize)?.to_vec();
         let bits = NullableBitset::default();
         Ok(Self {
-            x: read_at(&fixed, 0, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 8, |reader| reader.read_i32())?,
             heightmap: {
                 let mut values = Vec::with_capacity(1024usize);
                 for index in 0..1024usize {
-                    let element_offset = 8usize + index * 4usize;
-                    values.push(read_at(&fixed, 8usize + index * 4usize, |reader| {
+                    let element_offset = 12usize + index * 4usize;
+                    values.push(read_at(&fixed, 12usize + index * 4usize, |reader| {
                         reader.read_i32()
                     })?);
                 }
@@ -323,12 +443,14 @@ impl Packet for SetChunkHeightmap {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = true;
-    const MAX_SIZE: u32 = 4104;
+    const MAX_SIZE: u32 = 4108;
 }
 
 /// Java `SetChunkTintmap`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SetChunkTintmap {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `z`.
@@ -340,6 +462,7 @@ pub struct SetChunkTintmap {
 impl Default for SetChunkTintmap {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             z: 0,
             tintmap: Vec::new(),
@@ -349,10 +472,11 @@ impl Default for SetChunkTintmap {
 
 impl Wire for SetChunkTintmap {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 8usize];
+        let mut fixed = vec![0u8; 12usize];
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 0, self.x)?;
-        write_i32_at(&mut fixed, 4, self.z)?;
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 4, self.x)?;
+        write_i32_at(&mut fixed, 8, self.z)?;
         vars.write_varint(self.tintmap.len() as u32)?;
         for element in self.tintmap.iter() {
             vars.write_i8(*element);
@@ -363,12 +487,13 @@ impl Wire for SetChunkTintmap {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(8usize)?.to_vec();
+        let fixed = reader.read_slice(12usize)?.to_vec();
         let bits = NullableBitset::default();
         let var_start = reader.position();
         Ok(Self {
-            x: read_at(&fixed, 0, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 8, |reader| reader.read_i32())?,
             tintmap: {
                 reader.read_array("tintmap", 4096000usize, |reader| Ok(reader.read_i8()?))?
             },
@@ -381,12 +506,14 @@ impl Packet for SetChunkTintmap {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = true;
-    const MAX_SIZE: u32 = 4096013;
+    const MAX_SIZE: u32 = 4096017;
 }
 
 /// Java `SetChunkEnvironments`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SetChunkEnvironments {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `y`.
@@ -400,6 +527,7 @@ pub struct SetChunkEnvironments {
 impl Default for SetChunkEnvironments {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             y: 0,
             z: 0,
@@ -410,11 +538,12 @@ impl Default for SetChunkEnvironments {
 
 impl Wire for SetChunkEnvironments {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 12usize];
+        let mut fixed = vec![0u8; 16usize];
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 0, self.x)?;
-        write_i32_at(&mut fixed, 4, self.y)?;
-        write_i32_at(&mut fixed, 8, self.z)?;
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 4, self.x)?;
+        write_i32_at(&mut fixed, 8, self.y)?;
+        write_i32_at(&mut fixed, 12, self.z)?;
         vars.write_varint(self.environments.len() as u32)?;
         for element in self.environments.iter() {
             vars.write_i8(*element);
@@ -425,13 +554,14 @@ impl Wire for SetChunkEnvironments {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(12usize)?.to_vec();
+        let fixed = reader.read_slice(16usize)?.to_vec();
         let bits = NullableBitset::default();
         let var_start = reader.position();
         Ok(Self {
-            x: read_at(&fixed, 0, |reader| reader.read_i32())?,
-            y: read_at(&fixed, 4, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            y: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 12, |reader| reader.read_i32())?,
             environments: {
                 reader.read_array("environments", 196609usize, |reader| Ok(reader.read_i8()?))?
             },
@@ -444,12 +574,14 @@ impl Packet for SetChunkEnvironments {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = true;
-    const MAX_SIZE: u32 = 196626;
+    const MAX_SIZE: u32 = 196630;
 }
 
 /// Java `UnloadChunk`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct UnloadChunk {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `chunkX`.
     pub chunk_x: i32,
     /// `chunkZ`.
@@ -459,6 +591,7 @@ pub struct UnloadChunk {
 impl Default for UnloadChunk {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             chunk_x: 0,
             chunk_z: 0,
         }
@@ -467,19 +600,21 @@ impl Default for UnloadChunk {
 
 impl Wire for UnloadChunk {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 8usize];
-        write_i32_at(&mut fixed, 0, self.chunk_x)?;
-        write_i32_at(&mut fixed, 4, self.chunk_z)?;
+        let mut fixed = vec![0u8; 12usize];
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 4, self.chunk_x)?;
+        write_i32_at(&mut fixed, 8, self.chunk_z)?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(8usize)?.to_vec();
+        let fixed = reader.read_slice(12usize)?.to_vec();
         let bits = NullableBitset::default();
         Ok(Self {
-            chunk_x: read_at(&fixed, 0, |reader| reader.read_i32())?,
-            chunk_z: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            chunk_x: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            chunk_z: read_at(&fixed, 8, |reader| reader.read_i32())?,
         })
     }
 }
@@ -489,12 +624,14 @@ impl Packet for UnloadChunk {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 8;
+    const MAX_SIZE: u32 = 12;
 }
 
 /// Java `SetFluids`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SetFluids {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `y`.
@@ -508,6 +645,7 @@ pub struct SetFluids {
 impl Default for SetFluids {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             y: 0,
             z: 0,
@@ -518,16 +656,17 @@ impl Default for SetFluids {
 
 impl Wire for SetFluids {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 13usize];
+        let mut fixed = vec![0u8; 17usize];
         let mut bits = NullableBitset::new(1usize);
         if self.data.is_some() {
             bits.set(0, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 1, self.x)?;
-        write_i32_at(&mut fixed, 5, self.y)?;
-        write_i32_at(&mut fixed, 9, self.z)?;
+        write_i32_at(&mut fixed, 1, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 5, self.x)?;
+        write_i32_at(&mut fixed, 9, self.y)?;
+        write_i32_at(&mut fixed, 13, self.z)?;
         if let Some(value) = &self.data {
             vars.write_varint(value.len() as u32)?;
             for element in value.iter() {
@@ -541,13 +680,14 @@ impl Wire for SetFluids {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(13usize)?.to_vec();
+        let fixed = reader.read_slice(17usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
-            x: read_at(&fixed, 1, |reader| reader.read_i32())?,
-            y: read_at(&fixed, 5, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 9, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 1, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 5, |reader| reader.read_i32())?,
+            y: read_at(&fixed, 9, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 13, |reader| reader.read_i32())?,
             data: {
                 if bits.is_set(0)? {
                     let value =
@@ -566,12 +706,14 @@ impl Packet for SetFluids {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = true;
-    const MAX_SIZE: u32 = 4096018;
+    const MAX_SIZE: u32 = 4096022;
 }
 
 /// Java `UnloadSection`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct UnloadSection {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `y`.
@@ -582,27 +724,34 @@ pub struct UnloadSection {
 
 impl Default for UnloadSection {
     fn default() -> Self {
-        Self { x: 0, y: 0, z: 0 }
+        Self {
+            chunk_grid_network_id: 0,
+            x: 0,
+            y: 0,
+            z: 0,
+        }
     }
 }
 
 impl Wire for UnloadSection {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 12usize];
-        write_i32_at(&mut fixed, 0, self.x)?;
-        write_i32_at(&mut fixed, 4, self.y)?;
-        write_i32_at(&mut fixed, 8, self.z)?;
+        let mut fixed = vec![0u8; 16usize];
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 4, self.x)?;
+        write_i32_at(&mut fixed, 8, self.y)?;
+        write_i32_at(&mut fixed, 12, self.z)?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(12usize)?.to_vec();
+        let fixed = reader.read_slice(16usize)?.to_vec();
         let bits = NullableBitset::default();
         Ok(Self {
-            x: read_at(&fixed, 0, |reader| reader.read_i32())?,
-            y: read_at(&fixed, 4, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            y: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 12, |reader| reader.read_i32())?,
         })
     }
 }
@@ -612,12 +761,14 @@ impl Packet for UnloadSection {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 12;
+    const MAX_SIZE: u32 = 16;
 }
 
 /// Java `SetColumn`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SetColumn {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `z`.
@@ -631,6 +782,7 @@ pub struct SetColumn {
 impl Default for SetColumn {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             z: 0,
             heightmap: vec![0; 1024],
@@ -641,10 +793,11 @@ impl Default for SetColumn {
 
 impl Wire for SetColumn {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 4104usize];
+        let mut fixed = vec![0u8; 4108usize];
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 0, self.x)?;
-        write_i32_at(&mut fixed, 4, self.z)?;
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 4, self.x)?;
+        write_i32_at(&mut fixed, 8, self.z)?;
         if self.heightmap.len() != 1024usize {
             return Err(crate::io::ProtocolError::FixedArrayLength {
                 field: "heightmap",
@@ -653,7 +806,7 @@ impl Wire for SetColumn {
             });
         }
         for (index, element) in self.heightmap.iter().enumerate() {
-            let element_offset = 8usize + index * 4usize;
+            let element_offset = 12usize + index * 4usize;
             write_i32_at(&mut fixed, element_offset, *element)?;
         }
         vars.write_varint(self.tintmap.len() as u32)?;
@@ -666,17 +819,18 @@ impl Wire for SetColumn {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(4104usize)?.to_vec();
+        let fixed = reader.read_slice(4108usize)?.to_vec();
         let bits = NullableBitset::default();
         let var_start = reader.position();
         Ok(Self {
-            x: read_at(&fixed, 0, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 8, |reader| reader.read_i32())?,
             heightmap: {
                 let mut values = Vec::with_capacity(1024usize);
                 for index in 0..1024usize {
-                    let element_offset = 8usize + index * 4usize;
-                    values.push(read_at(&fixed, 8usize + index * 4usize, |reader| {
+                    let element_offset = 12usize + index * 4usize;
+                    values.push(read_at(&fixed, 12usize + index * 4usize, |reader| {
                         reader.read_i32()
                     })?);
                 }
@@ -694,7 +848,7 @@ impl Packet for SetColumn {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = true;
-    const MAX_SIZE: u32 = 4100109;
+    const MAX_SIZE: u32 = 4100113;
 }
 
 /// Java `ClearChunks`.
@@ -732,6 +886,8 @@ impl Packet for ClearChunks {
 /// Java `ServerSetBlock`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ServerSetBlock {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `y`.
@@ -749,6 +905,7 @@ pub struct ServerSetBlock {
 impl Default for ServerSetBlock {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             y: 0,
             z: 0,
@@ -761,27 +918,29 @@ impl Default for ServerSetBlock {
 
 impl Wire for ServerSetBlock {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 19usize];
-        write_i32_at(&mut fixed, 0, self.x)?;
-        write_i32_at(&mut fixed, 4, self.y)?;
-        write_i32_at(&mut fixed, 8, self.z)?;
-        write_i32_at(&mut fixed, 12, self.block_id)?;
-        write_i16_at(&mut fixed, 16, self.filler)?;
-        write_i8_at(&mut fixed, 18, self.rotation)?;
+        let mut fixed = vec![0u8; 23usize];
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 4, self.x)?;
+        write_i32_at(&mut fixed, 8, self.y)?;
+        write_i32_at(&mut fixed, 12, self.z)?;
+        write_i32_at(&mut fixed, 16, self.block_id)?;
+        write_i16_at(&mut fixed, 20, self.filler)?;
+        write_i8_at(&mut fixed, 22, self.rotation)?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(19usize)?.to_vec();
+        let fixed = reader.read_slice(23usize)?.to_vec();
         let bits = NullableBitset::default();
         Ok(Self {
-            x: read_at(&fixed, 0, |reader| reader.read_i32())?,
-            y: read_at(&fixed, 4, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 8, |reader| reader.read_i32())?,
-            block_id: read_at(&fixed, 12, |reader| reader.read_i32())?,
-            filler: read_at(&fixed, 16, |reader| reader.read_i16())?,
-            rotation: read_at(&fixed, 18, |reader| reader.read_i8())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            y: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 12, |reader| reader.read_i32())?,
+            block_id: read_at(&fixed, 16, |reader| reader.read_i32())?,
+            filler: read_at(&fixed, 20, |reader| reader.read_i16())?,
+            rotation: read_at(&fixed, 22, |reader| reader.read_i8())?,
         })
     }
 }
@@ -791,12 +950,14 @@ impl Packet for ServerSetBlock {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 19;
+    const MAX_SIZE: u32 = 23;
 }
 
 /// Java `ServerSetBlocks`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ServerSetBlocks {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `y`.
@@ -810,6 +971,7 @@ pub struct ServerSetBlocks {
 impl Default for ServerSetBlocks {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             y: 0,
             z: 0,
@@ -820,11 +982,12 @@ impl Default for ServerSetBlocks {
 
 impl Wire for ServerSetBlocks {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 12usize];
+        let mut fixed = vec![0u8; 16usize];
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 0, self.x)?;
-        write_i32_at(&mut fixed, 4, self.y)?;
-        write_i32_at(&mut fixed, 8, self.z)?;
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 4, self.x)?;
+        write_i32_at(&mut fixed, 8, self.y)?;
+        write_i32_at(&mut fixed, 12, self.z)?;
         vars.write_varint(self.cmds.len() as u32)?;
         for element in self.cmds.iter() {
             element.encode(&mut vars)?;
@@ -835,13 +998,14 @@ impl Wire for ServerSetBlocks {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(12usize)?.to_vec();
+        let fixed = reader.read_slice(16usize)?.to_vec();
         let bits = NullableBitset::default();
         let var_start = reader.position();
         Ok(Self {
-            x: read_at(&fixed, 0, |reader| reader.read_i32())?,
-            y: read_at(&fixed, 4, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            y: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 12, |reader| reader.read_i32())?,
             cmds: {
                 reader.read_array("cmds", 4096000usize, |reader| {
                     Ok(SetBlockCmd::decode(reader)?)
@@ -856,12 +1020,14 @@ impl Packet for ServerSetBlocks {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 36864017;
+    const MAX_SIZE: u32 = 36864021;
 }
 
 /// Java `ServerSetFluid`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ServerSetFluid {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `y`.
@@ -877,6 +1043,7 @@ pub struct ServerSetFluid {
 impl Default for ServerSetFluid {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             y: 0,
             z: 0,
@@ -888,25 +1055,27 @@ impl Default for ServerSetFluid {
 
 impl Wire for ServerSetFluid {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 17usize];
-        write_i32_at(&mut fixed, 0, self.x)?;
-        write_i32_at(&mut fixed, 4, self.y)?;
-        write_i32_at(&mut fixed, 8, self.z)?;
-        write_i32_at(&mut fixed, 12, self.fluid_id)?;
-        write_i8_at(&mut fixed, 16, self.fluid_level)?;
+        let mut fixed = vec![0u8; 21usize];
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 4, self.x)?;
+        write_i32_at(&mut fixed, 8, self.y)?;
+        write_i32_at(&mut fixed, 12, self.z)?;
+        write_i32_at(&mut fixed, 16, self.fluid_id)?;
+        write_i8_at(&mut fixed, 20, self.fluid_level)?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(17usize)?.to_vec();
+        let fixed = reader.read_slice(21usize)?.to_vec();
         let bits = NullableBitset::default();
         Ok(Self {
-            x: read_at(&fixed, 0, |reader| reader.read_i32())?,
-            y: read_at(&fixed, 4, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 8, |reader| reader.read_i32())?,
-            fluid_id: read_at(&fixed, 12, |reader| reader.read_i32())?,
-            fluid_level: read_at(&fixed, 16, |reader| reader.read_i8())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            y: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 12, |reader| reader.read_i32())?,
+            fluid_id: read_at(&fixed, 16, |reader| reader.read_i32())?,
+            fluid_level: read_at(&fixed, 20, |reader| reader.read_i8())?,
         })
     }
 }
@@ -916,12 +1085,14 @@ impl Packet for ServerSetFluid {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 17;
+    const MAX_SIZE: u32 = 21;
 }
 
 /// Java `ServerSetFluids`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ServerSetFluids {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `y`.
@@ -935,6 +1106,7 @@ pub struct ServerSetFluids {
 impl Default for ServerSetFluids {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             y: 0,
             z: 0,
@@ -945,11 +1117,12 @@ impl Default for ServerSetFluids {
 
 impl Wire for ServerSetFluids {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 12usize];
+        let mut fixed = vec![0u8; 16usize];
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 0, self.x)?;
-        write_i32_at(&mut fixed, 4, self.y)?;
-        write_i32_at(&mut fixed, 8, self.z)?;
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 4, self.x)?;
+        write_i32_at(&mut fixed, 8, self.y)?;
+        write_i32_at(&mut fixed, 12, self.z)?;
         vars.write_varint(self.cmds.len() as u32)?;
         for element in self.cmds.iter() {
             element.encode(&mut vars)?;
@@ -960,13 +1133,14 @@ impl Wire for ServerSetFluids {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(12usize)?.to_vec();
+        let fixed = reader.read_slice(16usize)?.to_vec();
         let bits = NullableBitset::default();
         let var_start = reader.position();
         Ok(Self {
-            x: read_at(&fixed, 0, |reader| reader.read_i32())?,
-            y: read_at(&fixed, 4, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            y: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 12, |reader| reader.read_i32())?,
             cmds: {
                 reader.read_array("cmds", 4096000usize, |reader| {
                     Ok(SetFluidCmd::decode(reader)?)
@@ -981,14 +1155,16 @@ impl Packet for ServerSetFluids {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 28672017;
+    const MAX_SIZE: u32 = 28672021;
 }
 
 /// Java `UpdateBlockDamage`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct UpdateBlockDamage {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `blockPosition`.
-    pub block_position: Option<BlockPosition>,
+    pub block_position: BlockPosition,
     /// `damage`.
     pub damage: f32,
     /// `delta`.
@@ -998,7 +1174,8 @@ pub struct UpdateBlockDamage {
 impl Default for UpdateBlockDamage {
     fn default() -> Self {
         Self {
-            block_position: None,
+            chunk_grid_network_id: 0,
+            block_position: Default::default(),
             damage: 0.0,
             delta: 0.0,
         }
@@ -1007,34 +1184,25 @@ impl Default for UpdateBlockDamage {
 
 impl Wire for UpdateBlockDamage {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 21usize];
-        let mut bits = NullableBitset::new(1usize);
-        if self.block_position.is_some() {
-            bits.set(0, true)?;
-        }
-        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
-        if let Some(value) = &self.block_position {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 1, nested.as_slice())?;
-        }
-        write_f32_at(&mut fixed, 13, self.damage)?;
-        write_f32_at(&mut fixed, 17, self.delta)?;
+        let mut fixed = vec![0u8; 24usize];
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        let mut nested = Writer::new();
+        self.block_position.encode(&mut nested)?;
+        write_slice_at(&mut fixed, 4, nested.as_slice())?;
+        write_f32_at(&mut fixed, 16, self.damage)?;
+        write_f32_at(&mut fixed, 20, self.delta)?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(21usize)?.to_vec();
-        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let fixed = reader.read_slice(24usize)?.to_vec();
+        let bits = NullableBitset::default();
         Ok(Self {
-            block_position: if bits.is_set(0)? {
-                Some(read_at(&fixed, 1, |reader| BlockPosition::decode(reader))?)
-            } else {
-                None
-            },
-            damage: read_at(&fixed, 13, |reader| reader.read_f32())?,
-            delta: read_at(&fixed, 17, |reader| reader.read_f32())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            block_position: read_at(&fixed, 4, |reader| BlockPosition::decode(reader))?,
+            damage: read_at(&fixed, 16, |reader| reader.read_f32())?,
+            delta: read_at(&fixed, 20, |reader| reader.read_f32())?,
         })
     }
 }
@@ -1044,7 +1212,7 @@ impl Packet for UpdateBlockDamage {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 21;
+    const MAX_SIZE: u32 = 24;
 }
 
 /// Java `UpdateTimeSettings`.
@@ -1106,41 +1274,32 @@ impl Packet for UpdateTimeSettings {
 #[derive(Debug, Clone, PartialEq)]
 pub struct UpdateTime {
     /// `gameTime`.
-    pub game_time: Option<InstantData>,
+    pub game_time: InstantData,
 }
 
 impl Default for UpdateTime {
     fn default() -> Self {
-        Self { game_time: None }
+        Self {
+            game_time: Default::default(),
+        }
     }
 }
 
 impl Wire for UpdateTime {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 13usize];
-        let mut bits = NullableBitset::new(1usize);
-        if self.game_time.is_some() {
-            bits.set(0, true)?;
-        }
-        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
-        if let Some(value) = &self.game_time {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 1, nested.as_slice())?;
-        }
+        let mut fixed = vec![0u8; 12usize];
+        let mut nested = Writer::new();
+        self.game_time.encode(&mut nested)?;
+        write_slice_at(&mut fixed, 0, nested.as_slice())?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(13usize)?.to_vec();
-        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let fixed = reader.read_slice(12usize)?.to_vec();
+        let bits = NullableBitset::default();
         Ok(Self {
-            game_time: if bits.is_set(0)? {
-                Some(read_at(&fixed, 1, |reader| InstantData::decode(reader))?)
-            } else {
-                None
-            },
+            game_time: read_at(&fixed, 0, |reader| InstantData::decode(reader))?,
         })
     }
 }
@@ -1150,7 +1309,7 @@ impl Packet for UpdateTime {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 13;
+    const MAX_SIZE: u32 = 12;
 }
 
 /// Java `UpdateEditorTimeOverride`.
@@ -1358,6 +1517,8 @@ impl Packet for UpdateForcedMusic {
 pub struct SpawnParticleSystem {
     /// `particleSystemId`.
     pub particle_system_id: Option<String>,
+    /// `attachedChunkGridNetworkId`.
+    pub attached_chunk_grid_network_id: Option<i32>,
     /// `position`.
     pub position: Option<Position>,
     /// `rotation`.
@@ -1374,6 +1535,7 @@ impl Default for SpawnParticleSystem {
     fn default() -> Self {
         Self {
             particle_system_id: None,
+            attached_chunk_grid_network_id: None,
             position: None,
             rotation: None,
             scale: 0.0,
@@ -1385,39 +1547,45 @@ impl Default for SpawnParticleSystem {
 
 impl Wire for SpawnParticleSystem {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 48usize];
+        let mut fixed = vec![0u8; 52usize];
         let mut bits = NullableBitset::new(1usize);
         if self.particle_system_id.is_some() {
-            bits.set(3, true)?;
+            bits.set(4, true)?;
         }
-        if self.position.is_some() {
+        if self.attached_chunk_grid_network_id.is_some() {
             bits.set(0, true)?;
         }
-        if self.rotation.is_some() {
+        if self.position.is_some() {
             bits.set(1, true)?;
         }
-        if self.color.is_some() {
+        if self.rotation.is_some() {
             bits.set(2, true)?;
+        }
+        if self.color.is_some() {
+            bits.set(3, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
+        if let Some(value) = &self.attached_chunk_grid_network_id {
+            write_i32_at(&mut fixed, 1, *value)?;
+        }
         if let Some(value) = &self.position {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 1, nested.as_slice())?;
+            write_slice_at(&mut fixed, 5, nested.as_slice())?;
         }
         if let Some(value) = &self.rotation {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 25, nested.as_slice())?;
+            write_slice_at(&mut fixed, 29, nested.as_slice())?;
         }
-        write_f32_at(&mut fixed, 37, self.scale)?;
+        write_f32_at(&mut fixed, 41, self.scale)?;
         if let Some(value) = &self.color {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 41, nested.as_slice())?;
+            write_slice_at(&mut fixed, 45, nested.as_slice())?;
         }
-        write_f32_at(&mut fixed, 44, self.max_duration)?;
+        write_f32_at(&mut fixed, 48, self.max_duration)?;
         if let Some(value) = &self.particle_system_id {
             vars.write_var_string("particleSystemId", value.as_str(), 4096000usize)?;
         } else {
@@ -1428,29 +1596,34 @@ impl Wire for SpawnParticleSystem {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(48usize)?.to_vec();
+        let fixed = reader.read_slice(52usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
-            position: if bits.is_set(0)? {
-                Some(read_at(&fixed, 1, |reader| Position::decode(reader))?)
+            attached_chunk_grid_network_id: if bits.is_set(0)? {
+                Some(read_at(&fixed, 1, |reader| reader.read_i32())?)
             } else {
                 None
             },
-            rotation: if bits.is_set(1)? {
-                Some(read_at(&fixed, 25, |reader| Direction::decode(reader))?)
+            position: if bits.is_set(1)? {
+                Some(read_at(&fixed, 5, |reader| Position::decode(reader))?)
             } else {
                 None
             },
-            scale: read_at(&fixed, 37, |reader| reader.read_f32())?,
-            color: if bits.is_set(2)? {
-                Some(read_at(&fixed, 41, |reader| Color::decode(reader))?)
+            rotation: if bits.is_set(2)? {
+                Some(read_at(&fixed, 29, |reader| Direction::decode(reader))?)
             } else {
                 None
             },
-            max_duration: read_at(&fixed, 44, |reader| reader.read_f32())?,
+            scale: read_at(&fixed, 41, |reader| reader.read_f32())?,
+            color: if bits.is_set(3)? {
+                Some(read_at(&fixed, 45, |reader| Color::decode(reader))?)
+            } else {
+                None
+            },
+            max_duration: read_at(&fixed, 48, |reader| reader.read_f32())?,
             particle_system_id: {
-                if bits.is_set(3)? {
+                if bits.is_set(4)? {
                     let value = reader.read_var_string("particleSystemId", 4096000usize)?;
                     Some(value)
                 } else {
@@ -1466,7 +1639,7 @@ impl Packet for SpawnParticleSystem {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 16384053;
+    const MAX_SIZE: u32 = 16384057;
 }
 
 /// Java `SpawnBlockParticleSystem`.
@@ -1476,6 +1649,8 @@ pub struct SpawnBlockParticleSystem {
     pub block_id: i32,
     /// `particleType`.
     pub particle_type: BlockParticleEvent,
+    /// `attachedChunkGridNetworkId`.
+    pub attached_chunk_grid_network_id: Option<i32>,
     /// `position`.
     pub position: Option<Position>,
 }
@@ -1485,6 +1660,7 @@ impl Default for SpawnBlockParticleSystem {
         Self {
             block_id: 0,
             particle_type: Default::default(),
+            attached_chunk_grid_network_id: None,
             position: None,
         }
     }
@@ -1492,31 +1668,42 @@ impl Default for SpawnBlockParticleSystem {
 
 impl Wire for SpawnBlockParticleSystem {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 30usize];
+        let mut fixed = vec![0u8; 34usize];
         let mut bits = NullableBitset::new(1usize);
-        if self.position.is_some() {
+        if self.attached_chunk_grid_network_id.is_some() {
             bits.set(0, true)?;
+        }
+        if self.position.is_some() {
+            bits.set(1, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         write_i32_at(&mut fixed, 1, self.block_id)?;
         self.particle_type.write_at(&mut fixed, 5, 1)?;
+        if let Some(value) = &self.attached_chunk_grid_network_id {
+            write_i32_at(&mut fixed, 6, *value)?;
+        }
         if let Some(value) = &self.position {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 6, nested.as_slice())?;
+            write_slice_at(&mut fixed, 10, nested.as_slice())?;
         }
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(30usize)?.to_vec();
+        let fixed = reader.read_slice(34usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         Ok(Self {
             block_id: read_at(&fixed, 1, |reader| reader.read_i32())?,
             particle_type: BlockParticleEvent::read_at(&fixed, 5, 1)?,
-            position: if bits.is_set(0)? {
-                Some(read_at(&fixed, 6, |reader| Position::decode(reader))?)
+            attached_chunk_grid_network_id: if bits.is_set(0)? {
+                Some(read_at(&fixed, 6, |reader| reader.read_i32())?)
+            } else {
+                None
+            },
+            position: if bits.is_set(1)? {
+                Some(read_at(&fixed, 10, |reader| Position::decode(reader))?)
             } else {
                 None
             },
@@ -1529,7 +1716,7 @@ impl Packet for SpawnBlockParticleSystem {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 30;
+    const MAX_SIZE: u32 = 34;
 }
 
 /// Java `PlaySoundEvent2D`.
@@ -1594,6 +1781,8 @@ pub struct PlaySoundEvent3D {
     pub sound_event_index: i32,
     /// `category`.
     pub category: SoundCategory,
+    /// `attachedChunkGridNetworkId`.
+    pub attached_chunk_grid_network_id: Option<i32>,
     /// `position`.
     pub position: Option<Position>,
     /// `volumeModifier`.
@@ -1607,6 +1796,7 @@ impl Default for PlaySoundEvent3D {
         Self {
             sound_event_index: 0,
             category: Default::default(),
+            attached_chunk_grid_network_id: None,
             position: None,
             volume_modifier: 0.0,
             pitch_modifier: 0.0,
@@ -1616,38 +1806,49 @@ impl Default for PlaySoundEvent3D {
 
 impl Wire for PlaySoundEvent3D {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 38usize];
+        let mut fixed = vec![0u8; 42usize];
         let mut bits = NullableBitset::new(1usize);
-        if self.position.is_some() {
+        if self.attached_chunk_grid_network_id.is_some() {
             bits.set(0, true)?;
+        }
+        if self.position.is_some() {
+            bits.set(1, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         write_i32_at(&mut fixed, 1, self.sound_event_index)?;
         self.category.write_at(&mut fixed, 5, 1)?;
+        if let Some(value) = &self.attached_chunk_grid_network_id {
+            write_i32_at(&mut fixed, 6, *value)?;
+        }
         if let Some(value) = &self.position {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 6, nested.as_slice())?;
+            write_slice_at(&mut fixed, 10, nested.as_slice())?;
         }
-        write_f32_at(&mut fixed, 30, self.volume_modifier)?;
-        write_f32_at(&mut fixed, 34, self.pitch_modifier)?;
+        write_f32_at(&mut fixed, 34, self.volume_modifier)?;
+        write_f32_at(&mut fixed, 38, self.pitch_modifier)?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(38usize)?.to_vec();
+        let fixed = reader.read_slice(42usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         Ok(Self {
             sound_event_index: read_at(&fixed, 1, |reader| reader.read_i32())?,
             category: SoundCategory::read_at(&fixed, 5, 1)?,
-            position: if bits.is_set(0)? {
-                Some(read_at(&fixed, 6, |reader| Position::decode(reader))?)
+            attached_chunk_grid_network_id: if bits.is_set(0)? {
+                Some(read_at(&fixed, 6, |reader| reader.read_i32())?)
             } else {
                 None
             },
-            volume_modifier: read_at(&fixed, 30, |reader| reader.read_f32())?,
-            pitch_modifier: read_at(&fixed, 34, |reader| reader.read_f32())?,
+            position: if bits.is_set(1)? {
+                Some(read_at(&fixed, 10, |reader| Position::decode(reader))?)
+            } else {
+                None
+            },
+            volume_modifier: read_at(&fixed, 34, |reader| reader.read_f32())?,
+            pitch_modifier: read_at(&fixed, 38, |reader| reader.read_f32())?,
         })
     }
 }
@@ -1657,7 +1858,7 @@ impl Packet for PlaySoundEvent3D {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 38;
+    const MAX_SIZE: u32 = 42;
 }
 
 /// Java `PlaySoundEventEntity`.
@@ -1952,8 +2153,10 @@ impl Packet for SetAudioState {
 /// Java `SetBlockMusicEmitter`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SetBlockMusicEmitter {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `position`.
-    pub position: Option<BlockPosition>,
+    pub position: BlockPosition,
     /// `emitter`.
     pub emitter: Option<MusicEmitterConfig>,
     /// `playbackOffsetMillis`.
@@ -1963,7 +2166,8 @@ pub struct SetBlockMusicEmitter {
 impl Default for SetBlockMusicEmitter {
     fn default() -> Self {
         Self {
-            position: None,
+            chunk_grid_network_id: 0,
+            position: Default::default(),
             emitter: None,
             playback_offset_millis: 0,
         }
@@ -1972,47 +2176,40 @@ impl Default for SetBlockMusicEmitter {
 
 impl Wire for SetBlockMusicEmitter {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 50usize];
+        let mut fixed = vec![0u8; 54usize];
         let mut bits = NullableBitset::new(1usize);
-        if self.position.is_some() {
+        if self.emitter.is_some() {
             bits.set(0, true)?;
         }
-        if self.emitter.is_some() {
-            bits.set(1, true)?;
-        }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
-        if let Some(value) = &self.position {
-            let mut nested = Writer::new();
-            value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 1, nested.as_slice())?;
-        }
+        write_i32_at(&mut fixed, 1, self.chunk_grid_network_id)?;
+        let mut nested = Writer::new();
+        self.position.encode(&mut nested)?;
+        write_slice_at(&mut fixed, 5, nested.as_slice())?;
         if let Some(value) = &self.emitter {
             let mut nested = Writer::new();
             value.encode(&mut nested)?;
-            write_slice_at(&mut fixed, 13, nested.as_slice())?;
+            write_slice_at(&mut fixed, 17, nested.as_slice())?;
         }
-        write_i64_at(&mut fixed, 42, self.playback_offset_millis)?;
+        write_i64_at(&mut fixed, 46, self.playback_offset_millis)?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(50usize)?.to_vec();
+        let fixed = reader.read_slice(54usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         Ok(Self {
-            position: if bits.is_set(0)? {
-                Some(read_at(&fixed, 1, |reader| BlockPosition::decode(reader))?)
-            } else {
-                None
-            },
-            emitter: if bits.is_set(1)? {
-                Some(read_at(&fixed, 13, |reader| {
+            chunk_grid_network_id: read_at(&fixed, 1, |reader| reader.read_i32())?,
+            position: read_at(&fixed, 5, |reader| BlockPosition::decode(reader))?,
+            emitter: if bits.is_set(0)? {
+                Some(read_at(&fixed, 17, |reader| {
                     MusicEmitterConfig::decode(reader)
                 })?)
             } else {
                 None
             },
-            playback_offset_millis: read_at(&fixed, 42, |reader| reader.read_i64())?,
+            playback_offset_millis: read_at(&fixed, 46, |reader| reader.read_i64())?,
         })
     }
 }
@@ -2022,7 +2219,7 @@ impl Packet for SetBlockMusicEmitter {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 50;
+    const MAX_SIZE: u32 = 54;
 }
 
 /// Java `PostMusicEvent`.
@@ -2084,6 +2281,8 @@ impl Packet for PostMusicEvent {
 /// Java `SetAbsentChunks`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SetAbsentChunks {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `z`.
@@ -2095,6 +2294,7 @@ pub struct SetAbsentChunks {
 impl Default for SetAbsentChunks {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             z: 0,
             ys: None,
@@ -2104,15 +2304,16 @@ impl Default for SetAbsentChunks {
 
 impl Wire for SetAbsentChunks {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 9usize];
+        let mut fixed = vec![0u8; 13usize];
         let mut bits = NullableBitset::new(1usize);
         if self.ys.is_some() {
             bits.set(0, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 1, self.x)?;
-        write_i32_at(&mut fixed, 5, self.z)?;
+        write_i32_at(&mut fixed, 1, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 5, self.x)?;
+        write_i32_at(&mut fixed, 9, self.z)?;
         if let Some(value) = &self.ys {
             vars.write_varint(value.len() as u32)?;
             for element in value.iter() {
@@ -2126,12 +2327,13 @@ impl Wire for SetAbsentChunks {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(9usize)?.to_vec();
+        let fixed = reader.read_slice(13usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
-            x: read_at(&fixed, 1, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 5, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 1, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 5, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 9, |reader| reader.read_i32())?,
             ys: {
                 if bits.is_set(0)? {
                     let value =
@@ -2150,12 +2352,14 @@ impl Packet for SetAbsentChunks {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = true;
-    const MAX_SIZE: u32 = 526;
+    const MAX_SIZE: u32 = 530;
 }
 
 /// Java `UnloadChunks`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct UnloadChunks {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `sections`.
     pub sections: Option<Vec<i32>>,
     /// `columns`.
@@ -2165,6 +2369,7 @@ pub struct UnloadChunks {
 impl Default for UnloadChunks {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             sections: None,
             columns: None,
         }
@@ -2173,7 +2378,7 @@ impl Default for UnloadChunks {
 
 impl Wire for UnloadChunks {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 9usize];
+        let mut fixed = vec![0u8; 13usize];
         let mut bits = NullableBitset::new(1usize);
         if self.sections.is_some() {
             bits.set(0, true)?;
@@ -2183,16 +2388,8 @@ impl Wire for UnloadChunks {
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
+        write_i32_at(&mut fixed, 1, self.chunk_grid_network_id)?;
         if let Some(value) = &self.sections {
-            write_i32_at(&mut fixed, 1, vars.len() as i32)?;
-            vars.write_varint(value.len() as u32)?;
-            for element in value.iter() {
-                vars.write_i32(*element);
-            }
-        } else {
-            write_i32_at(&mut fixed, 1, -1)?;
-        }
-        if let Some(value) = &self.columns {
             write_i32_at(&mut fixed, 5, vars.len() as i32)?;
             vars.write_varint(value.len() as u32)?;
             for element in value.iter() {
@@ -2201,20 +2398,30 @@ impl Wire for UnloadChunks {
         } else {
             write_i32_at(&mut fixed, 5, -1)?;
         }
+        if let Some(value) = &self.columns {
+            write_i32_at(&mut fixed, 9, vars.len() as i32)?;
+            vars.write_varint(value.len() as u32)?;
+            for element in value.iter() {
+                vars.write_i32(*element);
+            }
+        } else {
+            write_i32_at(&mut fixed, 9, -1)?;
+        }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(9usize)?.to_vec();
+        let fixed = reader.read_slice(13usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
+            chunk_grid_network_id: read_at(&fixed, 1, |reader| reader.read_i32())?,
             sections: {
                 if bits.is_set(0)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 1, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "sections",
@@ -2226,7 +2433,7 @@ impl Wire for UnloadChunks {
                         .read_array("sections", 12288usize, |reader| Ok(reader.read_i32()?))?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 1, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "sections",
@@ -2240,7 +2447,7 @@ impl Wire for UnloadChunks {
             columns: {
                 if bits.is_set(1)? {
                     let expected = (reader.position() - var_start) as i32;
-                    let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 9, |reader| reader.read_i32())?;
                     if found != expected {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "columns",
@@ -2252,7 +2459,7 @@ impl Wire for UnloadChunks {
                         reader.read_array("columns", 8192usize, |reader| Ok(reader.read_i32()?))?;
                     Some(value)
                 } else {
-                    let found = read_at(&fixed, 5, |reader| reader.read_i32())?;
+                    let found = read_at(&fixed, 9, |reader| reader.read_i32())?;
                     if found != -1 {
                         return Err(crate::io::ProtocolError::NonCanonicalOffset {
                             field: "columns",
@@ -2272,12 +2479,14 @@ impl Packet for UnloadChunks {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = true;
-    const MAX_SIZE: u32 = 81939;
+    const MAX_SIZE: u32 = 81943;
 }
 
 /// Java `ServerSetHeight`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ServerSetHeight {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `z`.
@@ -2289,6 +2498,7 @@ pub struct ServerSetHeight {
 impl Default for ServerSetHeight {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             z: 0,
             height: 0,
@@ -2298,21 +2508,23 @@ impl Default for ServerSetHeight {
 
 impl Wire for ServerSetHeight {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 12usize];
-        write_i32_at(&mut fixed, 0, self.x)?;
-        write_i32_at(&mut fixed, 4, self.z)?;
-        write_i32_at(&mut fixed, 8, self.height)?;
+        let mut fixed = vec![0u8; 16usize];
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 4, self.x)?;
+        write_i32_at(&mut fixed, 8, self.z)?;
+        write_i32_at(&mut fixed, 12, self.height)?;
         writer.write_slice(&fixed);
         Ok(())
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(12usize)?.to_vec();
+        let fixed = reader.read_slice(16usize)?.to_vec();
         let bits = NullableBitset::default();
         Ok(Self {
-            x: read_at(&fixed, 0, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 4, |reader| reader.read_i32())?,
-            height: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            height: read_at(&fixed, 12, |reader| reader.read_i32())?,
         })
     }
 }
@@ -2322,12 +2534,14 @@ impl Packet for ServerSetHeight {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 12;
+    const MAX_SIZE: u32 = 16;
 }
 
 /// Java `ServerSetHeights`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ServerSetHeights {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `z`.
@@ -2339,6 +2553,7 @@ pub struct ServerSetHeights {
 impl Default for ServerSetHeights {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             z: 0,
             heights: Vec::new(),
@@ -2348,10 +2563,11 @@ impl Default for ServerSetHeights {
 
 impl Wire for ServerSetHeights {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 8usize];
+        let mut fixed = vec![0u8; 12usize];
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 0, self.x)?;
-        write_i32_at(&mut fixed, 4, self.z)?;
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 4, self.x)?;
+        write_i32_at(&mut fixed, 8, self.z)?;
         vars.write_varint(self.heights.len() as u32)?;
         for element in self.heights.iter() {
             element.encode(&mut vars)?;
@@ -2362,12 +2578,13 @@ impl Wire for ServerSetHeights {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(8usize)?.to_vec();
+        let fixed = reader.read_slice(12usize)?.to_vec();
         let bits = NullableBitset::default();
         let var_start = reader.position();
         Ok(Self {
-            x: read_at(&fixed, 0, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 8, |reader| reader.read_i32())?,
             heights: {
                 reader.read_array("heights", 1024usize, |reader| {
                     Ok(SetHeightCmd::decode(reader)?)
@@ -2382,7 +2599,7 @@ impl Packet for ServerSetHeights {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = false;
-    const MAX_SIZE: u32 = 6157;
+    const MAX_SIZE: u32 = 6161;
 }
 
 /// Java `WorldGameplayConfig`.
@@ -2442,9 +2659,74 @@ impl Packet for WorldGameplayConfig {
     const MAX_SIZE: u32 = 16384014;
 }
 
+/// Java `SpawnFluidParticleSystem`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SpawnFluidParticleSystem {
+    /// `fluidId`.
+    pub fluid_id: i32,
+    /// `particleType`.
+    pub particle_type: BlockParticleEvent,
+    /// `position`.
+    pub position: Option<Position>,
+}
+
+impl Default for SpawnFluidParticleSystem {
+    fn default() -> Self {
+        Self {
+            fluid_id: 0,
+            particle_type: Default::default(),
+            position: None,
+        }
+    }
+}
+
+impl Wire for SpawnFluidParticleSystem {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 30usize];
+        let mut bits = NullableBitset::new(1usize);
+        if self.position.is_some() {
+            bits.set(0, true)?;
+        }
+        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        write_i32_at(&mut fixed, 1, self.fluid_id)?;
+        self.particle_type.write_at(&mut fixed, 5, 1)?;
+        if let Some(value) = &self.position {
+            let mut nested = Writer::new();
+            value.encode(&mut nested)?;
+            write_slice_at(&mut fixed, 6, nested.as_slice())?;
+        }
+        writer.write_slice(&fixed);
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(30usize)?.to_vec();
+        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        Ok(Self {
+            fluid_id: read_at(&fixed, 1, |reader| reader.read_i32())?,
+            particle_type: BlockParticleEvent::read_at(&fixed, 5, 1)?,
+            position: if bits.is_set(0)? {
+                Some(read_at(&fixed, 6, |reader| Position::decode(reader))?)
+            } else {
+                None
+            },
+        })
+    }
+}
+
+impl Packet for SpawnFluidParticleSystem {
+    const ID: u32 = 186;
+    const CHANNEL: NetworkChannel = NetworkChannel::Default;
+    const DIRECTION: PacketDirection = PacketDirection::ToClient;
+    const COMPRESSED: bool = false;
+    const MAX_SIZE: u32 = 30;
+}
+
 /// Java `SetBlockAnimationSpeeds`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SetBlockAnimationSpeeds {
+    /// `chunkGridNetworkId`.
+    pub chunk_grid_network_id: i32,
     /// `x`.
     pub x: i32,
     /// `y`.
@@ -2460,6 +2742,7 @@ pub struct SetBlockAnimationSpeeds {
 impl Default for SetBlockAnimationSpeeds {
     fn default() -> Self {
         Self {
+            chunk_grid_network_id: 0,
             x: 0,
             y: 0,
             z: 0,
@@ -2471,12 +2754,13 @@ impl Default for SetBlockAnimationSpeeds {
 
 impl Wire for SetBlockAnimationSpeeds {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 20usize];
+        let mut fixed = vec![0u8; 24usize];
         let mut vars = Writer::new();
-        write_i32_at(&mut fixed, 0, self.x)?;
-        write_i32_at(&mut fixed, 4, self.y)?;
-        write_i32_at(&mut fixed, 8, self.z)?;
-        write_i64_at(&mut fixed, 12, self.revision)?;
+        write_i32_at(&mut fixed, 0, self.chunk_grid_network_id)?;
+        write_i32_at(&mut fixed, 4, self.x)?;
+        write_i32_at(&mut fixed, 8, self.y)?;
+        write_i32_at(&mut fixed, 12, self.z)?;
+        write_i64_at(&mut fixed, 16, self.revision)?;
         vars.write_varint(self.entries.len() as u32)?;
         for element in self.entries.iter() {
             element.encode(&mut vars)?;
@@ -2487,14 +2771,15 @@ impl Wire for SetBlockAnimationSpeeds {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(20usize)?.to_vec();
+        let fixed = reader.read_slice(24usize)?.to_vec();
         let bits = NullableBitset::default();
         let var_start = reader.position();
         Ok(Self {
-            x: read_at(&fixed, 0, |reader| reader.read_i32())?,
-            y: read_at(&fixed, 4, |reader| reader.read_i32())?,
-            z: read_at(&fixed, 8, |reader| reader.read_i32())?,
-            revision: read_at(&fixed, 12, |reader| reader.read_i64())?,
+            chunk_grid_network_id: read_at(&fixed, 0, |reader| reader.read_i32())?,
+            x: read_at(&fixed, 4, |reader| reader.read_i32())?,
+            y: read_at(&fixed, 8, |reader| reader.read_i32())?,
+            z: read_at(&fixed, 12, |reader| reader.read_i32())?,
+            revision: read_at(&fixed, 16, |reader| reader.read_i64())?,
             entries: {
                 reader.read_array("entries", 32768usize, |reader| {
                     Ok(BlockAnimationEntry::decode(reader)?)
@@ -2509,7 +2794,7 @@ impl Packet for SetBlockAnimationSpeeds {
     const CHANNEL: NetworkChannel = NetworkChannel::Chunks;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = true;
-    const MAX_SIZE: u32 = 557081;
+    const MAX_SIZE: u32 = 557085;
 }
 
 /// Java `UpdateSunSettings`.

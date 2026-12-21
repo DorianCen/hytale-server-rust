@@ -117,12 +117,19 @@ async fn v1_lifecycle_trace_matches_the_committed_gate() {
     .await
     .expect("connect observer");
 
+    // Keep the edit inside the spawn chunk (-1,-1): view radius 0 only
+    // preloads that chunk, so moving to chunk (0,0) and editing in the same
+    // stream races the world-thread view change.
     let movement = Position {
-        x: 4.0,
+        x: -1.0,
         y: 200.0,
-        z: 4.0,
+        z: -1.0,
     };
-    let target = BlockPosition { x: 4, y: 200, z: 4 };
+    let target = BlockPosition {
+        x: -1,
+        y: 200,
+        z: -1,
+    };
     let actor_options = DevJoinOptions {
         commands_after_join: Vec::new(),
         uuid: Uuid::new(4, 1),
@@ -287,6 +294,7 @@ fn normalize(trace: &TraceFile) -> TraceFile {
                 return None;
             }
             let mut record = record.clone();
+            record.ts_ms = 0;
             if !stable_hash(name) {
                 record.payload_sha256.clear();
             }

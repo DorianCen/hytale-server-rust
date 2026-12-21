@@ -10,17 +10,24 @@
 use hytale_protocol::frame::{decode_frame, decompress_payload};
 use hytale_protocol::generated::asseteditor::AssetEditorUpdateJsonAsset;
 use hytale_protocol::generated::buildertools::BuilderToolArgUpdate;
+use hytale_protocol::generated::common::{UIDataValue, UIListDataValue};
 use hytale_protocol::generated::connection::{
     ClientDisconnect, Connect, InsecurePlayerOptions, Ping,
 };
+use hytale_protocol::generated::interaction::Dismount;
+use hytale_protocol::generated::interface_::{
+    ExecuteServersideUICommand, NotifyServersideUIPropertyChanged,
+};
 use hytale_protocol::generated::inventory::{DropItemStack, MoveItemStack, SetActiveSlot};
 use hytale_protocol::generated::machinima::RequestMachinimaActorModel;
-use hytale_protocol::generated::player::{ClientMovement, ClientReady, MouseInteraction};
+use hytale_protocol::generated::player::{
+    ClientInputAction, ClientMovement, ClientReady, MouseInteraction,
+};
 use hytale_protocol::generated::setup::{RequestAssets, SetupFinalize, ViewRadius};
 use hytale_protocol::generated::voice::VoiceData;
 use hytale_protocol::generated::window::{CloseWindow, SendWindowAction};
 use hytale_protocol::generated::{Packet, Wire};
-use hytale_protocol::io::{Reader, Result};
+use hytale_protocol::io::{Reader, Result, Writer};
 
 fn iterations() -> usize {
     std::env::var("HYTALE_FUZZ_ITERATIONS")
@@ -63,6 +70,14 @@ fn decode_known(packet_id: u32, bytes: &[u8]) -> Option<Result<()>> {
         id if id == ClientMovement::ID => ClientMovement::decode(&mut reader).map(|_| ()),
         id if id == ClientReady::ID => ClientReady::decode(&mut reader).map(|_| ()),
         id if id == MouseInteraction::ID => MouseInteraction::decode(&mut reader).map(|_| ()),
+        id if id == ClientInputAction::ID => ClientInputAction::decode(&mut reader).map(|_| ()),
+        id if id == NotifyServersideUIPropertyChanged::ID => {
+            NotifyServersideUIPropertyChanged::decode(&mut reader).map(|_| ())
+        }
+        id if id == ExecuteServersideUICommand::ID => {
+            ExecuteServersideUICommand::decode(&mut reader).map(|_| ())
+        }
+        id if id == Dismount::ID => Dismount::decode(&mut reader).map(|_| ()),
         id if id == MoveItemStack::ID => MoveItemStack::decode(&mut reader).map(|_| ()),
         id if id == DropItemStack::ID => DropItemStack::decode(&mut reader).map(|_| ()),
         id if id == SetActiveSlot::ID => SetActiveSlot::decode(&mut reader).map(|_| ()),
@@ -103,6 +118,10 @@ fn random_frames_and_client_packets_never_panic() {
             ClientMovement::ID,
             ClientReady::ID,
             MouseInteraction::ID,
+            ClientInputAction::ID,
+            NotifyServersideUIPropertyChanged::ID,
+            ExecuteServersideUICommand::ID,
+            Dismount::ID,
             MoveItemStack::ID,
             DropItemStack::ID,
             SetActiveSlot::ID,
@@ -126,4 +145,21 @@ fn random_frames_and_client_packets_never_panic() {
             let _ = decode_frame(&framed, 4096);
         }
     }
+}
+
+#[test]
+fn nested_ui_data_values_decode_without_panicking() {
+    let mut value = UIDataValue::UIStringDataValue(Default::default());
+    for _ in 0..16 {
+        value = UIDataValue::UIListDataValue(UIListDataValue {
+            item_type_name: "String".to_string(),
+            items: vec![value],
+        });
+    }
+    let mut writer = Writer::new();
+    value.encode(&mut writer).expect("encode nested value");
+    let mut reader = Reader::new(writer.as_slice());
+    let decoded = UIDataValue::decode(&mut reader).expect("decode nested value");
+    assert_eq!(decoded, value);
+    assert!(reader.is_empty(), "nested value must consume its input");
 }

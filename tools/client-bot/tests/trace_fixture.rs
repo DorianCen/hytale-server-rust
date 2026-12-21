@@ -9,7 +9,7 @@ use std::collections::BTreeSet;
 use std::path::PathBuf;
 
 use hytale_net::{read_trace, TraceDirection, TraceStream};
-use hytale_protocol::generated::registry::packet_info;
+use hytale_protocol::generated::registry::{packet_info, settings};
 use hytale_protocol::generated::wire::NetworkChannel;
 
 fn fixture_path() -> PathBuf {
@@ -17,12 +17,24 @@ fn fixture_path() -> PathBuf {
         .join("../../testdata/golden/server/trace/v1-lifecycle.jsonl")
 }
 
+/// Config asset packets in the server's dependency/Java order.
+const CONFIG_PACKET_IDS: [u32; 49] = [
+    41, 87, 65, 42, 63, 83, 61, 84, 40, 44, 45, 43, 55, 57, 56, 52, 72, 51, 85, 47, 54, 46, 78, 48,
+    49, 50, 53, 58, 59, 60, 62, 66, 67, 95, 68, 73, 74, 75, 79, 80, 81, 82, 88, 89, 90, 91, 92, 93,
+    94,
+];
+
 #[test]
 fn the_committed_trace_fixture_is_registry_consistent() {
     let trace = read_trace(fixture_path()).expect("read the committed trace");
+    let raw = std::fs::read_to_string(fixture_path()).expect("read the raw fixture");
+    assert!(
+        !raw.contains("\"ts_ms\""),
+        "committed trace fixtures must not carry wall-clock timestamps"
+    );
     assert_eq!(trace.header.format, hytale_net::TRACE_FORMAT_VERSION);
-    assert_eq!(trace.header.protocol_crc, -386_561_135);
-    assert_eq!(trace.header.protocol_build, 258);
+    assert_eq!(trace.header.protocol_crc, settings::CRC);
+    assert_eq!(trace.header.protocol_build, settings::BUILD_NUMBER);
     assert!(!trace.records.is_empty());
 
     for record in &trace.records {
@@ -87,17 +99,9 @@ fn the_fixture_covers_the_v1_lifecycle_and_real_client_constraints() {
                 && record.stream == TraceStream::Setup
         })
         .map(|record| record.packet_id)
-        .filter(|id| {
-            matches!(
-                *id,
-                41 | 87 | 65 | 42 | 63 | 83 | 61 | 84 | 40 | 44 | 45 | 43 | 55 | 57 | 56 | 52 | 54
-            )
-        })
+        .filter(|id| CONFIG_PACKET_IDS.contains(id))
         .collect();
-    assert_eq!(
-        config_ids,
-        vec![41, 87, 65, 42, 63, 83, 61, 84, 40, 44, 45, 43, 55, 57, 56, 52, 54]
-    );
+    assert_eq!(config_ids, CONFIG_PACKET_IDS);
 
     for milestone in [
         "JoinWorld",

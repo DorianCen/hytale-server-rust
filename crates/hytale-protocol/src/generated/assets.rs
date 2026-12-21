@@ -15,8 +15,6 @@ use super::wire::*;
 pub struct UpdateBlockTypes {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `blockTypes`.
     pub block_types: Option<BTreeMap<i32, BlockType>>,
     /// `updateBlockTextures`.
@@ -33,7 +31,6 @@ impl Default for UpdateBlockTypes {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             block_types: None,
             update_block_textures: false,
             update_model_textures: false,
@@ -45,29 +42,28 @@ impl Default for UpdateBlockTypes {
 
 impl Wire for UpdateBlockTypes {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 7usize];
+        let mut fixed = vec![0u8; 3usize];
         let mut bits = NullableBitset::new(1usize);
         if self.block_types.is_some() {
             bits.set(0, true)?;
         }
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
-        let mut bool_byte_6 = 0u8;
+        let mut bool_byte_2 = 0u8;
         if self.update_block_textures {
-            bool_byte_6 |= 0x01;
+            bool_byte_2 |= 0x01;
         }
         if self.update_model_textures {
-            bool_byte_6 |= 0x02;
+            bool_byte_2 |= 0x02;
         }
         if self.update_models {
-            bool_byte_6 |= 0x04;
+            bool_byte_2 |= 0x04;
         }
         if self.update_map_geometry {
-            bool_byte_6 |= 0x08;
+            bool_byte_2 |= 0x08;
         }
-        write_u8_at(&mut fixed, 6usize, bool_byte_6)?;
+        write_u8_at(&mut fixed, 2usize, bool_byte_2)?;
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.block_types {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -82,16 +78,15 @@ impl Wire for UpdateBlockTypes {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(7usize)?.to_vec();
+        let fixed = reader.read_slice(3usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
-            update_block_textures: (read_at(&fixed, 6, |reader| reader.read_u8())? & 0x01) != 0,
-            update_model_textures: (read_at(&fixed, 6, |reader| reader.read_u8())? & 0x02) != 0,
-            update_models: (read_at(&fixed, 6, |reader| reader.read_u8())? & 0x04) != 0,
-            update_map_geometry: (read_at(&fixed, 6, |reader| reader.read_u8())? & 0x08) != 0,
+            update_block_textures: (read_at(&fixed, 2, |reader| reader.read_u8())? & 0x01) != 0,
+            update_model_textures: (read_at(&fixed, 2, |reader| reader.read_u8())? & 0x02) != 0,
+            update_models: (read_at(&fixed, 2, |reader| reader.read_u8())? & 0x04) != 0,
+            update_map_geometry: (read_at(&fixed, 2, |reader| reader.read_u8())? & 0x08) != 0,
             block_types: {
                 if bits.is_set(0)? {
                     let value = {
@@ -131,8 +126,6 @@ impl Packet for UpdateBlockTypes {
 pub struct UpdateBlockHitboxes {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `blockBaseHitboxes`.
     pub block_base_hitboxes: Option<BTreeMap<i32, Vec<Hitbox>>>,
 }
@@ -141,7 +134,6 @@ impl Default for UpdateBlockHitboxes {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             block_base_hitboxes: None,
         }
     }
@@ -149,7 +141,7 @@ impl Default for UpdateBlockHitboxes {
 
 impl Wire for UpdateBlockHitboxes {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.block_base_hitboxes.is_some() {
             bits.set(0, true)?;
@@ -157,7 +149,6 @@ impl Wire for UpdateBlockHitboxes {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.block_base_hitboxes {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -175,12 +166,11 @@ impl Wire for UpdateBlockHitboxes {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             block_base_hitboxes: {
                 if bits.is_set(0)? {
                     let value = {
@@ -223,8 +213,6 @@ impl Packet for UpdateBlockHitboxes {
 pub struct UpdateBlockSoundSets {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `blockSoundSets`.
     pub block_sound_sets: Option<BTreeMap<i32, BlockSoundSet>>,
 }
@@ -233,7 +221,6 @@ impl Default for UpdateBlockSoundSets {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             block_sound_sets: None,
         }
     }
@@ -241,7 +228,7 @@ impl Default for UpdateBlockSoundSets {
 
 impl Wire for UpdateBlockSoundSets {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.block_sound_sets.is_some() {
             bits.set(0, true)?;
@@ -249,7 +236,6 @@ impl Wire for UpdateBlockSoundSets {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.block_sound_sets {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -264,12 +250,11 @@ impl Wire for UpdateBlockSoundSets {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             block_sound_sets: {
                 if bits.is_set(0)? {
                     let value = {
@@ -309,8 +294,6 @@ impl Packet for UpdateBlockSoundSets {
 pub struct UpdateItemSoundSets {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `itemSoundSets`.
     pub item_sound_sets: Option<BTreeMap<i32, ItemSoundSet>>,
 }
@@ -319,7 +302,6 @@ impl Default for UpdateItemSoundSets {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             item_sound_sets: None,
         }
     }
@@ -327,7 +309,7 @@ impl Default for UpdateItemSoundSets {
 
 impl Wire for UpdateItemSoundSets {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.item_sound_sets.is_some() {
             bits.set(0, true)?;
@@ -335,7 +317,6 @@ impl Wire for UpdateItemSoundSets {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.item_sound_sets {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -350,12 +331,11 @@ impl Wire for UpdateItemSoundSets {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             item_sound_sets: {
                 if bits.is_set(0)? {
                     let value = {
@@ -625,8 +605,6 @@ impl Packet for UpdateBlockSets {
 pub struct UpdateWeathers {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `weathers`.
     pub weathers: Option<BTreeMap<i32, Weather>>,
 }
@@ -635,7 +613,6 @@ impl Default for UpdateWeathers {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             weathers: None,
         }
     }
@@ -643,7 +620,7 @@ impl Default for UpdateWeathers {
 
 impl Wire for UpdateWeathers {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.weathers.is_some() {
             bits.set(0, true)?;
@@ -651,7 +628,6 @@ impl Wire for UpdateWeathers {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.weathers {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -666,12 +642,11 @@ impl Wire for UpdateWeathers {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             weathers: {
                 if bits.is_set(0)? {
                     let value = {
@@ -1078,8 +1053,6 @@ impl Packet for UpdateParticleSpawners {
 pub struct UpdateEntityEffects {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `entityEffects`.
     pub entity_effects: Option<BTreeMap<i32, EntityEffect>>,
 }
@@ -1088,7 +1061,6 @@ impl Default for UpdateEntityEffects {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             entity_effects: None,
         }
     }
@@ -1096,7 +1068,7 @@ impl Default for UpdateEntityEffects {
 
 impl Wire for UpdateEntityEffects {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.entity_effects.is_some() {
             bits.set(0, true)?;
@@ -1104,7 +1076,6 @@ impl Wire for UpdateEntityEffects {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.entity_effects {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -1119,12 +1090,11 @@ impl Wire for UpdateEntityEffects {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             entity_effects: {
                 if bits.is_set(0)? {
                     let value = {
@@ -1245,8 +1215,6 @@ impl Packet for UpdateItemPlayerAnimations {
 pub struct UpdateModelvfxs {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `modelVFXs`.
     pub model_vf_xs: Option<BTreeMap<i32, ModelVFX>>,
 }
@@ -1255,7 +1223,6 @@ impl Default for UpdateModelvfxs {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             model_vf_xs: None,
         }
     }
@@ -1263,7 +1230,7 @@ impl Default for UpdateModelvfxs {
 
 impl Wire for UpdateModelvfxs {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.model_vf_xs.is_some() {
             bits.set(0, true)?;
@@ -1271,7 +1238,6 @@ impl Wire for UpdateModelvfxs {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.model_vf_xs {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -1286,12 +1252,11 @@ impl Wire for UpdateModelvfxs {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             model_vf_xs: {
                 if bits.is_set(0)? {
                     let value = {
@@ -1489,8 +1454,6 @@ impl Packet for UpdateItems {
 pub struct UpdateItemQualities {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `itemQualities`.
     pub item_qualities: Option<BTreeMap<i32, ItemQuality>>,
 }
@@ -1499,7 +1462,6 @@ impl Default for UpdateItemQualities {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             item_qualities: None,
         }
     }
@@ -1507,7 +1469,7 @@ impl Default for UpdateItemQualities {
 
 impl Wire for UpdateItemQualities {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.item_qualities.is_some() {
             bits.set(0, true)?;
@@ -1515,7 +1477,6 @@ impl Wire for UpdateItemQualities {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.item_qualities {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -1530,12 +1491,11 @@ impl Wire for UpdateItemQualities {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             item_qualities: {
                 if bits.is_set(0)? {
                     let value = {
@@ -1576,34 +1536,26 @@ pub struct UpdateItemCategories {
     /// `type`.
     pub r#type: UpdateType,
     /// `itemCategories`.
-    pub item_categories: Option<Vec<ItemCategory>>,
+    pub item_categories: Vec<ItemCategory>,
 }
 
 impl Default for UpdateItemCategories {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            item_categories: None,
+            item_categories: Vec::new(),
         }
     }
 }
 
 impl Wire for UpdateItemCategories {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 2usize];
-        let mut bits = NullableBitset::new(1usize);
-        if self.item_categories.is_some() {
-            bits.set(0, true)?;
-        }
-        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        let mut fixed = vec![0u8; 1usize];
         let mut vars = Writer::new();
-        self.r#type.write_at(&mut fixed, 1, 1)?;
-        if let Some(value) = &self.item_categories {
-            vars.write_varint(value.len() as u32)?;
-            for element in value.iter() {
-                element.encode(&mut vars)?;
-            }
-        } else {
+        self.r#type.write_at(&mut fixed, 0, 1)?;
+        vars.write_varint(self.item_categories.len() as u32)?;
+        for element in self.item_categories.iter() {
+            element.encode(&mut vars)?;
         }
         writer.write_slice(&fixed);
         writer.write_slice(vars.as_slice());
@@ -1611,20 +1563,15 @@ impl Wire for UpdateItemCategories {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(2usize)?.to_vec();
-        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let fixed = reader.read_slice(1usize)?.to_vec();
+        let bits = NullableBitset::default();
         let var_start = reader.position();
         Ok(Self {
-            r#type: UpdateType::read_at(&fixed, 1, 1)?,
+            r#type: UpdateType::read_at(&fixed, 0, 1)?,
             item_categories: {
-                if bits.is_set(0)? {
-                    let value = reader.read_array("itemCategories", 4096000usize, |reader| {
-                        Ok(ItemCategory::decode(reader)?)
-                    })?;
-                    Some(value)
-                } else {
-                    None
-                }
+                reader.read_array("itemCategories", 4096000usize, |reader| {
+                    Ok(ItemCategory::decode(reader)?)
+                })?
             },
         })
     }
@@ -1643,8 +1590,6 @@ impl Packet for UpdateItemCategories {
 pub struct UpdateItemReticles {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `itemReticleConfigs`.
     pub item_reticle_configs: Option<BTreeMap<i32, ItemReticleConfig>>,
 }
@@ -1653,7 +1598,6 @@ impl Default for UpdateItemReticles {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             item_reticle_configs: None,
         }
     }
@@ -1661,7 +1605,7 @@ impl Default for UpdateItemReticles {
 
 impl Wire for UpdateItemReticles {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.item_reticle_configs.is_some() {
             bits.set(0, true)?;
@@ -1669,7 +1613,6 @@ impl Wire for UpdateItemReticles {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.item_reticle_configs {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -1684,12 +1627,11 @@ impl Wire for UpdateItemReticles {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             item_reticle_configs: {
                 if bits.is_set(0)? {
                     let value = {
@@ -2020,8 +1962,6 @@ impl Packet for UpdateRecipes {
 pub struct UpdateEnvironments {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `environments`.
     pub environments: Option<BTreeMap<i32, WorldEnvironment>>,
     /// `rebuildMapGeometry`.
@@ -2032,7 +1972,6 @@ impl Default for UpdateEnvironments {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             environments: None,
             rebuild_map_geometry: false,
         }
@@ -2041,7 +1980,7 @@ impl Default for UpdateEnvironments {
 
 impl Wire for UpdateEnvironments {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 7usize];
+        let mut fixed = vec![0u8; 3usize];
         let mut bits = NullableBitset::new(1usize);
         if self.environments.is_some() {
             bits.set(0, true)?;
@@ -2049,8 +1988,7 @@ impl Wire for UpdateEnvironments {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
-        write_bool_at(&mut fixed, 6, self.rebuild_map_geometry)?;
+        write_bool_at(&mut fixed, 2, self.rebuild_map_geometry)?;
         if let Some(value) = &self.environments {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -2065,13 +2003,12 @@ impl Wire for UpdateEnvironments {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(7usize)?.to_vec();
+        let fixed = reader.read_slice(3usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
-            rebuild_map_geometry: read_at(&fixed, 6, |reader| reader.read_bool())?,
+            rebuild_map_geometry: read_at(&fixed, 2, |reader| reader.read_bool())?,
             environments: {
                 if bits.is_set(0)? {
                     let value = {
@@ -2111,8 +2048,6 @@ impl Packet for UpdateEnvironments {
 pub struct UpdateAmbienceFX {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `ambienceFX`.
     pub ambience_fx: Option<BTreeMap<i32, AmbienceFX>>,
 }
@@ -2121,7 +2056,6 @@ impl Default for UpdateAmbienceFX {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             ambience_fx: None,
         }
     }
@@ -2129,7 +2063,7 @@ impl Default for UpdateAmbienceFX {
 
 impl Wire for UpdateAmbienceFX {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.ambience_fx.is_some() {
             bits.set(0, true)?;
@@ -2137,7 +2071,6 @@ impl Wire for UpdateAmbienceFX {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.ambience_fx {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -2152,12 +2085,11 @@ impl Wire for UpdateAmbienceFX {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             ambience_fx: {
                 if bits.is_set(0)? {
                     let value = {
@@ -2197,8 +2129,6 @@ impl Packet for UpdateAmbienceFX {
 pub struct UpdateFluidFX {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `fluidFX`.
     pub fluid_fx: Option<BTreeMap<i32, FluidFX>>,
 }
@@ -2207,7 +2137,6 @@ impl Default for UpdateFluidFX {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             fluid_fx: None,
         }
     }
@@ -2215,7 +2144,7 @@ impl Default for UpdateFluidFX {
 
 impl Wire for UpdateFluidFX {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.fluid_fx.is_some() {
             bits.set(0, true)?;
@@ -2223,7 +2152,6 @@ impl Wire for UpdateFluidFX {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.fluid_fx {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -2238,12 +2166,11 @@ impl Wire for UpdateFluidFX {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             fluid_fx: {
                 if bits.is_set(0)? {
                     let value = {
@@ -2364,8 +2291,6 @@ impl Packet for UpdateTranslations {
 pub struct UpdateSoundEvents {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `soundEvents`.
     pub sound_events: Option<BTreeMap<i32, SoundEvent>>,
 }
@@ -2374,7 +2299,6 @@ impl Default for UpdateSoundEvents {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             sound_events: None,
         }
     }
@@ -2382,7 +2306,7 @@ impl Default for UpdateSoundEvents {
 
 impl Wire for UpdateSoundEvents {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.sound_events.is_some() {
             bits.set(0, true)?;
@@ -2390,7 +2314,6 @@ impl Wire for UpdateSoundEvents {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.sound_events {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -2405,12 +2328,11 @@ impl Wire for UpdateSoundEvents {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             sound_events: {
                 if bits.is_set(0)? {
                     let value = {
@@ -2450,8 +2372,6 @@ impl Packet for UpdateSoundEvents {
 pub struct UpdateInteractions {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `interactions`.
     pub interactions: Option<BTreeMap<i32, Interaction>>,
 }
@@ -2460,7 +2380,6 @@ impl Default for UpdateInteractions {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             interactions: None,
         }
     }
@@ -2468,7 +2387,7 @@ impl Default for UpdateInteractions {
 
 impl Wire for UpdateInteractions {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.interactions.is_some() {
             bits.set(0, true)?;
@@ -2476,7 +2395,6 @@ impl Wire for UpdateInteractions {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.interactions {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -2491,12 +2409,11 @@ impl Wire for UpdateInteractions {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             interactions: {
                 if bits.is_set(0)? {
                     let value = {
@@ -2536,8 +2453,6 @@ impl Packet for UpdateInteractions {
 pub struct UpdateRootInteractions {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `interactions`.
     pub interactions: Option<BTreeMap<i32, RootInteraction>>,
 }
@@ -2546,7 +2461,6 @@ impl Default for UpdateRootInteractions {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             interactions: None,
         }
     }
@@ -2554,7 +2468,7 @@ impl Default for UpdateRootInteractions {
 
 impl Wire for UpdateRootInteractions {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.interactions.is_some() {
             bits.set(0, true)?;
@@ -2562,7 +2476,6 @@ impl Wire for UpdateRootInteractions {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.interactions {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -2577,12 +2490,11 @@ impl Wire for UpdateRootInteractions {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             interactions: {
                 if bits.is_set(0)? {
                     let value = {
@@ -2867,8 +2779,6 @@ impl Packet for UpdateObjectiveTask {
 pub struct UpdateEntityStatTypes {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `types`.
     pub types: Option<BTreeMap<i32, EntityStatType>>,
 }
@@ -2877,7 +2787,6 @@ impl Default for UpdateEntityStatTypes {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             types: None,
         }
     }
@@ -2885,7 +2794,7 @@ impl Default for UpdateEntityStatTypes {
 
 impl Wire for UpdateEntityStatTypes {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.types.is_some() {
             bits.set(0, true)?;
@@ -2893,7 +2802,6 @@ impl Wire for UpdateEntityStatTypes {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.types {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -2908,12 +2816,11 @@ impl Wire for UpdateEntityStatTypes {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             types: {
                 if bits.is_set(0)? {
                     let value = {
@@ -2953,8 +2860,6 @@ impl Packet for UpdateEntityStatTypes {
 pub struct UpdateEntityUIComponents {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `components`.
     pub components: Option<BTreeMap<i32, EntityUIComponent>>,
 }
@@ -2963,7 +2868,6 @@ impl Default for UpdateEntityUIComponents {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             components: None,
         }
     }
@@ -2971,7 +2875,7 @@ impl Default for UpdateEntityUIComponents {
 
 impl Wire for UpdateEntityUIComponents {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.components.is_some() {
             bits.set(0, true)?;
@@ -2979,7 +2883,6 @@ impl Wire for UpdateEntityUIComponents {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.components {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -2994,12 +2897,11 @@ impl Wire for UpdateEntityUIComponents {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             components: {
                 if bits.is_set(0)? {
                     let value = {
@@ -3039,8 +2941,6 @@ impl Packet for UpdateEntityUIComponents {
 pub struct UpdateHitboxCollisionConfig {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `hitboxCollisionConfigs`.
     pub hitbox_collision_configs: Option<BTreeMap<i32, HitboxCollisionConfig>>,
 }
@@ -3049,7 +2949,6 @@ impl Default for UpdateHitboxCollisionConfig {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             hitbox_collision_configs: None,
         }
     }
@@ -3057,7 +2956,7 @@ impl Default for UpdateHitboxCollisionConfig {
 
 impl Wire for UpdateHitboxCollisionConfig {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.hitbox_collision_configs.is_some() {
             bits.set(0, true)?;
@@ -3065,7 +2964,6 @@ impl Wire for UpdateHitboxCollisionConfig {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.hitbox_collision_configs {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -3080,12 +2978,11 @@ impl Wire for UpdateHitboxCollisionConfig {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             hitbox_collision_configs: {
                 if bits.is_set(0)? {
                     let value = {
@@ -3117,7 +3014,7 @@ impl Packet for UpdateHitboxCollisionConfig {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = true;
-    const MAX_SIZE: u32 = 40960011;
+    const MAX_SIZE: u32 = 40960007;
 }
 
 /// Java `UpdateRepulsionConfig`.
@@ -3125,8 +3022,6 @@ impl Packet for UpdateHitboxCollisionConfig {
 pub struct UpdateRepulsionConfig {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `repulsionConfigs`.
     pub repulsion_configs: Option<BTreeMap<i32, RepulsionConfig>>,
 }
@@ -3135,7 +3030,6 @@ impl Default for UpdateRepulsionConfig {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             repulsion_configs: None,
         }
     }
@@ -3143,7 +3037,7 @@ impl Default for UpdateRepulsionConfig {
 
 impl Wire for UpdateRepulsionConfig {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.repulsion_configs.is_some() {
             bits.set(0, true)?;
@@ -3151,7 +3045,6 @@ impl Wire for UpdateRepulsionConfig {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.repulsion_configs {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -3166,12 +3059,11 @@ impl Wire for UpdateRepulsionConfig {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             repulsion_configs: {
                 if bits.is_set(0)? {
                     let value = {
@@ -3203,7 +3095,7 @@ impl Packet for UpdateRepulsionConfig {
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = true;
-    const MAX_SIZE: u32 = 65536011;
+    const MAX_SIZE: u32 = 65536007;
 }
 
 /// Java `UpdateViewBobbing`.
@@ -3441,8 +3333,6 @@ impl Packet for UpdateBlockGroups {
 pub struct UpdateSoundSets {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `soundSets`.
     pub sound_sets: Option<BTreeMap<i32, SoundSet>>,
 }
@@ -3451,7 +3341,6 @@ impl Default for UpdateSoundSets {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             sound_sets: None,
         }
     }
@@ -3459,7 +3348,7 @@ impl Default for UpdateSoundSets {
 
 impl Wire for UpdateSoundSets {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.sound_sets.is_some() {
             bits.set(0, true)?;
@@ -3467,7 +3356,6 @@ impl Wire for UpdateSoundSets {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.sound_sets {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -3482,12 +3370,11 @@ impl Wire for UpdateSoundSets {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             sound_sets: {
                 if bits.is_set(0)? {
                     let value = {
@@ -3527,8 +3414,6 @@ impl Packet for UpdateSoundSets {
 pub struct UpdateAudioCategories {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `categories`.
     pub categories: Option<BTreeMap<i32, AudioCategory>>,
 }
@@ -3537,7 +3422,6 @@ impl Default for UpdateAudioCategories {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             categories: None,
         }
     }
@@ -3545,7 +3429,7 @@ impl Default for UpdateAudioCategories {
 
 impl Wire for UpdateAudioCategories {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.categories.is_some() {
             bits.set(0, true)?;
@@ -3553,7 +3437,6 @@ impl Wire for UpdateAudioCategories {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.categories {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -3568,12 +3451,11 @@ impl Wire for UpdateAudioCategories {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             categories: {
                 if bits.is_set(0)? {
                     let value = {
@@ -3613,8 +3495,6 @@ impl Packet for UpdateAudioCategories {
 pub struct UpdateReverbEffects {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `effects`.
     pub effects: Option<BTreeMap<i32, ReverbEffect>>,
 }
@@ -3623,7 +3503,6 @@ impl Default for UpdateReverbEffects {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             effects: None,
         }
     }
@@ -3631,7 +3510,7 @@ impl Default for UpdateReverbEffects {
 
 impl Wire for UpdateReverbEffects {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.effects.is_some() {
             bits.set(0, true)?;
@@ -3639,7 +3518,6 @@ impl Wire for UpdateReverbEffects {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.effects {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -3654,12 +3532,11 @@ impl Wire for UpdateReverbEffects {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             effects: {
                 if bits.is_set(0)? {
                     let value = {
@@ -3699,8 +3576,6 @@ impl Packet for UpdateReverbEffects {
 pub struct UpdateEqualizerEffects {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `effects`.
     pub effects: Option<BTreeMap<i32, EqualizerEffect>>,
 }
@@ -3709,7 +3584,6 @@ impl Default for UpdateEqualizerEffects {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             effects: None,
         }
     }
@@ -3717,7 +3591,7 @@ impl Default for UpdateEqualizerEffects {
 
 impl Wire for UpdateEqualizerEffects {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.effects.is_some() {
             bits.set(0, true)?;
@@ -3725,7 +3599,6 @@ impl Wire for UpdateEqualizerEffects {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.effects {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -3740,12 +3613,11 @@ impl Wire for UpdateEqualizerEffects {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             effects: {
                 if bits.is_set(0)? {
                     let value = {
@@ -3785,8 +3657,6 @@ impl Packet for UpdateEqualizerEffects {
 pub struct UpdateFluids {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `fluids`.
     pub fluids: Option<BTreeMap<i32, Fluid>>,
 }
@@ -3795,7 +3665,6 @@ impl Default for UpdateFluids {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             fluids: None,
         }
     }
@@ -3803,7 +3672,7 @@ impl Default for UpdateFluids {
 
 impl Wire for UpdateFluids {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.fluids.is_some() {
             bits.set(0, true)?;
@@ -3811,7 +3680,6 @@ impl Wire for UpdateFluids {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.fluids {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -3826,12 +3694,11 @@ impl Wire for UpdateFluids {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             fluids: {
                 if bits.is_set(0)? {
                     let value = {
@@ -3871,8 +3738,6 @@ impl Packet for UpdateFluids {
 pub struct UpdateTagPatterns {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `patterns`.
     pub patterns: Option<BTreeMap<i32, TagPattern>>,
 }
@@ -3881,7 +3746,6 @@ impl Default for UpdateTagPatterns {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             patterns: None,
         }
     }
@@ -3889,7 +3753,7 @@ impl Default for UpdateTagPatterns {
 
 impl Wire for UpdateTagPatterns {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.patterns.is_some() {
             bits.set(0, true)?;
@@ -3897,7 +3761,6 @@ impl Wire for UpdateTagPatterns {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.patterns {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -3912,12 +3775,11 @@ impl Wire for UpdateTagPatterns {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             patterns: {
                 if bits.is_set(0)? {
                     let value = {
@@ -4099,8 +3961,6 @@ impl Packet for UpdateProjectileConfigs {
 pub struct UpdateEmotes {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `emotes`.
     pub emotes: Option<BTreeMap<i32, ProtocolEmote>>,
 }
@@ -4109,7 +3969,6 @@ impl Default for UpdateEmotes {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             emotes: None,
         }
     }
@@ -4117,7 +3976,7 @@ impl Default for UpdateEmotes {
 
 impl Wire for UpdateEmotes {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.emotes.is_some() {
             bits.set(0, true)?;
@@ -4125,7 +3984,6 @@ impl Wire for UpdateEmotes {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.emotes {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -4140,12 +3998,11 @@ impl Wire for UpdateEmotes {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             emotes: {
                 if bits.is_set(0)? {
                     let value = {
@@ -4185,8 +4042,6 @@ impl Packet for UpdateEmotes {
 pub struct UpdatePhysicalMaterials {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `physicalMaterials`.
     pub physical_materials: Option<BTreeMap<i32, PhysicalMaterial>>,
 }
@@ -4195,7 +4050,6 @@ impl Default for UpdatePhysicalMaterials {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             physical_materials: None,
         }
     }
@@ -4203,7 +4057,7 @@ impl Default for UpdatePhysicalMaterials {
 
 impl Wire for UpdatePhysicalMaterials {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.physical_materials.is_some() {
             bits.set(0, true)?;
@@ -4211,7 +4065,6 @@ impl Wire for UpdatePhysicalMaterials {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.physical_materials {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -4226,12 +4079,11 @@ impl Wire for UpdatePhysicalMaterials {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             physical_materials: {
                 if bits.is_set(0)? {
                     let value = {
@@ -4271,8 +4123,6 @@ impl Packet for UpdatePhysicalMaterials {
 pub struct UpdateMusicContainers {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `musicContainers`.
     pub music_containers: Option<BTreeMap<i32, MusicContainer>>,
 }
@@ -4281,7 +4131,6 @@ impl Default for UpdateMusicContainers {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             music_containers: None,
         }
     }
@@ -4289,7 +4138,7 @@ impl Default for UpdateMusicContainers {
 
 impl Wire for UpdateMusicContainers {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.music_containers.is_some() {
             bits.set(0, true)?;
@@ -4297,7 +4146,6 @@ impl Wire for UpdateMusicContainers {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.music_containers {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -4312,12 +4160,11 @@ impl Wire for UpdateMusicContainers {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             music_containers: {
                 if bits.is_set(0)? {
                     let value = {
@@ -4357,8 +4204,6 @@ impl Packet for UpdateMusicContainers {
 pub struct UpdateAudioStates {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `audioStates`.
     pub audio_states: Option<BTreeMap<i32, AudioState>>,
 }
@@ -4367,7 +4212,6 @@ impl Default for UpdateAudioStates {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             audio_states: None,
         }
     }
@@ -4375,7 +4219,7 @@ impl Default for UpdateAudioStates {
 
 impl Wire for UpdateAudioStates {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.audio_states.is_some() {
             bits.set(0, true)?;
@@ -4383,7 +4227,6 @@ impl Wire for UpdateAudioStates {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.audio_states {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -4398,12 +4241,11 @@ impl Wire for UpdateAudioStates {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             audio_states: {
                 if bits.is_set(0)? {
                     let value = {
@@ -4524,8 +4366,6 @@ impl Packet for UpdateConnectedBlockRuleSets {
 pub struct UpdateMusicTransitions {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `musicTransitions`.
     pub music_transitions: Option<BTreeMap<i32, MusicTransition>>,
 }
@@ -4534,7 +4374,6 @@ impl Default for UpdateMusicTransitions {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             music_transitions: None,
         }
     }
@@ -4542,7 +4381,7 @@ impl Default for UpdateMusicTransitions {
 
 impl Wire for UpdateMusicTransitions {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.music_transitions.is_some() {
             bits.set(0, true)?;
@@ -4550,7 +4389,6 @@ impl Wire for UpdateMusicTransitions {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.music_transitions {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -4565,12 +4403,11 @@ impl Wire for UpdateMusicTransitions {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             music_transitions: {
                 if bits.is_set(0)? {
                     let value = {
@@ -4610,8 +4447,6 @@ impl Packet for UpdateMusicTransitions {
 pub struct UpdateStingers {
     /// `type`.
     pub r#type: UpdateType,
-    /// `maxId`.
-    pub max_id: i32,
     /// `stingers`.
     pub stingers: Option<BTreeMap<i32, Stinger>>,
 }
@@ -4620,7 +4455,6 @@ impl Default for UpdateStingers {
     fn default() -> Self {
         Self {
             r#type: Default::default(),
-            max_id: 0,
             stingers: None,
         }
     }
@@ -4628,7 +4462,7 @@ impl Default for UpdateStingers {
 
 impl Wire for UpdateStingers {
     fn encode(&self, writer: &mut Writer) -> Result<()> {
-        let mut fixed = vec![0u8; 6usize];
+        let mut fixed = vec![0u8; 2usize];
         let mut bits = NullableBitset::new(1usize);
         if self.stingers.is_some() {
             bits.set(0, true)?;
@@ -4636,7 +4470,6 @@ impl Wire for UpdateStingers {
         fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
         let mut vars = Writer::new();
         self.r#type.write_at(&mut fixed, 1, 1)?;
-        write_i32_at(&mut fixed, 2, self.max_id)?;
         if let Some(value) = &self.stingers {
             vars.write_varint(value.len() as u32)?;
             for (key, map_value) in value.iter() {
@@ -4651,12 +4484,11 @@ impl Wire for UpdateStingers {
     }
 
     fn decode(reader: &mut Reader<'_>) -> Result<Self> {
-        let fixed = reader.read_slice(6usize)?.to_vec();
+        let fixed = reader.read_slice(2usize)?.to_vec();
         let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
         let var_start = reader.position();
         Ok(Self {
             r#type: UpdateType::read_at(&fixed, 1, 1)?,
-            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
             stingers: {
                 if bits.is_set(0)? {
                     let value = {
@@ -4857,6 +4689,92 @@ impl Wire for UpdateAbilityKeywords {
 
 impl Packet for UpdateAbilityKeywords {
     const ID: u32 = 94;
+    const CHANNEL: NetworkChannel = NetworkChannel::Default;
+    const DIRECTION: PacketDirection = PacketDirection::ToClient;
+    const COMPRESSED: bool = true;
+    const MAX_SIZE: u32 = 1677721600;
+}
+
+/// Java `UpdateInputActionConfigs`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct UpdateInputActionConfigs {
+    /// `type`.
+    pub r#type: UpdateType,
+    /// `maxId`.
+    pub max_id: i32,
+    /// `inputActions`.
+    pub input_actions: Option<BTreeMap<i32, InputActionConfig>>,
+}
+
+impl Default for UpdateInputActionConfigs {
+    fn default() -> Self {
+        Self {
+            r#type: Default::default(),
+            max_id: 0,
+            input_actions: None,
+        }
+    }
+}
+
+impl Wire for UpdateInputActionConfigs {
+    fn encode(&self, writer: &mut Writer) -> Result<()> {
+        let mut fixed = vec![0u8; 6usize];
+        let mut bits = NullableBitset::new(1usize);
+        if self.input_actions.is_some() {
+            bits.set(0, true)?;
+        }
+        fixed[..bits.as_bytes().len()].copy_from_slice(bits.as_bytes());
+        let mut vars = Writer::new();
+        self.r#type.write_at(&mut fixed, 1, 1)?;
+        write_i32_at(&mut fixed, 2, self.max_id)?;
+        if let Some(value) = &self.input_actions {
+            vars.write_varint(value.len() as u32)?;
+            for (key, map_value) in value.iter() {
+                vars.write_i32(*key);
+                map_value.encode(&mut vars)?;
+            }
+        } else {
+        }
+        writer.write_slice(&fixed);
+        writer.write_slice(vars.as_slice());
+        Ok(())
+    }
+
+    fn decode(reader: &mut Reader<'_>) -> Result<Self> {
+        let fixed = reader.read_slice(6usize)?.to_vec();
+        let bits = NullableBitset::from_bytes(fixed[..1usize].to_vec());
+        let var_start = reader.position();
+        Ok(Self {
+            r#type: UpdateType::read_at(&fixed, 1, 1)?,
+            max_id: read_at(&fixed, 2, |reader| reader.read_i32())?,
+            input_actions: {
+                if bits.is_set(0)? {
+                    let value = {
+                        let count = reader.read_length("inputActions", 4096000usize)?;
+                        let mut mapped = BTreeMap::new();
+                        for _ in 0..count {
+                            let key = reader.read_i32()?;
+                            let map_value = InputActionConfig::decode(reader)?;
+                            if mapped.insert(key.clone(), map_value).is_some() {
+                                return Err(crate::io::ProtocolError::DuplicateMapKey {
+                                    field: "inputActions",
+                                    key: format!("{:?}", key),
+                                });
+                            }
+                        }
+                        mapped
+                    };
+                    Some(value)
+                } else {
+                    None
+                }
+            },
+        })
+    }
+}
+
+impl Packet for UpdateInputActionConfigs {
+    const ID: u32 = 95;
     const CHANNEL: NetworkChannel = NetworkChannel::Default;
     const DIRECTION: PacketDirection = PacketDirection::ToClient;
     const COMPRESSED: bool = true;

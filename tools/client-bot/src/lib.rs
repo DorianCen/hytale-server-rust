@@ -16,20 +16,27 @@ use hytale_net::{
 };
 use hytale_protocol::frame::{decode_frame, encode_frame, MAX_PACKET_SIZE};
 use hytale_protocol::generated::assets::{
-    UpdateBlockBreakingDecals, UpdateBlockHitboxes, UpdateBlockParticleSets, UpdateBlockSoundSets,
-    UpdateBlockTypes, UpdateEntityEffects, UpdateEntityStatTypes, UpdateEnvironments,
-    UpdateFluidFX, UpdateFluids, UpdateItemCategories, UpdateItemPlayerAnimations,
-    UpdateItemQualities, UpdateItemReticles, UpdateItemSoundSets, UpdateItems,
-    UpdatePhysicalMaterials, UpdateProjectileConfigs, UpdateSoundEvents, UpdateTagPatterns,
-    UpdateTranslations, UpdateWeathers,
+    UpdateAbilityKeywords, UpdateAmbienceFX, UpdateAudioCategories, UpdateAudioStates,
+    UpdateBeamConfigs, UpdateBlockBreakingDecals, UpdateBlockGroups, UpdateBlockHitboxes,
+    UpdateBlockParticleSets, UpdateBlockSets, UpdateBlockSoundSets, UpdateBlockTypes,
+    UpdateConnectedBlockRuleSets, UpdateEntityEffects, UpdateEntityStatTypes,
+    UpdateEntityUIComponents, UpdateEnvironments, UpdateEqualizerEffects,
+    UpdateFieldcraftCategories, UpdateFluidFX, UpdateFluids, UpdateHitboxCollisionConfig,
+    UpdateInputActionConfigs, UpdateInteractions, UpdateItemCategories, UpdateItemPlayerAnimations,
+    UpdateItemQualities, UpdateItemReticles, UpdateItemSoundSets, UpdateItems, UpdateModelvfxs,
+    UpdateMusicContainers, UpdateMusicTransitions, UpdateParticleSpawners, UpdateParticleSystems,
+    UpdatePhysicalMaterials, UpdateProjectileConfigs, UpdateRecipes, UpdateRepulsionConfig,
+    UpdateResourceTypes, UpdateReverbEffects, UpdateRootInteractions, UpdateSoundEvents,
+    UpdateSoundSets, UpdateStingers, UpdateTagPatterns, UpdateTrails, UpdateTranslations,
+    UpdateUnarmedInteractions, UpdateWeathers,
 };
 use hytale_protocol::generated::auth::{AuthGrant, AuthToken, ConnectAccept, ServerAuthToken};
 use hytale_protocol::generated::common::{
     Asset, BlockDamageCmd, BlockPosition, ClientDisconnectReason, ComponentUpdate, DisconnectType,
-    FormattedMessage, GameMode, InteractionChainData, InteractionState, InteractionSyncData,
-    InteractionType, MapMarker, MouseButtonEvent, MouseButtonState, MouseButtonType,
-    MovementSettings, Page, PlaceMode, PlayerSkin, PongType, Position, SyncInteractionChain,
-    TeleportAck, WindowType, WorldInteraction,
+    FormattedMessage, GameMode, InputActionTrigger, InteractionChainData, InteractionState,
+    InteractionSyncData, InteractionType, MapMarker, MouseButtonEvent, MouseButtonState,
+    MouseButtonType, MovementSettings, Page, PlaceMode, PlayerSkin, PongType, Position,
+    SyncInteractionChain, TeleportAck, WindowType, WorldInteraction,
 };
 use hytale_protocol::generated::connection::{
     ClientDisconnect, ClientType, Connect, InsecurePlayerOptions, NetworkTick, Ping, Pong,
@@ -46,6 +53,7 @@ use hytale_protocol::generated::player::{
     ClientMovement, ClientReady, ClientTeleport, JoinWorld, MouseInteraction, SetClientId,
     SetGameMode, SyncPlayerPreferences, UpdateMovementSettings,
 };
+use hytale_protocol::generated::registry::settings;
 use hytale_protocol::generated::setup::{
     AssetFinalize, AssetInitialize, AssetPart, RequestAssets, RequestCommonAssetsRebuild,
     ServerTags, SetTimeDilation, SetUpdateRate, SetupFinalize, UpdateFeatures, ViewRadius,
@@ -64,11 +72,11 @@ use sha2::{Digest, Sha256};
 use thiserror::Error;
 
 /// Java `ProtocolSettings.PROTOCOL_CRC`.
-pub const DEFAULT_PROTOCOL_CRC: i32 = -386_561_135;
+pub const DEFAULT_PROTOCOL_CRC: i32 = settings::CRC;
 /// Java `ProtocolSettings.PROTOCOL_BUILD_NUMBER`.
-pub const DEFAULT_PROTOCOL_BUILD: i32 = 258;
+pub const DEFAULT_PROTOCOL_BUILD: i32 = settings::BUILD_NUMBER as i32;
 /// Java `ProtocolSettings.PROTOCOL_VERSION`.
-pub const DEFAULT_PROTOCOL_VERSION: i32 = 3;
+pub const DEFAULT_PROTOCOL_VERSION: i32 = settings::VERSION as i32;
 
 /// Build the initial client `Connect` packet.
 pub fn build_connect(
@@ -806,6 +814,8 @@ pub async fn dev_join(
                         new_forks: None,
                         operation_base_index: 0,
                         interaction_data: Some(vec![Some(sync)]),
+                        input_action_id: None,
+                        input_action_trigger: InputActionTrigger::Started,
                     }],
                 },
                 3,
@@ -959,12 +969,11 @@ async fn observe_players(
                     }
                     ServerMessage::ID => {
                         let packet: ServerMessage = frame.decode()?;
-                        if let Some(message) = packet.message {
-                            if let Some(raw) = &message.raw_text {
-                                observation.server_messages.push(raw.clone());
-                            }
-                            observation.formatted_messages.push(message);
+                        let message = packet.message;
+                        if let Some(raw) = &message.raw_text {
+                            observation.server_messages.push(raw.clone());
                         }
+                        observation.formatted_messages.push(message);
                     }
                     ArgValuesResponse::ID => {
                         let packet: ArgValuesResponse = frame.decode()?;
@@ -1091,15 +1100,14 @@ async fn observe_players(
                         UpdateBlockDamage::ID => {
                             let update =
                                 UpdateBlockDamage::decode(&mut Reader::new(&frame.payload))?;
-                            if let Some(position) = update.block_position {
-                                observation.block_damages.push(ObservedBlockDamage {
-                                    x: position.x,
-                                    y: position.y,
-                                    z: position.z,
-                                    damage: update.damage,
-                                    delta: update.delta,
-                                });
-                            }
+                            let position = update.block_position;
+                            observation.block_damages.push(ObservedBlockDamage {
+                                x: position.x,
+                                y: position.y,
+                                z: position.z,
+                                damage: update.damage,
+                                delta: update.delta,
+                            });
                         }
                         UpdateBlockDamages::ID => {
                             let update =
@@ -1606,7 +1614,35 @@ pub async fn auth_join_with_tokens(
             | UpdateEntityEffects::ID
             | UpdateProjectileConfigs::ID
             | UpdateWeathers::ID
-            | UpdateItems::ID => {
+            | UpdateItems::ID
+            | UpdateBlockSets::ID
+            | UpdateBlockGroups::ID
+            | UpdateTrails::ID
+            | UpdateParticleSystems::ID
+            | UpdateParticleSpawners::ID
+            | UpdateModelvfxs::ID
+            | UpdateFieldcraftCategories::ID
+            | UpdateResourceTypes::ID
+            | UpdateRecipes::ID
+            | UpdateAmbienceFX::ID
+            | UpdateInteractions::ID
+            | UpdateRootInteractions::ID
+            | UpdateInputActionConfigs::ID
+            | UpdateUnarmedInteractions::ID
+            | UpdateEntityUIComponents::ID
+            | UpdateHitboxCollisionConfig::ID
+            | UpdateRepulsionConfig::ID
+            | UpdateSoundSets::ID
+            | UpdateAudioCategories::ID
+            | UpdateReverbEffects::ID
+            | UpdateEqualizerEffects::ID
+            | UpdateMusicContainers::ID
+            | UpdateAudioStates::ID
+            | UpdateConnectedBlockRuleSets::ID
+            | UpdateMusicTransitions::ID
+            | UpdateStingers::ID
+            | UpdateBeamConfigs::ID
+            | UpdateAbilityKeywords::ID => {
                 report.config_packets.push(frame.packet_id);
             }
             WorldLoadFinished::ID => {
@@ -1804,7 +1840,7 @@ async fn enter_game_client(
             }
             UpdateTime::ID => {
                 let packet: UpdateTime = frame.decode()?;
-                game.initial_time = packet.game_time.map(|time| (time.seconds, time.nanos));
+                game.initial_time = Some((packet.game_time.seconds, packet.game_time.nanos));
             }
             Ping::ID => answer_ping(writer, &frame).await?,
             ServerDisconnect::ID => {
@@ -1932,7 +1968,7 @@ async fn finish_game(
             }
             UpdateTime::ID => {
                 let packet: UpdateTime = frame.decode()?;
-                game.initial_time = packet.game_time.map(|time| (time.seconds, time.nanos));
+                game.initial_time = Some((packet.game_time.seconds, packet.game_time.nanos));
             }
             Ping::ID => answer_ping(writer, &frame).await?,
             ServerDisconnect::ID => {
@@ -1968,9 +2004,8 @@ async fn observe_time(
         match frame.packet_id {
             UpdateTime::ID => {
                 let packet: UpdateTime = frame.decode()?;
-                if let Some(time) = packet.game_time {
-                    updates.push((time.seconds, time.nanos));
-                }
+                let time = packet.game_time;
+                updates.push((time.seconds, time.nanos));
             }
             UpdateTimeSettings::ID => {
                 game.time_settings = Some(frame.decode()?);

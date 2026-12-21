@@ -11,7 +11,7 @@ use std::collections::BTreeMap;
 use hytale_protocol::generated::assets::UpdateTagPatterns;
 use hytale_protocol::generated::common::{TagPattern, TagPatternType, UpdateType};
 
-use crate::packets::{invalid, next_id, AssetPacket, AssetPacketError, Result, TagRegistry};
+use crate::packets::{invalid, AssetPacket, AssetPacketError, Result, TagRegistry};
 use crate::registry::{AssetRegistry, TagPatternNode};
 
 /// Encode the `UpdateTagPatterns` init packet from the registry snapshot.
@@ -30,7 +30,6 @@ pub(crate) fn tag_pattern_packet(
 
     let packet = UpdateTagPatterns {
         r#type: UpdateType::Init,
-        max_id: next_id(&registry.tag_patterns, "TagPattern")?,
         patterns: Some(patterns),
     };
     AssetPacket::encode("TagPattern", &packet)

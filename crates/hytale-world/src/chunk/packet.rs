@@ -36,6 +36,7 @@ impl ChunkColumn {
             z: self.z(),
             heightmap,
             tintmap: to_i8_vec(self.tint_bytes()),
+            chunk_grid_network_id: 0,
         })
     }
 
@@ -45,6 +46,7 @@ impl ChunkColumn {
             x: self.x(),
             z: self.z(),
             tintmap: to_i8_vec(self.tint_bytes()),
+            chunk_grid_network_id: 0,
         }
     }
 
@@ -81,6 +83,7 @@ impl ChunkColumn {
             local_light,
             global_light: None,
             data,
+            chunk_grid_network_id: 0,
         })
     }
 
@@ -96,6 +99,7 @@ impl ChunkColumn {
             y: section_y,
             z: self.z(),
             environments: to_i8_vec(environments),
+            chunk_grid_network_id: 0,
         })
     }
 
@@ -112,6 +116,7 @@ impl ChunkColumn {
             y: section_y,
             z: self.z(),
             data: Some(to_i8_vec(section.fluid.serialize_for_packet())),
+            chunk_grid_network_id: 0,
         })
     }
 }

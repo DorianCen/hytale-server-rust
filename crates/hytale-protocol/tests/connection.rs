@@ -35,7 +35,7 @@ where
 fn sample_connect() -> Connect {
     Connect {
         protocol_crc: 0x1234_5678,
-        protocol_build_number: 258,
+        protocol_build_number: 299,
         client_version: "2026.01.01".to_string(),
         client_type: ClientType::Game,
         identity_token: Some("identity-token".to_string()),
@@ -52,6 +52,7 @@ fn sample_connect() -> Connect {
 fn connect_round_trip_with_all_nullable_fields() {
     let decoded = roundtrip(&sample_connect());
     assert_eq!(decoded.protocol_crc, 0x1234_5678);
+    assert_eq!(decoded.protocol_build_number, 299);
     assert_eq!(decoded.client_type, ClientType::Game);
     assert_eq!(decoded.referral_source.expect("source").port, 5520);
     assert_eq!(Connect::ID, 0);
