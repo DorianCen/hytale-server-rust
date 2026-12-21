@@ -63,7 +63,7 @@ fn index_metadata_matches_committed_payloads() {
     .expect("parse asset index");
 
     let stores = index["stores"].as_array().expect("stores array");
-    assert_eq!(stores.len(), 26, "phase-2 store count");
+    assert_eq!(stores.len(), 27, "phase-2 store count");
 
     for store in stores {
         let name = store["store"].as_str().expect("store name");
@@ -90,15 +90,14 @@ fn index_metadata_matches_committed_payloads() {
 }
 
 #[test]
-fn p0_payloads_are_unchanged_in_size() {
-    // The phase-2 re-baseline changed four P0 hashes but not their sizes.
+fn p0_payload_sizes_match_the_build299_goldens() {
     for (store, size) in [
-        ("BlockBoundingBoxes", 12_079usize),
-        ("BlockType", 5_872_115),
-        ("Environment", 7_514),
-        ("Fluid", 5_580),
-        ("Item", 2_628_479),
-        ("PhysicalMaterial", 325),
+        ("BlockBoundingBoxes", 12_075usize),
+        ("BlockType", 5_909_028),
+        ("Environment", 7_510),
+        ("Fluid", 6_175),
+        ("Item", 2_651_099),
+        ("PhysicalMaterial", 321),
     ] {
         assert_eq!(payload(store).len(), size, "{store}: P0 payload size");
     }

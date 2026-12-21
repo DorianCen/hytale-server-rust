@@ -103,7 +103,17 @@
           "soundEvent": "SFX_Flame_Break",
           "placeFluid": false
         },
+        "Water_NoRegen": {
+          "blockToPlace": "Rock_Stone_Cobble",
+          "soundEvent": "SFX_Flame_Break",
+          "placeFluid": false
+        },
         "Water_Source": {
+          "blockToPlace": "Rock_Stone",
+          "soundEvent": "SFX_Flame_Break",
+          "placeFluid": false
+        },
+        "Water_Source_NoRegen": {
           "blockToPlace": "Rock_Stone",
           "soundEvent": "SFX_Flame_Break",
           "placeFluid": false
@@ -124,7 +134,17 @@
           "soundEvent": "SFX_Flame_Break",
           "placeFluid": false
         },
+        "Water_NoRegen": {
+          "blockToPlace": "Rock_Stone_Cobble",
+          "soundEvent": "SFX_Flame_Break",
+          "placeFluid": false
+        },
         "Water_Source": {
+          "blockToPlace": "Rock_Stone",
+          "soundEvent": "SFX_Flame_Break",
+          "placeFluid": false
+        },
+        "Water_Source_NoRegen": {
           "blockToPlace": "Rock_Stone",
           "soundEvent": "SFX_Flame_Break",
           "placeFluid": false

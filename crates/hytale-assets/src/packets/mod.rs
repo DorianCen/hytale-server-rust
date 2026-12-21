@@ -16,6 +16,7 @@
 
 mod block_type;
 mod child;
+mod input_action;
 mod item;
 mod tag_pattern;
 
@@ -55,30 +56,30 @@ use hytale_protocol::generated::common::{
     EntityStatResetBehavior, EntityStatType, EntityUIComponent, EntityUIType, EqualizerEffect,
     ExtrudePlaceBlockInteraction, FXRenderMode, FaceTagConnectedBlockRule, FadeCurve, FailOnType,
     FirstClickInteraction, Fluid, FluidDrawType, FluidParticle, FogOptions, GameMode,
-    GroundedConditionInteraction, Hitbox, HitboxCollisionConfig, HorizontalMusicContainer,
-    HorizontalSelector, HorizontalSelectorDirection, InitialVelocity, Interaction,
-    InteractionCooldown, InteractionTarget, InteractionType, IntersectionHighlight, ItemAnimation,
-    ItemCategory, ItemGridInfoDisplayMode, ItemPlayerAnimations, ItemPullbackConfiguration,
-    ItemQuality, ItemReticle, ItemReticleClientEvent, ItemReticleConfig, ItemSoundEvent,
-    ItemSoundSet, LayerPlacement, LoopOption, Match, MaterialQuantity,
-    MemoriesConditionInteraction, Model, ModelParticle, ModelVFX, ModifyInventoryInteraction,
-    MovementConditionInteraction, MusicContainer, MusicMarker, MusicSync, MusicTransition,
-    MusicTransitionType, NearFar, NotConnectedBlockRule, Opacity, OrConnectedBlockRule,
-    OverlapBehavior as ProtocolOverlapBehavior, ParallelInteraction, Particle,
-    ParticleAnimationFrame, ParticleAttractor, ParticleCollision, ParticleCollisionAction,
-    ParticleCollisionBlockType, ParticleRotationInfluence, ParticleScaleRatioConstraint,
-    ParticleSpawner, ParticleSpawnerGroup, ParticleSystem, ParticleUVOption, PhysicalMaterial,
-    PhysicsConfig, PhysicsType, PickBlockInteraction, PlaceBlockInteraction,
-    PlaceModeSelectInteraction, ProjectileConfig, ProjectileInteraction, RandomMode,
-    RandomMusicContainer, Range, RangeVector2f, RangeVector3f, Rangeb, Rangef, RaycastSelector,
-    RemoveEntityInteraction, RepeatInteraction, ReplaceInteraction, RepulsionConfig,
-    ResetCooldownInteraction, ResourceType, ReverbEffect, RoofState, RootInteraction, RotationMode,
-    SegmentMusicContainer, SelectInteraction, Selector, SelectorAnchor, SequenceMusicContainer,
-    SerialInteraction, ShaderType, ShapeConnectedBlockRule, ShelterType, SimpleBlockInteraction,
-    SimpleInteraction, SingleTrackMusicContainer, Size, SoftParticle, SoundCategory, SoundSet,
-    SpaceSize, StabSelector, StateBinding, StateDelta, StateFade, StatsConditionInteraction,
-    Stinger, StingerBinding, StingerShortLead, SubCategoryDefinition,
-    SurfaceDrawPlaceBlockInteraction, SurfaceType, SwitchTo, SyncPoint,
+    GroundedConditionInteraction, HitSphere, Hitbox, HitboxCollisionConfig,
+    HorizontalMusicContainer, HorizontalSelector, HorizontalSelectorDirection, InitialVelocity,
+    Interaction, InteractionCooldown, InteractionTarget, InteractionType, IntersectionHighlight,
+    ItemAnimation, ItemCategory, ItemGridInfoDisplayMode, ItemPlayerAnimations,
+    ItemPullbackConfiguration, ItemQuality, ItemReticle, ItemReticleClientEvent, ItemReticleConfig,
+    ItemSoundEvent, ItemSoundSet, LayerPlacement, LoopOption, Match, MaterialQuantity,
+    MemoriesConditionInteraction, Model, ModelAttachment, ModelParticle, ModelVFX,
+    ModifyInventoryInteraction, MovementConditionInteraction, MusicContainer, MusicMarker,
+    MusicSync, MusicTransition, MusicTransitionType, NearFar, NotConnectedBlockRule, Opacity,
+    OrConnectedBlockRule, OverlapBehavior as ProtocolOverlapBehavior, ParallelInteraction,
+    Particle, ParticleAnimationFrame, ParticleAttractor, ParticleCollision,
+    ParticleCollisionAction, ParticleCollisionBlockType, ParticleRotationInfluence,
+    ParticleScaleRatioConstraint, ParticleSpawner, ParticleSpawnerGroup, ParticleSystem,
+    ParticleUVOption, PhysicalMaterial, PhysicsConfig, PhysicsType, PickBlockInteraction,
+    PlaceBlockInteraction, PlaceModeSelectInteraction, ProjectileConfig, ProjectileInteraction,
+    RandomMode, RandomMusicContainer, Range, RangeVector2f, RangeVector3f, Rangeb, Rangef,
+    RaycastSelector, RemoveEntityInteraction, RepeatInteraction, ReplaceInteraction,
+    RepulsionConfig, ResetCooldownInteraction, ResourceType, ReverbEffect, RoofState,
+    RootInteraction, RotationMode, SegmentMusicContainer, SelectInteraction, Selector,
+    SelectorAnchor, SequenceMusicContainer, SerialInteraction, ShaderType, ShapeConnectedBlockRule,
+    ShelterType, SimpleBlockInteraction, SimpleInteraction, SingleTrackMusicContainer, Size,
+    SoftParticle, SoundCategory, SoundSet, SpaceSize, StabSelector, StateBinding, StateDelta,
+    StateFade, StatsConditionInteraction, Stinger, StingerBinding, StingerShortLead,
+    SubCategoryDefinition, SurfaceDrawPlaceBlockInteraction, SurfaceType, SwitchTo, SyncPoint,
     TagPatternConnectedBlockShape, TemplatedConnectedBlockShape, TempoSettings, Trail,
     TriggerCooldownInteraction, UVMotion, UVMotionCurveType, UpdateType, UseBlockInteraction,
     UseEntityInteraction, ValueType, Vector2i, Vector3i, WaitForDataFrom, Weather, WeatherParticle,
@@ -163,6 +164,13 @@ impl TagRegistry {
         // only by a pattern still receives a deterministic client index.
         for record in registry.tag_patterns.iter() {
             collect_pattern_tags(&record.value.pattern, &mut names);
+        }
+        // `ItemReticleConfig.processConfig` assigns every server-event key a
+        // global tag index (`AssetRegistry.getOrCreateTagIndex`).
+        for record in registry.item_reticles.iter() {
+            if let Some(events) = record.value.get("ServerEvents").and_then(Value::as_object) {
+                names.extend(events.keys().cloned());
+            }
         }
         let indexes = names
             .into_iter()
@@ -299,7 +307,7 @@ impl AssetRegistry {
                 self.block_breaking_decal_packet()?,
                 self.item_sound_set_packet()?,
                 self.item_quality_packet()?,
-                self.item_reticle_packet()?,
+                self.item_reticle_packet_with_tags(&tags)?,
                 self.item_category_packet()?,
                 self.item_player_animations_packet()?,
                 self.entity_stat_types_packet()?,
@@ -325,6 +333,10 @@ impl AssetRegistry {
                 self.ambience_fx_packet()?,
                 self.interactions_packet()?,
                 self.root_interactions_packet()?,
+                // Java loads `InputActionDefinition` after `RootInteraction`
+                // (and registers it after `BlockBoundingBoxes`); its configs
+                // reference root-interaction indexes.
+                self.input_action_configs_packet()?,
                 self.unarmed_interactions_packet()?,
                 self.entity_ui_components_packet()?,
                 self.hitbox_collision_configs_packet()?,
@@ -1408,7 +1420,12 @@ impl AssetRegistry {
 
     /// `UpdateItemReticles` (id 57) from the `ItemReticleConfig` store.
     pub fn item_reticle_packet(&self) -> Result<AssetPacket> {
-        let event_indexes = self.reticle_event_indexes();
+        let tags = TagRegistry::from_assets(self);
+        self.item_reticle_packet_with_tags(&tags)
+    }
+
+    fn item_reticle_packet_with_tags(&self, tags: &TagRegistry) -> Result<AssetPacket> {
+        let event_indexes = tags.map();
         let mut reticles = BTreeMap::new();
         for record in self.item_reticles.iter() {
             let id = record.id.ok_or_else(|| AssetPacketError::MissingId {
@@ -1589,6 +1606,20 @@ impl AssetRegistry {
                     stat_modifiers.insert(stat, amount.as_f64().unwrap_or(0.0) as f32);
                 }
             }
+            let model_attachments = json
+                .get("ModelAttachments")
+                .and_then(Value::as_array)
+                .map(|items| items.iter().filter_map(model_attachment).collect());
+            let cosmetics_to_hide =
+                json.get("CosmeticsToHide")
+                    .and_then(Value::as_array)
+                    .map(|items| {
+                        items
+                            .iter()
+                            .filter_map(Value::as_str)
+                            .filter_map(item::cosmetic)
+                            .collect()
+                    });
             effects.insert(
                 id,
                 EntityEffect {
@@ -1598,6 +1629,8 @@ impl AssetRegistry {
                     world_removal_sound_event_index: sound("WorldRemovalSoundEventId"),
                     local_removal_sound_event_index: sound("LocalRemovalSoundEventId"),
                     model_override: None,
+                    model_attachments,
+                    cosmetics_to_hide,
                     duration: json.get("Duration").and_then(Value::as_f64).unwrap_or(0.0) as f32,
                     infinite: json
                         .get("Infinite")
@@ -1665,24 +1698,46 @@ impl AssetRegistry {
                 scale: 1.0,
                 ..Model::default()
             });
+            // Java `HitSphereConfig` and the field defaults on
+            // `ProjectileConfig` (`HitBoxScale = 1`).
+            let hit_sphere = json
+                .get("HitSphere")
+                .and_then(Value::as_object)
+                .map(|sphere| HitSphere {
+                    radius: map_number(sphere, "Radius"),
+                });
+            let hit_box_scale = json
+                .get("HitBoxScale")
+                .and_then(Value::as_f64)
+                .unwrap_or(1.0) as f32;
+            let minimum_hit_box_dimension = json
+                .get("MinimumHitBoxDimension")
+                .and_then(Value::as_f64)
+                .unwrap_or(0.0) as f32;
             configs.insert(
                 record.key.clone(),
                 ProjectileConfig {
                     physics_config: physics,
                     model,
-                    launch_force: number(json, "LaunchForce"),
+                    launch_force: json
+                        .get("LaunchForce")
+                        .and_then(Value::as_f64)
+                        .unwrap_or(1.0),
                     spawn_offset: json.get("SpawnOffset").map(|offset| Vector3f {
                         x: number(offset, "X") as f32,
                         y: number(offset, "Y") as f32,
                         z: number(offset, "Z") as f32,
                     }),
-                    rotation_offset: json.get("RotationOffset").map(|rotation| Direction {
-                        pitch: number(rotation, "Pitch") as f32,
-                        yaw: number(rotation, "Yaw") as f32,
-                        roll: number(rotation, "Roll") as f32,
-                    }),
-                    rotate_spawn_offset_by_pitch: boolean(json, "RotateSpawnOffsetByPitch", false),
-                    rotate_spawn_offset_by_yaw: boolean(json, "RotateSpawnOffsetByYaw", false),
+                    rotation_offset: json
+                        .get("SpawnRotationOffset")
+                        .and_then(Value::as_object)
+                        .map(|rotation| Direction {
+                            pitch: map_number(rotation, "Pitch") as f32 * DEG_TO_RAD,
+                            yaw: map_number(rotation, "Yaw") as f32 * DEG_TO_RAD,
+                            roll: map_number(rotation, "Roll") as f32 * DEG_TO_RAD,
+                        }),
+                    rotate_spawn_offset_by_pitch: boolean(json, "RotateSpawnOffsetByPitch", true),
+                    rotate_spawn_offset_by_yaw: boolean(json, "RotateSpawnOffsetByYaw", true),
                     interactions: None,
                     launch_local_sound_event_index: sound_index(
                         self,
@@ -1695,8 +1750,11 @@ impl AssetRegistry {
                         "LaunchWorldSoundEventId",
                     ),
                     projectile_sound_event_index: sound_index(self, json, "ProjectileSoundEventId"),
-                    min_scale: number(json, "MinScale") as f32,
-                    max_scale: number(json, "MaxScale") as f32,
+                    min_scale: json.get("MinScale").and_then(Value::as_f64).unwrap_or(1.0) as f32,
+                    max_scale: json.get("MaxScale").and_then(Value::as_f64).unwrap_or(1.0) as f32,
+                    hit_sphere,
+                    hit_box_scale,
+                    minimum_hit_box_dimension,
                 },
             );
         }
@@ -1871,20 +1929,6 @@ impl AssetRegistry {
     /// Java's `ItemReticleConfig` keys server events by `AssetRegistry`'s global
     /// tag index. That index depends on the whole 54-store load order, so this
     /// snapshot assigns deterministic indexes over the reticle event names.
-    fn reticle_event_indexes(&self) -> BTreeMap<String, i32> {
-        let mut names = BTreeSet::new();
-        for record in self.item_reticles.iter() {
-            if let Some(events) = record.value.get("ServerEvents").and_then(Value::as_object) {
-                names.extend(events.keys().cloned());
-            }
-        }
-        names
-            .into_iter()
-            .enumerate()
-            .map(|(index, name)| (name, index as i32))
-            .collect()
-    }
-
     /// `UpdateFluids` (id 83) from the P0 `Fluid` store.
     pub fn fluid_packet(&self, tags: &TagRegistry) -> Result<AssetPacket> {
         let mut fluids = BTreeMap::new();
@@ -2052,6 +2096,9 @@ pub struct ConfigAssets {
 }
 
 const UNKNOWN_TEXTURE: &str = "BlockTextures/Unknown.png";
+
+/// Java `TrigMathUtil.degToRad`.
+const DEG_TO_RAD: f32 = std::f32::consts::PI / 180.0;
 
 fn text(json: &Value, name: &str) -> Option<String> {
     json.get(name)
@@ -6004,6 +6051,15 @@ fn block_textures(value: Option<&Value>, fallback: &str) -> Result<Vec<BlockText
         });
     }
     Ok(textures)
+}
+
+fn model_attachment(value: &Value) -> Option<ModelAttachment> {
+    Some(ModelAttachment {
+        model: text(value, "Model"),
+        texture: text(value, "Texture"),
+        gradient_set: text(value, "GradientSet"),
+        gradient_id: text(value, "GradientId"),
+    })
 }
 
 fn model_particles(value: Option<&Value>) -> Result<Vec<ModelParticle>> {

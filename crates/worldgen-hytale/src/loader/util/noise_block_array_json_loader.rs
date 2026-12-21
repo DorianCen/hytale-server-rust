@@ -249,7 +249,7 @@ mod tests {
         assert_eq!(array.get_entries().len(), 1);
         let entry = &array.get_entries()[0];
         assert_eq!(entry.get_block_name(), "Rock_Stone");
-        assert_eq!(entry.get_block_entry().block_id, 1527);
+        assert_eq!(entry.get_block_entry().block_id, 1528);
         assert_eq!(entry.get_repetitions(0, 0.0, 0.0), 2);
     }
 
@@ -261,8 +261,8 @@ mod tests {
         )
         .load();
         assert_eq!(array.get_entries().len(), 2);
-        assert_eq!(array.get_entries()[0].get_block_entry().block_id, 1527);
-        assert_eq!(array.get_entries()[1].get_block_entry().block_id, 445);
+        assert_eq!(array.get_entries()[0].get_block_entry().block_id, 1528);
+        assert_eq!(array.get_entries()[1].get_block_entry().block_id, 449);
     }
 
     #[test]

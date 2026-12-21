@@ -640,6 +640,7 @@ fn particle_event(name: &str) -> Option<BlockParticleEvent> {
         "Break" => BlockParticleEvent::Break,
         "Build" => BlockParticleEvent::Build,
         "Physics" => BlockParticleEvent::Physics,
+        "SourceGeneration" => BlockParticleEvent::SourceGeneration,
         _ => return None,
     })
 }

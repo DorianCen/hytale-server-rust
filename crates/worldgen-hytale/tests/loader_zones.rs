@@ -145,7 +145,7 @@ fn write_minimal_world() -> String {
 
     // One tile biome with real block/fluid/environment names. The ids come
     // from `testdata/golden/registries.json` (the Java asset pipeline dump):
-    // Rock_Bedrock=445, Rock_Stone=1527, Soil_Grass=1250, Water_Source=2,
+    // Rock_Bedrock=449, Rock_Stone=1528, Soil_Grass=1250, Water_Source=2,
     // environment Default=58.
     //
     // `TerrainHeightThreshold` is REQUIRED (Java: an absent key is an NPE
@@ -250,7 +250,7 @@ fn minimal_world_loads_end_to_end() {
     let biome = &biomes[0];
 
     let layers = biome.get_layer_container();
-    assert_eq!(layers.get_filling().block_id, 445, "Rock_Bedrock");
+    assert_eq!(layers.get_filling().block_id, 449, "Rock_Bedrock");
     assert_eq!(layers.get_filling_environment(), 58, "environment Default");
 
     assert_eq!(layers.get_static_layers().len(), 1);
@@ -262,7 +262,7 @@ fn minimal_world_loads_end_to_end() {
             .get_block_array()
             .get_top_block_at(0, 0.0, 0.0)
             .block_id,
-        1527,
+        1528,
         "Rock_Stone"
     );
     assert_eq!(static_entry.get_min_int(0, 0, 0), 10);
@@ -289,7 +289,7 @@ fn minimal_world_loads_end_to_end() {
     assert_eq!(part.get_entry().block_id, 1250, "Soil_Grass");
     assert_eq!(part.get_offset(), 2);
     assert!(
-        cover.get_parent_condition().eval(445, 0),
+        cover.get_parent_condition().eval(449, 0),
         "Rock_Bedrock parent"
     );
 

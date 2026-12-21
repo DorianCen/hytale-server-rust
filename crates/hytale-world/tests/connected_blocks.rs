@@ -48,7 +48,7 @@ fn a_pipe_resolves_its_corner_variant_and_updates_neighbours() {
     let pack = AssetPack::open(repo_root().join("Assets/Assets.zip")).expect("open pack");
     let assets = AssetRegistry::load_phase2(&pack).expect("load phase-2 assets");
     let catalog = ConnectedBlockCatalog::from_assets(&assets);
-    assert_eq!(catalog.len(), 3, "three patterned pipe rule sets load");
+    assert_eq!(catalog.len(), 6, "six patterned rule sets load");
 
     let straight = assets
         .block_types

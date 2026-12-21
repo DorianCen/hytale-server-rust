@@ -18,12 +18,13 @@ use hytale_protocol::generated::assets::{
     UpdateConnectedBlockRuleSets, UpdateEntityEffects, UpdateEntityStatTypes,
     UpdateEntityUIComponents, UpdateEnvironments, UpdateEqualizerEffects,
     UpdateFieldcraftCategories, UpdateFluidFX, UpdateFluids, UpdateHitboxCollisionConfig,
-    UpdateInteractions, UpdateItemCategories, UpdateItemPlayerAnimations, UpdateItemQualities,
-    UpdateItemReticles, UpdateItemSoundSets, UpdateItems, UpdateModelvfxs, UpdateMusicContainers,
-    UpdateMusicTransitions, UpdateParticleSpawners, UpdateParticleSystems, UpdatePhysicalMaterials,
-    UpdateProjectileConfigs, UpdateRecipes, UpdateRepulsionConfig, UpdateResourceTypes,
-    UpdateReverbEffects, UpdateRootInteractions, UpdateSoundEvents, UpdateSoundSets,
-    UpdateStingers, UpdateTagPatterns, UpdateTrails, UpdateUnarmedInteractions, UpdateWeathers,
+    UpdateInputActionConfigs, UpdateInteractions, UpdateItemCategories, UpdateItemPlayerAnimations,
+    UpdateItemQualities, UpdateItemReticles, UpdateItemSoundSets, UpdateItems, UpdateModelvfxs,
+    UpdateMusicContainers, UpdateMusicTransitions, UpdateParticleSpawners, UpdateParticleSystems,
+    UpdatePhysicalMaterials, UpdateProjectileConfigs, UpdateRecipes, UpdateRepulsionConfig,
+    UpdateResourceTypes, UpdateReverbEffects, UpdateRootInteractions, UpdateSoundEvents,
+    UpdateSoundSets, UpdateStingers, UpdateTagPatterns, UpdateTrails, UpdateUnarmedInteractions,
+    UpdateWeathers,
 };
 use hytale_protocol::generated::common::{TagPattern, TagPatternType};
 use hytale_protocol::generated::wire::{Packet, Wire};
@@ -162,7 +163,7 @@ pub fn validate_assets(pack: &Path) -> Result<AssetValidationReport, AssetValida
 }
 
 /// The expected config packet order. Kept here so the CLI reports order drift.
-fn expected_packets() -> [(u32, &'static str); 48] {
+fn expected_packets() -> [(u32, &'static str); 49] {
     [
         (UpdateBlockHitboxes::ID, "BlockBoundingBoxes"),
         (UpdatePhysicalMaterials::ID, "PhysicalMaterial"),
@@ -197,6 +198,7 @@ fn expected_packets() -> [(u32, &'static str); 48] {
         (UpdateAmbienceFX::ID, "AmbienceFX"),
         (UpdateInteractions::ID, "Interaction"),
         (UpdateRootInteractions::ID, "RootInteraction"),
+        (UpdateInputActionConfigs::ID, "InputActionDefinition"),
         (UpdateUnarmedInteractions::ID, "UnarmedInteraction"),
         (UpdateEntityUIComponents::ID, "EntityUIComponent"),
         (UpdateHitboxCollisionConfig::ID, "HitboxCollisionConfig"),
@@ -273,6 +275,7 @@ fn store_reports(registry: &AssetRegistry) -> Vec<StoreReport> {
         store!("Recipes", recipes),
         store!("Interaction", interactions),
         store!("RootInteraction", root_interactions),
+        store!("InputActionDefinition", input_action_definitions),
     ]
 }
 
@@ -529,6 +532,10 @@ fn check_packet(packet: &AssetPacket, tags: &BTreeSet<i32>) -> Result<usize, Str
             let _: UpdateRootInteractions = decode(packet)?;
             Ok(0)
         }
+        UpdateInputActionConfigs::ID => {
+            let _: UpdateInputActionConfigs = decode(packet)?;
+            Ok(0)
+        }
         UpdateUnarmedInteractions::ID => {
             let _: UpdateUnarmedInteractions = decode(packet)?;
             Ok(0)
@@ -694,7 +701,7 @@ mod tests {
     #[test]
     fn expected_config_assets_cover_the_release_burst() {
         let expected = expected_packets();
-        assert_eq!(expected.len(), 48);
+        assert_eq!(expected.len(), 49);
         let ids: BTreeSet<u32> = expected.iter().map(|(id, _)| *id).collect();
         assert_eq!(ids.len(), expected.len(), "config packet ids are unique");
         let stores: BTreeSet<&str> = expected.iter().map(|(_, store)| *store).collect();
@@ -704,6 +711,10 @@ mod tests {
             "config packet stores are unique"
         );
         assert_eq!(expected[20], (UpdateItems::ID, "Item"));
-        assert_eq!(expected[47], (UpdateAbilityKeywords::ID, "AbilityKeyword"));
+        assert_eq!(
+            expected[33],
+            (UpdateInputActionConfigs::ID, "InputActionDefinition")
+        );
+        assert_eq!(expected[48], (UpdateAbilityKeywords::ID, "AbilityKeyword"));
     }
 }

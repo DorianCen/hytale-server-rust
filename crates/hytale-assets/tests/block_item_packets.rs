@@ -18,18 +18,19 @@ use hytale_protocol::generated::assets::{
     UpdateConnectedBlockRuleSets, UpdateEntityEffects, UpdateEntityStatTypes,
     UpdateEntityUIComponents, UpdateEnvironments, UpdateEqualizerEffects,
     UpdateFieldcraftCategories, UpdateFluidFX, UpdateFluids, UpdateHitboxCollisionConfig,
-    UpdateInteractions, UpdateItemCategories, UpdateItemPlayerAnimations, UpdateItemQualities,
-    UpdateItemReticles, UpdateItemSoundSets, UpdateItems, UpdateModelvfxs, UpdateMusicContainers,
-    UpdateMusicTransitions, UpdateParticleSpawners, UpdateParticleSystems, UpdatePhysicalMaterials,
-    UpdateProjectileConfigs, UpdateRecipes, UpdateRepulsionConfig, UpdateResourceTypes,
-    UpdateReverbEffects, UpdateRootInteractions, UpdateSoundEvents, UpdateSoundSets,
-    UpdateStingers, UpdateTagPatterns, UpdateTrails, UpdateUnarmedInteractions, UpdateWeathers,
+    UpdateInputActionConfigs, UpdateInteractions, UpdateItemCategories, UpdateItemPlayerAnimations,
+    UpdateItemQualities, UpdateItemReticles, UpdateItemSoundSets, UpdateItems, UpdateModelvfxs,
+    UpdateMusicContainers, UpdateMusicTransitions, UpdateParticleSpawners, UpdateParticleSystems,
+    UpdatePhysicalMaterials, UpdateProjectileConfigs, UpdateRecipes, UpdateRepulsionConfig,
+    UpdateResourceTypes, UpdateReverbEffects, UpdateRootInteractions, UpdateSoundEvents,
+    UpdateSoundSets, UpdateStingers, UpdateTagPatterns, UpdateTrails, UpdateUnarmedInteractions,
+    UpdateWeathers,
 };
 use hytale_protocol::generated::common::{
-    BenchType, BlockNeighbor, BlockType, ConnectedBlockShape, ConnectedBlockUpdateMode,
-    DestinationAlign, FadeCurve, Interaction as ProtocolInteraction, InteractionType,
-    MusicContainer as ProtocolMusicContainer, RandomMode, RequiredBlockFaceSupport, SyncPoint,
-    UpdateType,
+    BenchType, BlockNeighbor, BlockParticleEvent, BlockType, ConnectedBlockShape,
+    ConnectedBlockUpdateMode, DestinationAlign, FadeCurve, Interaction as ProtocolInteraction,
+    InteractionType, MusicContainer as ProtocolMusicContainer, RandomMode,
+    RequiredBlockFaceSupport, SyncPoint, UpdateType,
 };
 use hytale_protocol::generated::wire::{Packet, Wire};
 use hytale_protocol::io::Reader;
@@ -130,6 +131,7 @@ fn config_packets_are_sent_in_dependency_order() {
             UpdateAmbienceFX::ID,
             UpdateInteractions::ID,
             UpdateRootInteractions::ID,
+            UpdateInputActionConfigs::ID,
             UpdateUnarmedInteractions::ID,
             UpdateEntityUIComponents::ID,
             UpdateHitboxCollisionConfig::ID,
@@ -174,6 +176,7 @@ fn release_required_asset_types_are_all_initialized() {
         UpdateEqualizerEffects::ID,
         UpdateFieldcraftCategories::ID,
         UpdateHitboxCollisionConfig::ID,
+        UpdateInputActionConfigs::ID,
         UpdateInteractions::ID,
         UpdateModelvfxs::ID,
         UpdateMusicContainers::ID,
@@ -405,7 +408,7 @@ fn block_type_packet_matches_the_java_golden() {
             );
         }
     }
-    assert_eq!(checked, 6135);
+    assert_eq!(checked, 6159);
     assert!(
         actual.values().all(|block| block.interactions.is_some()),
         "every block must carry a non-null interactions map"
@@ -517,7 +520,7 @@ fn item_packet_matches_the_java_golden() {
 
     let golden_packet: UpdateItems = golden("Item");
     let golden_items = golden_packet.items.expect("golden item map");
-    assert_eq!(golden_items.len(), 3971);
+    assert_eq!(golden_items.len(), 3984);
 
     let actual_block_names: BTreeMap<i32, String> = registry
         .block_types
@@ -663,7 +666,7 @@ fn item_packet_matches_the_java_golden() {
             );
         }
     }
-    assert_eq!(checked, 3971);
+    assert_eq!(checked, 3984);
 
     // Representative items exercise the nested defaults emitted by the encoder.
     let rock = actual.get("Rock_Stone").expect("Rock_Stone");
@@ -959,7 +962,7 @@ fn item_nested_trees_have_the_expected_presence() {
         count(|item| item.hud_ui.is_some()),
         count(|item| item.ability.is_some()),
     );
-    assert_eq!(counts, (37, 275, 122, 2, 2, 39, 5, 117, 26, 24));
+    assert_eq!(counts, (37, 272, 122, 2, 2, 39, 5, 117, 26, 24));
 }
 
 /// T66: the particle stores are not Rust-id-dependent, so the Rust payload can
@@ -1017,7 +1020,23 @@ fn particle_stores_are_materialized() {
     assert!(spawners.values().any(|spawner| spawner
         .particle
         .as_ref()
-        .is_some_and(|particle| particle.animation_frames.is_some())));
+        .is_some_and(|particle| !particle.animation_frames.is_empty())));
+
+    // Build 299: `Water.json` uses the new `SourceGeneration` particle event.
+    let sets: UpdateBlockParticleSets = UpdateBlockParticleSets::decode(&mut Reader::new(
+        &packet(&packets, UpdateBlockParticleSets::ID).payload,
+    ))
+    .expect("decode block particle sets");
+    let sets = sets.block_particle_sets.expect("particle set map");
+    let water = sets.get("Water").expect("Water particle set");
+    assert_eq!(
+        water
+            .particle_system_ids
+            .as_ref()
+            .and_then(|map| map.get(&BlockParticleEvent::SourceGeneration))
+            .map(String::as_str),
+        Some("Splash_Source")
+    );
 }
 
 /// T66: the music-transition store is materialized from real assets, including
@@ -1103,7 +1122,7 @@ fn connected_block_rule_sets_are_materialized() {
     assert_eq!(decoded.r#type, UpdateType::Init);
     let rule_sets = decoded.rule_sets.expect("rule set map");
     assert_eq!(rule_sets.len(), registry.connected_block_rule_sets.len());
-    assert_eq!(rule_sets.len(), 3);
+    assert_eq!(rule_sets.len(), 6);
 
     let simple = rule_sets.get("SimplePipe").expect("SimplePipe");
     assert_eq!(simple.id, "SimplePipe");

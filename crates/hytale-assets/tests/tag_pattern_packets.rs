@@ -156,7 +156,7 @@ fn tag_pattern_store_matches_the_java_index() {
         .map(|record| (record.key.clone(), record.id.expect("TagPattern id")))
         .collect();
 
-    assert_eq!(registry.tag_patterns.len(), 196);
+    assert_eq!(registry.tag_patterns.len(), 197);
     assert_eq!(
         actual, expected,
         "TagPattern key/id mapping differs from Java"
@@ -164,7 +164,7 @@ fn tag_pattern_store_matches_the_java_index() {
 
     let file_assets = expected.keys().filter(|key| !key.starts_with('*')).count();
     let contained = expected.len() - file_assets;
-    assert_eq!(file_assets, 11, "file-backed TagPattern count");
+    assert_eq!(file_assets, 12, "file-backed TagPattern count");
     assert_eq!(contained, 185, "contained TagPattern count");
 
     let config = registry.config_assets().expect("encode config assets");

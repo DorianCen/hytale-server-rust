@@ -438,6 +438,17 @@ const ROOT_INTERACTION: StoreSpec = StoreSpec {
     map: MapKind::IndexedLookupTable,
 };
 
+/// `InputActionDefinition` store (`Server/InputActions`).
+///
+/// Java registers the store after `BlockBoundingBoxes` and loads it after
+/// `RootInteraction`. Vanilla has no documents; mod packs can add rebindable
+/// client input actions.
+pub const INPUT_ACTION_DEFINITION: StoreSpec = StoreSpec {
+    name: "InputActionDefinition",
+    path: "Server/InputActions",
+    map: MapKind::IndexedLookupTable,
+};
+
 /// One loaded asset with its assigned id and provenance.
 #[derive(Debug, Clone)]
 pub struct AssetRecord<T> {
@@ -1010,6 +1021,10 @@ pub struct AssetRegistry {
     /// `RootInteraction` store (`Server/Item/RootInteractions` plus the inline
     /// roots of the default `UnarmedInteractions.Empty` asset).
     pub root_interactions: AssetCollection<Value>,
+    /// `InputActionDefinition` store (`Server/InputActions`).
+    pub input_action_definitions: AssetCollection<Value>,
+    /// Manifest `Name` of the loaded pack, used as `InputActionConfig.packName`.
+    pack_name: String,
     /// `UnarmedInteractions.Empty` mapping (`InteractionType` -> root key).
     pub unarmed_interactions: BTreeMap<InteractionType, String>,
     /// Every `UnarmedInteractions` asset keyed by id (`Block`, `Empty`, `Item`),
@@ -1136,6 +1151,8 @@ impl AssetRegistry {
             recipes: AssetCollection::empty(),
             interactions: AssetCollection::empty(),
             root_interactions: AssetCollection::empty(),
+            input_action_definitions: AssetCollection::empty(),
+            pack_name: load_pack_name(pack),
             unarmed_interactions: BTreeMap::new(),
             unarmed_interactions_by_id: BTreeMap::new(),
             player_model: None,
@@ -1205,7 +1222,8 @@ impl AssetRegistry {
         registry.root_interactions = root_interactions;
         registry.unarmed_interactions = unarmed_interactions;
         registry.unarmed_interactions_by_id = unarmed_by_id;
-        registry.player_model = Some(load_player_model(pack)?);
+        registry.input_action_definitions =
+            load_indexed_store(pack, &INPUT_ACTION_DEFINITION, Vec::new(), parse_key_asset)?;
         registry.audio_categories = load_indexed_store(
             pack,
             &AUDIO_CATEGORY,
@@ -1214,6 +1232,7 @@ impl AssetRegistry {
         )?;
         registry.sound_events =
             load_indexed_store(pack, &SOUND_EVENT, sound_event_preloads(), parse_key_asset)?;
+        registry.player_model = Some(load_player_model(pack, &registry.sound_events)?);
         registry.block_sound_sets = load_indexed_store_with(
             pack,
             &BLOCK_SOUND_SET,
@@ -1291,6 +1310,11 @@ impl AssetRegistry {
     /// Resolve a `Weather` asset name to its deterministic id.
     pub fn weather_id(&self, key: &str) -> Option<i32> {
         self.weathers.id_of(key)
+    }
+
+    /// Pack manifest name used by `InputActionConfig.packName`.
+    pub(crate) fn pack_name(&self) -> &str {
+        &self.pack_name
     }
 
     /// The source item document before `Parent` resolution (`None` for a key
@@ -1431,19 +1455,37 @@ fn load_interactions(pack: &AssetPack) -> Result<AssetCollection<Value>, AssetEr
 
 /// Load the default player model as the full protocol packet Java sends.
 ///
+fn load_pack_name(pack: &AssetPack) -> String {
+    const DEFAULT_PACK_KEY: &str = "Hytale:Hytale";
+    pack.read("manifest.json")
+        .ok()
+        .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
+        .and_then(|manifest| {
+            manifest
+                .get("Name")
+                .and_then(Value::as_str)
+                .map(str::to_string)
+        })
+        .filter(|name| !name.is_empty())
+        .unwrap_or_else(|| DEFAULT_PACK_KEY.to_string())
+}
+
 /// Java `Model.toPacket` copies `Path`, `Texture`, `EyeHeight`, animation sets
 /// and the hitbox. Sending only `assetId` leaves the client with no eye offset
 /// (camera at foot level) and no animation sets.
-fn load_player_model(pack: &AssetPack) -> Result<Model, AssetError> {
+fn load_player_model(
+    pack: &AssetPack,
+    sound_events: &AssetCollection<Value>,
+) -> Result<Model, AssetError> {
     let bytes = pack.read("Server/Models/Human/Player.json")?;
     let json: Value = serde_json::from_slice(&bytes).map_err(|source| AssetError::Json {
         key: "Server/Models/Human/Player.json".to_string(),
         source,
     })?;
-    Ok(model_from_json("Player", &json))
+    Ok(model_from_json("Player", &json, sound_events))
 }
 
-fn model_from_json(key: &str, json: &Value) -> Model {
+fn model_from_json(key: &str, json: &Value, sound_events: &AssetCollection<Value>) -> Model {
     let number = |name: &str| {
         json.get(name)
             .and_then(Value::as_f64)
@@ -1463,6 +1505,11 @@ fn model_from_json(key: &str, json: &Value) -> Model {
                                 .iter()
                                 .filter_map(|item| {
                                     let name = item.get("Animation").and_then(Value::as_str)?;
+                                    let sound_event_index = item
+                                        .get("SoundEventId")
+                                        .and_then(Value::as_str)
+                                        .and_then(|id| sound_events.id_of(id))
+                                        .unwrap_or(0);
                                     Some(Animation {
                                         name: Some(name.to_string()),
                                         speed: item
@@ -1470,15 +1517,16 @@ fn model_from_json(key: &str, json: &Value) -> Model {
                                             .and_then(Value::as_f64)
                                             .unwrap_or(1.0)
                                             as f32,
+                                        // Java `ModelAsset.Animation` field defaults.
                                         blending_duration: item
                                             .get("BlendingDuration")
                                             .and_then(Value::as_f64)
-                                            .unwrap_or(0.0)
+                                            .unwrap_or(0.2)
                                             as f32,
                                         looping: item
                                             .get("Looping")
                                             .and_then(Value::as_bool)
-                                            .unwrap_or(false),
+                                            .unwrap_or(true),
                                         weight: item
                                             .get("Weight")
                                             .and_then(Value::as_f64)
@@ -1495,21 +1543,33 @@ fn model_from_json(key: &str, json: &Value) -> Model {
                                                     .collect()
                                             })
                                             .unwrap_or_default(),
-                                        sound_event_index: 0,
-                                        passive_loop_count: 0,
+                                        sound_event_index,
+                                        passive_loop_count: item
+                                            .get("PassiveLoopCount")
+                                            .and_then(Value::as_i64)
+                                            .and_then(|value| i32::try_from(value).ok())
+                                            .unwrap_or(1),
                                     })
                                 })
                                 .collect()
+                        });
+                    let next_animation_delay = set
+                        .get("NextAnimationDelay")
+                        .and_then(Value::as_object)
+                        .map(|range| Rangef {
+                            min: range.get("Min").and_then(Value::as_f64).unwrap_or(2.0) as f32,
+                            max: range.get("Max").and_then(Value::as_f64).unwrap_or(10.0) as f32,
+                        })
+                        .unwrap_or(Rangef {
+                            min: 2.0,
+                            max: 10.0,
                         });
                     (
                         set_id.clone(),
                         AnimationSet {
                             id: Some(set_id.clone()),
                             animations,
-                            next_animation_delay: Some(Rangef {
-                                min: 2.0,
-                                max: 10.0,
-                            }),
+                            next_animation_delay: Some(next_animation_delay),
                         },
                     )
                 })
@@ -1783,6 +1843,35 @@ fn load_contained_interactions(pack: &AssetPack) -> Result<Vec<RawAsset>, AssetE
             extract_inline_interactions(&key, child, &asset.source, &mut out);
         }
     }
+    // `InputActionDefinition.Interactions` uses `RootInteraction.CHILD_ASSET_CODEC`
+    // over an enum map. Inline roots get `*<asset>_Interactions_<trigger>` keys,
+    // and their `Interactions` array children are interaction assets.
+    for asset in read_store_files(pack, INPUT_ACTION_DEFINITION.path)? {
+        let Some(entries) = asset.value.get("Interactions").and_then(Value::as_object) else {
+            continue;
+        };
+        for (trigger, root) in entries {
+            if !root.is_object() {
+                continue;
+            }
+            let root_key = format!("*{}_Interactions_{trigger}", asset.key);
+            let Some(children) = root.get("Interactions").and_then(Value::as_array) else {
+                continue;
+            };
+            for (index, child) in children.iter().enumerate() {
+                if !child.is_object() {
+                    continue;
+                }
+                let key = format!("*{root_key}_Interactions_{index}");
+                out.push(contained_interaction(
+                    key.clone(),
+                    &asset.source,
+                    child.clone(),
+                ));
+                extract_inline_interactions(&key, child, &asset.source, &mut out);
+            }
+        }
+    }
     Ok(out)
 }
 
@@ -1805,6 +1894,20 @@ fn load_contained_root_interactions(pack: &AssetPack) -> Result<Vec<RawAsset>, A
     }
     for asset in load_contained_interactions(pack)? {
         extract_inline_root_interactions(&asset.key, &asset.value, &asset.source, &mut out);
+    }
+    // Inline roots carried by `InputActionDefinition.Interactions`.
+    for asset in read_store_files(pack, INPUT_ACTION_DEFINITION.path)? {
+        let Some(entries) = asset.value.get("Interactions").and_then(Value::as_object) else {
+            continue;
+        };
+        for (trigger, root) in entries {
+            if !root.is_object() {
+                continue;
+            }
+            let key = format!("*{}_Interactions_{trigger}", asset.key);
+            push_contained_root(key.clone(), &asset.source, root, &mut out);
+            extract_inline_root_interactions(&key, root, &asset.source, &mut out);
+        }
     }
     Ok(out)
 }
@@ -2992,8 +3095,11 @@ fn load_tag_patterns(pack: &AssetPack) -> Result<AssetCollection<TagPatternAsset
 
 fn load_contained_tag_patterns(pack: &AssetPack) -> Result<Vec<RawAsset>, AssetError> {
     let mut out = Vec::new();
-    out.extend(load_fluid_tag_patterns(pack)?);
+    // Build 299 Java store load order loads AmbienceFX before Fluid
+    // (the 55-store HashMap order), so AmbienceFX's contained patterns receive
+    // the earlier ids and Fluid's `Fire_Ticker` patterns follow them.
     out.extend(load_ambiencefx_tag_patterns(pack)?);
+    out.extend(load_fluid_tag_patterns(pack)?);
     out.extend(load_store_tag_patterns(pack, MUSIC_TRANSITION_PATH)?);
     // ConnectedBlockTagShape lives inside BlockType documents, including the
     // block types contained in item documents.

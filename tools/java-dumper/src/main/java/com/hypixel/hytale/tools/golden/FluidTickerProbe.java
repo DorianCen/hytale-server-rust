@@ -13,6 +13,7 @@ import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -73,12 +74,14 @@ public final class FluidTickerProbe {
             entry.addProperty("fullySolid", FluidTicker.isFullySolid(block));
             entry.addProperty("solid", FluidTicker.isSolid(block));
             final JsonObject directions = new JsonObject();
-            for (final Map.Entry<String, int[]> direction : Map.of(
-                "east", new int[]{1, 0},
-                "west", new int[]{-1, 0},
-                "south", new int[]{0, 1},
-                "north", new int[]{0, -1}
-            ).entrySet()) {
+            // LinkedHashMap: Map.of iterates in a per-JVM random order, which
+            // breaks the byte-for-byte --check determinism guarantee.
+            final Map<String, int[]> probes = new LinkedHashMap<>();
+            probes.put("east", new int[]{1, 0});
+            probes.put("north", new int[]{0, -1});
+            probes.put("west", new int[]{-1, 0});
+            probes.put("south", new int[]{0, 1});
+            for (final Map.Entry<String, int[]> direction : probes.entrySet()) {
                 directions.addProperty(
                     direction.getKey(),
                     ticker.blocksFluidFrom(block, 0, direction.getValue()[0], direction.getValue()[1], 0)

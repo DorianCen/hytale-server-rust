@@ -642,7 +642,7 @@ mod tests {
                 .get_block_array()
                 .get_top_block_at(0, 0.0, 0.0)
                 .block_id,
-            1527,
+            1528,
             "Rock_Stone"
         );
         assert_eq!(entry.get_min_int(0, 0, 0), 10);

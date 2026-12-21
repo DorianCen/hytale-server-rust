@@ -4,9 +4,10 @@
 # (testdata/golden/server/block-components/hunt-site.json) with the real
 # ChunkStore component registry.
 #
-# The regular dumper classpath is not used here: the release HytaleServer.jar
-# already contains the real component codecs, and the fixture only needs one
-# component. Set HYTALE_SERVER_JAR to point at another release jar.
+# The regular dumper classpath is not used here: HytaleServer.jar already
+# contains the real component codecs, and the fixture only needs one component.
+# HYTALE_SERVER_JAR wins when set. Otherwise the source-built oracle jar under
+# HYTALE_JAVA_SOURCE is preferred (build 299), then the Flatpak release jar.
 #
 # Usage:
 #   tools/java-dumper/run-block-components.sh
@@ -19,11 +20,26 @@ ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
 COMMITTED="$ROOT/testdata/golden/server/block-components"
 SOURCE="$SCRIPT_DIR/src/main/java/com/hypixel/hytale/tools/golden/BlockComponentDumper.java"
 JAR="${HYTALE_SERVER_JAR:-}"
+JAVA_SOURCE="${HYTALE_JAVA_SOURCE:-}"
+case "$JAVA_SOURCE" in
+    "~"/*) JAVA_SOURCE="$HOME/${JAVA_SOURCE#\~/}" ;;
+esac
+if [[ -n "$JAVA_SOURCE" && "$JAVA_SOURCE" != /* ]]; then
+    JAVA_SOURCE="$ROOT/$JAVA_SOURCE"
+fi
 
 if [ -z "$JAR" ]; then
-    for candidate in \
-        "$HOME/.var/app/com.hypixel.HytaleLauncher/data/Hytale/install/release/package/game/latest/Server/HytaleServer.jar" \
-        "$HOME/.var/app/com.hypixel.HytaleLauncher/data/Hytale/install/release/package/game/latest/Server/HytaleServer.aot.jar"; do
+    candidates=()
+    if [ -n "$JAVA_SOURCE" ]; then
+        candidates+=(
+            "$JAVA_SOURCE/HytaleServer/dist/HytaleServer/HytaleServer.jar"
+        )
+    fi
+    candidates+=(
+        "$HOME/.var/app/com.hypixel.HytaleLauncher/data/Hytale/install/release/package/game/latest/Server/HytaleServer.jar"
+        "$HOME/.var/app/com.hypixel.HytaleLauncher/data/Hytale/install/release/package/game/latest/Server/HytaleServer.aot.jar"
+    )
+    for candidate in "${candidates[@]}"; do
         if [ -f "$candidate" ]; then
             JAR="$candidate"
             break

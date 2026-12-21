@@ -31,7 +31,7 @@ fn the_real_role_store_loads_and_keeps_reference_documents() {
     }
     let catalog = RoleCatalog::load_root(&repo_root().join("Assets/extracted"))
         .expect("load the real role catalog");
-    assert_eq!(catalog.len(), 1147);
+    assert_eq!(catalog.len(), 1148);
     assert_eq!(catalog.duplicates().len(), 1);
     assert_eq!(catalog.duplicates()[0].0, "Test_Patrol_Path");
 
@@ -39,7 +39,7 @@ fn the_real_role_store_loads_and_keeps_reference_documents() {
     assert_eq!(bear.role_type, RoleType::Variant);
     assert_eq!(bear.reference.as_deref(), Some("Template_Predator"));
     assert_eq!(bear.appearance(), Some("Bear_Grizzly"));
-    assert_eq!(bear.max_health(), Some(100.0));
+    assert_eq!(bear.max_health(), Some(124.0));
     assert!(!bear.reference_chain(&catalog).is_empty());
 
     let template = catalog.get("Template_Predator").expect("Template_Predator");

@@ -52,8 +52,8 @@ fn the_real_encounter_store_loads_and_variants_resolve() {
     }
     let catalog = EncounterCatalog::load_root(&repo_root().join("Assets/extracted"))
         .expect("load the encounter catalog");
-    assert_eq!(catalog.len(), 67);
-    assert_eq!(catalog.spawnable().count(), 41);
+    assert_eq!(catalog.len(), 80);
+    assert_eq!(catalog.spawnable().count(), 43);
 
     let encounter = catalog
         .resolve("Example_Encounter")

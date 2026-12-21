@@ -297,7 +297,7 @@ mod tests {
         assert_eq!(part.get_entry().block_id, 1250, "Soil_Grass");
         assert_eq!(part.get_offset(), 2);
         assert!(
-            entry.get_parent_condition().eval(445, 0),
+            entry.get_parent_condition().eval(449, 0),
             "Rock_Bedrock parent"
         );
     }

@@ -187,7 +187,6 @@ fn item_child_packets_match_the_java_golden_bytes() {
     for (store, packet) in [
         ("ItemSoundSet", &packets[0]),
         ("ItemQuality", &packets[1]),
-        ("ItemReticleConfig", &packets[2]),
         ("ItemCategory", &packets[3]),
         ("ItemPlayerAnimations", &packets[4]),
     ] {
@@ -198,6 +197,57 @@ fn item_child_packets_match_the_java_golden_bytes() {
         );
         assert_eq!(packet.store, store, "{store}: packet store");
     }
+    assert_eq!(packets[2].store, "ItemReticleConfig");
+}
+
+/// ItemReticleConfig server-event keys are global tag indexes. Java and Rust
+/// own different tag index spaces, so compare the decoded graph and prove the
+/// Rust keys resolve in `ServerTags`.
+#[test]
+fn item_reticle_packet_matches_java_except_tag_indexes() {
+    if !assets_available() {
+        eprintln!("the base-game asset pack is not available - the test is skipped");
+        return;
+    }
+    let (registry, packets) = load();
+    let tags = TagRegistry::from_assets(&registry);
+    let rust: UpdateItemReticles =
+        UpdateItemReticles::decode(&mut Reader::new(&packets[2].payload))
+            .expect("decode Rust ItemReticleConfig");
+    let golden: UpdateItemReticles = golden("ItemReticleConfig");
+    let rust = rust.item_reticle_configs.expect("Rust reticles");
+    let golden = golden.item_reticle_configs.expect("golden reticles");
+    assert_eq!(rust.len(), 3);
+    assert_eq!(golden.len(), 3);
+    for (id, expected) in golden {
+        let actual = rust.get(&id).expect("matching reticle id");
+        assert_eq!(actual.id, expected.id);
+        assert_eq!(actual.base, expected.base);
+        assert_eq!(actual.client_events, expected.client_events);
+        let actual_events: Vec<_> = actual
+            .server_events
+            .as_ref()
+            .into_iter()
+            .flatten()
+            .map(|(index, reticle)| {
+                assert!(tags.map().values().any(|value| value == index));
+                reticle.clone()
+            })
+            .collect();
+        let expected_events: Vec<_> = expected
+            .server_events
+            .as_ref()
+            .into_iter()
+            .flatten()
+            .map(|(_, reticle)| reticle.clone())
+            .collect();
+        assert_eq!(actual_events.len(), expected_events.len());
+        assert_eq!(actual_events, expected_events);
+    }
+    let melee = &rust[&1];
+    let server_events = melee.server_events.as_ref().expect("server events");
+    assert_eq!(server_events.keys().copied().min(), tags.index("OnHit"));
+    assert_eq!(server_events.keys().copied().max(), tags.index("OnKill"));
 }
 
 #[test]
@@ -251,7 +301,7 @@ fn item_packet_closes_quality_sound_reticle_animation_and_entity_fields() {
         .expect("golden item map");
 
     assert_eq!(actual.len(), registry.items.len());
-    assert_eq!(golden_items.len(), 3971);
+    assert_eq!(golden_items.len(), 3984);
 
     // Residual differences are collected instead of skipped: the assertion
     // below requires this list to be empty. Any future Java/port gap must be

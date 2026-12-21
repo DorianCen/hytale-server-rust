@@ -42,7 +42,7 @@ fn the_canonical_dump_is_structurally_identical_to_itself() {
         String::from_utf8_lossy(&output.stderr)
     );
     let stdout = String::from_utf8_lossy(&output.stdout);
-    assert!(stdout.contains("6135 blocks"), "{stdout}");
+    assert!(stdout.contains("6159 blocks"), "{stdout}");
     assert!(stdout.contains("structurally identical"), "{stdout}");
 }
 
@@ -65,7 +65,7 @@ fn pure_id_swaps_are_reported_but_not_structural() {
     let output = run(&swapped, &dump);
     let stdout = String::from_utf8_lossy(&output.stdout);
     assert!(output.status.success(), "{stdout}");
-    assert!(stdout.contains("6135 id swaps"), "{stdout}");
+    assert!(stdout.contains("6159 id swaps"), "{stdout}");
     assert!(stdout.contains("structurally identical"), "{stdout}");
 
     let _ = std::fs::remove_file(&swapped);

@@ -450,7 +450,7 @@ fn item_armor(registry: &AssetRegistry, value: Option<&Value>) -> Option<ItemArm
     })
 }
 
-fn cosmetic(name: &str) -> Option<Cosmetic> {
+pub(super) fn cosmetic(name: &str) -> Option<Cosmetic> {
     Some(match name {
         "Haircut" => Cosmetic::Haircut,
         "FacialHair" => Cosmetic::FacialHair,

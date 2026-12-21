@@ -1197,10 +1197,10 @@ mod tests {
 
         // Spot checks against the real Java asset pipeline dump: a few ids
         // the world JSONs reference on every path.
-        assert_eq!(registries.blocks.index_of("Rock_Bedrock"), Some(445));
-        assert_eq!(registries.blocks.index_of("Rock_Stone"), Some(1527));
+        assert_eq!(registries.blocks.index_of("Rock_Bedrock"), Some(449));
+        assert_eq!(registries.blocks.index_of("Rock_Stone"), Some(1528));
         assert_eq!(registries.blocks.index_of("Soil_Grass"), Some(1250));
-        assert_eq!(registries.blocks.name(1527), Some("Rock_Stone"));
+        assert_eq!(registries.blocks.name(1528), Some("Rock_Stone"));
         assert_eq!(registries.fluids.index_of("Water_Source"), Some(2));
         assert_eq!(registries.environments.index_of("Default"), Some(58));
         assert!(!registries.blocks.is_empty());

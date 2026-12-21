@@ -111,7 +111,8 @@ public final class AssetDumper {
         "ParticleSystem",
         "ParticleSpawner",
         "ItemReticleConfig",
-        "ItemPlayerAnimations"
+        "ItemPlayerAnimations",
+        "InputActionDefinition"
     );
 
     /** The package of the generated protocol objects (the only ones walked). */
@@ -185,7 +186,7 @@ public final class AssetDumper {
         }
 
         final JsonObject root = new JsonObject();
-        root.add("meta", meta(packPath, selection, missingPackets, packetErrors));
+        root.add("meta", meta(packPath, selection, specs.size(), missingPackets, packetErrors));
         root.add("stores", stores);
 
         final Path index = outDir.resolve("index.json");
@@ -684,11 +685,12 @@ public final class AssetDumper {
     // index.json metadata
     // ------------------------------------------------------------------
 
-    private static JsonObject meta(String packPath, Selection selection, JsonArray missingPackets,
-                                   JsonArray packetErrors) {
+    private static JsonObject meta(String packPath, Selection selection, int inventoryStoreCount,
+                                   JsonArray missingPackets, JsonArray packetErrors) {
         final JsonObject meta = new JsonObject();
         meta.addProperty("producer", "com.hypixel.hytale.tools.golden.AssetDumper");
         meta.addProperty("inventory", STORE_INVENTORY);
+        meta.addProperty("inventoryStoreCount", inventoryStoreCount);
         meta.addProperty("storeFilter", selection.description());
         meta.addProperty("selectedStoreCount", selection.stores().size());
         meta.addProperty("pack", packPath);
@@ -719,8 +721,8 @@ public final class AssetDumper {
         }
         if (!selection.missingDependencies().isEmpty()) {
             meta.addProperty("missingDependencies",
-                "selected loadsAfter dependencies that are not asset stores in the 54-store inventory: "
-                    + selection.missingDependencies());
+                "selected loadsAfter dependencies that are not asset stores in the "
+                    + inventoryStoreCount + "-store inventory: " + selection.missingDependencies());
         }
         meta.addProperty("loadFailures", "when a store (or a child asset store) had decode failures, the store "
             + "entry carries loadFailures.failedKeys / failedPaths (pack-relative); child-store failures are "

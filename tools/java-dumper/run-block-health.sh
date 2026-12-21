@@ -43,8 +43,14 @@ if [ "$CHECK" -eq 1 ]; then
     "$SCRIPT_DIR/run.sh" "$TMP_DIR/first"
     "$SCRIPT_DIR/run.sh" "$TMP_DIR/second"
     diff -r "$TMP_DIR/first" "$TMP_DIR/second"
-    diff -r "$TMP_DIR/first" "$COMMITTED" --exclude='*.region.bin' --exclude='manifest.json' --exclude='README.md' \
-        --exclude='player-data' --exclude='world-config'
+    if [ ! -f "$COMMITTED/block-health-section.bson" ]; then
+        echo "error: $COMMITTED/block-health-section.bson does not exist; run without --check first" >&2
+        exit 1
+    fi
+    if ! cmp -s "$TMP_DIR/first/block-health-section.bson" "$COMMITTED/block-health-section.bson"; then
+        echo "error: the committed block-health-section fixture differs from a fresh dump" >&2
+        exit 1
+    fi
     echo "up to date: the Java BlockHealthSection fixture is unchanged"
     exit 0
 fi

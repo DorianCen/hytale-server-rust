@@ -159,7 +159,7 @@ fn environment_and_fluid_packets_decode_and_agree_with_server_tags() {
         .fluids
         .expect("fluid map");
     assert_eq!(fluids.len(), registry.fluids.len());
-    assert_eq!(fluids.len(), 19);
+    assert_eq!(fluids.len(), 21);
 
     let golden_fluids = UpdateFluids::decode(&mut Reader::new(&golden("Fluid")))
         .expect("decode golden fluids")
