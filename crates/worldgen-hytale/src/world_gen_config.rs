@@ -1,5 +1,5 @@
 // Ported from: `.hytale-source/.../worldgen/WorldGenConfig.java`
-//! Java `worldgen.WorldGenConfig` (record).
+//! Archived folder-layout `worldgen.WorldGenConfig` (explicit legacy fixture only).
 //!
 //! Java `common.semver.Semver` is only used for asset-pack logging in the
 //! load path, so the version is carried as its display string here.

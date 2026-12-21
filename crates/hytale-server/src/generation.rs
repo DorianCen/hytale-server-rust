@@ -15,11 +15,13 @@ use hytale_world::chunk::column::ChunkColumn;
 use hytale_world::chunk::section::SectionError;
 use hytale_world::registry::{registries_from_assets, RegistryError};
 use thiserror::Error;
+use worldgen_hytale::assets::WorldGenAssets;
 use worldgen_hytale::prefab::buffer::prefab_buffer::PrefabBuffer;
 use worldgen_hytale::prefab::prefab_store::PrefabStore;
 use worldgen_hytale::prefab::prefab_store_root::PrefabStoreRoot;
 use worldgen_hytale::world_gen::{WorldGenError, WorldGenOptions};
 use worldgen_hytale::world_gen_config::WorldGenConfig;
+use worldgen_hytale::world_gen_provider_config::WorldGenProviderConfig;
 use worldgen_model::registry::Registries;
 use worldgen_server::{ChunkProvider, ChunkProviderError, ChunkRequest, WorldGenChunkProvider};
 
@@ -78,6 +80,9 @@ pub enum GenerationError {
     /// The worker count is zero.
     #[error("the worldgen worker count must be positive")]
     NoWorkers,
+    /// The world generator provider config or asset-backed loader failed.
+    #[error("world generator provider error: {0}")]
+    Provider(String),
 }
 
 /// Asset and packet state that is independent of one world.
@@ -168,7 +173,12 @@ pub struct WorldGenerator {
 }
 
 impl WorldGenerator {
-    /// Load the asset pack and start the generator workers.
+    /// Load the asset pack and start the legacy folder-fixture generator
+    /// workers.
+    ///
+    /// This is the explicit archived `testdata/Default` fixture path kept for
+    /// existing tests until T82 migrates the worldgen runtime. New worlds
+    /// select a provider through [`Self::open_with_provider`].
     pub fn open(options: &GeneratorOptions) -> Result<Self, GenerationError> {
         require_pack(&options.assets_pack, "asset pack")?;
         require_dir(&options.assets_root, "unpacked asset tree")?;
@@ -220,6 +230,61 @@ impl WorldGenerator {
             prefabs,
             shared,
         })
+    }
+
+    /// Selects the world generator provider from the world config.
+    ///
+    /// T81 validates the provider config and loads/validates the asset-backed
+    /// `Server/WorldGen` stores for `HytaleAssets` / legacy `Hytale`. The
+    /// asset-backed chunk-generation runtime is T82, so when no explicit legacy
+    /// `World.json` fixture folder is supplied this reports the resolved world
+    /// boundary deterministically. Existing `testdata/Default`-based tests keep
+    /// running through the explicit legacy fixture folder.
+    pub fn open_with_provider(
+        options: &GeneratorOptions,
+        provider: &WorldGenProviderConfig,
+    ) -> Result<Self, GenerationError> {
+        provider
+            .validate(None)
+            .map_err(|error| GenerationError::Provider(error.to_string()))?;
+        match provider {
+            WorldGenProviderConfig::HytaleLegacy(_)
+                if options.world_dir.join("World.json").is_file() =>
+            {
+                // Explicit archived folder fixture compatibility for existing
+                // testdata/Default tests until T82 replaces the runtime.
+                Self::open(options)
+            }
+            WorldGenProviderConfig::HytaleAssets(_) | WorldGenProviderConfig::HytaleLegacy(_) => {
+                let assets = WorldGenAssets::load(&options.assets_pack)
+                    .map_err(|error| GenerationError::Provider(error.to_string()))?;
+                let diagnostics = assets.validate(None);
+                if !diagnostics.is_valid() {
+                    return Err(GenerationError::Provider(
+                        diagnostics
+                            .errors()
+                            .map(ToString::to_string)
+                            .collect::<Vec<_>>()
+                            .join("; "),
+                    ));
+                }
+                let world_key = provider.world_asset_key().unwrap_or("Default");
+                let world = assets
+                    .resolve_world(world_key)
+                    .map_err(|error| GenerationError::Provider(error.to_string()))?;
+                Err(GenerationError::Provider(format!(
+                    "HytaleAssets world '{}' resolved ({} zones, {} biomes, {} layers); asset-backed chunk generation runtime is T82",
+                    world.key,
+                    world.zones.len(),
+                    world.biomes.len(),
+                    world.layers.len()
+                )))
+            }
+            _ => Err(GenerationError::Provider(format!(
+                "world generator provider '{}' runtime generation is T82",
+                provider.type_id()
+            ))),
+        }
     }
 
     /// The phase-2 asset registry used for the storage/packet codecs.
@@ -304,5 +369,35 @@ fn require_dir(path: &std::path::Path, what: &'static str) -> Result<(), Generat
             path: path.to_path_buf(),
             what,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use worldgen_hytale::world_gen_provider_config::{
+        HytaleAssetsWorldGenProviderConfig, WorldGenProviderConfig,
+    };
+
+    #[test]
+    fn provider_selection_validates_before_touching_the_legacy_world_folder() {
+        let options = GeneratorOptions {
+            assets_pack: PathBuf::from("/nonexistent/Assets.zip"),
+            assets_root: PathBuf::from("/nonexistent/extracted"),
+            world_dir: PathBuf::from("/nonexistent/world"),
+            workers: 1,
+        };
+        let provider = WorldGenProviderConfig::HytaleAssets(HytaleAssetsWorldGenProviderConfig {
+            config: String::new(),
+        });
+        let error = WorldGenerator::open_with_provider(&options, &provider)
+            .err()
+            .expect("blank Config is rejected");
+        assert!(
+            error
+                .to_string()
+                .contains("HytaleAssets Config must not be null or blank."),
+            "{error}"
+        );
     }
 }

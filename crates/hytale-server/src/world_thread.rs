@@ -64,9 +64,10 @@ use hytale_world::view::ChunkView;
 use hytale_world::weather::{environment_forecasts, EnvironmentForecast, WeatherState};
 use hytale_world::world::{WorldError, WorldSave};
 use hytale_world::world_clock::{format_iso8601, parse_iso8601, WorldClock, WorldClockSettings};
-use hytale_world::world_config::{WorldConfigError, WorldUuid};
+use hytale_world::world_config::{WorldConfig, WorldConfigError, WorldUuid};
 use thiserror::Error;
 use worldgen_hytale::prefab::prefab_rotation::PrefabRotation;
+use worldgen_hytale::world_gen_provider_config::WorldGenProviderConfig;
 
 use crate::drop_lists::DropListCatalog;
 use hytale_math::fast_random::FastRandom;
@@ -494,6 +495,9 @@ pub enum WorldThreadError {
     /// A UUID argument is malformed.
     #[error("invalid UUID `{0}`")]
     InvalidUuid(String),
+    /// The world-generator provider config failed to decode.
+    #[error("world generator provider: {0}")]
+    Provider(String),
     /// The command/event channel closed.
     #[error("world thread channel closed")]
     ChannelClosed,
@@ -5718,7 +5722,27 @@ struct Started {
 }
 
 fn start(options: &WorldThreadOptions) -> Result<Started, WorldThreadError> {
-    let generator = WorldGenerator::open(&options.generator)?;
+    let world_uuid = match &options.world_uuid {
+        Some(value) => value
+            .parse()
+            .map_err(|_| WorldThreadError::InvalidUuid(value.clone()))?,
+        None => WorldUuid::derive(
+            options.seed,
+            options.display_name.as_deref().unwrap_or("Default"),
+        ),
+    };
+    let provider_config = {
+        let config_path = options.save_dir.join("config.json");
+        let config = if config_path.is_file() {
+            WorldConfig::load(&config_path)?
+        } else {
+            WorldConfig::new(world_uuid, options.seed, options.display_name.clone())
+        };
+        let value = serde_json::Value::Object(config.world_gen.0.clone());
+        WorldGenProviderConfig::from_world_gen(&value)
+            .map_err(|error| WorldThreadError::Provider(error.to_string()))?
+    };
+    let generator = WorldGenerator::open_with_provider(&options.generator, &provider_config)?;
     // In shared mode the interaction catalog and encoded config burst are
     // process-wide; otherwise load/encode them once for this world.
     let (interactions, config_assets) = match generator.shared_assets() {
@@ -5730,15 +5754,6 @@ fn start(options: &WorldThreadOptions) -> Result<Started, WorldThreadError> {
             let config_assets = Arc::new(generator.assets().config_assets()?);
             (interactions, config_assets)
         }
-    };
-    let world_uuid = match &options.world_uuid {
-        Some(value) => value
-            .parse()
-            .map_err(|_| WorldThreadError::InvalidUuid(value.clone()))?,
-        None => WorldUuid::derive(
-            options.seed,
-            options.display_name.as_deref().unwrap_or("Default"),
-        ),
     };
     let (mut save, config_created) = WorldSave::open(
         &options.save_dir,

@@ -1,17 +1,15 @@
 // Ported from: `.hytale-source/.../worldgen/HytaleWorldGenProvider.java`
-//! Java `HytaleWorldGenProvider` — the world-config semantics (`Name`,
-//! `Version`, `Path`) and the config-to-generator load path.
+//! Archived folder-layout provider retained as an **explicit legacy/test
+//! fixture mode** until T82 replaces `testdata/Default`.
 //!
-//! The Java provider is decoded by the CoreServer `Codec` framework:
-//! `Name` defaults to `"Default"`, `Version` to `0.0.0` and `Path` is an
-//! optional string. `getGenerator()` resolves the path (the default world-gen
-//! folder, the configured `Path` or the `<Path>/<Name>` child), applies the
-//! legacy "World.json in the configured folder" rule and boots the JSON
-//! loader chain with the constant `"ChunkGenerator"` seed label.
-//!
-//! The Rust port keeps the same semantics without the CoreServer plugin
-//! lifecycle (`REMAINING.md` §3): [`HytaleWorldGenProvider::load`] returns the
-//! [`ChunkGenerator`] directly.
+//! Build 299 removed the folder layout: `IWorldGenProvider` now selects
+//! `HytaleAssets` (or the legacy `Hytale` alias mapping `Name -> Config`),
+//! `Flat`, `Void`, `Dummy` or `CubicTest`; see
+//! [`crate::world_gen_provider_config`]. This struct preserves the archived
+//! `Name`/`Version`/`Path` folder semantics (`World.json`, the legacy
+//! "World.json in the configured folder" rule and `ChunkGeneratorJsonLoader`)
+//! so existing golden tests can keep using `testdata/Default` through an
+//! explicit fixture flag or `--world <folder>`.
 
 use std::path::{Component, Path, PathBuf};
 use std::rc::Rc;
@@ -22,7 +20,7 @@ use crate::chunk::chunk_generator::ChunkGenerator;
 use crate::loader::chunk_generator_json_loader::ChunkGeneratorJsonLoader;
 use crate::world_gen_config::WorldGenConfig;
 
-/// Java `HytaleWorldGenProvider.ID`.
+/// Archived folder-provider ID retained for the explicit legacy fixture.
 pub const ID: &str = "Hytale";
 
 /// Java `HytaleWorldGenProvider.DEFAULT_NAME`.
@@ -42,7 +40,8 @@ pub struct WorldGenLoadError {
 }
 
 impl WorldGenLoadError {
-    fn new(message: impl Into<String>) -> Self {
+    /// Builds a load error with the Java-style message.
+    pub fn new(message: impl Into<String>) -> Self {
         Self {
             message: message.into(),
         }

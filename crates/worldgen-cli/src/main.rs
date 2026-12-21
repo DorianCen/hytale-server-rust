@@ -13,8 +13,9 @@
 //! * `registries` — inspect a registry snapshot and compare two snapshots by
 //!   name (id swaps are tolerated, structural differences fail).
 //!
-//! The world-gen folder is resolved with the Java `HytaleWorldGenProvider`
-//! semantics (`--world`, `--name`, `--version`).
+//! World generation selects the build-299 provider (`HytaleAssets` by default;
+//! `--provider` / `--world-gen`); the archived folder-layout loader is the
+//! explicit `--world <folder>` / `--legacy-fixture` mode.
 
 use std::fs::File;
 use std::io::BufWriter;
@@ -25,6 +26,7 @@ use std::time::Instant;
 use clap::{Args, Parser, Subcommand};
 use serde_json::{json, Value};
 
+use worldgen_hytale::assets::WorldGenAssets;
 use worldgen_hytale::chunk::validation_util::ValidationUtil;
 use worldgen_hytale::loader::chunk_generator_json_loader::ChunkGeneratorJsonLoader;
 use worldgen_hytale::world_gen::{
@@ -32,6 +34,7 @@ use worldgen_hytale::world_gen::{
 };
 use worldgen_hytale::world_gen_config::WorldGenConfig;
 use worldgen_hytale::world_gen_provider::HytaleWorldGenProvider;
+use worldgen_hytale::world_gen_provider_config::WorldGenProviderConfig;
 use worldgen_model::block_priority::HEIGHT;
 use worldgen_model::registry::Registries;
 
@@ -62,19 +65,55 @@ enum Command {
     Registries(RegistriesArgs),
 }
 
-/// The shared world-resolution arguments (Java `HytaleWorldGenProvider`).
+/// World generator provider selection for the CLI.
+#[derive(Clone, Copy, Debug, clap::ValueEnum)]
+enum ProviderArg {
+    /// Canonical build-299 asset-backed provider (`Config` selects a world).
+    HytaleAssets,
+    /// Legacy provider alias (`Name` maps to a world config key).
+    Hytale,
+    /// Synthetic flat provider.
+    Flat,
+    /// Synthetic void provider.
+    Void,
+    /// Synthetic dummy provider.
+    Dummy,
+    /// Synthetic cubic test provider.
+    CubicTest,
+}
+
+/// The shared world-resolution arguments.
+///
+/// The legacy folder fixture (`testdata/Default`, `World.json`) is available
+/// only through the explicit `--world` / `--legacy-fixture` mode; the default
+/// provider selection is the build-299 `HytaleAssets` config.
 #[derive(Args, Clone)]
 struct WorldArgs {
-    /// The world-gen folder (`Path` in the Java provider).
+    /// Explicit archived world-gen fixture folder (`World.json`).
     #[arg(long)]
     world: Option<PathBuf>,
-    /// The world-gen name (the `<Path>/<Name>` legacy rule).
+    /// Explicit archived fixture mode (uses `--world` or `testdata/Default`).
+    #[arg(long)]
+    legacy_fixture: bool,
+    /// Legacy provider name / `HytaleAssets` legacy `Name` mapping.
     #[arg(long, default_value = "Default")]
     name: String,
-    /// The world-gen version (only carried/logged).
+    /// Legacy fixture version (only carried/logged).
     #[arg(long, default_value = "0.0.0")]
     version: String,
-    /// The extracted base-game asset root (prefabs / environments / tints).
+    /// `HytaleAssets` `Config` world key.
+    #[arg(long, default_value = "Default")]
+    config: String,
+    /// Provider selection (defaults to `HytaleAssets`).
+    #[arg(long, value_enum)]
+    provider: Option<ProviderArg>,
+    /// Full `WorldConfig.WorldGen` JSON object (overrides `--provider`).
+    #[arg(long)]
+    world_gen: Option<String>,
+    /// Asset pack (zip or extracted root) for asset-backed validation.
+    #[arg(long)]
+    assets_pack: Option<PathBuf>,
+    /// The extracted base-game asset root (legacy prefabs / environments / tints).
     #[arg(long)]
     assets_root: Option<PathBuf>,
     /// The golden registry dump (`registries.json`).
@@ -83,8 +122,18 @@ struct WorldArgs {
 }
 
 impl WorldArgs {
+    fn legacy_requested(&self) -> bool {
+        self.world.is_some() || self.legacy_fixture
+    }
+
     fn config(&self) -> Result<WorldGenConfig, String> {
-        let default_path = self.world.clone().unwrap_or_else(default_world_path);
+        if !self.legacy_requested() {
+            return Err(
+                "asset-backed world generation runtime is T82; pass --legacy-fixture or --world <folder> for the explicit archived fixture mode"
+                    .to_string(),
+            );
+        }
+        let default_path = self.world.clone().unwrap_or_else(legacy_fixture_world_path);
         let provider = HytaleWorldGenProvider {
             name: self.name.clone(),
             version: worldgen_hytale::world_gen_provider::Semver::parse(&self.version)
@@ -122,19 +171,67 @@ impl WorldArgs {
             registries: None,
         }
     }
+
+    fn provider_config(&self) -> Result<WorldGenProviderConfig, String> {
+        if let Some(raw) = &self.world_gen {
+            let value: Value = serde_json::from_str(raw)
+                .map_err(|error| format!("invalid --world-gen JSON: {error}"))?;
+            return WorldGenProviderConfig::from_world_gen(&value).map_err(|error| error.message);
+        }
+        if let Some(provider) = self.provider {
+            if matches!(provider, ProviderArg::Hytale) {
+                if !self.config.is_empty() && self.config != "Default" && self.name == "Default" {
+                    let value = json!({"Type": "Hytale", "Name": self.config});
+                    return WorldGenProviderConfig::from_world_gen(&value)
+                        .map_err(|error| error.message);
+                }
+                let value = json!({"Type": "Hytale", "Name": self.name, "Version": self.version});
+                return WorldGenProviderConfig::from_world_gen(&value)
+                    .map_err(|error| error.message);
+            }
+            let type_id = match provider {
+                ProviderArg::HytaleAssets => "HytaleAssets",
+                ProviderArg::Flat => "Flat",
+                ProviderArg::Void => "Void",
+                ProviderArg::Dummy => "Dummy",
+                ProviderArg::CubicTest => "CubicTest",
+                ProviderArg::Hytale => unreachable!(),
+            };
+            let value = if matches!(provider, ProviderArg::HytaleAssets) {
+                json!({"Type": type_id, "Config": self.config})
+            } else {
+                json!({"Type": type_id})
+            };
+            return WorldGenProviderConfig::from_world_gen(&value).map_err(|error| error.message);
+        }
+        Ok(WorldGenProviderConfig::default())
+    }
+
+    fn assets_pack_path(&self) -> Result<PathBuf, String> {
+        if let Some(path) = &self.assets_pack {
+            return Ok(path.clone());
+        }
+        if let Some(root) = &self.assets_root {
+            return Ok(root.clone());
+        }
+        let zip = PathBuf::from("Assets/Assets.zip");
+        if zip.is_file() {
+            return Ok(zip);
+        }
+        let extracted = PathBuf::from("Assets/extracted");
+        if extracted.is_dir() {
+            return Ok(extracted);
+        }
+        Err("no asset pack found; pass --assets-pack <Assets.zip|extracted-root>".to_string())
+    }
 }
 
 fn procedural_seed_label() -> procedural::json::SeedString {
     procedural::json::SeedString::new("ChunkGenerator")
 }
 
-/// The default world-gen folder: the extracted pack when present, then the
-/// repository golden copy.
-fn default_world_path() -> PathBuf {
-    let extracted = PathBuf::from("Assets/extracted/Server/World/Default");
-    if extracted.is_dir() {
-        return extracted;
-    }
+/// The explicit archived folder fixture used only with `--legacy-fixture`.
+fn legacy_fixture_world_path() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../testdata/Default")
 }
 
@@ -397,13 +494,50 @@ struct ValidateArgs {
 }
 
 fn run_validate(args: &ValidateArgs) -> Result<(), String> {
-    let generator = args.world.loader()?.load();
-    let invalid = ValidationUtil::is_invalid(generator.get_zone_pattern_provider());
-    if invalid {
-        eprintln!("INVALID: the world contains a broken prefab / cave node");
-        return Err(String::new());
+    if args.world.legacy_requested() {
+        let generator = args.world.loader()?.load();
+        let invalid = ValidationUtil::is_invalid(generator.get_zone_pattern_provider());
+        if invalid {
+            eprintln!("INVALID: the world contains a broken prefab / cave node");
+            return Err(String::new());
+        }
+        println!("valid: every prefab and cave node resolved (legacy folder fixture)");
+        return Ok(());
     }
-    println!("valid: every prefab and cave node resolved");
+    let provider = args.world.provider_config()?;
+    provider.validate(None).map_err(|error| error.message)?;
+    if let Some(world_key) = provider.world_asset_key() {
+        let pack_path = args.world.assets_pack_path()?;
+        let assets = WorldGenAssets::load(&pack_path).map_err(|error| error.to_string())?;
+        let registries = match &args.world.registries {
+            Some(path) => Some(Registries::load_from(path).map_err(|error| error.to_string())?),
+            None => None,
+        };
+        let diagnostics = assets.validate(registries.as_ref());
+        if !diagnostics.is_valid() {
+            for issue in diagnostics.errors() {
+                eprintln!("{issue}");
+            }
+            return Err("world generation asset validation failed".to_string());
+        }
+        let world = assets
+            .resolve_world(world_key)
+            .map_err(|error| error.to_string())?;
+        println!(
+            "valid: {} assets loaded; world '{}' resolves {} zones, {} biomes, {} layers, {} covers, {} prefab patterns, {} cave types ({} warnings)",
+            assets.counts().total(),
+            world.key,
+            world.zones.len(),
+            world.biomes.len(),
+            world.layers.len(),
+            world.covers.len(),
+            world.prefab_patterns.len(),
+            world.cave_types.len(),
+            diagnostics.warnings().count()
+        );
+    } else {
+        println!("valid: provider '{}' config accepted", provider.type_id());
+    }
     Ok(())
 }
 

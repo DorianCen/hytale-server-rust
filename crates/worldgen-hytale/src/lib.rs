@@ -26,6 +26,7 @@
 /// reason in the commit message; this is a cache-invalidation action.
 pub const GENERATOR_VERSION: u32 = 1;
 
+pub mod assets;
 pub mod biome;
 pub mod cache;
 pub mod cave;
@@ -41,6 +42,7 @@ pub mod weighted_map;
 pub mod world_gen;
 pub mod world_gen_config;
 pub mod world_gen_provider;
+pub mod world_gen_provider_config;
 pub mod zone;
 pub mod zoom;
 

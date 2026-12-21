@@ -10,7 +10,7 @@
 //! ```sh
 //! # regenerate the fixture body from the Java golden chunks + the generator
 //! cargo run --release -p worldgen-cli --bin fidelity_check -- extract \
-//!   testdata/Default testdata/golden/chunks.json > fixtures-body.json
+//!   testdata/Default testdata/golden/chunks.json > fixtures-body.json  # explicit legacy fixture
 //!
 //! # verify a fixture file: exits 1 with a readable diff on any mismatch
 //! cargo run --release -p worldgen-cli --bin fidelity_check -- check \
@@ -245,7 +245,7 @@ fn build_fixture(world: &Path, golden: &Path) -> Value {
     json!({
         "schema": 1,
         "generator_version": worldgen_hytale::GENERATOR_VERSION,
-        "world_assets": "Default@0.0.0 (testdata/Default, byte-identical to the pack's Server/World/Default)",
+        "world_assets": "Default@0.0.0 (explicit archived legacy fixture testdata/Default)",
         "cases": cases,
         "features": features
     })

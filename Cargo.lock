@@ -3144,6 +3144,7 @@ name = "worldgen-hytale"
 version = "0.1.0"
 dependencies = [
  "criterion",
+ "hytale-assets",
  "hytale-math",
  "log",
  "moka",
