@@ -222,8 +222,29 @@ level and per-block environment against the same seed-0 generated chunk, and
 checks the tint and legacy heightmap. The fixture's heightmap caught a
 one-column packed-bitfield bug in the legacy heightmap decoder.
 
-The reverse half needs no committed fixture: the Rust runtime writes a region
-and the Java probe reads it with the same real codecs:
+T84 added the build-299 component/migration fixture
+`storage/java-world-299/` (manifest-listed chunks, plus
+`expected/legacy-migrated.bson`):
+
+| Fixture | Contents | Gate |
+|---|---|---|
+| `chunks/0.0.region.bin` | modern chunk `(2,3)` at blob 98: Block v7/Fluid/Environment sections, section `Entity` (two UUID/Transform holders), `BlockComponent` (`Blocks` key `5350`), `PendingSpawn`, Tree heightmap with all four codec fields | `crates/hytale-world/tests/chunk_storage.rs` |
+| `chunks/-1.0.region.bin` | legacy chunk `(-3,2)` at blob 93: `EnvironmentChunk`, `EntityChunk` (duplicate and existing-section conflict) and `BlockComponentChunk` (new and conflict packed indexes) | same |
+| `expected/legacy-migrated.bson` | Java `MigrateEnvironmentChunk`/`MigrateEntityChunk`/`MigrateBlockComponentChunk` output after deserialize + splitter + serialize | same + `world_storage.rs` rewrite gate |
+
+The Rust codec preserves unknown column/section BSON components and fields,
+decodes/encodes Tree heightmap fields (`TopValues`, `CollisionTops`,
+`EstimatedTops`, `EstimatedCollisionTops`) and preserves unsupported heightmap
+backends as raw documents. Legacy column components are migrated on load into
+section `Environment`/`Entity`/`BlockComponent`, with existing deserialized
+section values winning conflicts and duplicate entity UUIDs dropped per
+section; `needs_format_rewrite` is exposed and a read-only/storage load does not
+touch the region file until an explicit save. Regenerate with
+`tools/java-dumper/run-storage.sh --check` (the archived `java-world/` fixture
+is selected only when `HYTALE_JAVA_SOURCE` points at the old checkout).
+
+The reverse half needs no committed Rust output: the Rust runtime writes a
+region and the Java probe reads it with the same real codecs:
 
 ```sh
 rm -rf target/headless-smoke
@@ -235,8 +256,13 @@ tools/java-dumper/run-reload-check.sh target/headless-smoke 4 -5 129 250 -159 De
 
 `WorldStorageProbe` opens the region with `IndexedStorageFile`, deserializes the
 document with `ChunkStore.REGISTRY` and resolves the edited block through the
-real `BlockType` asset map; it prints `java reload check: ok` on success. The
-Rust side of the same path is `crates/hytale-world/tests/world_storage.rs` and
+real `BlockType` asset map; it prints `java reload check: ok` on success. An
+optional `modern`/`legacy` argument also re-serializes the holder and checks the
+opaque section components, Tree heightmap and absence of legacy column keys.
+`tools/java-dumper/run-save-check.sh` with no arguments runs that reverse
+fixture gate end to end (Rust rewrites both fixture chunks, then Java loads and
+checks them). The Rust side of the same path is
+`crates/hytale-world/tests/world_storage.rs` and
 `crates/hytale-server/tests/headless.rs`.
 
 The fixture has no player file yet; `DiskPlayerStorageProvider` player BSON is

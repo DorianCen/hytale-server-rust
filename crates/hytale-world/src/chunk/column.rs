@@ -5,6 +5,9 @@
 //! only place where `worldgen_model::GeneratedChunk` is converted into runtime
 //! state.
 
+use std::collections::BTreeSet;
+
+use bson::Document;
 use hytale_math::chunk_util::{SIZE, SIZE_BLOCKS};
 
 /// Legacy full column height in blocks.
@@ -50,20 +53,76 @@ pub struct ChunkFlags {
     pub needs_saving: bool,
 }
 
+/// BSON section component bits tracked for decoded/stored sections.
+pub(crate) const SECTION_COMPONENT_BLOCK: u8 = 1 << 0;
+pub(crate) const SECTION_COMPONENT_FLUID: u8 = 1 << 1;
+pub(crate) const SECTION_COMPONENT_ENVIRONMENT: u8 = 1 << 2;
+pub(crate) const SECTION_COMPONENT_HEALTH: u8 = 1 << 3;
+pub(crate) const SECTION_COMPONENTS_LEGACY: u8 =
+    SECTION_COMPONENT_BLOCK | SECTION_COMPONENT_FLUID | SECTION_COMPONENT_ENVIRONMENT;
+
 /// Java `HeightmapColumn.NO_HEIGHT` — no opaque block was found in a column.
 pub const NO_HEIGHT: i32 = i32::MIN;
 
-/// The legacy/tree heightmap of one column.
+/// Java `TreeHeightmap.CODEC` fields for one column.
+///
+/// `top_values` and `collision_tops` are the persisted 32x32 column aggregates.
+/// The estimate fields are `BitSet.toLongArray()` words; an empty vector is
+/// omitted from BSON just like Java's `BitSet.isEmpty() ? null : ...` getter.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TreeHeightmap {
+    /// Highest opaque block per column (`TopValues`).
+    pub top_values: Vec<i32>,
+    /// Highest colliding block per column (`CollisionTops`).
+    pub collision_tops: Vec<i32>,
+    /// Columns with conservative opacity estimates (`EstimatedTops`).
+    pub estimated_tops: Vec<i64>,
+    /// Columns with conservative collision estimates (`EstimatedCollisionTops`).
+    pub estimated_collision_tops: Vec<i64>,
+}
+
+impl TreeHeightmap {
+    /// Create the default all-[`NO_HEIGHT`] tree heightmap.
+    pub fn new() -> Self {
+        Self {
+            top_values: vec![NO_HEIGHT; COLUMN_COUNT],
+            collision_tops: vec![NO_HEIGHT; COLUMN_COUNT],
+            estimated_tops: Vec::new(),
+            estimated_collision_tops: Vec::new(),
+        }
+    }
+
+    /// Highest opaque block y for one column.
+    pub fn top(&self, x: i32, z: i32) -> Option<i32> {
+        if !(0..SIZE).contains(&x) || !(0..SIZE).contains(&z) {
+            return None;
+        }
+        self.top_values
+            .get(column_index(x, z))
+            .copied()
+            .filter(|height| *height != NO_HEIGHT)
+    }
+}
+
+impl Default for TreeHeightmap {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+/// The persisted heightmap backend of one column.
 ///
 /// The legacy backend stores one `int` per column in memory (`serializeToInts`
 /// widens the persisted `short`), so the height can be [`NO_HEIGHT`].
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub enum Heightmap {
     /// Legacy per-column top (Java `LegacyHeightmap`) — highest non-transparent
     /// block y, or [`NO_HEIGHT`].
     Legacy(Vec<i32>),
-    /// Tree heightmap bytes.
-    Tree(Vec<u8>),
+    /// Cubic tree heightmap (Java `TreeHeightmap`) with the persisted codec fields.
+    Tree(TreeHeightmap),
+    /// An unsupported heightmap backend document preserved verbatim.
+    Raw(Document),
 }
 
 impl Default for Heightmap {
@@ -78,7 +137,7 @@ impl Heightmap {
     pub fn serialize_to_ints(&self) -> Option<Vec<i32>> {
         match self {
             Self::Legacy(heights) => Some(heights.clone()),
-            Self::Tree(_) => None,
+            Self::Tree(_) | Self::Raw(_) => None,
         }
     }
 
@@ -93,7 +152,8 @@ impl Heightmap {
                 .get(column_index(x, z))
                 .copied()
                 .filter(|height| *height != NO_HEIGHT),
-            Self::Tree(_) => None,
+            Self::Tree(tree) => tree.top(x, z),
+            Self::Raw(_) => None,
         }
     }
 }
@@ -110,6 +170,13 @@ pub struct ChunkColumn {
     heightmap: Heightmap,
     flags: ChunkFlags,
     needs_physics: bool,
+    /// Original stored BSON root document, kept so opaque column/section
+    /// components and unsupported fields round-trip field-faithfully.
+    raw_document: Option<Document>,
+    /// Legacy root component keys migrated during load; omitted on rewrite.
+    migrated_legacy_keys: BTreeSet<String>,
+    /// Which typed standard components each section holder materializes.
+    section_components: [u8; SECTION_COUNT],
 }
 
 impl ChunkColumn {
@@ -125,6 +192,9 @@ impl ChunkColumn {
             heightmap: Heightmap::default(),
             flags: ChunkFlags::default(),
             needs_physics: true,
+            raw_document: None,
+            migrated_legacy_keys: BTreeSet::new(),
+            section_components: [SECTION_COMPONENTS_LEGACY; SECTION_COUNT],
         }
     }
 
@@ -151,6 +221,56 @@ impl ChunkColumn {
     /// Mutable chunk flags.
     pub fn flags_mut(&mut self) -> &mut ChunkFlags {
         &mut self.flags
+    }
+
+    /// The original stored BSON document, when this column was decoded from
+    /// storage, retained for opaque component preservation and read-only
+    /// inspection of pending legacy migration.
+    pub fn raw_storage_document(&self) -> Option<&Document> {
+        self.raw_document.as_ref()
+    }
+
+    /// Legacy root component names that migration moved into section
+    /// components; the next rewrite omits them.
+    pub fn migrated_legacy_keys(&self) -> &BTreeSet<String> {
+        &self.migrated_legacy_keys
+    }
+
+    /// Attach the original stored BSON document.
+    pub(crate) fn set_raw_document(&mut self, document: Document) {
+        self.raw_document = Some(document);
+    }
+
+    /// Mark a legacy root component as migrated (omitted on rewrite).
+    pub(crate) fn mark_legacy_migrated(&mut self, key: &str) {
+        self.migrated_legacy_keys.insert(key.to_string());
+    }
+
+    /// Which typed components are materialized for a section.
+    pub(crate) fn section_component_mask(&self, index: usize) -> u8 {
+        self.section_components
+            .get(index)
+            .copied()
+            .unwrap_or(SECTION_COMPONENTS_LEGACY)
+    }
+
+    /// Replace one section's materialized component mask.
+    pub(crate) fn set_section_component_mask(&mut self, index: usize, mask: u8) {
+        if let Some(slot) = self.section_components.get_mut(index) {
+            *slot = mask;
+        }
+    }
+
+    /// Clear every decoded section component mask (used before reading sections).
+    pub(crate) fn clear_section_component_masks(&mut self) {
+        self.section_components.fill(0);
+    }
+
+    /// Mark one typed component present on a decoded/mutated section.
+    pub(crate) fn mark_section_component(&mut self, y: i32, mask: u8) {
+        if let Some(index) = section_index(y) {
+            self.section_components[index] |= mask;
+        }
     }
 
     /// Heightmap placeholder.
@@ -188,7 +308,17 @@ impl ChunkColumn {
     }
 
     /// Allocate a section if needed.
+    ///
+    /// Public allocation materializes the standard section components, matching
+    /// the default encoded holder for newly created sections.
     pub fn ensure_section(&mut self, y: i32) -> Option<&mut ChunkSection> {
+        let index = section_index(y)?;
+        self.section_components[index] |= SECTION_COMPONENTS_LEGACY;
+        Some(self.sections[index].get_or_insert_with(|| Box::new(ChunkSection::default())))
+    }
+
+    /// Allocate a section without changing its stored component mask (decode path).
+    pub(crate) fn ensure_section_raw(&mut self, y: i32) -> Option<&mut ChunkSection> {
         let index = section_index(y)?;
         Some(self.sections[index].get_or_insert_with(|| Box::new(ChunkSection::default())))
     }
@@ -247,9 +377,10 @@ impl ChunkColumn {
     /// Replace one column environment and clear per-block overrides.
     pub fn set_environment_column(&mut self, x: i32, z: i32, environment: i32) {
         self.environment_column[column_index(x, z)] = environment;
-        for slot in &mut self.sections {
+        for (index, slot) in self.sections.iter_mut().enumerate() {
             if let Some(section) = slot.as_mut() {
                 section.environment.set_column(x, z, environment);
+                self.section_components[index] |= SECTION_COMPONENT_ENVIRONMENT;
             }
         }
     }
@@ -285,7 +416,8 @@ impl ChunkColumn {
         rotation: i32,
         filler: i32,
     ) -> crate::chunk::section::Result<bool> {
-        let Some(section) = self.ensure_section(y) else {
+        self.mark_section_component(y, SECTION_COMPONENT_BLOCK);
+        let Some(section) = self.ensure_section_raw(y) else {
             return Ok(false);
         };
         let changed = section
@@ -323,7 +455,8 @@ impl ChunkColumn {
         fluid_id: i32,
         level: i8,
     ) -> crate::chunk::section::Result<bool> {
-        let Some(section) = self.ensure_section(y) else {
+        self.mark_section_component(y, SECTION_COMPONENT_FLUID);
+        let Some(section) = self.ensure_section_raw(y) else {
             return Ok(false);
         };
         let changed = section
@@ -344,7 +477,8 @@ impl ChunkColumn {
 
     /// Set one block environment; allocates the section on first write.
     pub fn set_environment(&mut self, x: i32, y: i32, z: i32, environment: i32) -> bool {
-        let Some(section) = self.ensure_section(y) else {
+        self.mark_section_component(y, SECTION_COMPONENT_ENVIRONMENT);
+        let Some(section) = self.ensure_section_raw(y) else {
             return false;
         };
         let changed = section.environment.set(x, y & (SIZE - 1), z, environment);

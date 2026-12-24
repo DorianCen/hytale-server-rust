@@ -16,7 +16,22 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
-COMMITTED="$ROOT/testdata/golden/server/storage/java-world"
+if [ -z "${HYTALE_JAVA_SOURCE:-}" ] && [ -f "$HOME/Projects/hytale-shared-source/HytaleServer/pom.xml" ]; then
+    # The build-299 storage fixture uses the new component/splitter codecs.
+    export HYTALE_JAVA_SOURCE="$HOME/Projects/hytale-shared-source"
+fi
+JAVA_SOURCE="${HYTALE_JAVA_SOURCE:-$ROOT/.hytale-source/hytale-shared-source}"
+case "$JAVA_SOURCE" in
+    "~"/*) JAVA_SOURCE="$HOME/${JAVA_SOURCE#\~/}" ;;
+esac
+if [[ "$JAVA_SOURCE" != /* ]]; then
+    JAVA_SOURCE="$ROOT/$JAVA_SOURCE"
+fi
+if [ -f "$JAVA_SOURCE/HytaleServer/WorldGenerator/pom.xml" ]; then
+    COMMITTED="$ROOT/testdata/golden/server/storage/java-world"
+else
+    COMMITTED="$ROOT/testdata/golden/server/storage/java-world-299"
+fi
 MAIN="com.hypixel.hytale.tools.golden.StorageDumper"
 
 # The dump is only deterministic with the canonical single-worker decode.
@@ -55,7 +70,7 @@ if [ "${1:-}" = "--check" ]; then
         echo "       Review the change, then regenerate with tools/java-dumper/run-storage.sh." >&2
         exit 1
     fi
-    echo "up to date: testdata/golden/server/storage/java-world matches a fresh dump"
+    echo "up to date: ${COMMITTED#"$ROOT/"} matches a fresh dump"
     exit 0
 fi
 

@@ -37,13 +37,16 @@ the built-in plugins that register the block tick / farming codec variants
 into jars as well.
 
 The old folder-worldgen dumpers (`ChunkDumper`, `ChunkPacketDumper`, `ChunkProbe`,
-`LoaderDumper`, `Phase2Dumper`, `StorageDumper`) live in the separate source set
-`src/worldgen/java/` because they depend on the archived JSON-loader APIs. They are
-compiled with `-Pworldgen` (auto-selected by `run.sh` when pointing at the archived
-checkout) and fall back to reflective invocation in `GoldenDumper`; on the build-299
-source the default build writes the five non-worldgen JSONs and skips
+`LoaderDumper`, `Phase2Dumper`, legacy `StorageDumper`) live in the separate source
+set `src/worldgen/java/` because they depend on the archived JSON-loader APIs. They
+are compiled with `-Pworldgen` (auto-selected by `run.sh` when pointing at the
+archived checkout) and fall back to reflective invocation in `GoldenDumper`; on the
+build-299 source the default build writes the five non-worldgen JSONs and skips
 `zoom/climate/loader/chunks` until T82 ports the worldgen dumpers to the asset graph.
-Override with `DUMPER_WITH_WORLDGEN=1` or `DUMPER_WITH_WORLDGEN=0` if needed.
+The build-299 storage fixture uses the separate `src/build299/java/` source set
+(`-Pbuild299`, auto-selected by `run.sh` for `builtin/WorldGenerator`) and does not
+depend on the old generator API. Override with `DUMPER_WITH_WORLDGEN=1` or
+`DUMPER_WITH_WORLDGEN=0` if needed.
 
 ## Run
 
@@ -129,19 +132,28 @@ for the manifest schema, packet list and `sentAtInit` semantics.
 
 ## World-storage dump
 
-`StorageDumper` builds the same seed-0 chunks through the server's runtime chunk
-model, serializes the `ChunkStore` holder with the real BSON component codec, and
-writes the bytes into Java `IndexedStorageFile` region files:
+`run-storage.sh` selects `StorageDumper` and its fixture from the source checkout:
+
+- build-299 (`builtin/WorldGenerator`, or `HYTALE_JAVA_SOURCE=~/Projects/hytale-shared-source`
+  by default when that checkout exists): `src/build299/java/.../StorageDumper.java`
+  hand-builds `ChunkStore` holders with the real component codecs and writes
+  `testdata/golden/server/storage/java-world-299/` (modern chunk with section
+  `Entity`/`BlockComponent`/`PendingSpawn` and Tree heightmap; legacy chunk with
+  `EnvironmentChunk`/`EntityChunk`/`BlockComponentChunk` plus Java splitter
+  migration output `expected/legacy-migrated.bson`).
+- archived checkout (explicit `HYTALE_JAVA_SOURCE=.hytale-source/...`): the
+  old-worldgen `src/worldgen/java/.../StorageDumper.java` writes the archived
+  `testdata/golden/server/storage/java-world/` fixture.
 
 ```sh
-tools/java-dumper/run-storage.sh                     # write testdata/golden/server/storage/java-world/
-tools/java-dumper/run-storage.sh /tmp/storage-golden  # arbitrary output directory
-tools/java-dumper/run-storage.sh --check              # two isolated runs + diff
+tools/java-dumper/run-storage.sh                       # write the selected fixture
+tools/java-dumper/run-storage.sh /tmp/storage-golden   # arbitrary output directory
+tools/java-dumper/run-storage.sh --check               # two isolated runs + diff
 ```
 
 See
 [`../../testdata/golden/server/storage/README.md`](../../testdata/golden/server/storage/README.md)
-for the layout and the Rust gate.
+for both fixture layouts and the Rust gates.
 
 ## Rust save reload check
 
@@ -159,11 +171,17 @@ tools/java-dumper/run-reload-check.sh target/headless-smoke 4 -5 129 250 -159 De
 ```
 
 The script prints `java reload check: ok` and exits non-zero when the region,
-the blob, the component or the expected block name is wrong. It writes no
-fixture; the check runs against a fresh temporary save. `WorldStorageProbe` and
-`StorageDumper` share `ChunkStoreBootstrap`, which installs the minimal
-`AssetModule`/`LegacyModule` singletons and registers the real chunk components
-on `ChunkStore.REGISTRY`.
+the blob, the component or the expected block name is wrong. An optional
+8th argument `modern` or `legacy` re-serializes the loaded holder and also
+checks the preserved section `Entity`/`BlockComponent`/`PendingSpawn`/Tree
+heightmap components (and that migrated legacy keys are gone).
+`run-save-check.sh` with no arguments runs the complete reverse fixture gate:
+Rust rewrites both `java-world-299` chunks, then Java reloads and checks them.
+It writes no fixture; the check runs against a fresh temporary save.
+`WorldStorageProbe` and `StorageDumper` share `ChunkStoreBootstrap`, which
+installs the minimal `AssetModule`/`LegacyModule`/`EntityModule` stubs and
+registers the real chunk/entity components on `ChunkStore.REGISTRY` /
+`EntityStore.REGISTRY` (including build-299 `PendingSpawn`).
 
 `run.sh` forwards `DUMPER_EXTRA_ARGS` to the entry point, so wrapper scripts can
 pass tool-specific arguments without a new run script.
@@ -280,17 +298,22 @@ the `meta` block of `registries.json` and `REMAINING.md` §6.
 - `run-chunks.sh` – build + run entry point for the chunk-packet dump
   (wraps `run.sh` with `ChunkPacketDumper`; `--check` runs the determinism gate).
 - `run-storage.sh` – build + run entry point for the Java world-storage dump
-  (wraps `run.sh` with `StorageDumper`; `--check` runs the determinism gate).
+  (wraps `run.sh` with `StorageDumper`; `--check` runs the determinism gate and
+  selects `java-world-299` for a build-299 checkout or `java-world` for the
+  archived checkout).
 - `run-reload-check.sh` – build + run entry point for the reverse storage gate
-  (wraps `run.sh` with `WorldStorageProbe`; no fixture is written).
+  (wraps `run.sh` with `WorldStorageProbe`; optional `modern|legacy` component
+  check; no fixture is written).
 - `run-world-config.sh` – build + run entry point for the world config fixture
   and probe (wraps `run.sh` with `WorldConfigDumper`; `--check` runs the
   determinism gate).
 - `run-player-data.sh` – build + run entry point for the player holder fixture
   and probe (wraps `run.sh` with `WorldPlayerDumper`; `--check` runs the
   determinism gate).
-- `run-save-check.sh` – whole-save gate: config, player and chunk probes against
-  one save directory (no fixture is written).
+- `run-save-check.sh` – whole-save/reverse gate: with no arguments it rewrites
+  both build-299 storage fixture chunks through Rust and verifies Java decodes
+  and re-serializes their components; with a save directory it runs the config,
+  player and chunk probes against one save (no fixture is written).
 - `src/main/java/com/hypixel/hytale/tools/golden/GoldenDumper.java` – the dumper
   (math/noise dumps).
 - `src/main/java/com/hypixel/hytale/tools/golden/Phase2Dumper.java` – the Phase-2
@@ -311,12 +334,17 @@ the `meta` block of `registries.json` and `REMAINING.md` §6.
   chunk-packet dump (`testdata/golden/server/chunks-pkts/`): real Java packets
   for seed 0 chunks `(0,0)` and `(4,-5)` from the same world boot as
   `ChunkDumper`.
-- `src/main/java/com/hypixel/hytale/tools/golden/StorageDumper.java` – the Java
-  world save (`testdata/golden/server/storage/java-world/`): real BSON chunk
-  documents written into `IndexedStorageFile` region files.
+- `src/build299/java/com/hypixel/hytale/tools/golden/StorageDumper.java` – the
+  build-299 Java world save (`testdata/golden/server/storage/java-world-299/`):
+  hand-built `ChunkStore` holders with section `Entity`/`BlockComponent`/
+  `PendingSpawn`, Tree heightmap, legacy column components and Java splitter
+  migrated output. The archived pre-build-299 equivalent stays in
+  `src/worldgen/java/.../StorageDumper.java` for `java-world/`.
 - `src/main/java/com/hypixel/hytale/tools/golden/WorldStorageProbe.java` – the
   Rust save reload check: deserializes a Rust-written region with the real
-  Java chunk codecs and resolves one block through the `BlockType` map.
+  Java chunk codecs, resolves one block through the `BlockType` map, and with
+  an optional mode re-serializes the holder to check the opaque components,
+  Tree heightmap and removed legacy keys.
 - `src/main/java/com/hypixel/hytale/tools/golden/WorldConfigDumper.java` – the
   world config fixture writer and reverse probe: real `WorldConfig.CODEC` v4
   save/load plus the expected-field checks.

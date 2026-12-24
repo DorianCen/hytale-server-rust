@@ -2,10 +2,10 @@
 
 use std::path::PathBuf;
 
-use bson::Bson;
+use bson::{Bson, Document};
 use hytale_world::chunk::column::{ChunkColumn, Heightmap};
 use hytale_world::chunk::palette::NameLookup;
-use hytale_world::chunk::storage::ChunkCodec;
+use hytale_world::chunk::storage::{ChunkCodec, RegionFile};
 use hytale_world::chunk::NO_HEIGHT;
 use hytale_world::world::{World, WorldStorage};
 
@@ -198,4 +198,107 @@ fn java_block_health_fixture_decodes_exactly() {
         health.get("17"),
         Some(Bson::Document(entry)) if matches!(entry.get("LastDamage"), Some(Bson::Int64(_)))
     ));
+}
+
+struct LegacyFixtureNames;
+
+impl NameLookup for LegacyFixtureNames {
+    fn name_of(&self, id: i32) -> Option<&str> {
+        match id {
+            0 => Some("Unknown"),
+            58 => Some("Default"),
+            78 => Some("Env_Zone1_Plains"),
+            _ => None,
+        }
+    }
+
+    fn id_of(&self, name: &str) -> Option<i32> {
+        match name {
+            "Unknown" => Some(0),
+            "Default" => Some(58),
+            "Env_Zone1_Plains" => Some(78),
+            _ => None,
+        }
+    }
+}
+
+#[test]
+fn legacy_fixture_is_only_rewritten_on_an_explicit_save() {
+    let fixture = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../testdata/golden/server/storage/java-world-299/chunks/-1.0.region.bin");
+    let original = std::fs::read(&fixture).expect("read legacy fixture region");
+    let dir = temp_dir("legacy-rewrite");
+    std::fs::create_dir_all(dir.join("chunks")).expect("create temp chunks dir");
+    let region_path = dir.join("chunks/-1.0.region.bin");
+    std::fs::write(&region_path, &original).expect("copy legacy fixture region");
+
+    let names = LegacyFixtureNames;
+    let codec = ChunkCodec::from_lookups(&names, &names, &names);
+
+    {
+        let mut storage = WorldStorage::new(&dir);
+        let column = storage
+            .load_chunk(&codec, -3, 2)
+            .expect("load legacy chunk")
+            .expect("legacy chunk present");
+        assert!(column.flags().needs_format_rewrite);
+        assert!(column.migrated_legacy_keys().contains("EntityChunk"));
+        assert_eq!(
+            std::fs::read(&region_path).expect("read region after load"),
+            original,
+            "read-only storage load must not rewrite the region file"
+        );
+    }
+
+    let mut world = World::new(WorldStorage::new(&dir));
+    assert!(world.load_chunk(&codec, -3, 2).expect("world load"));
+    let flags = world.chunk(-3, 2).expect("loaded chunk").flags();
+    assert!(!flags.needs_format_rewrite);
+    assert!(flags.needs_saving);
+    assert_eq!(world.dirty_chunks().len(), 1);
+    assert_eq!(
+        std::fs::read(&region_path).expect("read region after world load"),
+        original,
+        "loading into a World must not write the region file"
+    );
+
+    assert_eq!(world.save_all(&codec).expect("save rewritten world"), 1);
+    let written = std::fs::read(&region_path).expect("read rewritten region");
+    assert_ne!(written, original);
+
+    let mut region = RegionFile::open_read_only(&region_path).expect("open rewritten region");
+    let bytes = region
+        .read_chunk(-3, 2)
+        .expect("read rewritten chunk")
+        .expect("rewritten chunk present");
+    let document = Document::from_reader(bytes.as_slice()).expect("parse rewritten BSON");
+    let components = document.get_document("Components").expect("Components");
+    for legacy in ["EnvironmentChunk", "EntityChunk", "BlockComponentChunk"] {
+        assert!(!components.contains_key(legacy), "{legacy} must be gone");
+    }
+    let sections = components
+        .get_document("ChunkColumn")
+        .expect("ChunkColumn")
+        .get_array("Sections")
+        .expect("Sections");
+    let section1 = sections[1]
+        .as_document()
+        .expect("section 1 holder")
+        .get_document("Components")
+        .expect("section 1 Components");
+    assert!(section1.contains_key("Entity"));
+    assert!(section1.contains_key("BlockComponent"));
+    assert!(section1.contains_key("Environment"));
+
+    let mut storage = WorldStorage::new(&dir);
+    let reloaded = storage
+        .load_chunk(&codec, -3, 2)
+        .expect("reload rewritten chunk")
+        .expect("rewritten chunk present");
+    assert!(!reloaded.flags().needs_format_rewrite);
+    assert!(reloaded.migrated_legacy_keys().is_empty());
+    assert_eq!(reloaded.get_environment(0, 32, 0), 78);
+    assert_eq!(reloaded.get_environment(0, 56, 0), 58);
+
+    std::fs::remove_dir_all(dir).ok();
 }

@@ -30,9 +30,39 @@ file.force(false);
 `crates/hytale-storage/tests/indexed_storage.rs` reads this fixture and checks
 the decoded blobs. Do not edit the `.bin` by hand.
 
+## Build-299 world save components and legacy migration
+
+`java-world-299/` is the build-299 fixture produced by the hand-built
+`StorageDumper` in `src/build299/java/` using the real build-299 component
+codecs. It contains a modern chunk (`(2,3)`) with section `Entity`,
+`BlockComponent`, `PendingSpawn` and a `Tree` heightmap, plus a legacy chunk
+(`(-3,2)`) carrying `EnvironmentChunk`, `EntityChunk` and
+`BlockComponentChunk` and the Java splitter-produced expected migrated
+`expected/legacy-migrated.bson` document. The manifest records the chunk
+coordinates, region/index mapping, component expectations and document sizes.
+See [`java-world-299/README.md`](java-world-299/README.md) for the exact
+contents. Regenerate and verify determinism with the same commands; a
+build-299 source checkout selects `java-world-299/`, while an explicit
+archived `HYTALE_JAVA_SOURCE` selects `java-world/`.
+
+`crates/hytale-world/tests/chunk_storage.rs` gates the modern fixture with a
+BSON round-trip (opaque components, Tree heightmap, block/fluid/environment,
+version numbers), compares the legacy migration against both the Java splitter
+expected document and the hardcoded dedupe/conflict rules, and exercises
+unknown components plus unsupported raw heightmap forms.
+`crates/hytale-world/tests/world_storage.rs` proves a read-only load leaves the
+region untouched, exposes `needs_format_rewrite`, and only writes the migrated
+form on an explicit save.
+
+The reverse gate `tools/java-dumper/run-save-check.sh` (no arguments) runs the
+full fixture flow: Rust loads and rewrites the modern and legacy chunks, then
+Java deserializes and re-serializes both with the real build-299 codecs and
+checks the component shapes plus the edited blocks.
+
 ## Java world save
 
-`java-world/` is a real Java world save produced by `StorageDumper`:
+`java-world/` is the archived Java world save produced by the old-worldgen
+`StorageDumper` against the build-258 checkout:
 
 - seed 0 chunks `(0,0)` and `(4,-5)`;
 - `chunks/0.0.region.bin` and `chunks/0.-1.region.bin` are

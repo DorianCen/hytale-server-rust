@@ -288,8 +288,11 @@ New fixtures for the server rewrite live under `server/` and are documented in
 [`GOLDEN_DATA.md`](../../GOLDEN_DATA.md): `protocol/`, `assets/`,
 `chunks-pkts/`, `storage/`, `world-config/`, `player-data/`, and `trace/`. They
 are produced by separate Java tools under `tools/` and do not change the worldgen
-fixtures above. `storage/` contains a real Java world save
-(`storage/java-world/`, regenerated with `run-storage.sh --check`),
+fixtures above. `storage/` contains the archived Java world save
+(`storage/java-world/`) and the build-299 component/migration fixture
+(`storage/java-world-299/` with `expected/legacy-migrated.bson`), regenerated
+with `run-storage.sh --check`; `run-save-check.sh` (no arguments) is the
+Rust-write → Java-read reverse gate,
 `world-config/` the real `WorldConfig` v4 document (`run-world-config.sh
 --check`), `player-data/` a real `EntityStore` holder (`run-player-data.sh
 --check`), and `trace/` the Rust-produced normalized lifecycle fixture

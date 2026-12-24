@@ -14,7 +14,7 @@ T84 scope.
 | `protocol/` | `tools/protocol-dumper` + `tools/protocol-gen` | build 299 regenerated (T79/session 110): inventory, connection IR, full `protocol.json` + generated Rust |
 | `assets/` | `tools/java-dumper/run-assets.sh` | session 2; build 299 re-baseline in T80: phase-2 store init packets + 55-store and packet index |
 | `chunks-pkts/` | `tools/java-dumper/run-chunks.sh` | session 3: seed-0 `SetChunk`/`SetColumn`/tint/environment/fluid payloads; archived build-258 fixture, T82-blocked |
-| `storage/` | `tools/java-dumper/run-storage.sh` | session 6: real Java world region files + BSON chunk documents; `hytale-storage` reads the container sample automatically; block-health section re-baselined in T80 (byte-identical) |
+| `storage/` | `tools/java-dumper/run-storage.sh` | session 6: archived `java-world` region/BSON fixture; T84 build-299 `java-world-299` adds section Entity/BlockComponent/PendingSpawn, Tree heightmap and Java splitter migration output; `run-save-check.sh` reverse fixture gate; block-health section re-baselined in T80 (byte-identical) |
 | `world-config/` | `tools/java-dumper/run-world-config.sh` | session 9: real Java `WorldConfig` v4 document (v5 migration is T83) |
 | `player-data/` | `tools/java-dumper/run-player-data.sh` | session 10: real Java `EntityStore` player holder; T80 `--check` byte-identical |
 | `fluid/` | `tools/java-dumper/run-fluid.sh` | session 41; build 299 refreshed in T80 (21 fluids, deterministic probes) |

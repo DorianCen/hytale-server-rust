@@ -1,0 +1,69 @@
+{
+  "seed": 0,
+  "meta": {
+    "producer": "com.hypixel.hytale.tools.golden.StorageDumper",
+    "source": "hand-built build-299 ChunkStore holders with real component codecs",
+    "layout": "chunks/<regionX>.<regionZ>.region.bin; blob index ChunkUtil.indexColumn(chunkX & 31, chunkZ & 31)",
+    "payload": "ChunkStore.REGISTRY.serialize(holder) written through BsonUtil.writeToBytes",
+    "components": "Block/Fluid/Environment sections, Entity, BlockComponent, PendingSpawn, Tree heightmap",
+    "deterministic": "fixed coordinates/components/UUIDs; no timestamps and no absolute paths"
+  },
+  "chunks": [
+    {
+      "chunk": [
+        2,
+        3
+      ],
+      "region": "0.0.region.bin",
+      "index": 98,
+      "documentBytes": 87780,
+      "kind": "modern",
+      "heightmap": "Tree"
+    },
+    {
+      "chunk": [
+        -3,
+        2
+      ],
+      "region": "-1.0.region.bin",
+      "index": 93,
+      "documentBytes": 78965,
+      "kind": "legacy",
+      "migrated": "expected/legacy-migrated.bson"
+    }
+  ],
+  "modern": {
+    "chunkFile": "modern",
+    "chunkX": 2,
+    "chunkZ": 3,
+    "entitySectionY": 2,
+    "entityAUuid": "00000000-0000-0000-0000-0000000000a1",
+    "entityBUuid": "00000000-0000-0000-0000-0000000000b2",
+    "blockComponentSectionY": 4,
+    "blockComponentLocalIndex": 5350,
+    "pendingSpawnSectionY": 5,
+    "treeTop0": 10,
+    "treeTop1023": 17,
+    "treeCollision0": 11,
+    "treeEstimatedBit0": 0,
+    "treeEstimatedBit1023": 1023
+  },
+  "legacy": {
+    "chunkX": -3,
+    "chunkZ": 2,
+    "migrated": "expected/legacy-migrated.bson",
+    "migratedBytes": 37842,
+    "conflictEntitySectionY": 1,
+    "newEntityUuid": "00000000-0000-0000-0000-0000000000c3",
+    "conflictEntityUuid": "00000000-0000-0000-0000-0000000000d4",
+    "section2EntityUuid": "00000000-0000-0000-0000-0000000000e5",
+    "blockComponentSectionY": 1,
+    "newBlockComponentLocalIndex": 13575,
+    "conflictBlockComponentLocalIndex": 4293,
+    "existingEnvironmentSectionY": 0,
+    "existingEnvironmentIndex": 78,
+    "slicedEnvironmentSectionY": 1,
+    "slicedEnvironmentIndex0": 78,
+    "slicedEnvironmentIndex24": 58
+  }
+}

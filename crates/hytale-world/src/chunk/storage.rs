@@ -13,21 +13,26 @@
 //!     "WorldChunk": {},
 //!     "BlockChunk": {"Version": 4, "Data": <needsPhysics + tint>},
 //!     "ChunkColumn": {"Sections": [null | {"Components": {...}}, ...]},
-//!     "HeightmapColumn": {"Heightmap": {"Id": "Legacy", "Height": <bytes>}}
+//!     "HeightmapColumn": {"Heightmap": {"Id": "Legacy"|"Tree", ...}}
 //!   }
 //! }
 //! ```
 //!
 //! Section holders carry `Block` (`BlockSection`, version 7), `Fluid`
 //! (`FluidSection`, version 0) and `Environment` (`EnvironmentSection`,
-//! version 0) components. The byte payloads are the storage layouts already
-//! implemented by the section modules; block, fluid and environment palette
-//! keys are asset names resolved through the P0 asset registry.
+//! version 0) components, plus opaque build-299 components such as `Entity`,
+//! `BlockComponent` and `PendingSpawn`. The raw root and section documents are
+//! retained on [`ChunkColumn`] so unknown components/fields round-trip
+//! verbatim. Legacy `EnvironmentChunk`, `EntityChunk`, `BlockComponentChunk`
+//! and `BlockHealthChunk` column components are migrated on load using Java's
+//! splitter conflict/dedupe rules and omitted on the next rewrite; load itself
+//! never writes the region file.
 //!
 //! Region files are `chunks/<regionX>.<regionZ>.region.bin`; chunk
 //! `(x, z)` lives in region `(x >> 5, z >> 5)` at blob index
 //! `ChunkUtil.indexColumn(x & 31, z & 31)`.
 
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use bson::spec::BinarySubtype;
@@ -37,7 +42,11 @@ use hytale_math::chunk_util::{BITS, SIZE, SIZE_MASK};
 use hytale_storage::IndexedStorageFile;
 use thiserror::Error;
 
-use crate::chunk::column::{ChunkColumn, Heightmap, NO_HEIGHT, SECTION_COUNT};
+use crate::chunk::column::{
+    ChunkColumn, Heightmap, TreeHeightmap, COLUMN_COUNT, NO_HEIGHT, SECTION_COMPONENTS_LEGACY,
+    SECTION_COMPONENT_BLOCK, SECTION_COMPONENT_ENVIRONMENT, SECTION_COMPONENT_FLUID,
+    SECTION_COMPONENT_HEALTH, SECTION_COUNT,
+};
 use crate::chunk::palette::{NameLookup, NamedKey};
 use crate::chunk::section::{
     BlockHealth, BlockHealthSection, BlockSection, EnvironmentSection, FluidSection, SectionError,
@@ -256,55 +265,22 @@ impl<'a> ChunkCodec<'a> {
 
     /// Encode a runtime column as the Java `ChunkStore` holder document.
     pub fn encode(&self, column: &ChunkColumn) -> Result<Vec<u8>> {
-        let block_names = &self.blocks;
-        let fluid_names = &self.fluids;
-        let environment_names = &self.environments;
+        let document = if let Some(raw) = column.raw_storage_document() {
+            self.encode_from_raw(column, raw)?
+        } else {
+            self.encode_fresh(column)?
+        };
+        let mut bytes = Vec::new();
+        document.to_writer(&mut bytes)?;
+        Ok(bytes)
+    }
 
+    fn encode_fresh(&self, column: &ChunkColumn) -> Result<Document> {
         let mut sections = Vec::with_capacity(SECTION_COUNT);
-        for section_index in 0..SECTION_COUNT {
-            let section = column.section(section_index as i32 * 32);
-            let components = match section {
-                Some(section) => {
-                    let block_data = section.block.serialize_with_keys(
-                        &NamedKey::new(
-                            block_names,
-                            block_names.fallback_name(),
-                            block_names.fallback_id(),
-                        ),
-                        &crate::chunk::palette::ShortKey,
-                        &crate::chunk::palette::ByteKey,
-                    )?;
-                    let fluid_data = section.fluid.serialize_with_key(&NamedKey::new(
-                        fluid_names,
-                        fluid_names.fallback_name(),
-                        fluid_names.fallback_id(),
-                    ))?;
-                    let environment_data = section.environment.serialize_with_lookup(
-                        environment_names,
-                        environment_names.fallback_name(),
-                    )?;
-
-                    let mut components = Document::new();
-                    components.insert(
-                        "Block",
-                        Bson::Document(versioned_bytes(BLOCK_SECTION_VERSION, block_data)),
-                    );
-                    components.insert("Fluid", Bson::Document(component_bytes(fluid_data)));
-                    components.insert(
-                        "Environment",
-                        Bson::Document(component_bytes(environment_data)),
-                    );
-                    if !section.health.is_empty() {
-                        components.insert(
-                            "BlockHealthSection",
-                            Bson::Document(section.health.encode_bson()),
-                        );
-                    }
-                    components
-                }
-                None => empty_section_components(environment_names)?,
-            };
-
+        for index in 0..SECTION_COUNT {
+            let mask = column.section_component_mask(index);
+            let components =
+                self.encode_section_components(column, index, Document::new(), mask)?;
             let mut holder = Document::new();
             holder.insert("Components", Bson::Document(components));
             sections.push(Bson::Document(holder));
@@ -330,7 +306,7 @@ impl<'a> ChunkCodec<'a> {
                 let mut document = Document::new();
                 document.insert(
                     "Heightmap",
-                    Bson::Document(encode_heightmap(column.heightmap())?),
+                    Bson::Document(encode_heightmap(None, column.heightmap())?),
                 );
                 document
             }),
@@ -338,9 +314,170 @@ impl<'a> ChunkCodec<'a> {
 
         let mut document = Document::new();
         document.insert("Components", Bson::Document(chunk_components));
-        let mut bytes = Vec::new();
-        document.to_writer(&mut bytes)?;
-        Ok(bytes)
+        Ok(document)
+    }
+
+    fn encode_from_raw(&self, column: &ChunkColumn, raw: &Document) -> Result<Document> {
+        let mut document = raw.clone();
+        let Some(Bson::Document(components)) = document.get_mut("Components") else {
+            return Err(ChunkStorageError::InvalidDocument(
+                "chunk.Components is missing or not a document".to_string(),
+            ));
+        };
+
+        if !components.contains_key("WorldChunk") {
+            components.insert("WorldChunk", Bson::Document(Document::new()));
+        }
+
+        let mut block_chunk_data = Vec::with_capacity(1 + column.tint_bytes().len());
+        block_chunk_data.push(u8::from(column.needs_physics()));
+        block_chunk_data.extend_from_slice(&column.tint_bytes());
+        upsert_versioned_bytes(
+            components,
+            "BlockChunk",
+            BLOCK_CHUNK_VERSION,
+            block_chunk_data,
+        );
+
+        let mut column_component = components
+            .get("ChunkColumn")
+            .and_then(Bson::as_document)
+            .cloned()
+            .unwrap_or_default();
+        let mut sections = column_component
+            .get("Sections")
+            .and_then(Bson::as_array)
+            .cloned()
+            .unwrap_or_default();
+        while sections.len() < SECTION_COUNT {
+            sections.push(Bson::Null);
+        }
+        for index in 0..SECTION_COUNT {
+            let mask = column.section_component_mask(index);
+            let section = column.section(index as i32 * SIZE);
+            let effective_mask = if mask == 0 && section.is_some() {
+                SECTION_COMPONENTS_LEGACY
+            } else {
+                mask
+            };
+            if effective_mask == 0 && section.is_none() {
+                // Preserve the opaque/raw section holder exactly (including null).
+                continue;
+            }
+            let entry = sections.get(index).cloned().unwrap_or(Bson::Null);
+            let (mut holder, existing_components) = match entry {
+                Bson::Document(holder) => {
+                    let components = holder
+                        .get("Components")
+                        .and_then(Bson::as_document)
+                        .cloned()
+                        .unwrap_or_default();
+                    (holder, components)
+                }
+                Bson::Null => (Document::new(), Document::new()),
+                _ => {
+                    return Err(ChunkStorageError::InvalidDocument(format!(
+                        "ChunkColumn.Sections[{index}] is neither a holder document nor null"
+                    )))
+                }
+            };
+            let updated =
+                self.encode_section_components(column, index, existing_components, effective_mask)?;
+            holder.insert("Components", Bson::Document(updated));
+            sections[index] = Bson::Document(holder);
+        }
+        column_component.insert("Sections", Bson::Array(sections));
+        components.insert("ChunkColumn", Bson::Document(column_component));
+
+        if let Some(mut heightmap_column) = components
+            .get("HeightmapColumn")
+            .and_then(Bson::as_document)
+            .cloned()
+        {
+            let raw_heightmap = heightmap_column
+                .get("Heightmap")
+                .and_then(Bson::as_document);
+            let heightmap = encode_heightmap(raw_heightmap, column.heightmap())?;
+            heightmap_column.insert("Heightmap", Bson::Document(heightmap));
+            components.insert("HeightmapColumn", Bson::Document(heightmap_column));
+        }
+
+        for key in column.migrated_legacy_keys() {
+            components.remove(key);
+        }
+        Ok(document)
+    }
+
+    fn encode_section_components(
+        &self,
+        column: &ChunkColumn,
+        index: usize,
+        mut components: Document,
+        mask: u8,
+    ) -> Result<Document> {
+        let block_names = &self.blocks;
+        let fluid_names = &self.fluids;
+        let environment_names = &self.environments;
+
+        match column.section(index as i32 * SIZE) {
+            Some(section) => {
+                if mask & SECTION_COMPONENT_BLOCK != 0 {
+                    let data = section.block.serialize_with_keys(
+                        &NamedKey::new(
+                            block_names,
+                            block_names.fallback_name(),
+                            block_names.fallback_id(),
+                        ),
+                        &crate::chunk::palette::ShortKey,
+                        &crate::chunk::palette::ByteKey,
+                    )?;
+                    upsert_versioned_bytes(&mut components, "Block", BLOCK_SECTION_VERSION, data);
+                }
+                if mask & SECTION_COMPONENT_FLUID != 0 {
+                    let data = section.fluid.serialize_with_key(&NamedKey::new(
+                        fluid_names,
+                        fluid_names.fallback_name(),
+                        fluid_names.fallback_id(),
+                    ))?;
+                    upsert_plain_bytes(&mut components, "Fluid", data);
+                }
+                if mask & SECTION_COMPONENT_ENVIRONMENT != 0 {
+                    let data = section.environment.serialize_with_lookup(
+                        environment_names,
+                        environment_names.fallback_name(),
+                    )?;
+                    upsert_plain_bytes(&mut components, "Environment", data);
+                }
+                if mask & SECTION_COMPONENT_HEALTH != 0 || !section.health.is_empty() {
+                    components.insert(
+                        "BlockHealthSection",
+                        Bson::Document(section.health.encode_bson()),
+                    );
+                }
+            }
+            None => {
+                if mask & SECTION_COMPONENT_BLOCK != 0 {
+                    let data = BlockSection::new().serialize_with_keys(
+                        &crate::chunk::palette::ShortKey,
+                        &crate::chunk::palette::ShortKey,
+                        &crate::chunk::palette::ByteKey,
+                    )?;
+                    upsert_versioned_bytes(&mut components, "Block", BLOCK_SECTION_VERSION, data);
+                }
+                if mask & SECTION_COMPONENT_FLUID != 0 {
+                    let data = FluidSection::new().serialize()?;
+                    upsert_plain_bytes(&mut components, "Fluid", data);
+                }
+                if mask & SECTION_COMPONENT_ENVIRONMENT != 0 {
+                    let data = EnvironmentSection::uniform(0).serialize_with_lookup(
+                        environment_names,
+                        environment_names.fallback_name(),
+                    )?;
+                    upsert_plain_bytes(&mut components, "Environment", data);
+                }
+            }
+        }
+        Ok(components)
     }
 
     /// Decode a Java `ChunkStore` holder document at `(0, 0)`.
@@ -362,6 +499,7 @@ impl<'a> ChunkCodec<'a> {
 
         let mut column = ChunkColumn::new(x, z);
         column.flags_mut().on_disk = true;
+        column.clear_section_component_masks();
 
         if let Ok(block_chunk) = components.get_document("BlockChunk") {
             let data = component_bytes_field(block_chunk, "BlockChunk", "Data")?;
@@ -379,17 +517,32 @@ impl<'a> ChunkCodec<'a> {
 
         if let Ok(column_component) = components.get_document("ChunkColumn") {
             if let Some(Bson::Array(section_values)) = column_component.get("Sections") {
-                for (section_index, value) in section_values.iter().enumerate() {
-                    if section_index >= SECTION_COUNT {
-                        break;
-                    }
+                for (section_index, value) in section_values.iter().enumerate().take(SECTION_COUNT)
+                {
                     let Bson::Document(holder) = value else {
                         continue;
                     };
                     let section_components = component_map(holder, "section")?;
+                    let mut mask = 0u8;
+                    if section_components.contains_key("Block") {
+                        mask |= SECTION_COMPONENT_BLOCK;
+                    }
+                    if section_components.contains_key("Fluid") {
+                        mask |= SECTION_COMPONENT_FLUID;
+                    }
+                    if section_components.contains_key("Environment") {
+                        mask |= SECTION_COMPONENT_ENVIRONMENT;
+                    }
+                    if section_components.contains_key("BlockHealthSection") {
+                        mask |= SECTION_COMPONENT_HEALTH;
+                    }
+                    column.set_section_component_mask(section_index, mask);
+                    if mask == 0 {
+                        continue;
+                    }
 
                     let section = column
-                        .ensure_section(section_index as i32 * 32)
+                        .ensure_section_raw(section_index as i32 * SIZE)
                         .expect("section index is in range");
 
                     if let Ok(block) = section_components.get_document("Block") {
@@ -441,14 +594,486 @@ impl<'a> ChunkCodec<'a> {
             }
         }
 
-        if let Ok(legacy) = components.get_document("BlockHealthChunk") {
-            if let Some(Bson::Binary(data)) = legacy.get("Data") {
-                migrate_legacy_block_health(&mut column, &data.bytes)?;
+        let mut raw_document = document.clone();
+        let mut legacy_migrated = false;
+
+        if components.contains_key("BlockHealthChunk") {
+            if let Ok(legacy) = components.get_document("BlockHealthChunk") {
+                if let Some(Bson::Binary(data)) = legacy.get("Data") {
+                    migrate_legacy_block_health(&mut column, &data.bytes)?;
+                }
             }
+            column.mark_legacy_migrated("BlockHealthChunk");
+            legacy_migrated = true;
         }
 
+        if components.contains_key("EnvironmentChunk") {
+            migrate_legacy_environment(&mut column, components, environment_names)?;
+            column.mark_legacy_migrated("EnvironmentChunk");
+            legacy_migrated = true;
+        }
+        if components.contains_key("EntityChunk") {
+            let Some(Bson::Document(root_components)) = raw_document.get_mut("Components") else {
+                return Err(ChunkStorageError::InvalidDocument(
+                    "chunk.Components is missing".to_string(),
+                ));
+            };
+            migrate_legacy_entities(root_components)?;
+            column.mark_legacy_migrated("EntityChunk");
+            legacy_migrated = true;
+        }
+        if components.contains_key("BlockComponentChunk") {
+            let Some(Bson::Document(root_components)) = raw_document.get_mut("Components") else {
+                return Err(ChunkStorageError::InvalidDocument(
+                    "chunk.Components is missing".to_string(),
+                ));
+            };
+            migrate_legacy_block_components(root_components)?;
+            column.mark_legacy_migrated("BlockComponentChunk");
+            legacy_migrated = true;
+        }
+        if legacy_migrated {
+            column.flags_mut().needs_format_rewrite = true;
+        }
+        column.set_raw_document(raw_document);
         Ok(column)
     }
+}
+
+fn upsert_versioned_bytes(components: &mut Document, key: &str, version: i32, data: Vec<u8>) {
+    let mut document = components
+        .get(key)
+        .and_then(Bson::as_document)
+        .cloned()
+        .unwrap_or_default();
+    document.insert("Data", Bson::Binary(binary(data)));
+    document.insert("Version", Bson::Int32(version));
+    components.insert(key, Bson::Document(document));
+}
+
+fn upsert_plain_bytes(components: &mut Document, key: &str, data: Vec<u8>) {
+    let mut document = components
+        .get(key)
+        .and_then(Bson::as_document)
+        .cloned()
+        .unwrap_or_default();
+    document.insert("Data", Bson::Binary(binary(data)));
+    components.insert(key, Bson::Document(document));
+}
+
+const LEGACY_HEIGHT_MASK: i32 = 511;
+
+#[derive(Debug, Clone)]
+struct LegacyEnvironmentColumn {
+    max_ys: Vec<i32>,
+    values: Vec<i32>,
+}
+
+impl LegacyEnvironmentColumn {
+    fn index_of(&self, y: i32) -> usize {
+        let n = self.max_ys.len();
+        if n == 0 {
+            return 0;
+        }
+        let mut left = 0isize;
+        let mut right = n as isize - 1;
+        let mut found = n as isize;
+        while left <= right {
+            let mid = (left + right) / 2;
+            if self.max_ys[mid as usize] < y {
+                left = mid + 1;
+            } else {
+                found = mid;
+                right = mid - 1;
+            }
+        }
+        found as usize
+    }
+}
+
+fn read_legacy_u16(bytes: &[u8], offset: usize) -> Result<u16> {
+    let slice = bytes.get(offset..offset + 2).ok_or_else(|| {
+        ChunkStorageError::InvalidDocument("legacy chunk payload is truncated".to_string())
+    })?;
+    Ok(u16::from_be_bytes(
+        slice.try_into().expect("two-byte slice"),
+    ))
+}
+
+fn parse_legacy_environment_columns(
+    bytes: &[u8],
+    lookup: &dyn NameLookup,
+) -> Result<Vec<LegacyEnvironmentColumn>> {
+    let mut offset = 0usize;
+    let mapping_count = read_be_i32(bytes, offset)?;
+    offset += 4;
+    if mapping_count < 0 || mapping_count as usize > bytes.len() / 6 {
+        return Err(ChunkStorageError::InvalidDocument(
+            "legacy EnvironmentChunk mapping count is invalid".to_string(),
+        ));
+    }
+    let mut mapping = BTreeMap::new();
+    for _ in 0..mapping_count {
+        let serial_id = read_be_i32(bytes, offset)?;
+        offset += 4;
+        let length = read_legacy_u16(bytes, offset)? as usize;
+        offset += 2;
+        let name_bytes = bytes.get(offset..offset + length).ok_or_else(|| {
+            ChunkStorageError::InvalidDocument(
+                "legacy EnvironmentChunk environment name is truncated".to_string(),
+            )
+        })?;
+        offset += length;
+        let name = std::str::from_utf8(name_bytes).map_err(|_| {
+            ChunkStorageError::InvalidDocument(
+                "legacy EnvironmentChunk environment name is not UTF-8".to_string(),
+            )
+        })?;
+        let environment_id = lookup.id_of(name).unwrap_or(lookup.fallback_id());
+        mapping.insert(serial_id, environment_id);
+    }
+
+    let mut columns = Vec::with_capacity(COLUMN_COUNT);
+    for _ in 0..COLUMN_COUNT {
+        let run_count = read_be_i32(bytes, offset)?;
+        offset += 4;
+        if run_count < 0 || run_count as usize > bytes.len().saturating_sub(offset) / 8 {
+            return Err(ChunkStorageError::InvalidDocument(
+                "legacy EnvironmentChunk run count is invalid".to_string(),
+            ));
+        }
+        let mut max_ys = Vec::with_capacity(run_count as usize);
+        for _ in 0..run_count {
+            max_ys.push(read_be_i32(bytes, offset)?);
+            offset += 4;
+        }
+        let mut values = Vec::with_capacity(run_count as usize + 1);
+        for _ in 0..=run_count {
+            let serial_id = read_be_i32(bytes, offset)?;
+            offset += 4;
+            values.push(mapping.get(&serial_id).copied().unwrap_or(0));
+        }
+        columns.push(LegacyEnvironmentColumn { max_ys, values });
+    }
+    Ok(columns)
+}
+
+fn slice_legacy_environment(
+    columns: &[LegacyEnvironmentColumn],
+    section_index: usize,
+) -> EnvironmentSection {
+    let mut section = EnvironmentSection::new();
+    let base_y = section_index as i32 * SIZE;
+    let top_y = base_y + SIZE - 1;
+    for (column_index, column) in columns.iter().enumerate() {
+        let column_index = column_index as i32;
+        let x = column_index & SIZE_MASK;
+        let z = (column_index >> BITS) & SIZE_MASK;
+        let mut previous = -1i32;
+        let mut run = column.index_of(base_y);
+        while run < column.values.len() && previous < SIZE - 1 {
+            let max_y = column.max_ys.get(run).copied().unwrap_or(i32::MAX);
+            let local_max = if max_y >= top_y {
+                SIZE - 1
+            } else if max_y < base_y {
+                run += 1;
+                continue;
+            } else {
+                max_y - base_y
+            };
+            if local_max <= previous {
+                run += 1;
+                continue;
+            }
+            let value = column.values[run];
+            for y in (previous + 1)..=local_max {
+                section.set(x, y, z, value);
+            }
+            previous = local_max;
+            run += 1;
+        }
+        if previous < SIZE - 1 {
+            let value = column.values.last().copied().unwrap_or(0);
+            for y in (previous + 1)..SIZE {
+                section.set(x, y, z, value);
+            }
+        }
+    }
+    section
+}
+
+fn migrate_legacy_environment(
+    column: &mut ChunkColumn,
+    root_components: &Document,
+    lookup: &dyn NameLookup,
+) -> Result<()> {
+    let Some(Bson::Document(component)) = root_components.get("EnvironmentChunk") else {
+        return Ok(());
+    };
+    let data = component_bytes_field(component, "EnvironmentChunk", "Data")?;
+    let columns = parse_legacy_environment_columns(data, lookup)?;
+    for section_index in 0..SECTION_COUNT {
+        let existing_mask = column.section_component_mask(section_index);
+        if existing_mask & SECTION_COMPONENT_ENVIRONMENT != 0 {
+            continue;
+        }
+        let environment = slice_legacy_environment(&columns, section_index);
+        let section = column
+            .ensure_section_raw(section_index as i32 * SIZE)
+            .expect("section index is in range");
+        section.environment = environment;
+        column.set_section_component_mask(
+            section_index,
+            existing_mask | SECTION_COMPONENT_ENVIRONMENT,
+        );
+    }
+    Ok(())
+}
+
+fn bson_as_f64(value: &Bson) -> Option<f64> {
+    match value {
+        Bson::Double(value) => Some(*value),
+        Bson::Int32(value) => Some(f64::from(*value)),
+        Bson::Int64(value) => Some(*value as f64),
+        _ => None,
+    }
+}
+
+fn entity_section_y(holder: &Document) -> i32 {
+    let y = holder
+        .get("Components")
+        .and_then(Bson::as_document)
+        .and_then(|components| components.get("Transform"))
+        .and_then(Bson::as_document)
+        .and_then(|transform| transform.get("Position"))
+        .and_then(Bson::as_document)
+        .and_then(|position| position.get("Y"))
+        .and_then(bson_as_f64);
+    match y {
+        Some(y) => (y.floor() as i32) >> BITS,
+        None => 0,
+    }
+}
+
+fn entity_uuid_key(holder: &Document) -> Vec<u8> {
+    if let Some(Bson::Binary(binary)) = holder
+        .get("Components")
+        .and_then(Bson::as_document)
+        .and_then(|components| components.get("UUID"))
+        .and_then(Bson::as_document)
+        .and_then(|uuid| uuid.get("UUID"))
+    {
+        if binary.bytes.len() == 16 {
+            let mut key = Vec::with_capacity(17);
+            key.push(0);
+            key.extend_from_slice(&binary.bytes);
+            return key;
+        }
+    }
+    let mut bytes = Vec::new();
+    if holder.to_writer(&mut bytes).is_err() {
+        bytes = format!("{holder:?}").into_bytes();
+    }
+    let mut h1 = 0xcbf29ce484222325u64;
+    let mut h2 = 0x9e3779b97f4a7c15u64;
+    for (index, byte) in bytes.iter().enumerate() {
+        h1 = (h1 ^ u64::from(*byte)).wrapping_mul(0x100000001b3);
+        h2 = (h2 ^ u64::from(*byte) ^ index as u64).wrapping_mul(0x9e3779b185ebca87);
+    }
+    let mut key = Vec::with_capacity(17);
+    key.push(1);
+    key.extend_from_slice(&h1.to_be_bytes());
+    key.extend_from_slice(&h2.to_be_bytes());
+    key
+}
+
+fn get_raw_section_components(components: &Document, section_index: usize) -> Result<Document> {
+    let column = match components.get("ChunkColumn") {
+        Some(Bson::Document(column)) => column,
+        Some(_) => {
+            return Err(ChunkStorageError::InvalidDocument(
+                "ChunkColumn is not a document".to_string(),
+            ))
+        }
+        None => return Ok(Document::new()),
+    };
+    let sections = match column.get("Sections") {
+        Some(Bson::Array(sections)) => sections,
+        Some(_) => {
+            return Err(ChunkStorageError::InvalidDocument(
+                "ChunkColumn.Sections is not an array".to_string(),
+            ))
+        }
+        None => return Ok(Document::new()),
+    };
+    match sections.get(section_index) {
+        Some(Bson::Document(holder)) => match holder.get("Components") {
+            Some(Bson::Document(components)) => Ok(components.clone()),
+            Some(_) => Err(ChunkStorageError::InvalidDocument(
+                "section.Components is not a document".to_string(),
+            )),
+            None => Ok(Document::new()),
+        },
+        Some(Bson::Null) | None => Ok(Document::new()),
+        Some(_) => Err(ChunkStorageError::InvalidDocument(
+            "ChunkColumn.Sections entry is neither a holder document nor null".to_string(),
+        )),
+    }
+}
+
+fn set_raw_section_components(
+    components: &mut Document,
+    section_index: usize,
+    components_doc: Document,
+) -> Result<()> {
+    if !components.contains_key("ChunkColumn") {
+        components.insert("ChunkColumn", Bson::Document(Document::new()));
+    }
+    let Some(Bson::Document(column)) = components.get_mut("ChunkColumn") else {
+        return Err(ChunkStorageError::InvalidDocument(
+            "ChunkColumn is not a document".to_string(),
+        ));
+    };
+    if !column.contains_key("Sections") {
+        column.insert("Sections", Bson::Array(Vec::new()));
+    }
+    let Some(Bson::Array(sections)) = column.get_mut("Sections") else {
+        return Err(ChunkStorageError::InvalidDocument(
+            "ChunkColumn.Sections is not an array".to_string(),
+        ));
+    };
+    while sections.len() <= section_index {
+        sections.push(Bson::Null);
+    }
+    if matches!(sections[section_index], Bson::Null) {
+        sections[section_index] = Bson::Document(Document::new());
+    }
+    let Some(Bson::Document(holder)) = sections.get_mut(section_index) else {
+        return Err(ChunkStorageError::InvalidDocument(
+            "ChunkColumn.Sections entry is neither a holder document nor null".to_string(),
+        ));
+    };
+    holder.insert("Components", Bson::Document(components_doc));
+    Ok(())
+}
+
+fn migrate_legacy_entities(root_components: &mut Document) -> Result<()> {
+    let Some(Bson::Document(component)) = root_components.get("EntityChunk").cloned() else {
+        return Ok(());
+    };
+    let entities = match component.get("Entities") {
+        Some(Bson::Array(entities)) => entities.clone(),
+        Some(Bson::Null) | None => Vec::new(),
+        Some(_) => {
+            return Err(ChunkStorageError::InvalidDocument(
+                "EntityChunk.Entities is not an array".to_string(),
+            ))
+        }
+    };
+    for entity in entities {
+        let Bson::Document(holder) = entity else {
+            return Err(ChunkStorageError::InvalidDocument(
+                "EntityChunk.Entities contains a non-document holder".to_string(),
+            ));
+        };
+        let section_y = entity_section_y(&holder);
+        if !(0..SECTION_COUNT as i32).contains(&section_y) {
+            continue;
+        }
+        let section_index = section_y as usize;
+        let mut section_components = get_raw_section_components(root_components, section_index)?;
+        let mut entity_component = match section_components.get("Entity") {
+            Some(Bson::Document(document)) => document.clone(),
+            Some(_) => {
+                return Err(ChunkStorageError::InvalidDocument(
+                    "section Entity component is not a document".to_string(),
+                ))
+            }
+            None => Document::new(),
+        };
+        let mut existing = match entity_component.get("Entities") {
+            Some(Bson::Array(entities)) => entities.clone(),
+            Some(Bson::Null) | None => Vec::new(),
+            Some(_) => {
+                return Err(ChunkStorageError::InvalidDocument(
+                    "section Entity.Entities is not an array".to_string(),
+                ))
+            }
+        };
+        let uuid = entity_uuid_key(&holder);
+        if existing.iter().any(|value| {
+            value
+                .as_document()
+                .is_some_and(|item| entity_uuid_key(item) == uuid)
+        }) {
+            continue;
+        }
+        existing.push(Bson::Document(holder));
+        entity_component.insert("Entities", Bson::Array(existing));
+        section_components.insert("Entity", Bson::Document(entity_component));
+        set_raw_section_components(root_components, section_index, section_components)?;
+    }
+    Ok(())
+}
+
+fn migrate_legacy_block_components(root_components: &mut Document) -> Result<()> {
+    let Some(Bson::Document(component)) = root_components.get("BlockComponentChunk").cloned()
+    else {
+        return Ok(());
+    };
+    let block_components = match component.get("BlockComponents") {
+        Some(Bson::Document(block_components)) => block_components.clone(),
+        Some(Bson::Null) | None => Document::new(),
+        Some(_) => {
+            return Err(ChunkStorageError::InvalidDocument(
+                "BlockComponentChunk.BlockComponents is not a document".to_string(),
+            ))
+        }
+    };
+    for (key, value) in block_components.iter() {
+        let index: i32 = key.parse().map_err(|_| {
+            ChunkStorageError::InvalidDocument(format!(
+                "BlockComponentChunk index is not an integer: {key}"
+            ))
+        })?;
+        let x = index & SIZE_MASK;
+        let y = (index >> (BITS * 2)) & LEGACY_HEIGHT_MASK;
+        let z = (index >> BITS) & SIZE_MASK;
+        let section_y = y >> BITS;
+        if !(0..SECTION_COUNT as i32).contains(&section_y) {
+            continue;
+        }
+        let section_index = section_y as usize;
+        let section_block_index = hytale_math::chunk_util::index_block(x, y, z) as u16;
+        let block_key = section_block_index.to_string();
+        let mut section_components = get_raw_section_components(root_components, section_index)?;
+        let mut block_component = match section_components.get("BlockComponent") {
+            Some(Bson::Document(document)) => document.clone(),
+            Some(_) => {
+                return Err(ChunkStorageError::InvalidDocument(
+                    "section BlockComponent is not a document".to_string(),
+                ))
+            }
+            None => Document::new(),
+        };
+        let mut blocks = match block_component.get("Blocks") {
+            Some(Bson::Document(blocks)) => blocks.clone(),
+            Some(Bson::Null) | None => Document::new(),
+            Some(_) => {
+                return Err(ChunkStorageError::InvalidDocument(
+                    "section BlockComponent.Blocks is not a document".to_string(),
+                ))
+            }
+        };
+        if blocks.contains_key(&block_key) {
+            continue;
+        }
+        blocks.insert(block_key, value.clone());
+        block_component.insert("Blocks", Bson::Document(blocks));
+        section_components.insert("BlockComponent", Bson::Document(block_component));
+        set_raw_section_components(root_components, section_index, section_components)?;
+    }
+    Ok(())
 }
 
 fn read_be_i32(bytes: &[u8], offset: usize) -> Result<i32> {
@@ -491,7 +1116,8 @@ fn migrate_legacy_block_health(column: &mut ChunkColumn, bytes: &[u8]) -> Result
         let health = read_be_f32(bytes, offset + 12)?;
         let last_damage_millis = read_be_i64(bytes, offset + 16)?;
         offset += 24;
-        if let Some(section) = column.ensure_section(y) {
+        column.mark_section_component(y, SECTION_COMPONENT_HEALTH);
+        if let Some(section) = column.ensure_section_raw(y) {
             section.health.put_health_if_absent(
                 hytale_math::chunk_util::index_block(x & 31, y & 31, z & 31) as u16,
                 BlockHealth {
@@ -515,7 +1141,8 @@ fn migrate_legacy_block_health(column: &mut ChunkColumn, bytes: &[u8]) -> Result
             let z = read_be_i32(bytes, offset + 8)?;
             let seconds = read_be_f32(bytes, offset + 12)?;
             offset += 16;
-            if let Some(section) = column.ensure_section(y) {
+            column.mark_section_component(y, SECTION_COMPONENT_HEALTH);
+            if let Some(section) = column.ensure_section_raw(y) {
                 section.health.put_fragility_if_absent(
                     hytale_math::chunk_util::index_block(x & 31, y & 31, z & 31) as u16,
                     seconds,
@@ -524,33 +1151,6 @@ fn migrate_legacy_block_health(column: &mut ChunkColumn, bytes: &[u8]) -> Result
         }
     }
     Ok(())
-}
-
-fn empty_section_components(environment_names: &dyn NameLookup) -> Result<Document> {
-    let mut components = Document::new();
-    components.insert(
-        "Block",
-        Bson::Document(versioned_bytes(
-            BLOCK_SECTION_VERSION,
-            BlockSection::new().serialize_with_keys(
-                &crate::chunk::palette::ShortKey,
-                &crate::chunk::palette::ShortKey,
-                &crate::chunk::palette::ByteKey,
-            )?,
-        )),
-    );
-    components.insert(
-        "Fluid",
-        Bson::Document(component_bytes(FluidSection::new().serialize()?)),
-    );
-    components.insert(
-        "Environment",
-        Bson::Document(component_bytes(
-            EnvironmentSection::uniform(0)
-                .serialize_with_lookup(environment_names, environment_names.fallback_name())?,
-        )),
-    );
-    Ok(components)
 }
 
 fn versioned_bytes(version: i32, data: Vec<u8>) -> Document {
@@ -615,18 +1215,133 @@ fn require_version(document: &Document, component: &str, minimum: i32) -> Result
 // Legacy heightmap
 // ---------------------------------------------------------------------------
 
-fn encode_heightmap(heightmap: &Heightmap) -> Result<Document> {
-    let mut document = Document::new();
+fn encode_heightmap(raw: Option<&Document>, heightmap: &Heightmap) -> Result<Document> {
     match heightmap {
         Heightmap::Legacy(heights) => {
+            let preserve = raw.is_some_and(|document| match document.get("Id") {
+                None => true,
+                Some(Bson::String(id)) => id.is_empty() || id == "Legacy",
+                _ => false,
+            });
+            let mut document = if preserve {
+                raw.expect("checked above").clone()
+            } else {
+                Document::new()
+            };
             document.insert("Id", Bson::String("Legacy".to_string()));
             document.insert("Height", Bson::Binary(binary(legacy_height_bytes(heights))));
             Ok(document)
         }
-        Heightmap::Tree(_) => Err(ChunkStorageError::Unsupported(
-            "Tree heightmap (only the legacy backend is ported)",
-        )),
+        Heightmap::Tree(tree) => {
+            let preserve = raw.is_some_and(
+                |document| matches!(document.get("Id"), Some(Bson::String(id)) if id == "Tree"),
+            );
+            let mut document = if preserve {
+                raw.expect("checked above").clone()
+            } else {
+                Document::new()
+            };
+            document.insert("Id", Bson::String("Tree".to_string()));
+            document.insert(
+                "TopValues",
+                Bson::Array(tree.top_values.iter().copied().map(Bson::Int32).collect()),
+            );
+            document.insert(
+                "CollisionTops",
+                Bson::Array(
+                    tree.collision_tops
+                        .iter()
+                        .copied()
+                        .map(Bson::Int32)
+                        .collect(),
+                ),
+            );
+            for (name, values) in [
+                ("EstimatedTops", &tree.estimated_tops),
+                ("EstimatedCollisionTops", &tree.estimated_collision_tops),
+            ] {
+                if values.is_empty() {
+                    document.remove(name);
+                } else {
+                    document.insert(
+                        name,
+                        Bson::Array(values.iter().copied().map(Bson::Int64).collect()),
+                    );
+                }
+            }
+            Ok(document)
+        }
+        Heightmap::Raw(document) => Ok(document.clone()),
     }
+}
+
+fn normalize_tree_values(values: &[i32]) -> Vec<i32> {
+    let mut normalized = vec![NO_HEIGHT; COLUMN_COUNT];
+    let count = values.len().min(COLUMN_COUNT);
+    normalized[..count].copy_from_slice(&values[..count]);
+    normalized
+}
+
+fn normalize_estimate_words(words: &[i64]) -> Vec<i64> {
+    let mut normalized: Vec<i64> = words
+        .iter()
+        .copied()
+        .take(COLUMN_COUNT.div_ceil(64))
+        .collect();
+    while normalized.last() == Some(&0) {
+        normalized.pop();
+    }
+    normalized
+}
+
+fn decode_tree_int_array(document: &Document, name: &str) -> Result<Vec<i32>> {
+    let Some(Bson::Array(values)) = document.get(name) else {
+        return Err(ChunkStorageError::InvalidDocument(format!(
+            "Tree heightmap.{name} is missing or not an array"
+        )));
+    };
+    values
+        .iter()
+        .map(|value| match value {
+            Bson::Int32(value) => Ok(*value),
+            _ => Err(ChunkStorageError::InvalidDocument(format!(
+                "Tree heightmap.{name} contains a non-int32 value"
+            ))),
+        })
+        .collect()
+}
+
+fn decode_tree_long_array(document: &Document, name: &str) -> Result<Vec<i64>> {
+    match document.get(name) {
+        None | Some(Bson::Null) => Ok(Vec::new()),
+        Some(Bson::Array(values)) => values
+            .iter()
+            .map(|value| match value {
+                Bson::Int64(value) => Ok(*value),
+                _ => Err(ChunkStorageError::InvalidDocument(format!(
+                    "Tree heightmap.{name} contains a non-int64 value"
+                ))),
+            })
+            .collect(),
+        Some(_) => Err(ChunkStorageError::InvalidDocument(format!(
+            "Tree heightmap.{name} is not an array"
+        ))),
+    }
+}
+
+fn decode_tree_heightmap(document: &Document) -> Result<TreeHeightmap> {
+    Ok(TreeHeightmap {
+        top_values: normalize_tree_values(&decode_tree_int_array(document, "TopValues")?),
+        collision_tops: normalize_tree_values(&decode_tree_int_array(document, "CollisionTops")?),
+        estimated_tops: normalize_estimate_words(&decode_tree_long_array(
+            document,
+            "EstimatedTops",
+        )?),
+        estimated_collision_tops: normalize_estimate_words(&decode_tree_long_array(
+            document,
+            "EstimatedCollisionTops",
+        )?),
+    })
 }
 
 fn decode_heightmap(document: &Document) -> Result<Heightmap> {
@@ -651,12 +1366,11 @@ fn decode_heightmap(document: &Document) -> Result<Heightmap> {
             };
             Ok(Heightmap::Legacy(parse_legacy_height_bytes(bytes)?))
         }
-        "Tree" => Err(ChunkStorageError::Unsupported(
-            "Tree heightmap (only the legacy backend is ported)",
-        )),
-        other => Err(ChunkStorageError::InvalidDocument(format!(
-            "unknown heightmap backend {other}"
-        ))),
+        "Tree" => Ok(match decode_tree_heightmap(document) {
+            Ok(tree) => Heightmap::Tree(tree),
+            Err(_) => Heightmap::Raw(document.clone()),
+        }),
+        _ => Ok(Heightmap::Raw(document.clone())),
     }
 }
 

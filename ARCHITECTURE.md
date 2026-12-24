@@ -589,7 +589,15 @@ Target: vanilla `IndexedStorage` compatibility.
   names and `Data` byte arrays. The section bytes are the exact palette blobs
   from §5. Implemented by `hytale_world::chunk::storage::ChunkCodec` and
   `RegionFile`; block/fluid/environment palettes store asset names, and the
-  legacy heightmap uses `ShortBytePalette`.
+  legacy heightmap uses `ShortBytePalette`. `ChunkColumn` also keeps the raw
+  stored BSON document so unknown column/section components and fields round-trip
+  opaquely, including section `Entity`, `BlockComponent`, `PendingSpawn` and
+  the Tree heightmap codec fields (`TopValues`, `CollisionTops`,
+  `EstimatedTops`, `EstimatedCollisionTops`). Legacy `EnvironmentChunk`,
+  `EntityChunk`, `BlockComponentChunk` (and `BlockHealthChunk`) are migrated on
+  load with Java splitter conflict/dedupe rules; `needs_format_rewrite` is set
+  and the next explicit save writes section components without the legacy keys,
+  while a read-only load never rewrites the region.
 - Player data: `DiskPlayerStorageProvider` layout in
   `hytale_world::player_data`. `<world>/players/<uuid>.json` is the
   `EntityStore` holder (`{"Components": ...}`), with typed `UUID`, `Transform`,
@@ -603,14 +611,19 @@ Target: vanilla `IndexedStorage` compatibility.
   preservation. The Java-written fixture and the Java read-back probe are the
   gates.
 
-A Java-written world fixture is the compatibility gate in both directions.
-Rust reads the committed `testdata/golden/server/storage/java-world/` fixture;
-`crates/hytale-world/tests/world_storage.rs` and the `load-chunk` CLI mutate a
-chunk and write it back; `tools/java-dumper/run-reload-check.sh` then reads the
-Rust-written region with the real Java `ChunkStore` codec and checks the edited
-block. `tools/java-dumper/run-save-check.sh` is the whole-save gate: it runs the
-config, player and chunk probes against one Rust-written save. RocksDB support is
-not part of v1.
+Java-written world fixtures are the compatibility gate in both directions.
+Rust reads the archived `testdata/golden/server/storage/java-world/` fixture
+for the old folder-worldgen baseline and the build-299
+`testdata/golden/server/storage/java-world-299/` fixture for section
+`Entity`/`BlockComponent`/`PendingSpawn`, Tree heightmaps and legacy splitter
+migration; `crates/hytale-world/tests/world_storage.rs` and the `load-chunk`
+CLI mutate a chunk and write it back; `tools/java-dumper/run-reload-check.sh`
+then reads the Rust-written region with the real Java `ChunkStore` codec and
+checks the edited block plus optional component modes.
+`tools/java-dumper/run-save-check.sh` is the whole-save/reverse fixture gate:
+with no arguments it rewrites both fixture chunks in Rust and verifies Java
+loads and re-serializes them; with a save directory it runs the config, player
+and chunk probes. RocksDB support is not part of v1.
 
 ---
 

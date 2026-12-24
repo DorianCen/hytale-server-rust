@@ -12,8 +12,8 @@ pub mod stream;
 pub mod tint;
 
 pub use column::{
-    ChunkColumn, ChunkFlags, ChunkSection, Heightmap, BLOCK_COUNT as COLUMN_BLOCK_COUNT,
-    COLUMN_COUNT, NO_HEIGHT, SECTION_COUNT,
+    ChunkColumn, ChunkFlags, ChunkSection, Heightmap, TreeHeightmap,
+    BLOCK_COUNT as COLUMN_BLOCK_COUNT, COLUMN_COUNT, NO_HEIGHT, SECTION_COUNT,
 };
 pub use palette::{
     ByteKey, KeyCodec, NameLookup, NamedKey, Palette, PaletteEntry, PaletteError, PaletteType,

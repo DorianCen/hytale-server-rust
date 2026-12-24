@@ -288,9 +288,19 @@ impl World {
         if self.chunks.contains_key(&index) {
             return Ok(true);
         }
-        let Some(column) = self.storage.load_chunk(codec, x, z)? else {
+        let Some(mut column) = self.storage.load_chunk(codec, x, z)? else {
             return Ok(false);
         };
+        if column.flags().needs_format_rewrite {
+            // Java marks a migrated chunk for saving when it enters the store
+            // and clears NEEDS_FORMAT_REWRITE; the next explicit save rewrites
+            // it without the legacy column components. Loading alone does not
+            // touch the region file.
+            let flags = column.flags_mut();
+            flags.needs_format_rewrite = false;
+            flags.needs_saving = true;
+            self.dirty.insert(index);
+        }
         self.chunks.insert(index, column);
         Ok(true)
     }

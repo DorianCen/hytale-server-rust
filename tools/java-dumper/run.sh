@@ -90,6 +90,8 @@ if [ -f "$SERVER_ROOT/WorldGenerator/pom.xml" ]; then
     WORLDGEN_PROFILE_ARGS=(-Pworldgen)
 else
     WORLDGEN_MODULE="builtin/WorldGenerator"
+    # Build-299 storage fixture dumper (hand-built holders/components).
+    WORLDGEN_PROFILE_ARGS=(-Pbuild299)
 fi
 build_module_jar "$WORLDGEN_MODULE" WorldGenerator
 

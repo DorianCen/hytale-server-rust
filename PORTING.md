@@ -206,17 +206,27 @@ For the server, “exact” also applies to:
   storage writes block, fluid and environment palette keys as asset names, not
   runtime ids, and uses big-endian keys for fillers. The chunk holder codec lives
   in `hytale-world::chunk::storage`.
-- The legacy heightmap backend is the storage-supported backend; `Tree` returns
-  a documented `Unsupported` error until its fields are ported.
+- Both heightmap backends decode/encode: `Legacy` (`ShortBytePalette`) and
+  `Tree` (`TopValues`, `CollisionTops`, `EstimatedTops`,
+  `EstimatedCollisionTops`); unsupported backend documents round-trip as raw.
+- Opaque/unknown column and section BSON components and fields round-trip
+  field-faithfully. Legacy `EnvironmentChunk`, `EntityChunk`,
+  `BlockComponentChunk` and `BlockHealthChunk` migrate on load into section
+  components using Java's conflict/dedupe rules; `needs_format_rewrite` is
+  exposed and migrated keys are omitted only when the column is rewritten.
 - Never silently migrate or rewrite a world on load. Read-only mode must not
-  create files, locks, or indexes.
+  create files, locks, or indexes; a read-only open leaves legacy region bytes
+  untouched until an explicit writable save.
 - Atomicity: write blob, update index, flush in the same order as Java. Test
   crash/recovery behavior.
 - Java-written worlds are the compatibility gate. Do not declare storage done
   based only on Rust round-trips. The committed
-  `testdata/golden/server/storage/java-world/` fixture is the read gate;
-  `tools/java-dumper/run-reload-check.sh` is the Rust-write → Java-read gate.
-  Both must stay green when the chunk storage layout changes.
+  `testdata/golden/server/storage/java-world/` (archived) and
+  `testdata/golden/server/storage/java-world-299/` (build-299 components and
+  migration) fixtures are the read gates;
+  `tools/java-dumper/run-reload-check.sh` / `run-save-check.sh` are the
+  Rust-write → Java-read gates. Both must stay green when the chunk storage
+  layout changes.
 - Runtime save paths go through `hytale-world::world` (`World`/`WorldStorage`).
   Loaded chunks are only written when dirty, and the codec is always bound to the
   server's own asset registry.

@@ -14,13 +14,16 @@
 #   tools/java-dumper/run-reload-check.sh /tmp/rust-world 4 -5 129 250 -159 Debug_Test_Block
 set -euo pipefail
 
-if [ "$#" -ne 7 ]; then
-    echo "usage: $0 <save-dir> <chunkX> <chunkZ> <blockX> <blockY> <blockZ> <expected-block-name>" >&2
+if [ "$#" -ne 7 ] && [ "$#" -ne 8 ]; then
+    echo "usage: $0 <save-dir> <chunkX> <chunkZ> <blockX> <blockY> <blockZ> <expected-block-name> [modern|legacy]" >&2
     exit 2
 fi
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
+if [ -z "${HYTALE_JAVA_SOURCE:-}" ] && [ -f "$HOME/Projects/hytale-shared-source/HytaleServer/pom.xml" ]; then
+    export HYTALE_JAVA_SOURCE="$HOME/Projects/hytale-shared-source"
+fi
 SAVE_DIR="$(cd -- "$1" && pwd)"
 shift
 
