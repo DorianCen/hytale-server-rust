@@ -33,10 +33,12 @@ T79 and the non-worldgen fixtures (registries plus `server/assets`, entity,
 fluid, block-health, block-components, player-data and NPC) were regenerated in
 T80 against the installed build-299 pack (`Assets/`; old build-258 pack
 archived under `target/assets-archive-build258/`). The folder-worldgen fixtures
-below (`zoom.json`, `climate.json`, `loader.json`, `chunks.json`,
-`server/chunks-pkts/` and `testdata/Default`-dependent tests) remain the
-archived `387dc7e0a`/build-258 baseline until T82 migrates them to the
-build-299 `Server/WorldGen` asset graph.
+below (`zoom.json`, `climate.json`, `loader.json`, `chunks.json` and
+`testdata/Default`-dependent tests) remain the archived `387dc7e0a`/build-258
+baseline until T82 migrates them to the build-299 `Server/WorldGen` asset
+graph. `server/chunks-pkts/` was regenerated for build 299 in T85 from
+deterministic synthetic sections (legacy `0..9` + arbitrary cubic Ys) and the
+real packet builders, with its state in the manifest for the Rust gate.
 
 The world-side dumps (`zoom.json`, `climate.json`, `loader.json`, `chunks.json`)
 read the Default world assets from `testdata/Default` (the dumper takes the world

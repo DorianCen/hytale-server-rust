@@ -49,7 +49,11 @@ archived `HYTALE_JAVA_SOURCE` selects `java-world/`.
 BSON round-trip (opaque components, Tree heightmap, block/fluid/environment,
 version numbers), compares the legacy migration against both the Java splitter
 expected document and the hardcoded dedupe/conflict rules, and exercises
-unknown components plus unsupported raw heightmap forms.
+unknown components plus unsupported raw heightmap forms. The Rust runtime/BSON
+model additionally supports arbitrary/negative section Y through the
+`ChunkColumn.CubicSections` map extension while keeping the Java-compatible
+legacy `Sections` array and all committed fixtures unchanged; the cubic gate is
+`crates/hytale-world/tests/cubic_sections.rs`.
 `crates/hytale-world/tests/world_storage.rs` proves a read-only load leaves the
 region untouched, exposes `needs_format_rewrite`, and only writes the migrated
 form on an explicit save.

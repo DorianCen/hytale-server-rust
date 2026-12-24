@@ -1,7 +1,8 @@
 //! Runtime chunk sections.
 //!
-//! A chunk column holds ten 32³ sections. Each section combines the block,
-//! fluid and environment components; the layouts mirror Java's `BlockSection`,
+//! A chunk column holds arbitrary-Y 32³ sections (with legacy 0..9 as a
+//! compatibility range). Each section combines the block, fluid and
+//! environment components; the layouts mirror Java's `BlockSection`,
 //! `FluidSection` and `EnvironmentSection` storage/packet formats.
 
 pub mod block;

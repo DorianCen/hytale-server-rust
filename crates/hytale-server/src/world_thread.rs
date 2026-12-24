@@ -3561,8 +3561,8 @@ fn run(
                         let result = save
                             .world_mut()
                             .chunk_mut(x >> 5, z >> 5)
-                            .and_then(|column| column.ensure_section(y))
-                            .map(|section| {
+                            .map(|column| {
+                                let section = column.ensure_section(y);
                                 let index =
                                     (((y & 31) << 10) | ((z & 31) << 5) | (x & 31)) as usize;
                                 let mut light = section.block.local_light().clone();
@@ -6169,12 +6169,7 @@ fn chunk_packets(save: &WorldSave, x: i32, z: i32, full: bool) -> Result<ChunkPa
 
 /// Highest non-air block in a column, or 0 for a void/unloaded column.
 fn highest_non_air(world: &hytale_world::world::World, x: i32, z: i32) -> i32 {
-    for y in (0..hytale_world::chunk::SECTION_COUNT as i32 * 32).rev() {
-        if world.get_block(x, y, z) != 0 {
-            return y;
-        }
-    }
-    0
+    world.highest_non_air_block(x, z)
 }
 
 /// Whether a column has a two-block air gap and flat-enough neighbours for a

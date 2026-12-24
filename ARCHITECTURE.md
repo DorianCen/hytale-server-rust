@@ -385,25 +385,37 @@ from a golden dump at runtime.
 chunk. The runtime model follows Java's section layout:
 
 ```text
-ChunkColumn
+ChunkColumn (dynamic section Y map + lowest/highest loaded Y)
   ├─ WorldChunk flags / keep-alive
-  ├─ BlockChunk: tint, legacy height, environment sections
-  ├─ HeightmapColumn (Legacy or Tree)
-  ├─ sections[10]
+  ├─ BlockChunk: tint, legacy height, environment column
+  ├─ HeightmapColumn (Legacy or Tree with runtime top/estimate tracking)
+  ├─ sections: BTreeMap<sectionY, ChunkSection>
   │    ├─ BlockSection: block/filler/rotation palettes, ticking, light
   │    ├─ FluidSection: fluid palette + nibble levels
   │    ├─ EnvironmentSection
-  │    ├─ EntitySection
-  │    └─ BlockComponentSection
-  └─ EntityChunk / BlockComponentChunk
+  │    ├─ BlockHealthSection
+  │    └─ opaque Entity/BlockComponent/PendingSpawn BSON
+  └─ raw BSON / legacy EntityChunk / BlockComponentChunk migration
 ```
 
-Each section is 32×32×32. Palettes are `Empty`, `Byte`, `HalfByte`, `Short`;
-the serialized byte layout must match Java exactly because it is used both on
-the wire (`SetChunk`) and on disk (`BlockSection.Data`).
+Each section is 32×32×32 and keys by arbitrary (including negative) section Y;
+the legacy `0..9` column is a compatibility range, not a bound on the runtime
+model. Palettes are `Empty`, `Byte`, `HalfByte`, `Short`; the serialized byte
+layout must match Java exactly because it is used both on the wire
+(`SetChunk`) and on disk (`BlockSection.Data`). Packet batches send the
+compatibility range for legacy columns and the allocated sections (arbitrary Y)
+for cubic/Tree columns.
 
-`from_generated_chunk` copies the generation arrays into sections, selecting
-palettes. It is the only bridge between `worldgen-model` and `hytale-world`.
+`from_generated_chunk` copies the legacy generation arrays into sections,
+selecting palettes. Cubic section generation goes through
+`hytale-world::chunk::generation` (`CubicWorldGen`, `GenerationContext`,
+`WorkItem`, tint-only `ColumnHolder`, `SectionHolder` with
+`PendingSpawnSection`/newly-generated markers and surface-top predictions);
+T82 supplies the concrete worldgen providers and T87 consumes the lifecycle
+boundary. The Tree heightmap runtime in `chunk::column` tracks occupancy mask
+classes, top/collision aggregates, predictions, estimate bits, pending resolves
+and install top-move spans as sections install/edit, while Legacy keeps the
+per-column `ShortBytePalette` behavior.
 
 Chunk lifecycle:
 
@@ -597,7 +609,10 @@ Target: vanilla `IndexedStorage` compatibility.
   `EntityChunk`, `BlockComponentChunk` (and `BlockHealthChunk`) are migrated on
   load with Java splitter conflict/dedupe rules; `needs_format_rewrite` is set
   and the next explicit save writes section components without the legacy keys,
-  while a read-only load never rewrites the region.
+  while a read-only load never rewrites the region. Arbitrary/negative section
+  Ys round-trip in the `CubicSections` map extension while `Sections` keeps the
+  Java-compatible legacy array; legacy non-cubic saves and fixtures are
+  unchanged.
 - Player data: `DiskPlayerStorageProvider` layout in
   `hytale_world::player_data`. `<world>/players/<uuid>.json` is the
   `EntityStore` holder (`{"Components": ...}`), with typed `UUID`, `Transform`,
@@ -747,7 +762,7 @@ land. “Planned” means the crate exists in the architecture but is not implem
 | `AssetStore/**`, `Codec/**` | `hytale-assets` | pack VFS + `Parent` resolver + store order landed; P0 asset-packet goldens dumped (M2); P0 registry/typed stores and the `worldgen-model` bridge landed (M2); `PhysicalMaterial`/`BlockHitboxes` packet encoders byte-match Java (M2) |
 | `CoreServer/.../asset/**` | `hytale-assets` | 54-store archived inventory / 55-store build-299 tooling inventory landed (M2/T78); build-299 pack/parser/store refresh and `InputActionDefinition` (packet 95) landed (T80); P0 loader, contained block-type extraction and deterministic ids landed (M2); common-asset index + verified blob loading landed and stream in setup (M4) |
 | `Storage/IndexedStorageFile` | `hytale-storage` | v1 container landed (M3) |
-| `CoreServer/.../universe/world/chunk/**` | `hytale-world::chunk` + `simulation` | palette, block/fluid/environment sections, `ChunkColumn::from_generated_chunk`, heightmap, tint palette, packet builders and the `chunk::stream` batch/framer landed (M3/M4); all 46 `chunks-pkts` payloads and the batch order match Java. T52 adds the scheduled tick queue, support/random/fluid/falling passes and transient block health (M5); Java `BlockHealthSection` storage and full builtin tickers remain later work |
+| `CoreServer/.../universe/world/chunk/**` | `hytale-world::chunk` + `simulation` | palette, block/fluid/environment sections, `ChunkColumn::from_generated_chunk`, heightmap, tint palette, packet builders and the `chunk::stream` batch/framer landed (M3/M4); T52 adds scheduled ticks, support/random/fluid/falling passes and transient block health (M5); T85 adds arbitrary-Y dynamic sections (legacy 0..9 compatibility), Tree heightmap runtime, section-generation boundary types and build-299 main-grid-id (`0`) chunk packets with the regenerated 38-packet `chunks-pkts` golden; Java `BlockHealthSection` storage and full builtin tickers remain later work |
 | `CoreServer/.../universe/{Universe,World}` | `hytale-world` + `hytale-server` | runtime chunk model, headless boot, `World`/`WorldStorage`, `WorldConfig` v4, `WorldSave`, generation-backed demand loading, the `WorldThread` view/scheduling loop, per-session registered views and the chunk packet batch/framer landed (M3/M4); universe lifecycle and writing frames on a connection landed |
 | `CoreServer` entry point / `Options` | `hytale-server` | library + `headless` CLI landed (M3); network/auth wiring landed (M3/M4/T65); command wiring is T67 |
 | `CoreServer/.../asset/type/gameplay/**` | `hytale-assets::gameplay` | internal `GameplayConfig` `DefaultAssetMap` (8 assets), Java defaults, tag-resolved `WorldGameplayConfig` landed (M4) |

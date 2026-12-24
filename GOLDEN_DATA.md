@@ -14,11 +14,13 @@ format or regenerate it casually.
 pack as the default `Assets/Assets.zip` + `Assets/extracted` (built with
 `tools/build-asset-pack.py`; the old `387dc7e0a` pack is archived under
 `target/assets-archive-build258/`) and re-baselined the non-worldgen
-asset/entity/fluid/NPC/player/block-component fixtures. Worldgen fixtures below
-(`testdata/Default`, `chunks-pkts`, storage/worldgen goldens) still track the
-archived folder-worldgen baseline until T81/T82 migrate the worldgen engine.
-Historical counts quoted below describe the archived baseline where not
-refreshed.
+asset/entity/fluid/NPC/player/block-component fixtures. T84/T85 regenerated the
+build-299 storage component/migration fixture and the chunk-packet fixture
+(`chunks-pkts`) from build-299 codecs/builders; the folder-worldgen fixtures
+below (`testdata/Default`, `zoom.json`, `climate.json`, `loader.json`,
+`chunks.json`, render PNGs) still track the archived folder-worldgen baseline
+until T82 migrates the worldgen engine. Historical counts quoted below describe
+the archived baseline where not refreshed.
 
 ---
 
@@ -67,7 +69,10 @@ old folder-worldgen dumpers (`ChunkDumper`, `ChunkPacketDumper`,
 in `tools/java-dumper/src/worldgen/java/` behind the `-Pworldgen` profile so
 the non-worldgen dumpers compile against the new APIs; `run.sh` auto-selects
 that profile for the archived checkout and skips worldgen dumps on build 299
-until T82 ports and restores them. See
+until T82 ports and restores them. T84/T85 added build-299 equivalents in
+`tools/java-dumper/src/build299/java/` (`StorageDumper`,
+`ChunkPacketDumper`) behind `-Pbuild299`, selected automatically by
+`run-storage.sh`/`run-chunks.sh` for a build-299 checkout. See
 [`tools/java-dumper/README.md`](tools/java-dumper/README.md).
 
 ---
@@ -178,24 +183,29 @@ against the goldens, so the old child-index exceptions are gone.
 
 ### 3.3 `chunks-pkts/`
 
-Session 3 landed the fixture for seed `0`, chunks `(0,0)` and `(4,-5)`:
-46 uncompressed payloads (`SetChunk` per section, `SetColumn`,
-`SetChunkTintmap`, `SetChunkEnvironments`, `SetFluids`) plus a manifest. See
+T85 regenerated the fixture for build 299 with `ChunkPacketDumper` in
+`tools/java-dumper/src/build299/java/`. It contains two deterministic synthetic
+chunk states — `(0,0)` with legacy sections `0..9` and `(4,-5)` with arbitrary
+sections `-2, 0, 3, 12` — and 38 uncompressed Java packet payloads
+(`SetColumn`, `SetChunkTintmap`, `SetChunkHeightmap`, per-section `SetChunk`,
+`SetChunkEnvironments`, and non-empty `SetFluids`) plus a manifest carrying the
+exact tint, Tree heightmap and per-section state. Every packet carries the main
+chunk grid network id `0`. See
 [`testdata/golden/server/chunks-pkts/README.md`](testdata/golden/server/chunks-pkts/README.md)
 and regenerate with `tools/java-dumper/run-chunks.sh --check`.
 
-- `SetChunk` payloads per section;
-- `SetColumn`, `SetChunkTintmap`, `SetChunkEnvironments`, `SetFluids`;
-- a manifest with the source chunk coordinates, seed, and section list.
-
-The Java dumper must produce these from the real `WorldChunk`/`BlockSection`
-serialization, not a reimplementation. Rust must match byte-for-byte.
-`crates/hytale-world/tests/chunk_packets_golden.rs` is that gate: it
-regenerates both chunks, compares all 46 payloads, and (session 14) checks that
-`ChunkPacketBatch::full` has the same ids/payloads in manifest order and
-`initial` is exactly the `sentAtInit` subset. `chunk::stream` then compresses and
-frames the batch; the unit test decodes the frames back through the protocol
-decoder and generated packet codecs.
+The Java dumper calls the real server packet builders
+(`BlockChunk.getCachedColumnPacket/getCachedTintsPacket`,
+`BlockSection.getCachedChunkPacket`, `EnvironmentSection.getCachedPacket`,
+`FluidSection.getCachedPacket` and `new SetChunkHeightmap`), not a
+reimplementation. Rust must match byte-for-byte.
+`crates/hytale-world/tests/chunk_packets_golden.rs` reconstructs both runtime
+columns from the manifest state, compares all 38 payloads, and checks that
+`ChunkPacketBatch::full` has the same ids/payloads in manifest order (minus the
+standalone heightmap update) and `initial` is exactly the `sentAtInit` subset.
+The test needs no asset pack. `chunk::stream` then compresses and frames the
+batch; the unit test decodes the frames back through the protocol decoder and
+generated packet codecs.
 
 ### 3.4 `storage/`
 
@@ -239,9 +249,13 @@ backends as raw documents. Legacy column components are migrated on load into
 section `Environment`/`Entity`/`BlockComponent`, with existing deserialized
 section values winning conflicts and duplicate entity UUIDs dropped per
 section; `needs_format_rewrite` is exposed and a read-only/storage load does not
-touch the region file until an explicit save. Regenerate with
-`tools/java-dumper/run-storage.sh --check` (the archived `java-world/` fixture
-is selected only when `HYTALE_JAVA_SOURCE` points at the old checkout).
+touch the region file until an explicit save. The runtime/BSON model supports
+arbitrary and negative section Y: legacy `0..9` stays in the Java-compatible
+`ChunkColumn.Sections` array, while out-of-range sections use the Rust
+`ChunkColumn.CubicSections` map extension and legacy non-cubic bytes/fixtures
+stay unchanged. Regenerate with `tools/java-dumper/run-storage.sh --check` (the
+archived `java-world/` fixture is selected only when `HYTALE_JAVA_SOURCE` points
+at the old checkout).
 
 The reverse half needs no committed Rust output: the Rust runtime writes a
 region and the Java probe reads it with the same real codecs:

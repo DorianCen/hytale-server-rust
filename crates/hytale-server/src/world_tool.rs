@@ -7,7 +7,7 @@
 use std::path::PathBuf;
 
 use hytale_assets::{AssetError, AssetPack, AssetRegistry};
-use hytale_world::chunk::column::{ChunkColumn, SECTION_COUNT};
+use hytale_world::chunk::column::ChunkColumn;
 use hytale_world::chunk::storage::{region_path, ChunkCodec};
 use hytale_world::world::{World, WorldError, WorldStorage};
 use thiserror::Error;
@@ -151,11 +151,11 @@ pub fn run(options: &ChunkToolOptions) -> Result<ChunkToolReport, ChunkToolError
 
 fn count_non_air(column: &ChunkColumn) -> usize {
     let mut count = 0;
-    for section in 0..SECTION_COUNT as i32 {
+    for (_, section) in column.iter_sections() {
         for y in 0..32 {
             for z in 0..32 {
                 for x in 0..32 {
-                    if column.get_block(x, section * 32 + y, z) != 0 {
+                    if section.block.get_block(x, y, z) != 0 {
                         count += 1;
                     }
                 }

@@ -327,6 +327,23 @@ impl World {
         self.chunks.get_mut(&index)
     }
 
+    /// Highest non-air block Y in a loaded column, or 0 for a void/unloaded column.
+    pub fn highest_non_air_block(&self, x: i32, z: i32) -> i32 {
+        let Some(column) = self.chunk(x >> 5, z >> 5) else {
+            return 0;
+        };
+        let local_x = x & 31;
+        let local_z = z & 31;
+        for (section_y, section) in column.iter_sections().rev() {
+            for local_y in (0..32).rev() {
+                if section.block.get_block(local_x, local_y, local_z) != 0 {
+                    return section_y * 32 + local_y;
+                }
+            }
+        }
+        0
+    }
+
     /// Java `BlockChunk.getBlock` on a loaded chunk (air when absent).
     pub fn get_block(&self, x: i32, y: i32, z: i32) -> i32 {
         self.chunk(x >> 5, z >> 5)
@@ -438,16 +455,13 @@ impl World {
         let mut chunks: Vec<_> = self.chunks.values().collect();
         chunks.sort_by_key(|chunk| chunk.index());
         for chunk in chunks {
-            for (section_index, section) in chunk.sections().enumerate() {
-                let Some(section) = section else {
-                    continue;
-                };
+            for (section_y, section) in chunk.iter_sections() {
                 if !section.environment.contains(environment_id) {
                     continue;
                 }
                 centers.push(crate::collision::Vec3::new(
                     f64::from(chunk.x() * 32 + 16),
-                    f64::from(section_index as i32 * 32 + 16),
+                    f64::from(section_y * 32 + 16),
                     f64::from(chunk.z() * 32 + 16),
                 ));
             }
@@ -715,9 +729,7 @@ impl World {
         let Some(column) = self.chunks.get_mut(&index_chunk(x >> 5, z >> 5)) else {
             return self.block_health(x, y, z);
         };
-        let Some(section) = column.ensure_section(y) else {
-            return 1.0;
-        };
+        let section = column.ensure_section(y);
         let remaining = section
             .health
             .damage(index_local(x, y, z), amount, now_millis);
@@ -730,10 +742,9 @@ impl World {
         let Some(column) = self.chunks.get_mut(&index_chunk(x >> 5, z >> 5)) else {
             return;
         };
-        if let Some(section) = column.ensure_section(y) {
-            section.health.make_fragile(index_local(x, y, z), seconds);
-            self.dirty.insert(index_chunk(x >> 5, z >> 5));
-        }
+        let section = column.ensure_section(y);
+        section.health.make_fragile(index_local(x, y, z), seconds);
+        self.dirty.insert(index_chunk(x >> 5, z >> 5));
     }
 
     /// Remaining fragility seconds for one block (`0.0` when not fragile).
@@ -815,12 +826,12 @@ impl World {
         for (chunk_index, column) in &mut self.chunks {
             let chunk_x = (*chunk_index >> 32) as i32;
             let chunk_z = *chunk_index as i32;
-            for (section_index, section) in column.sections_mut().enumerate() {
+            for (section_y, section) in column.iter_sections_mut() {
                 for (index, delta) in section.health.take_pending_deltas() {
                     let index = usize::from(index);
                     out.push((
                         (chunk_x << 5) + (index & 31) as i32,
-                        (section_index as i32 * 32) + ((index >> 10) & 31) as i32,
+                        (section_y * 32) + ((index >> 10) & 31) as i32,
                         (chunk_z << 5) + ((index >> 5) & 31) as i32,
                         delta,
                     ));
@@ -916,15 +927,12 @@ fn collect_health_entries(
     chunk_z: i32,
     entries: &mut Vec<(i32, i32, i32, f32)>,
 ) {
-    for (section_index, section) in column.sections().enumerate() {
-        let Some(section) = section else {
-            continue;
-        };
+    for (section_y, section) in column.iter_sections() {
         for (index, entry) in section.health.entries() {
             let index = i32::from(index);
             entries.push((
                 (chunk_x << 5) + (index & 31),
-                (section_index as i32 * 32) + ((index >> 10) & 31),
+                (section_y * 32) + ((index >> 10) & 31),
                 (chunk_z << 5) + ((index >> 5) & 31),
                 entry.health,
             ));

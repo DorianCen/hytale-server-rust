@@ -20,6 +20,17 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
+if [ -z "${HYTALE_JAVA_SOURCE:-}" ] && [ -f "$HOME/Projects/hytale-shared-source/HytaleServer/pom.xml" ]; then
+    # The build-299 packet fixture uses the new grid-id component builders.
+    export HYTALE_JAVA_SOURCE="$HOME/Projects/hytale-shared-source"
+fi
+JAVA_SOURCE="${HYTALE_JAVA_SOURCE:-$ROOT/.hytale-source/hytale-shared-source}"
+case "$JAVA_SOURCE" in
+    "~"/*) JAVA_SOURCE="$HOME/${JAVA_SOURCE#\~/}" ;;
+esac
+if [[ "$JAVA_SOURCE" != /* ]]; then
+    JAVA_SOURCE="$ROOT/$JAVA_SOURCE"
+fi
 COMMITTED="$ROOT/testdata/golden/server/chunks-pkts"
 MAIN="com.hypixel.hytale.tools.golden.ChunkPacketDumper"
 

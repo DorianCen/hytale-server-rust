@@ -112,13 +112,20 @@ committed P0 payloads. See
 
 ## Chunk-packet dump
 
-`ChunkPacketDumper` boots the same real Default-world generator as `ChunkDumper`
-for seed `0` at chunks `(0,0)` and `(4,-5)` and writes the real, uncompressed
-`SetChunk` (per section), `SetColumn`, `SetChunkTintmap`,
-`SetChunkEnvironments` (per section) and non-empty `SetFluids` payloads. It
-calls the server's own packet builders (`BlockSection.getCachedChunkPacket`,
+`run-chunks.sh` selects the build-299 `ChunkPacketDumper` in
+`src/build299/java/` for a build-299 checkout (including the default
+`~/Projects/hytale-shared-source` when present) and the archived old-worldgen
+`src/worldgen/java/.../ChunkPacketDumper.java` only for an explicit archived
+`HYTALE_JAVA_SOURCE`. The build-299 dumper constructs deterministic synthetic
+chunk states — chunk `(0,0)` with legacy sections `0..9`, chunk `(4,-5)` with
+sections `-2, 0, 3, 12` — and writes real Java `SetColumn`, `SetChunkTintmap`,
+`SetChunkHeightmap`, per-section `SetChunk`/`SetChunkEnvironments` and
+non-empty `SetFluids` payloads with main chunk grid network id `0`. It calls the
+real builders (`BlockSection.getCachedChunkPacket(groupId, x, y, z)`,
 `BlockChunk.getCachedColumnPacket/getCachedTintsPacket`,
-`EnvironmentSection.getCachedPacket`, `FluidSection.getCachedPacket`).
+`EnvironmentSection.getCachedPacket`, `FluidSection.getCachedPacket` and
+`new SetChunkHeightmap`). The manifest records the exact tint/heightmap/section
+state used by the Rust gate.
 
 ```sh
 tools/java-dumper/run-chunks.sh                     # write testdata/golden/server/chunks-pkts/
@@ -296,7 +303,9 @@ the `meta` block of `registries.json` and `REMAINING.md` §6.
   (wraps `run.sh` with `AssetDumper`; `--check` runs the determinism gate;
   `--priority`/`--stores`/`--closure` select a subset).
 - `run-chunks.sh` – build + run entry point for the chunk-packet dump
-  (wraps `run.sh` with `ChunkPacketDumper`; `--check` runs the determinism gate).
+  (wraps `run.sh` with `ChunkPacketDumper`; `--check` runs the determinism gate
+  and selects the build-299 synthetic fixture or archived old-worldgen fixture
+  from the source checkout).
 - `run-storage.sh` – build + run entry point for the Java world-storage dump
   (wraps `run.sh` with `StorageDumper`; `--check` runs the determinism gate and
   selects `java-world-299` for a build-299 checkout or `java-world` for the
@@ -330,10 +339,12 @@ the `meta` block of `registries.json` and `REMAINING.md` §6.
   the child-store dependency roots (including `InputActionDefinition`); the
   `loadsAfter` closure is included, and `--priority`/`--stores`/`--closure`
   narrow it.
-- `src/main/java/com/hypixel/hytale/tools/golden/ChunkPacketDumper.java` – the
-  chunk-packet dump (`testdata/golden/server/chunks-pkts/`): real Java packets
-  for seed 0 chunks `(0,0)` and `(4,-5)` from the same world boot as
-  `ChunkDumper`.
+- `src/build299/java/com/hypixel/hytale/tools/golden/ChunkPacketDumper.java` –
+  the build-299 chunk-packet dump (`testdata/golden/server/chunks-pkts/`):
+  deterministic synthetic legacy `0..9` + arbitrary cubic-Y sections, real
+  Java packet builders carrying main grid id `0`, and manifest state for the
+  Rust golden test. The archived old-worldgen equivalent stays in
+  `src/worldgen/java/.../ChunkPacketDumper.java` for the pre-build-299 checkout.
 - `src/build299/java/com/hypixel/hytale/tools/golden/StorageDumper.java` – the
   build-299 Java world save (`testdata/golden/server/storage/java-world-299/`):
   hand-built `ChunkStore` holders with section `Entity`/`BlockComponent`/

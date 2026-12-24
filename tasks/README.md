@@ -66,7 +66,7 @@ context. The main agent owns sequencing and shared-file edits.
 | [T82](T82-worldgen-runtime-fixtures.md) | WorldGenerator runtime delta and worldgen golden migration | T81, T85 | low/medium | proposed |
 | [T83](T83-world-config-v5.md) | WorldConfig v5, 3D regions and seasonal flag | T78 | medium | proposed |
 | [T84](T84-indexed-storage-299.md) | IndexedStorage build-299 compatibility and legacy component migration | T78 | medium | done (session 111; opaque section components, Tree heightmap, legacy splitter migration, build-299 fixture + reverse Java probe) |
-| [T85](T85-cubic-sections-chunk-grid-wire.md) | Cubic section model, Tree heightmap and chunk-grid wire IDs | T79, T84 | low/medium | proposed |
+| [T85](T85-cubic-sections-chunk-grid-wire.md) | Cubic section model, Tree heightmap and chunk-grid wire IDs | T79, T84 | low/medium | done (session 112; arbitrary-Y dynamic sections, Tree runtime, generation boundary, main-grid packet fields, build-299 chunks-pkts golden) |
 | [T86](T86-workpool-scheduler.md) | WorkPool, SchedulerConfig and TaskRegistry runtime | — | medium | proposed |
 | [T87](T87-chunk-grid-lifecycle.md) | Chunk-grid lifecycle, section save/unload/ticking and generation work | T85, T86 | low/medium | proposed |
 | [T88](T88-bounded-chunk-grids.md) | Bounded chunk grids, attachment and client grid tracking | T79, T87 | medium | proposed |
@@ -195,9 +195,12 @@ and T79 is done (session 110: build-299 protocol IR/codecs, tests, trace fixture
 and mechanical consumers), T80 is done (build-299 pack/non-worldgen goldens),
 T81 is done (12-store `Server/WorldGen` loader/validator, provider
 selection and explicit legacy fixture mode; T82 owns the asset-backed runtime
-and worldgen golden migration), and T84 is done (opaque section
+and worldgen golden migration), T84 is done (opaque section
 components, Tree heightmap, legacy column migration and build-299
-IndexedStorage fixture/reverse Java probe) before the remaining feature tasks;
+IndexedStorage fixture/reverse Java probe), and T85 is done (arbitrary-Y
+dynamic section model, Tree heightmap runtime, generation boundary types,
+main-grid wire fields and regenerated build-299 chunk-packet golden) before the
+remaining feature tasks;
 T102/T104–T107 are optional or deferred scope and remain clearly marked. T76
 and T77 stay independent.
 

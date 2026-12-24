@@ -6,9 +6,10 @@
 //! `worldgen-server` worker → runtime `ChunkColumn` → BSON codec →
 //! `IndexedStorageFile`), with no network or ECS layers yet.
 
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
-use hytale_world::chunk::column::{ChunkColumn, SECTION_COUNT};
+use hytale_world::chunk::column::ChunkColumn;
 use hytale_world::chunk::storage::{
     chunk_blob_index, region_path, ChunkCodec, ChunkStorageError, RegionFile,
 };
@@ -147,11 +148,11 @@ pub fn run(options: &HeadlessOptions) -> Result<HeadlessReport, HeadlessError> {
 
 fn count_non_air(column: &ChunkColumn) -> usize {
     let mut count = 0;
-    for section in 0..SECTION_COUNT as i32 {
+    for (_, section) in column.iter_sections() {
         for y in 0..32 {
             for z in 0..32 {
                 for x in 0..32 {
-                    if column.get_block(x, section * 32 + y, z) != 0 {
+                    if section.block.get_block(x, y, z) != 0 {
                         count += 1;
                     }
                 }
@@ -162,25 +163,30 @@ fn count_non_air(column: &ChunkColumn) -> usize {
 }
 
 fn verify_column(expected: &ChunkColumn, decoded: &ChunkColumn) -> Result<(), HeadlessError> {
-    for y in 0..SECTION_COUNT as i32 * 32 {
-        for z in 0..32 {
-            for x in 0..32 {
-                if expected.get_block(x, y, z) != decoded.get_block(x, y, z) {
-                    return Err(HeadlessError::Verification(format!(
-                        "block ({x}, {y}, {z}) differs after reload"
-                    )));
-                }
-                if expected.get_environment(x, y, z) != decoded.get_environment(x, y, z) {
-                    return Err(HeadlessError::Verification(format!(
-                        "environment ({x}, {y}, {z}) differs after reload"
-                    )));
-                }
-                if expected.get_fluid_id(x, y, z) != decoded.get_fluid_id(x, y, z)
-                    || expected.get_fluid_level(x, y, z) != decoded.get_fluid_level(x, y, z)
-                {
-                    return Err(HeadlessError::Verification(format!(
-                        "fluid ({x}, {y}, {z}) differs after reload"
-                    )));
+    let mut section_ys: BTreeSet<i32> = expected.section_ys().collect();
+    section_ys.extend(decoded.section_ys());
+    for section_y in section_ys {
+        for local_y in 0..32 {
+            let y = section_y * 32 + local_y;
+            for z in 0..32 {
+                for x in 0..32 {
+                    if expected.get_block(x, y, z) != decoded.get_block(x, y, z) {
+                        return Err(HeadlessError::Verification(format!(
+                            "block ({x}, {y}, {z}) differs after reload"
+                        )));
+                    }
+                    if expected.get_environment(x, y, z) != decoded.get_environment(x, y, z) {
+                        return Err(HeadlessError::Verification(format!(
+                            "environment ({x}, {y}, {z}) differs after reload"
+                        )));
+                    }
+                    if expected.get_fluid_id(x, y, z) != decoded.get_fluid_id(x, y, z)
+                        || expected.get_fluid_level(x, y, z) != decoded.get_fluid_level(x, y, z)
+                    {
+                        return Err(HeadlessError::Verification(format!(
+                            "fluid ({x}, {y}, {z}) differs after reload"
+                        )));
+                    }
                 }
             }
         }

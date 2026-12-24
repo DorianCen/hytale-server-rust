@@ -277,10 +277,25 @@ impl<'a> ChunkCodec<'a> {
 
     fn encode_fresh(&self, column: &ChunkColumn) -> Result<Document> {
         let mut sections = Vec::with_capacity(SECTION_COUNT);
+        let sparse_legacy_sections = column.heightmap().is_tree()
+            || column
+                .section_ys()
+                .any(|section_y| section_y < 0 || section_y >= SECTION_COUNT as i32);
         for index in 0..SECTION_COUNT {
-            let mask = column.section_component_mask(index);
+            let section_y = index as i32;
+            if sparse_legacy_sections
+                && column.section_at(section_y).is_none()
+                && !column.has_pending_spawn(section_y)
+            {
+                // Cubic columns only materialize the legacy holders they use;
+                // null slots keep the compatibility array shape without
+                // creating empty 0..10 sections on reload.
+                sections.push(Bson::Null);
+                continue;
+            }
+            let mask = column.section_component_mask(section_y);
             let components =
-                self.encode_section_components(column, index, Document::new(), mask)?;
+                self.encode_section_components(column, section_y, Document::new(), mask)?;
             let mut holder = Document::new();
             holder.insert("Components", Bson::Document(components));
             sections.push(Bson::Document(holder));
@@ -290,16 +305,32 @@ impl<'a> ChunkCodec<'a> {
         block_chunk_data.push(u8::from(column.needs_physics()));
         block_chunk_data.extend_from_slice(&column.tint_bytes());
 
+        let mut column_component = Document::new();
+        column_component.insert("Sections", Bson::Array(sections));
+        let mut cubic_sections = Document::new();
+        let dynamic_ys: Vec<i32> = column
+            .section_ys()
+            .filter(|section_y| *section_y < 0 || *section_y >= SECTION_COUNT as i32)
+            .collect();
+        for section_y in dynamic_ys {
+            let mask = column.section_component_mask(section_y);
+            let components =
+                self.encode_section_components(column, section_y, Document::new(), mask)?;
+            let mut holder = Document::new();
+            holder.insert("Components", Bson::Document(components));
+            cubic_sections.insert(section_y.to_string(), Bson::Document(holder));
+        }
+        if !cubic_sections.is_empty() {
+            column_component.insert("CubicSections", Bson::Document(cubic_sections));
+        }
+
         let mut chunk_components = Document::new();
         chunk_components.insert("WorldChunk", Bson::Document(Document::new()));
         chunk_components.insert(
             "BlockChunk",
             Bson::Document(versioned_bytes(BLOCK_CHUNK_VERSION, block_chunk_data)),
         );
-        chunk_components.insert(
-            "ChunkColumn",
-            Bson::Document(bson::doc! { "Sections": Bson::Array(sections) }),
-        );
+        chunk_components.insert("ChunkColumn", Bson::Document(column_component));
         chunk_components.insert(
             "HeightmapColumn",
             Bson::Document({
@@ -353,14 +384,15 @@ impl<'a> ChunkCodec<'a> {
             sections.push(Bson::Null);
         }
         for index in 0..SECTION_COUNT {
-            let mask = column.section_component_mask(index);
-            let section = column.section(index as i32 * SIZE);
+            let section_y = index as i32;
+            let mask = column.section_component_mask(section_y);
+            let section = column.section_at(section_y);
             let effective_mask = if mask == 0 && section.is_some() {
                 SECTION_COMPONENTS_LEGACY
             } else {
                 mask
             };
-            if effective_mask == 0 && section.is_none() {
+            if effective_mask == 0 && section.is_none() && !column.has_pending_spawn(section_y) {
                 // Preserve the opaque/raw section holder exactly (including null).
                 continue;
             }
@@ -381,12 +413,63 @@ impl<'a> ChunkCodec<'a> {
                     )))
                 }
             };
-            let updated =
-                self.encode_section_components(column, index, existing_components, effective_mask)?;
+            let updated = self.encode_section_components(
+                column,
+                section_y,
+                existing_components,
+                effective_mask,
+            )?;
             holder.insert("Components", Bson::Document(updated));
             sections[index] = Bson::Document(holder);
         }
         column_component.insert("Sections", Bson::Array(sections));
+
+        let had_cubic_sections = column_component.contains_key("CubicSections");
+        let mut cubic_sections = column_component
+            .get("CubicSections")
+            .and_then(Bson::as_document)
+            .cloned()
+            .unwrap_or_default();
+        let dynamic_ys: Vec<i32> = column
+            .section_ys()
+            .filter(|section_y| *section_y < 0 || *section_y >= SECTION_COUNT as i32)
+            .collect();
+        for section_y in dynamic_ys {
+            let mask = column.section_component_mask(section_y);
+            let effective_mask = if mask == 0 && column.section_at(section_y).is_some() {
+                SECTION_COMPONENTS_LEGACY
+            } else {
+                mask
+            };
+            let key = section_y.to_string();
+            let (mut holder, existing_components) = match cubic_sections.get(&key).cloned() {
+                Some(Bson::Document(holder)) => {
+                    let components = holder
+                        .get("Components")
+                        .and_then(Bson::as_document)
+                        .cloned()
+                        .unwrap_or_default();
+                    (holder, components)
+                }
+                Some(Bson::Null) | None => (Document::new(), Document::new()),
+                Some(_) => {
+                    return Err(ChunkStorageError::InvalidDocument(format!(
+                        "ChunkColumn.CubicSections[{key}] is neither a holder document nor null"
+                    )))
+                }
+            };
+            let updated = self.encode_section_components(
+                column,
+                section_y,
+                existing_components,
+                effective_mask,
+            )?;
+            holder.insert("Components", Bson::Document(updated));
+            cubic_sections.insert(key, Bson::Document(holder));
+        }
+        if !cubic_sections.is_empty() || had_cubic_sections {
+            column_component.insert("CubicSections", Bson::Document(cubic_sections));
+        }
         components.insert("ChunkColumn", Bson::Document(column_component));
 
         if let Some(mut heightmap_column) = components
@@ -411,7 +494,7 @@ impl<'a> ChunkCodec<'a> {
     fn encode_section_components(
         &self,
         column: &ChunkColumn,
-        index: usize,
+        section_y: i32,
         mut components: Document,
         mask: u8,
     ) -> Result<Document> {
@@ -419,7 +502,7 @@ impl<'a> ChunkCodec<'a> {
         let fluid_names = &self.fluids;
         let environment_names = &self.environments;
 
-        match column.section(index as i32 * SIZE) {
+        match column.section_at(section_y) {
             Some(section) => {
                 if mask & SECTION_COMPONENT_BLOCK != 0 {
                     let data = section.block.serialize_with_keys(
@@ -477,6 +560,13 @@ impl<'a> ChunkCodec<'a> {
                 }
             }
         }
+        if column.has_pending_spawn(section_y) {
+            if !components.contains_key("PendingSpawn") {
+                components.insert("PendingSpawn", Bson::Document(Document::new()));
+            }
+        } else {
+            components.remove("PendingSpawn");
+        }
         Ok(components)
     }
 
@@ -499,6 +589,7 @@ impl<'a> ChunkCodec<'a> {
 
         let mut column = ChunkColumn::new(x, z);
         column.flags_mut().on_disk = true;
+        column.set_raw_document(document.clone());
         column.clear_section_component_masks();
 
         if let Ok(block_chunk) = components.get_document("BlockChunk") {
@@ -517,72 +608,40 @@ impl<'a> ChunkCodec<'a> {
 
         if let Ok(column_component) = components.get_document("ChunkColumn") {
             if let Some(Bson::Array(section_values)) = column_component.get("Sections") {
-                for (section_index, value) in section_values.iter().enumerate().take(SECTION_COUNT)
-                {
+                for (section_index, value) in section_values.iter().enumerate() {
                     let Bson::Document(holder) = value else {
                         continue;
                     };
-                    let section_components = component_map(holder, "section")?;
-                    let mut mask = 0u8;
-                    if section_components.contains_key("Block") {
-                        mask |= SECTION_COMPONENT_BLOCK;
-                    }
-                    if section_components.contains_key("Fluid") {
-                        mask |= SECTION_COMPONENT_FLUID;
-                    }
-                    if section_components.contains_key("Environment") {
-                        mask |= SECTION_COMPONENT_ENVIRONMENT;
-                    }
-                    if section_components.contains_key("BlockHealthSection") {
-                        mask |= SECTION_COMPONENT_HEALTH;
-                    }
-                    column.set_section_component_mask(section_index, mask);
-                    if mask == 0 {
-                        continue;
-                    }
-
-                    let section = column
-                        .ensure_section_raw(section_index as i32 * SIZE)
-                        .expect("section index is in range");
-
-                    if let Ok(block) = section_components.get_document("Block") {
-                        require_version(block, "Block", 6)?;
-                        let data = component_bytes_field(block, "Block", "Data")?;
-                        section.block = BlockSection::deserialize_with_keys(
-                            data,
-                            &NamedKey::new(
-                                block_names,
-                                block_names.fallback_name(),
-                                block_names.fallback_id(),
-                            ),
-                            &crate::chunk::palette::ShortKey,
-                            &crate::chunk::palette::ByteKey,
-                        )?;
-                    }
-
-                    if let Ok(fluid) = section_components.get_document("Fluid") {
-                        let data = component_bytes_field(fluid, "Fluid", "Data")?;
-                        section.fluid = FluidSection::deserialize_with_key(
-                            data,
-                            &NamedKey::new(
-                                fluid_names,
-                                fluid_names.fallback_name(),
-                                fluid_names.fallback_id(),
-                            ),
-                        )?;
-                    }
-
-                    if let Ok(environment) = section_components.get_document("Environment") {
-                        let data = component_bytes_field(environment, "Environment", "Data")?;
-                        section.environment = EnvironmentSection::deserialize_with_lookup(
-                            data,
+                    decode_section_holder(
+                        &mut column,
+                        holder,
+                        section_index as i32,
+                        block_names,
+                        fluid_names,
+                        environment_names,
+                    )?;
+                }
+            }
+            if let Some(Bson::Document(cubic_sections)) = column_component.get("CubicSections") {
+                for (key, value) in cubic_sections {
+                    let section_y: i32 = key.parse().map_err(|_| {
+                        ChunkStorageError::InvalidDocument(format!(
+                            "ChunkColumn.CubicSections key is not an integer: {key}"
+                        ))
+                    })?;
+                    if let Bson::Document(holder) = value {
+                        decode_section_holder(
+                            &mut column,
+                            holder,
+                            section_y,
+                            block_names,
+                            fluid_names,
                             environment_names,
-                            environment_names.fallback_id(),
                         )?;
-                    }
-
-                    if let Ok(health) = section_components.get_document("BlockHealthSection") {
-                        section.health = BlockHealthSection::decode_bson(health)?;
+                    } else if !matches!(value, Bson::Null) {
+                        return Err(ChunkStorageError::InvalidDocument(format!(
+                            "ChunkColumn.CubicSections[{key}] is neither a holder document nor null"
+                        )));
                     }
                 }
             }
@@ -638,6 +697,79 @@ impl<'a> ChunkCodec<'a> {
         column.set_raw_document(raw_document);
         Ok(column)
     }
+}
+
+fn decode_section_holder(
+    column: &mut ChunkColumn,
+    holder: &Document,
+    section_y: i32,
+    block_names: &dyn NameLookup,
+    fluid_names: &dyn NameLookup,
+    environment_names: &dyn NameLookup,
+) -> Result<()> {
+    let section_components = component_map(holder, "section")?;
+    let mut mask = 0u8;
+    if section_components.contains_key("Block") {
+        mask |= SECTION_COMPONENT_BLOCK;
+    }
+    if section_components.contains_key("Fluid") {
+        mask |= SECTION_COMPONENT_FLUID;
+    }
+    if section_components.contains_key("Environment") {
+        mask |= SECTION_COMPONENT_ENVIRONMENT;
+    }
+    if section_components.contains_key("BlockHealthSection") {
+        mask |= SECTION_COMPONENT_HEALTH;
+    }
+    column.set_section_component_mask(section_y, mask);
+    if section_components.contains_key("PendingSpawn") {
+        column.mark_pending_spawn(section_y);
+    }
+    if mask == 0 {
+        return Ok(());
+    }
+
+    let section = column.ensure_section_at_raw(section_y);
+    if let Ok(block) = section_components.get_document("Block") {
+        require_version(block, "Block", 6)?;
+        let data = component_bytes_field(block, "Block", "Data")?;
+        section.block = BlockSection::deserialize_with_keys(
+            data,
+            &NamedKey::new(
+                block_names,
+                block_names.fallback_name(),
+                block_names.fallback_id(),
+            ),
+            &crate::chunk::palette::ShortKey,
+            &crate::chunk::palette::ByteKey,
+        )?;
+    }
+
+    if let Ok(fluid) = section_components.get_document("Fluid") {
+        let data = component_bytes_field(fluid, "Fluid", "Data")?;
+        section.fluid = FluidSection::deserialize_with_key(
+            data,
+            &NamedKey::new(
+                fluid_names,
+                fluid_names.fallback_name(),
+                fluid_names.fallback_id(),
+            ),
+        )?;
+    }
+
+    if let Ok(environment) = section_components.get_document("Environment") {
+        let data = component_bytes_field(environment, "Environment", "Data")?;
+        section.environment = EnvironmentSection::deserialize_with_lookup(
+            data,
+            environment_names,
+            environment_names.fallback_id(),
+        )?;
+    }
+
+    if let Ok(health) = section_components.get_document("BlockHealthSection") {
+        section.health = BlockHealthSection::decode_bson(health)?;
+    }
+    Ok(())
 }
 
 fn upsert_versioned_bytes(components: &mut Document, key: &str, version: i32, data: Vec<u8>) {
@@ -813,19 +945,15 @@ fn migrate_legacy_environment(
     let data = component_bytes_field(component, "EnvironmentChunk", "Data")?;
     let columns = parse_legacy_environment_columns(data, lookup)?;
     for section_index in 0..SECTION_COUNT {
-        let existing_mask = column.section_component_mask(section_index);
+        let section_y = section_index as i32;
+        let existing_mask = column.section_component_mask(section_y);
         if existing_mask & SECTION_COMPONENT_ENVIRONMENT != 0 {
             continue;
         }
         let environment = slice_legacy_environment(&columns, section_index);
-        let section = column
-            .ensure_section_raw(section_index as i32 * SIZE)
-            .expect("section index is in range");
+        let section = column.ensure_section_at_raw(section_y);
         section.environment = environment;
-        column.set_section_component_mask(
-            section_index,
-            existing_mask | SECTION_COMPONENT_ENVIRONMENT,
-        );
+        column.set_section_component_mask(section_y, existing_mask | SECTION_COMPONENT_ENVIRONMENT);
     }
     Ok(())
 }
@@ -1117,15 +1245,14 @@ fn migrate_legacy_block_health(column: &mut ChunkColumn, bytes: &[u8]) -> Result
         let last_damage_millis = read_be_i64(bytes, offset + 16)?;
         offset += 24;
         column.mark_section_component(y, SECTION_COMPONENT_HEALTH);
-        if let Some(section) = column.ensure_section_raw(y) {
-            section.health.put_health_if_absent(
-                hytale_math::chunk_util::index_block(x & 31, y & 31, z & 31) as u16,
-                BlockHealth {
-                    health,
-                    last_damage_millis,
-                },
-            );
-        }
+        let section = column.ensure_section_raw(y);
+        section.health.put_health_if_absent(
+            hytale_math::chunk_util::index_block(x & 31, y & 31, z & 31) as u16,
+            BlockHealth {
+                health,
+                last_damage_millis,
+            },
+        );
     }
     if version > 1 {
         let fragility_count = read_be_i32(bytes, offset)?;
@@ -1142,12 +1269,11 @@ fn migrate_legacy_block_health(column: &mut ChunkColumn, bytes: &[u8]) -> Result
             let seconds = read_be_f32(bytes, offset + 12)?;
             offset += 16;
             column.mark_section_component(y, SECTION_COMPONENT_HEALTH);
-            if let Some(section) = column.ensure_section_raw(y) {
-                section.health.put_fragility_if_absent(
-                    hytale_math::chunk_util::index_block(x & 31, y & 31, z & 31) as u16,
-                    seconds,
-                );
-            }
+            let section = column.ensure_section_raw(y);
+            section.health.put_fragility_if_absent(
+                hytale_math::chunk_util::index_block(x & 31, y & 31, z & 31) as u16,
+                seconds,
+            );
         }
     }
     Ok(())
@@ -1330,18 +1456,12 @@ fn decode_tree_long_array(document: &Document, name: &str) -> Result<Vec<i64>> {
 }
 
 fn decode_tree_heightmap(document: &Document) -> Result<TreeHeightmap> {
-    Ok(TreeHeightmap {
-        top_values: normalize_tree_values(&decode_tree_int_array(document, "TopValues")?),
-        collision_tops: normalize_tree_values(&decode_tree_int_array(document, "CollisionTops")?),
-        estimated_tops: normalize_estimate_words(&decode_tree_long_array(
-            document,
-            "EstimatedTops",
-        )?),
-        estimated_collision_tops: normalize_estimate_words(&decode_tree_long_array(
-            document,
-            "EstimatedCollisionTops",
-        )?),
-    })
+    Ok(TreeHeightmap::from_persisted(
+        normalize_tree_values(&decode_tree_int_array(document, "TopValues")?),
+        normalize_tree_values(&decode_tree_int_array(document, "CollisionTops")?),
+        normalize_estimate_words(&decode_tree_long_array(document, "EstimatedTops")?),
+        normalize_estimate_words(&decode_tree_long_array(document, "EstimatedCollisionTops")?),
+    ))
 }
 
 fn decode_heightmap(document: &Document) -> Result<Heightmap> {
@@ -1648,7 +1768,7 @@ mod tests {
     #[test]
     fn chunk_document_round_trips_named_palettes_without_assets() {
         let mut column = ChunkColumn::new(3, -4);
-        let section = column.ensure_section(32).expect("section 1");
+        let section = column.ensure_section(32);
         section
             .block
             .set_block(0, 0, 0, 7, 3, 5)

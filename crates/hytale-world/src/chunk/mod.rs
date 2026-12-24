@@ -4,6 +4,7 @@
 //! the runtime section/palette model used by networking and storage.
 
 pub mod column;
+pub mod generation;
 pub mod packet;
 pub mod palette;
 pub mod section;
@@ -12,8 +13,12 @@ pub mod stream;
 pub mod tint;
 
 pub use column::{
-    ChunkColumn, ChunkFlags, ChunkSection, Heightmap, TreeHeightmap,
+    ChunkColumn, ChunkFlags, ChunkSection, Heightmap, SectionSpan, TreeHeightmap,
     BLOCK_COUNT as COLUMN_BLOCK_COUNT, COLUMN_COUNT, NO_HEIGHT, SECTION_COUNT,
+};
+pub use generation::{
+    ColumnComponent, ColumnHolder, CubicWorldGen, GeneratedColumn, GenerationContext,
+    SectionHolder, WorkItem,
 };
 pub use palette::{
     ByteKey, KeyCodec, NameLookup, NamedKey, Palette, PaletteEntry, PaletteError, PaletteType,

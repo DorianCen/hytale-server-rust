@@ -1,6 +1,6 @@
 # T85 — Cubic section model, Tree heightmap runtime and chunk-grid wire IDs
 
-**Status:** proposed (filed session 110)
+**Status:** done (session 112)
 **Package:** `hytale-world`, `hytale-server`, `hytale-math`, `hytale-protocol`
 (coordinate), `testdata/golden/server/chunks-pkts`, docs
 **Depends on:** T79, T84
@@ -93,3 +93,75 @@ cargo fmt --all -- --check
 
 - Multi-grid lifecycle/bounded grids are T87/T88; this task owns only the
   single-main-grid wire fields and cubic storage/runtime foundation.
+
+## Completion notes (session 112)
+
+- **Dynamic arbitrary-Y sections:** `ChunkColumn` now stores sections and
+  component masks in `BTreeMap<i32, _>` keyed by section Y, with
+  `section_at[_mut]`, `section_ys`, `iter_sections[_mut]`,
+  `lowest_section_y`/`highest_section_y` and pending-spawn section tracking;
+  block/local indexing uses `y >> 5` / `y & 31` for negative Ys. Legacy
+  `SECTION_COUNT = 10` remains the compatibility range for legacy streaming and
+  `GeneratedChunk` conversion; compatibility encoding keeps ten
+  `ChunkColumn.Sections` entries while out-of-range/negative sections round-trip
+  in the `ChunkColumn.CubicSections` map extension. Palette/lighting/block/
+  fluid/environment/simulation/world/server path loops now iterate allocated
+  sections or dynamic Ys (scheduled/random ticks, fire/fluid vertical bounds,
+  highest non-air, headless/world-tool verification).
+- **Tree heightmap runtime:** `TreeHeightmap` keeps the persisted `TopValues`,
+  `CollisionTops`, `EstimatedTops`, `EstimatedCollisionTops` shape (codec
+  equality only compares persisted fields) plus runtime per-section occupancy
+  planes, top/collision resolution, block-edit updates, section
+  generated/loaded installs with top-move `SectionSpan` tracking, predictions,
+  estimate bits/pending resolves, rebuild-from-sections and unload markers.
+  `Heightmap::serialize_to_ints` now returns Tree tops too, so
+  `SetColumn`/`SetChunkHeightmap` work for both backends; Legacy behavior is
+  unchanged.
+- **Build-299 wire fields:** chunk/packet builders pass
+  `ChunkColumn::MAIN_CHUNK_GRID_NETWORK_ID` (`0`) on `SetColumn`,
+  `SetChunkTintmap`, `SetChunk`, `SetChunkEnvironments`, `SetFluids` and the
+  new `SetChunkHeightmap` builder; stream batches cover legacy 0..9 or cubic
+  allocated Ys in ascending order and `SetAbsentChunks`/`UnloadChunk` carry 0.
+  Server `ServerSetBlock`/`ServerSetFluid`/damage/particles already pass
+  grid id 0 / leave attached grid id unset from T79; `JoinWorld` has no
+  min/max section Y.
+- **Generation boundary:** new `hytale-world::chunk::generation` module adds
+  `CubicWorldGen`, `GenerationContext` (typed `ColumnComponent` reads + opaque
+  raw component access), `WorkItem` with cancellation, tint-only `ColumnHolder`
+  (`GeneratedColumn` alias), `SectionHolder` with
+  pending-spawn/newly-generated markers and installation, and surface-top
+  prediction/`NO_HEIGHT` conventions for T82/T87.
+- **Java oracle/fixture:** added build-299
+  `src/build299/java/.../ChunkPacketDumper.java` and updated
+  `run-chunks.sh` source/fixture selection. Regenerated
+  `testdata/golden/server/chunks-pkts/` using real build-299 packet builders:
+  38 packets across chunk `(0,0)` (legacy sections 0..9) and `(4,-5)`
+  (sections -2, 0, 3, 12), including `SetChunkHeightmap`, with the exact
+  synthetic state in `manifest.json` for the Rust golden test. Legacy T84
+  storage fixtures and Java migration probe stay green.
+- **Tests/docs:** added `crates/hytale-world/tests/cubic_sections.rs`
+  (arbitrary/negative-Y storage, Tree runtime, generation boundary, packet
+  round-trip/main grid id), rewrote `chunk_packets_golden.rs` to reconstruct
+  state from the build-299 manifest and compare all 38 payloads (no asset pack
+  needed), updated `ARCHITECTURE.md`, `GOLDEN_DATA.md`, `PORTING.md`,
+  `tasks/README.md`, `tools/java-dumper/README.md`, and golden/storage fixture
+  READMEs.
+
+## Verification (session 112)
+
+```sh
+cargo test -p hytale-world -p hytale-math -p hytale-protocol
+# all green (incl. cubic_sections 4 passed, chunk_packets_golden 1 passed)
+cargo test -p hytale-server --lib
+# 63 passed
+./tools/test.sh fast
+# 1740 passed, 36 skipped
+tools/java-dumper/run-chunks.sh --check
+# deterministic; chunks-pkts matches a fresh dump (25 + 13 packets)
+tools/java-dumper/run-storage.sh --check
+# deterministic; java-world-299 matches a fresh dump
+tools/java-dumper/run-save-check.sh
+# Rust rewrite + Java reload/component checks (modern/legacy) pass
+cargo clippy --workspace --all-targets -- -D warnings
+cargo fmt --all -- --check
+```

@@ -1639,14 +1639,10 @@ impl BlockSimulation {
                 let Some(column) = world.chunk_mut(chunk_x, chunk_z) else {
                     continue;
                 };
-                for section_index in 0..10 {
-                    let section_y = section_index * 32;
-                    let Some(section) = column.section_mut(section_y) else {
-                        continue;
-                    };
+                for (section_y, section) in column.iter_sections_mut() {
                     let indices = section.block.begin_tick(tick);
                     if !indices.is_empty() {
-                        due.push((chunk_x, chunk_z, section_y, indices));
+                        due.push((chunk_x, chunk_z, section_y * 32, indices));
                     }
                 }
             }
@@ -2826,13 +2822,22 @@ impl BlockSimulation {
         fluid: &FluidBehavior,
     ) -> Option<i32> {
         let mut top = y;
-        while top < 319 {
+        let ceiling = world
+            .chunk(x >> 5, z >> 5)
+            .and_then(|column| column.highest_section_y())
+            .map_or(y, |section_y| {
+                section_y.saturating_mul(32).saturating_add(31)
+            });
+        while top < ceiling {
+            let Some(above) = top.checked_add(1) else {
+                break;
+            };
             if world.get_fluid_level(x, top, z) != fluid.max_level
-                || world.get_fluid_id(x, top + 1, z) != world.get_fluid_id(x, y, z)
+                || world.get_fluid_id(x, above, z) != world.get_fluid_id(x, y, z)
             {
                 break;
             }
-            top += 1;
+            top = above;
         }
         if !loaded(world, x, top, z) {
             return None;
@@ -2889,10 +2894,10 @@ impl BlockSimulation {
                 updated = false;
             }
             drain_levels -= transfer;
-            next_y -= 1;
-            if next_y < 0 {
+            let Some(lower) = next_y.checked_sub(1) else {
                 break;
-            }
+            };
+            next_y = lower;
         }
         updated
     }
@@ -2923,13 +2928,12 @@ impl BlockSimulation {
             Dir::WEST,
             Dir::EAST,
         ] {
-            if direction.y != 0 && !(0..320).contains(&(y + i32::from(direction.y))) {
+            let Some(block_y) = y.checked_add(i32::from(direction.y)) else {
                 continue;
-            }
-            let (block_x, block_y, block_z) = (
-                x + i32::from(direction.x),
-                y + i32::from(direction.y),
-                z + i32::from(direction.z),
+            };
+            let (block_x, block_z) = (
+                x.saturating_add(i32::from(direction.x)),
+                z.saturating_add(i32::from(direction.z)),
             );
             if !loaded(world, block_x, block_y, block_z) {
                 return BlockTickStrategy::WaitForAdjacentChunkLoad;
@@ -3126,12 +3130,16 @@ impl BlockSimulation {
         let tick = world.tick();
         let chunks = world.loaded_chunk_coordinates();
         for (chunk_x, chunk_z) in chunks {
-            for section_index in 0..10usize {
-                let section_y = section_index as i32 * 32;
+            let section_ys: Vec<i32> = world
+                .chunk(chunk_x, chunk_z)
+                .map(|column| column.packet_section_ys())
+                .unwrap_or_default();
+            for section_index in section_ys {
+                let section_y = section_index * 32;
                 let base_seed = hytale_math::hash_util::hash4(
                     (tick / interval as u64) as i64,
                     i64::from(chunk_x),
-                    section_index as i64,
+                    i64::from(section_index),
                     i64::from(chunk_z),
                 ) as u64;
                 let random_seed = (base_seed.rotate_left(1) | 1) & (SECTION_BLOCKS as u64 - 1);
@@ -3427,8 +3435,8 @@ fn index(x: i32, y: i32, z: i32) -> usize {
     (((y & 31) << 10) | ((z & 31) << 5) | (x & 31)) as usize
 }
 
-fn loaded(world: &World, x: i32, y: i32, z: i32) -> bool {
-    (0..320).contains(&y) && world.chunk(x >> 5, z >> 5).is_some()
+fn loaded(world: &World, x: i32, _y: i32, z: i32) -> bool {
+    world.chunk(x >> 5, z >> 5).is_some()
 }
 
 #[cfg(test)]
@@ -3788,7 +3796,6 @@ mod tests {
             .chunk_mut(0, 0)
             .unwrap()
             .ensure_section(0)
-            .unwrap()
             .block
             .set_local_light(hytale_world_light_values(packed, 0, 2, 0));
         simulation.force_random_tick(&mut world, 0, 1, 0);

@@ -4,16 +4,17 @@ Fixtures produced by the Java oracle tools for the CoreServer rewrite. They are
 read-only inputs to Rust tests; regenerate with the tool named in each
 subdirectory, never by hand. Protocol (T79) and non-worldgen asset/gameplay
 fixtures (T80) are build 299 (`57ef9e20b`, CRC `2063586476`) against the
-installed `Assets/` build-299 pack. Worldgen fixtures (`chunks-pkts/`) and
+installed `Assets/` build-299 pack. The build-299 packet fixture (`chunks-pkts/`)
+was regenerated in T85; the remaining folder-worldgen fixtures and
 `testdata/Default`-dependent tests remain archived `387dc7e0a`/build-258 until
-T82; `world-config/` stays v4 until T83 and the `storage/` Java world save is
-T84 scope.
+T82. `world-config/` stays v4 until T83; `storage/` has the T84 build-299
+component/migration fixture.
 
 | Directory | Producer | Status |
 |---|---|---|
 | `protocol/` | `tools/protocol-dumper` + `tools/protocol-gen` | build 299 regenerated (T79/session 110): inventory, connection IR, full `protocol.json` + generated Rust |
 | `assets/` | `tools/java-dumper/run-assets.sh` | session 2; build 299 re-baseline in T80: phase-2 store init packets + 55-store and packet index |
-| `chunks-pkts/` | `tools/java-dumper/run-chunks.sh` | session 3: seed-0 `SetChunk`/`SetColumn`/tint/environment/fluid payloads; archived build-258 fixture, T82-blocked |
+| `chunks-pkts/` | `tools/java-dumper/run-chunks.sh` | T85 build-299 regeneration: synthetic legacy `0..9` + cubic `-2/12` sections, 38 `SetColumn`/`SetChunkTintmap`/`SetChunkHeightmap`/`SetChunk`/`SetChunkEnvironments`/`SetFluids` payloads with main grid id `0`; manifest carries the exact state for the Rust gate |
 | `storage/` | `tools/java-dumper/run-storage.sh` | session 6: archived `java-world` region/BSON fixture; T84 build-299 `java-world-299` adds section Entity/BlockComponent/PendingSpawn, Tree heightmap and Java splitter migration output; `run-save-check.sh` reverse fixture gate; block-health section re-baselined in T80 (byte-identical) |
 | `world-config/` | `tools/java-dumper/run-world-config.sh` | session 9: real Java `WorldConfig` v4 document (v5 migration is T83) |
 | `player-data/` | `tools/java-dumper/run-player-data.sh` | session 10: real Java `EntityStore` player holder; T80 `--check` byte-identical |

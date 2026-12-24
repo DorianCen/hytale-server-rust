@@ -27,7 +27,7 @@ use hytale_protocol::generated::world::{
 use hytale_protocol::io::{ProtocolError, Writer};
 use thiserror::Error;
 
-use super::column::{ChunkColumn, SECTION_COUNT};
+use super::column::ChunkColumn;
 use super::section::SectionError;
 
 /// Compression level used by Java `PacketIO` (zstd default).
@@ -125,12 +125,13 @@ impl ChunkPacketBatch {
         absent_packets: bool,
         include_fluids: bool,
     ) -> Result<Self, ChunkStreamError> {
-        let mut packets = Vec::with_capacity(SECTION_COUNT * 4 + 2);
+        let section_ys = column.packet_section_ys();
+        let mut packets = Vec::with_capacity(section_ys.len() * 4 + 2);
         push(&column.set_column_packet()?, &mut packets)?;
         if include_updates {
             push(&column.tintmap_packet(), &mut packets)?;
         }
-        for section_y in 0..SECTION_COUNT as i32 {
+        for section_y in section_ys {
             let chunk = column.set_chunk_packet(section_y)?;
             let absent = chunk.data.is_none();
             push(&chunk, &mut packets)?;
@@ -144,7 +145,7 @@ impl ChunkPacketBatch {
                         x: column.x(),
                         z: column.z(),
                         ys: Some(vec![section_y]),
-                        chunk_grid_network_id: 0,
+                        chunk_grid_network_id: ChunkColumn::MAIN_CHUNK_GRID_NETWORK_ID,
                     },
                     &mut packets,
                 )?;
@@ -199,7 +200,7 @@ pub fn unload_chunk(x: i32, z: i32) -> Result<StreamPacket, ChunkStreamError> {
         &UnloadChunk {
             chunk_x: x,
             chunk_z: z,
-            chunk_grid_network_id: 0,
+            chunk_grid_network_id: ChunkColumn::MAIN_CHUNK_GRID_NETWORK_ID,
         },
         &mut packets,
     )?;
@@ -221,6 +222,7 @@ pub fn chunk_packet_ids() -> [u32; 6] {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::chunk::column::SECTION_COUNT;
     use hytale_protocol::frame::{decode_frame, decompress_payload};
     use hytale_protocol::io::Reader;
 

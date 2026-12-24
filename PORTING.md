@@ -117,6 +117,9 @@ For the server, “exact” also applies to:
   server→client uni stream; the reader validates the registry id/max size and
   decompresses packets whose registry entry is compressed. Do not read raw
   chunk frames in the connection state machine.
+- All build-299 world-facing chunk/block/height/fluid/animation/damage packets
+  carry `chunkGridNetworkId = 0` (main grid); main-grid particles/sounds leave
+  `attachedChunkGridNetworkId` unset. `JoinWorld` has no min/max section Y.
 - The exact Java channel/stream mapping is not confirmed yet; keep it isolated
   in `chunk_stream` so a packet trace can correct it without touching packet
   construction.
@@ -209,6 +212,17 @@ For the server, “exact” also applies to:
 - Both heightmap backends decode/encode: `Legacy` (`ShortBytePalette`) and
   `Tree` (`TopValues`, `CollisionTops`, `EstimatedTops`,
   `EstimatedCollisionTops`); unsupported backend documents round-trip as raw.
+  The Tree runtime maintains top/collision occupancy, estimate bits, pending
+  resolves and install top-move spans as sections install/edit; `serializeToInts`
+  works for both backends and `SetColumn`/`SetChunkHeightmap` carry the tops.
+- The runtime `ChunkColumn` keys sections by arbitrary section Y (`BTreeMap`)
+  and tracks lowest/highest loaded Y. Legacy `0..9` stays in the Java-compatible
+  `ChunkColumn.Sections` array; out-of-range sections use the Rust
+  `CubicSections` extension and legacy non-cubic bytes/fixtures must not change.
+- Section generation uses `hytale-world::chunk::generation` (`CubicWorldGen`,
+  `GenerationContext`, `WorkItem`, tint-only `ColumnHolder`, `SectionHolder`
+  with pending-spawn/newly-generated markers and surface-top predictions) rather
+  than reviving the old generated-column API.
 - Opaque/unknown column and section BSON components and fields round-trip
   field-faithfully. Legacy `EnvironmentChunk`, `EntityChunk`,
   `BlockComponentChunk` and `BlockHealthChunk` migrate on load into section
