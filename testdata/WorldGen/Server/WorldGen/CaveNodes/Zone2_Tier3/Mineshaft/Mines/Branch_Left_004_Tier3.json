@@ -1,0 +1,70 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Mines.Branch_Left.Left_004",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Mines_End_001_Tier3",
+        "Branch_Left_001_Drylands_Tier3",
+        "Branch_Right_001_Drylands_Tier3",
+        "Caved_Middle_001_Tier3",
+        "Normal_001_Drylands_Tier3",
+        "Prison_001_Tier3",
+        "Slide_Left_001_Drylands_Tier3",
+        "Slide_Right_001_Drylands_Tier3",
+        "Above_001_Drylands_Tier3",
+        "Below_001_Drylands_Tier3",
+        "Sides_001_Drylands_Tier3"
+      ],
+      "Weights": [
+        20,
+        30,
+        30,
+        20,
+        10,
+        20,
+        25,
+        25,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        0,
+        0,
+        -15
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left",
+      "SeedIndex": 1,
+      "Node": [
+        "Mines_End_001_Tier3"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -7,
+        0,
+        -12
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 0.25
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Dry.Mines_Lvl3.Branch_Left.*"
+  ],
+  "Mask": "Replace_Ores_And_Rocks",
+  "MaskCacheKey": "Zones.Zone2_Tier1.Cave.Mineshaft.Mask"
+}

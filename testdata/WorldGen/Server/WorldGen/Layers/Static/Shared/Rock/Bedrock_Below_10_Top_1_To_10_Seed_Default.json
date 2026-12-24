@@ -1,0 +1,159 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "DirectEntry": true,
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Bedrock"
+          }
+        ]
+      },
+      "Min": 0,
+      "Max": [
+        1,
+        10
+      ],
+      "MaxNoise": {
+        "Type": "OLD_SIMPLEX",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.8,
+        "Scale": 1
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Beach_Frozen",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Beach_Rocky_Tier1",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Beach_Rocky_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Beach_Tundra_Tier1",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Beach_Tundra_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Glacier_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Glacier_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_River_Shore_Tier1",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_River_Shore_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Shore_Cold_Tier1",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Shore_Cold_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Shore_Cold_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Shore_Warm_Tier1",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Shore_Warm_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Trenches_Cold_Tier1",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Trenches_Cold_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Trenches_Cold_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Trenches_Warm_Tier1",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Trenches_Warm_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen_Frost",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

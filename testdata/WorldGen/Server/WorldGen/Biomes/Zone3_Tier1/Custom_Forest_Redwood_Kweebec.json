@@ -1,0 +1,222 @@
+{
+  "Type": "Custom",
+  "SeedName": "Forest_Redwood_Kweebec",
+  "Zones": [
+    {
+      "Zone": "Zone3_Tier1",
+      "Order": 5,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 4,
+      "Persistence": 0.4,
+      "Scale": 0.05
+    },
+    "Keys": [
+      0.4,
+      0.6
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            109,
+            111,
+            114,
+            118,
+            135,
+            137,
+            139,
+            140,
+            141
+          ],
+          "Values": [
+            1,
+            0.94,
+            0.92,
+            0.86,
+            0.7,
+            0.65,
+            0.6,
+            0.51,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            108,
+            110,
+            114,
+            118,
+            135,
+            137,
+            139,
+            140,
+            141
+          ],
+          "Values": [
+            1,
+            0.94,
+            0.92,
+            0.86,
+            0.7,
+            0.65,
+            0.6,
+            0.51,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Shale"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "335927",
+          "Weight": 48
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "4F681D",
+          "Weight": 47
+        },
+        {
+          "SeedIndex": 2,
+          "Color": "847632",
+          "Weight": 5
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Biome1_Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone3_Forests"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "DISTORTED",
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED_SQRT"
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Base"
+          ],
+          "Formula": "INVERTED",
+          "Normalize": [
+            0.35,
+            0.55
+          ]
+        }
+      ],
+      "Factors": [
+        0.6,
+        0.4
+      ]
+    },
+    "Randomizer": {
+      "Generators": [
+        {
+          "Amplitude": 15,
+          "Noise": {
+            "Type": "SIMPLEX",
+            "Seed": "Grasslands-River-Noise",
+            "Octaves": 3,
+            "Persistence": 0.6,
+            "Scale": 0.006
+          }
+        }
+      ]
+    }
+  },
+  "MapColor": "#8c6634",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "MIN",
+        "Noise": [
+          {
+            "Type": "CELL",
+            "Seed": "Pattern_Monuments",
+            "CellMode": "DISTANCE",
+            "Density": [
+              0,
+              0.35
+            ],
+            "Scale": 0.004,
+            "Jitter": 0.75
+          }
+        ]
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 15,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Octaves": 3,
+              "Persistence": 0.6,
+              "Scale": 0.006
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0,
+      0.18
+    ],
+    "BiomeMask": [
+      "Forest_Redwood"
+    ],
+    "Priority": 3
+  }
+}

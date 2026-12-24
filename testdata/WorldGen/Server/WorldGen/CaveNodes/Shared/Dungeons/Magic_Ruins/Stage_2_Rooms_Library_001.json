@@ -1,0 +1,29 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Magic_Ruins.Stage_2.Rooms.Library_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Stage_2_Corridors_L_Straight_Long_001",
+        "Stage_2_Corridors_L_Straight_Medium_006"
+      ],
+      "Offset": [
+        9,
+        0,
+        -17
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Magic_Ruins.Rooms.Library.*"
+  ],
+  "Mask": "Protect_Empty_For_Rock_Quartzite",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Magic_Ruins"
+}

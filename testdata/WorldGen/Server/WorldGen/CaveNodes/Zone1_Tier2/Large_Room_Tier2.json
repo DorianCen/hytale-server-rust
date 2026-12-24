@@ -1,0 +1,92 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mountain_GoblinLair.Large.Room",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Mountain_GoblinLair_Straight1_Tier2",
+        "Mountain_GoblinLair_Straight2_Tier2"
+      ],
+      "Weights": [
+        50,
+        50
+      ],
+      "Offset": [
+        -55,
+        4,
+        0
+      ],
+      "ChildrenLimit": [
+        15,
+        20
+      ],
+      "PitchSet": [
+        80
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Mountain_GoblinLair_Straight1_Tier2",
+        "Mountain_GoblinLair_Straight2_Tier2"
+      ],
+      "Weights": [
+        50,
+        50
+      ],
+      "Offset": [
+        -20,
+        4,
+        25
+      ],
+      "ChildrenLimit": [
+        15,
+        20
+      ],
+      "PitchSet": [
+        80
+      ],
+      "YawAdd": [
+        60
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Mountain_GoblinLair_Straight1_Tier2",
+        "Mountain_GoblinLair_Straight2_Tier2"
+      ],
+      "Weights": [
+        50,
+        50
+      ],
+      "Offset": [
+        2,
+        4,
+        0
+      ],
+      "ChildrenLimit": [
+        15,
+        20
+      ],
+      "PitchSet": [
+        80
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Prefabs_Goblin.Room.Large1.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

@@ -1,0 +1,121 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Savannah-Trees",
+    "Scale": 0.06,
+    "Density": [
+      0.2,
+      0.7
+    ],
+    "Jitter": 0.2
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      124,
+      125,
+      127,
+      128,
+      135,
+      136,
+      141,
+      142,
+      146,
+      147,
+      150,
+      151,
+      154,
+      155
+    ],
+    "Values": [
+      0,
+      0.25,
+      0.25,
+      0,
+      0,
+      0.75,
+      0.75,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "Grasslands-Base",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "INVERTED",
+      "Octaves": 3,
+      "Persistence": 0.4,
+      "Scale": 0.006
+    },
+    "Threshold": [
+      0,
+      0.75
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Savannah_Forest",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Dry.Stage_1.*",
+          "Weight": 60
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Dry.Stage_2.*",
+          "Weight": 30
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_Plateau_Savannah_Plains",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Dry.Stage_1.*",
+          "Weight": 65
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Dry.Stage_2.*",
+          "Weight": 35
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_Plateau_Savannah_Rock",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Dry.Stage_1.*",
+          "Weight": 65
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Dry.Stage_2.*",
+          "Weight": 35
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

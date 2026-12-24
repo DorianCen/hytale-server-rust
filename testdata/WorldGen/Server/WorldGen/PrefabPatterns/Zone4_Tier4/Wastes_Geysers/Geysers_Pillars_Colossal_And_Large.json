@@ -1,0 +1,65 @@
+{
+  "GridGenerator": {
+    "Seed": "Lava_Cracks",
+    "Scale": 0.05,
+    "Density": [
+      0.9,
+      1
+    ],
+    "Jitter": 1
+  },
+  "ParentBlocks": "Match_Rock_Quartzite_And_Sandstone_And_Mud",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      160,
+      170
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Calderas",
+      "CellMode": "DISTANCE",
+      "Formula": "INVERTED",
+      "DistanceRange": [
+        1,
+        5
+      ],
+      "Density": [
+        0,
+        0.65
+      ],
+      "Scale": 0.02,
+      "Jitter": 0.7
+    },
+    "Threshold": [
+      0.2,
+      0.6
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Wastes_Geysers",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Pillars.Geysers.Colossal.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Pillars.Geysers.Large.*",
+          "Weight": 0.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier2",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Red",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MULTIPLY",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Drylands-Biomes-Distrobution",
+                "Scale": 0.0011,
+                "Jitter": 0.5,
+                "DistanceRange": 70,
+                "Formula": "INVERTED",
+                "CellMode": "DISTANCE",
+                "Density": 1,
+                "Normalize": [
+                  0,
+                  0.35
+                ]
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Drylands-HiddenOasis2",
+                "FractalMode": "OLDSCHOOL",
+                "Octaves": 2,
+                "Persistence": 0.3,
+                "Scale": 0.015
+              }
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 13,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Drylands-Randomizer",
+                  "Formula": "SQUARED",
+                  "Octaves": 3,
+                  "Persistence": 0.8,
+                  "Scale": 0.02
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.69,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          101,
+          101,
+          102,
+          102
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass",
+      "Density": 0.04
+    },
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier3",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Red",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MULTIPLY",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Drylands-Biomes-Distrobution",
+                "Scale": 0.0011,
+                "Jitter": 0.5,
+                "DistanceRange": 70,
+                "Formula": "INVERTED",
+                "CellMode": "DISTANCE",
+                "Density": 1,
+                "Normalize": [
+                  0,
+                  0.35
+                ]
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Drylands-HiddenOasis2",
+                "FractalMode": "OLDSCHOOL",
+                "Octaves": 2,
+                "Persistence": 0.3,
+                "Scale": 0.015
+              }
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 13,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Drylands-Randomizer",
+                  "Formula": "SQUARED",
+                  "Octaves": 3,
+                  "Persistence": 0.8,
+                  "Scale": 0.02
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.69,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          101,
+          101,
+          102,
+          102
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass",
+      "Density": 0.04
+    }
+  ]
+}

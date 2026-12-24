@@ -1,0 +1,35 @@
+{
+  "$Comment": "Length = Column Height",
+  "Type": "EMPTY_LINE",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        {
+          "Type": "PREFAB",
+          "Children": [],
+          "Prefab": [
+            "Monuments.Incidental.Treasure_Rooms.Sandstone.*"
+          ],
+          "Mask": "Protect_Water_Source_With_Anything"
+        }
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0,
+        180
+      ],
+      "YawSet": [
+        0,
+        360
+      ],
+      "Chance": 1
+    }
+  ],
+  "Length": [
+    50,
+    80
+  ]
+}

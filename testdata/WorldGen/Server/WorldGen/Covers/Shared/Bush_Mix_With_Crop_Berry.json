@@ -1,0 +1,98 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Temple",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush",
+          "SeedIndex": 0,
+          "Weight": 92
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 8
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslands-Pattern-Plains-Smooth",
+          "Density": [
+            0,
+            0.1204
+          ],
+          "Scale": 0.05,
+          "Octaves": 5
+        },
+        "Threshold": [
+          0,
+          0.12
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush",
+          "SeedIndex": 0,
+          "Weight": 92
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 8
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslands-Pattern-Plains-Smooth",
+          "Density": [
+            0,
+            0.1204
+          ],
+          "Scale": 0.05,
+          "Octaves": 5
+        },
+        "Threshold": [
+          0,
+          0.12
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass",
+      "Density": 0.8
+    }
+  ]
+}

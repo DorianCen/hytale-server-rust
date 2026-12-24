@@ -1,0 +1,115 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Island_Cold",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Rubble_Stone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Rubble_Stone_Mossy",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.035
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "Parent": "Match_Soils_And_Rock_Basalt_With_Sand",
+      "Density": 0.08
+    },
+    {
+      "Biome": "Custom_Island_Temperate",
+      "Order": 16,
+      "ConvertedPin": true,
+      "SeedIndex": 16,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Rubble_Stone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Rubble_Stone_Mossy",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.035
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "Parent": "Match_Soils_And_Rock_Basalt_With_Sand",
+      "Density": 0.08
+    },
+    {
+      "Biome": "Custom_Island_Tropical",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Rubble_Stone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Rubble_Stone_Mossy",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.035
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "Parent": "Match_Soils_And_Rock_Basalt_With_Sand",
+      "Density": 0.08
+    }
+  ]
+}

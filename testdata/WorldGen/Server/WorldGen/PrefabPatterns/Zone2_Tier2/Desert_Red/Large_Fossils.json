@@ -1,0 +1,31 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Pattern-Desert-Bones",
+    "Scale": 0.013,
+    "Density": [
+      0.12,
+      0.24
+    ],
+    "Jitter": 1
+  },
+  "Mask": "Replace_All_For_Bone_Deco_And_Empty_Over_Empty",
+  "Displacement": [
+    0,
+    -6
+  ],
+  "FitHeightmap": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Red",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Fossils.Large.*"
+        }
+      ]
+    }
+  ]
+}

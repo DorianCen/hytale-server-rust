@@ -1,0 +1,49 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Entry",
+  "Children": [
+    {
+      "$Comment": "Elevator shaft",
+      "SeedIndex": 0,
+      "Node": [
+        "Section_A_001_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        5,
+        -1,
+        11
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Elevator ",
+      "SeedIndex": 1,
+      "Node": [
+        "Mineshaft_Elevator_Cage_001"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        3,
+        0,
+        14
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Fir.Surface_3.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

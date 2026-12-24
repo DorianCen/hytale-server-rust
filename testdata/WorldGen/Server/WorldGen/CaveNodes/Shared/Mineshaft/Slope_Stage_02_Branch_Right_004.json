@@ -1,0 +1,50 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Slope.Mines.Stage_02.Branch_Right.Branch_Right_004",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Slope_Stage_02_End_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        5,
+        0,
+        21
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right",
+      "SeedIndex": 1,
+      "Node": [
+        "Slope_Stage_02_End_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -11,
+        0,
+        15
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Slope.Mines.Stage_02.Branch_Right.*"
+  ],
+  "Mask": "Replace_Plants_And_Soils",
+  "MaskCacheKey": "Zones.Zone1_Tier1.Cave.Mineshaft.Mask"
+}

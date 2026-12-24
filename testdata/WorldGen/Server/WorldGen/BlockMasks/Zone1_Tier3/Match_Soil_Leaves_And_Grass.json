@@ -1,0 +1,11 @@
+{
+  "Blocks": [
+    {
+      "Block": "Soil_Leaves"
+    },
+    {
+      "Block": "Soil_Grass"
+    }
+  ],
+  "Type": "Blocks"
+}

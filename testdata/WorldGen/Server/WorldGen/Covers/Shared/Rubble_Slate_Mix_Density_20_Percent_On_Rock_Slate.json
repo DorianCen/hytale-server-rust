@@ -1,0 +1,100 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rubble_Slate",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Slate_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Cave"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "Parent": "Match_Rock_Slate_And_Ash",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Rubble_Slate",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Slate_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Cave"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "Parent": "Match_Rock_Slate_And_Ash",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Rubble_Slate",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Slate_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Cave"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "Parent": "Match_Rock_Slate_And_Ash",
+      "Density": 0.2
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Glacier_Tier2",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Short",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Cave_Medium"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Custom_Valley_Glacier_Tier2",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Short",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Cave_Medium"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Frozen",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Short",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Cave_Medium"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Frozen_Light",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Short",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Cave_Medium"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Custom_Lake_Glacier_Tier3",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Short",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Cave_Medium"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Frozen_Frost",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Short",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Cave_Medium"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Custom_Valley_Glacier_Tier3",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Short",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Cave_Medium"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel",
+      "Density": 0.8
+    }
+  ]
+}

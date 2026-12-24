@@ -33,7 +33,7 @@ use worldgen_model::registry::Registries;
 
 fn manifest_root() -> PathBuf {
     PathBuf::from(format!(
-        "{}/../../testdata/Default",
+        "{}/../../testdata/legacy/build258/Default",
         std::env::var("CARGO_MANIFEST_DIR").unwrap()
     ))
 }
@@ -367,5 +367,5 @@ fn a_node_type_name_inside_the_cave_folder_is_loaded() {
 /// The `Path` of the Default world (the helper of the other loader tests).
 #[allow(dead_code)]
 fn default_root() -> &'static Path {
-    Path::new("testdata/Default")
+    Path::new("testdata/legacy/build258/Default")
 }

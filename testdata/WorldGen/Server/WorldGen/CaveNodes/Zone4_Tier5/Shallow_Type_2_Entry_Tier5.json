@@ -1,0 +1,52 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Shallow.Type_2.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Shallow_Type_2_Empty1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        17,
+        20
+      ],
+      "PitchSet": [
+        85,
+        95
+      ],
+      "YawAdd": [
+        20,
+        60
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Shallow_Type_2_Empty1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        12,
+        15
+      ],
+      "PitchSet": [
+        85,
+        95
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    }
+  ],
+  "Length": [
+    0
+  ]
+}

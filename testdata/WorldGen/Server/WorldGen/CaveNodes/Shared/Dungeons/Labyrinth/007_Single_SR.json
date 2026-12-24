@@ -1,0 +1,11 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Labyrinth.Siderooms.007_Single_SR",
+  "Children": [],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Labyrinth.Room.Single_SR.*"
+  ],
+  "Mask": "Replace_All_Empty_Specific",
+  "MaskCacheKey": "Zones.Masks.Zone2.Dungeon_Labyrinth"
+}

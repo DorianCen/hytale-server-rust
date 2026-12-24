@@ -1,0 +1,89 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Entrance_Mine.Stairs_006",
+  "Children": [
+    {
+      "$Comment": "up",
+      "SeedIndex": 0,
+      "Node": [
+        "Medium_013"
+      ],
+      "Offset": [
+        16,
+        -25,
+        0
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "left",
+      "SeedIndex": 1,
+      "Node": [
+        "End_Secret_001",
+        "Corridors_End_001"
+      ],
+      "Offset": [
+        0,
+        -25,
+        -16
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "down",
+      "SeedIndex": 2,
+      "Node": [
+        "Short_009"
+      ],
+      "Offset": [
+        -16,
+        -25,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "right",
+      "SeedIndex": 3,
+      "Node": [
+        "Mineshaft_Corridors_Long_003",
+        "Corridors_Side_002",
+        "Shift_002",
+        "Mineshaft_Corridors_Long_002",
+        "Mineshaft_Corridors_Medium_003",
+        "Corridors_End_001",
+        "End_Secret_001",
+        "Mineshaft_Corridors_Medium_004",
+        "Corridors_Side_003",
+        "Shift_003",
+        "Mineshaft_Corridors_Long_004",
+        "Mineshaft_Rooms_End_001"
+      ],
+      "Offset": [
+        0,
+        -25,
+        16
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Mineshafts",
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Entrance_Mine.Abandoned_Village.Stairs.*"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

@@ -1,0 +1,66 @@
+{
+  "Name": "Copper",
+  "SeedName": "Copper",
+  "Entry": "Zone1_CopperPlacement",
+  "EntryPoints": {
+    "$Comment": "Horizontal Density",
+    "Seed": "Caves-Ore-Copper",
+    "Scale": 0.4,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.5
+  },
+  "Pitch": 0,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Water_Source_With_Basalt_And_Marble",
+  "FixedEntryHeight": 0,
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone1_Shallow_Ocean",
+      "Order": 0,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone1_Shore",
+      "Order": 0,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone1_Spawn",
+      "Order": 3,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone1_Temple",
+      "Order": 3,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone1_Tier1",
+      "Order": 10,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone1_Tier2",
+      "Order": 10,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone1_Tier3",
+      "Order": 10,
+      "ConvertedPin": true
+    }
+  ]
+}

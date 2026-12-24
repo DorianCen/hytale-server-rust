@@ -1,0 +1,39 @@
+{
+  "GridGenerator": {
+    "Seed": "Calderas",
+    "Scale": 0.02,
+    "Density": 1,
+    "Jitter": 0.7
+  },
+  "ParentBlocks": "Match_Rock_Basalt",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      160,
+      170
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_Rocks_And_Plants",
+  "Displacement": [
+    5,
+    8
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Caldera_Wastes_Geysers",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Cave.Geysers.*"
+        }
+      ]
+    }
+  ]
+}

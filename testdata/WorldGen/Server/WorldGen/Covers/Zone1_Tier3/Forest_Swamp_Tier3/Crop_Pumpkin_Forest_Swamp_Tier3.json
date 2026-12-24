@@ -1,0 +1,42 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Swamp_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "*Plant_Crop_Pumpkin_Block_State_Definitions_StageFinal",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Ferns"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_And_Mud_And_Leaves",
+      "Density": 0.5
+    }
+  ]
+}

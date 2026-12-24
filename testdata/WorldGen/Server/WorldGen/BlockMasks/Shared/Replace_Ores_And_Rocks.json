@@ -1,0 +1,182 @@
+{
+  "Default": [
+    {
+      "Block": "Soil_Grass_Dry"
+    },
+    {
+      "Block": "Soil_Dirt_Dry"
+    },
+    {
+      "Block": "Soil_Dirt"
+    },
+    {
+      "Block": "Soil_Clay_Red"
+    },
+    {
+      "Block": "Soil_Sand_White"
+    },
+    {
+      "Block": "Wood_Dry_Trunk"
+    },
+    {
+      "Block": "Wood_Dry_Branch_Long"
+    },
+    {
+      "Block": "Soil_Sand_Red"
+    },
+    {
+      "Block": "Soil_Sand"
+    },
+    {
+      "Block": "Soil_Gravel_Sand"
+    },
+    {
+      "Block": "Soil_Gravel_Sand_White"
+    },
+    {
+      "Block": "Plant_Roots_Cave"
+    },
+    {
+      "Block": "Plant_Roots_Cave_Small"
+    },
+    {
+      "Block": "Furniture_Crude_Platform"
+    },
+    {
+      "Block": "Rock_Stone"
+    },
+    {
+      "Block": "Rock_Sandstone"
+    },
+    {
+      "Block": "Rock_Basalt"
+    },
+    {
+      "Block": "Rock_Sandstone_Brick"
+    },
+    {
+      "Block": "Rock_Sandstone_White"
+    },
+    {
+      "Block": "Rock_Sandstone_White_Cobble"
+    },
+    {
+      "Block": "Rock_Sandstone_Red"
+    },
+    {
+      "Block": "Rock_Crystal_Cyan_Small"
+    },
+    {
+      "Block": "Rock_Gem_Zephyr"
+    },
+    {
+      "Block": "Soil_Clay"
+    },
+    {
+      "Block": "Rock_Volcanic"
+    },
+    {
+      "Block": "Rock_Volcanic_Cracked_Lava"
+    },
+    {
+      "Block": "Ore_Copper_Sandstone"
+    },
+    {
+      "Block": "Ore_Copper_Stone"
+    },
+    {
+      "Block": "Ore_Iron_Sandstone"
+    },
+    {
+      "Block": "Ore_Iron_Stone"
+    },
+    {
+      "Block": "Ore_Silver_Sandstone"
+    },
+    {
+      "Block": "Ore_Silver_Stone"
+    },
+    {
+      "Block": "Ore_Gold_Sandstone"
+    },
+    {
+      "Block": "Ore_Gold_Stone"
+    },
+    {
+      "Block": "Ore_Cobalt_Shale"
+    },
+    {
+      "Block": "Ore_Cobalt_Shale"
+    },
+    {
+      "Block": "Ore_Thorium_Sandstone"
+    },
+    {
+      "Block": "Ore_Thorium_Sandstone"
+    },
+    {
+      "Block": "Ore_Gold_Volcanic"
+    },
+    {
+      "Block": "Ore_Silver_Volcanic"
+    },
+    {
+      "Block": "Ore_Iron_Volcanic"
+    },
+    {
+      "Block": "Ore_Copper_Stone"
+    },
+    {
+      "Block": "Ore_Thorium_Sandstone"
+    },
+    {
+      "Block": "Rail_Kart"
+    },
+    {
+      "Block": "Rail"
+    },
+    {
+      "Block": "*Rail_State_Definitions_Corner_Left"
+    },
+    {
+      "Block": "*Rail_State_Definitions_Corner_Right"
+    },
+    {
+      "Block": "*Rail_State_Definitions_T"
+    },
+    {
+      "Block": "*Rail_State_Definitions_Cross"
+    },
+    {
+      "Block": "*Rail_State_Definitions_Slope"
+    },
+    {
+      "Block": "Furniture_Village_Crate"
+    },
+    {
+      "Block": "Furniture_Tavern_Barrel"
+    },
+    {
+      "Block": "Container_Bucket"
+    },
+    {
+      "Block": "Furniture_Temple_Wind_Pot"
+    },
+    {
+      "Block": "Furniture_Village_Pot"
+    },
+    {
+      "Block": "Furniture_Ancient_Pot"
+    },
+    {
+      "Block": "Deco_Pot_Clay_Broken"
+    },
+    {
+      "Block": "Deco_Bone_Skulls"
+    },
+    {
+      "Block": "Deco_Bone_Pile"
+    }
+  ],
+  "Type": "Replacement"
+}

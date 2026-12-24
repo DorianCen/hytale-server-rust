@@ -1,0 +1,37 @@
+{
+  "Type": "SUM",
+  "Noise": [
+    {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "OVERSCALE",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "INVERTED",
+      "Octaves": 3,
+      "Persistence": 0.3,
+      "Scale": 0.09
+    },
+    {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "EROSION",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "INVERTED",
+      "Octaves": 3,
+      "Persistence": 0.4,
+      "Scale": 0.009
+    },
+    {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Mountain",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "INVERTED",
+      "Octaves": 2,
+      "Persistence": 0.3,
+      "Scale": 0.02
+    }
+  ],
+  "Factors": [
+    0.35,
+    0.3,
+    0.35
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Test3.Type_4.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Water_Caves_Type_4_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        7,
+        9
+      ],
+      "PitchSet": [
+        85,
+        95
+      ],
+      "YawAdd": [
+        -10,
+        10
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Water_Caves_Type_4_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        7,
+        9
+      ],
+      "PitchSet": [
+        85,
+        95
+      ],
+      "YawAdd": [
+        110,
+        130
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Water_Caves_Type_4_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        7,
+        9
+      ],
+      "PitchSet": [
+        85,
+        95
+      ],
+      "YawAdd": [
+        230,
+        250
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 0,
+  "Prefab": [
+    "Cave.Nodes.Rock_Basalt.Lakes.*"
+  ],
+  "Mask": "Protect_Wood_And_Rocks"
+}

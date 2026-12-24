@@ -1,0 +1,31 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Cedar_Mixed",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Seeds_Pine",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "Parent": "Match_Dirt_Soils_And_Grass_And_Gravel",
+      "Density": 0.175
+    }
+  ]
+}

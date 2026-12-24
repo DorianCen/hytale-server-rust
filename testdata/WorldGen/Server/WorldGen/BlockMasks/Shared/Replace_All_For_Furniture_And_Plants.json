@@ -1,0 +1,106 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Shale_Brick_Half"
+        },
+        {
+          "Block": "Rock_Shale_Brick_Smooth_Half"
+        },
+        {
+          "Block": "Rock_Shale_Cobble_Half"
+        },
+        {
+          "Block": "Furniture_Tavern_Stool"
+        },
+        {
+          "Block": "Furniture_Tavern_Table"
+        },
+        {
+          "Block": "Furniture_Tavern_Chair"
+        },
+        {
+          "Block": "Furniture_Tavern_Platform"
+        },
+        {
+          "Block": "Furniture_Tavern_Shelf"
+        },
+        {
+          "Block": "Wood_Fir_Branch_Long"
+        },
+        {
+          "Block": "Wood_Darkwood_Planks_Half"
+        },
+        {
+          "Block": "Plant_Moss_Rug_Lime"
+        },
+        {
+          "Block": "Furniture_Temple_Dark_Pot"
+        },
+        {
+          "Block": "Furniture_Lumberjack_Ladder"
+        },
+        {
+          "Block": "Furniture_Tavern_Wardrobe"
+        },
+        {
+          "Block": "Furniture_Tavern_Barrel"
+        },
+        {
+          "Block": "Rubble_Ice"
+        },
+        {
+          "Block": "Rubble_Ice_Medium"
+        },
+        {
+          "Block": "Furniture_Tavern_Planter"
+        },
+        {
+          "Block": "Survival_Trap_Spike_Wood_Large"
+        },
+        {
+          "Block": "Plant_Fern_Winter"
+        },
+        {
+          "Block": "Plant_Fern_Forest"
+        },
+        {
+          "Block": "Plant_Moss_Rug_Green"
+        },
+        {
+          "Block": "Plant_Moss_Wall_Green"
+        },
+        {
+          "Block": "Plant_Moss_Cave_Green"
+        },
+        {
+          "Block": "Rubble_Basalt"
+        },
+        {
+          "Block": "Rubble_Basalt_Medium"
+        },
+        {
+          "Block": "Plant_Bush_Winter_Snow"
+        },
+        {
+          "Block": "Plant_Grass_Snowy"
+        },
+        {
+          "Block": "Plant_Grass_Snowy_Short"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

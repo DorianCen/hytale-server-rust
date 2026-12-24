@@ -1,0 +1,61 @@
+{
+  "Name": "Iron",
+  "SeedName": "Iron",
+  "Entry": "Zone4_IronPlacement",
+  "EntryPoints": {
+    "$Comment": "Horizontal Density",
+    "Seed": "Caves-Ore-Iron",
+    "Scale": 0.1,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.5
+  },
+  "Pitch": 0,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Water_Source_With_Slate_And_Ore_Iron_Basalt_Cracked",
+  "FixedEntryHeight": 0,
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone4_Shallow_Ocean_Tier4",
+      "Order": 0,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Shallow_Ocean_Tier5",
+      "Order": 0,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Shore_Tier4",
+      "Order": 0,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Shore_Tier5",
+      "Order": 0,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Tier4",
+      "Order": 8,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Tier5",
+      "Order": 5,
+      "ConvertedPin": true
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Desert_Dunes",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Ingredient_Charcoal",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Cover-Forest-Light",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 6,
+          "Persistence": 0.7,
+          "Scale": 0.02
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "Parent": "Match_Soil_Sand_Ashen",
+      "Density": 0.01
+    },
+    {
+      "Biome": "Custom_Mountain_Desert_Ash",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Ingredient_Charcoal",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Cover-Forest-Light",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 6,
+          "Persistence": 0.7,
+          "Scale": 0.02
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "Parent": "Match_Soil_Sand_Ashen",
+      "Density": 0.01
+    }
+  ]
+}

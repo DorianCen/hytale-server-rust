@@ -1,0 +1,63 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Pebbles",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light_10"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Gravel",
+            "Repeat": 2
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Glacier_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Lake_Glacier_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Valley_Glacier_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

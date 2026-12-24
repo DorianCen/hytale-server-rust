@@ -1,0 +1,244 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Forest_Aspen_Kweebec",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 0,
+          "Weight": 0.47
+        },
+        {
+          "Block": "Plant_Grass_Lush",
+          "SeedIndex": 1,
+          "Weight": 0.216
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Winter"
+          ]
+        },
+        "Threshold": [
+          0.54,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass_Grass_Before_Full",
+      "Density": 0.5
+    },
+    {
+      "Biome": "Custom_Forest_Aspen_Trork",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 0,
+          "Weight": 0.47
+        },
+        {
+          "Block": "Plant_Grass_Lush",
+          "SeedIndex": 1,
+          "Weight": 0.216
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Winter"
+          ]
+        },
+        "Threshold": [
+          0.54,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass_Grass_Before_Full",
+      "Density": 0.5
+    },
+    {
+      "Biome": "Custom_Forest_Gully_Trork",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 0,
+          "Weight": 0.47
+        },
+        {
+          "Block": "Plant_Grass_Lush",
+          "SeedIndex": 1,
+          "Weight": 0.216
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Winter"
+          ]
+        },
+        "Threshold": [
+          0.54,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass_Grass_Before_Full",
+      "Density": 0.5
+    },
+    {
+      "Biome": "Custom_Forest_Autumn_Kweebec",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 0,
+          "Weight": 0.47
+        },
+        {
+          "Block": "Plant_Grass_Lush",
+          "SeedIndex": 1,
+          "Weight": 0.216
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Winter"
+          ]
+        },
+        "Threshold": [
+          0.54,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass_Grass_Before_Full",
+      "Density": 0.5
+    },
+    {
+      "Biome": "Custom_Forest_Autumn_Trork",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 0,
+          "Weight": 0.47
+        },
+        {
+          "Block": "Plant_Grass_Lush",
+          "SeedIndex": 1,
+          "Weight": 0.216
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Winter"
+          ]
+        },
+        "Threshold": [
+          0.54,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass_Grass_Before_Full",
+      "Density": 0.5
+    }
+  ]
+}

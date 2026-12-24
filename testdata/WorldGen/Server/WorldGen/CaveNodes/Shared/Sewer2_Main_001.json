@@ -1,0 +1,158 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Sewer2.Main.Main_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "1_Pipe_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        0,
+        -31,
+        18
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Tunnels_Left_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        7,
+        -31,
+        18
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Tunnels_Right_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -7,
+        -31,
+        18
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Back",
+      "SeedIndex": 3,
+      "Node": [
+        "1_Pipe_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        0,
+        -31,
+        -18
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 4,
+      "Node": [
+        "Tunnels_Right_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        7,
+        -31,
+        -18
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 5,
+      "Node": [
+        "Tunnels_Left_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -7,
+        -31,
+        -18
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left",
+      "SeedIndex": 6,
+      "Node": [
+        "Rooms_3_Pipe_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        20,
+        -37,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right",
+      "SeedIndex": 7,
+      "Node": [
+        "Rooms_3_Pipe_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -20,
+        -37,
+        0
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Sewer.Tier_2.Main.*"
+  ],
+  "Mask": "Protect_Empty_And_Source_And_Source_For_Empty"
+}

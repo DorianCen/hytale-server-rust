@@ -1,0 +1,160 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Savannah_Boab",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Cactus_Ball_1",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Ball_Patches"
+          ]
+        },
+        "Threshold": [
+          0.775,
+          1
+        ]
+      },
+      "Density": 0.05
+    },
+    {
+      "Biome": "Custom_Plateau_Savannah_Rock",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Cactus_Ball_1",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Ball_Patches"
+          ]
+        },
+        "Threshold": [
+          0.775,
+          1
+        ]
+      },
+      "Density": 0.05
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Oasis",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Cactus_Ball_1",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Ball_Patches"
+          ]
+        },
+        "Threshold": [
+          0.775,
+          1
+        ]
+      },
+      "Density": 0.05
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Rock",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Cactus_Ball_1",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Ball_Patches"
+          ]
+        },
+        "Threshold": [
+          0.775,
+          1
+        ]
+      },
+      "Density": 0.05
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Springs",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Cactus_Ball_1",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Ball_Patches"
+          ]
+        },
+        "Threshold": [
+          0.775,
+          1
+        ]
+      },
+      "Density": 0.05
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Mushroom",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Cactus_Ball_1",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Ball_Patches"
+          ]
+        },
+        "Threshold": [
+          0.775,
+          1
+        ]
+      },
+      "Density": 0.05
+    }
+  ]
+}

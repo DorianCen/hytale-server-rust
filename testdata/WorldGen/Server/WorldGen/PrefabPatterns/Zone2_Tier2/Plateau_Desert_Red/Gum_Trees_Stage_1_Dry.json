@@ -1,0 +1,57 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Savannah-Trees-Dry",
+    "Scale": 0.06,
+    "Density": [
+      0.25,
+      0.7
+    ],
+    "Jitter": 0.2
+  },
+  "ParentBlocks": "Match_Soil_Sand_Red",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      120,
+      140,
+      180
+    ],
+    "Values": [
+      0,
+      0.4,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "Grasslands-Base",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "INVERTED",
+      "Octaves": 3,
+      "Persistence": 0.4,
+      "Scale": 0.006
+    },
+    "Threshold": [
+      0,
+      0.75
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Desert_Red",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Gum.Stage_1.*",
+          "Weight": 100
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

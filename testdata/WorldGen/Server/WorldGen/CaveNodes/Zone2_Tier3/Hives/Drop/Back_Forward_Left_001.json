@@ -1,0 +1,123 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Hives.Drop.Rooms.Back_Forward_Left.Back_Forward_Left_001",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Long_005_Tier3",
+        "Hives_Short_008",
+        "Long_Drop_009",
+        "Short_Drop_012",
+        "Hives_Slide_Left_008",
+        "Slide_Left_Drop_012",
+        "Hives_Slide_Right_008",
+        "Slide_Right_Drop_012",
+        "Defender_008",
+        "4Way_008",
+        "3Way_Right_008",
+        "3Way_Left_008"
+      ],
+      "Weights": [
+        10,
+        10,
+        10,
+        10,
+        25,
+        25,
+        9,
+        9,
+        26,
+        17,
+        17,
+        17
+      ],
+      "Offset": [
+        0,
+        -7,
+        6
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Back ",
+      "SeedIndex": 1,
+      "Node": [
+        "Corridors_Long_001_Tier3",
+        "Short_004_Tier3",
+        "Long_Drop_001_Tier3",
+        "Short_Drop_004_Tier3",
+        "Slide_Left_004_Tier3",
+        "Slide_Left_Drop_004_Tier3",
+        "Slide_Right_004_Tier3",
+        "Slide_Right_Drop_004_Tier3",
+        "Defender_004"
+      ],
+      "Weights": [
+        10,
+        10,
+        10,
+        10,
+        25,
+        25,
+        25,
+        25,
+        30
+      ],
+      "Offset": [
+        0,
+        -7,
+        -6
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left",
+      "SeedIndex": 2,
+      "Node": [
+        "Corridors_Long_001_Tier3",
+        "Short_004_Tier3",
+        "Long_Drop_001_Tier3",
+        "Short_Drop_004_Tier3",
+        "Slide_Left_004_Tier3",
+        "Slide_Left_Drop_004_Tier3",
+        "Slide_Right_004_Tier3",
+        "Slide_Right_Drop_004_Tier3",
+        "Defender_004"
+      ],
+      "Weights": [
+        10,
+        10,
+        10,
+        10,
+        25,
+        25,
+        25,
+        25,
+        30
+      ],
+      "Offset": [
+        6,
+        -7,
+        0
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Npc.Scarak.Scarak_Hives.Tier_3.Drop.Rooms.Back_Forward_Left.*"
+  ],
+  "Mask": "Protect_Empty_For_Soil_Mud_Dry",
+  "MaskCacheKey": "Zones.Zone2_Tier3.Cave.Hives.Mask"
+}

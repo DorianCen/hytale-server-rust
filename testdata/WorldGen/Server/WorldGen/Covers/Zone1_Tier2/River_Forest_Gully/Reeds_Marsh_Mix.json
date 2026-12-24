@@ -1,0 +1,35 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Forest_Gully",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Reeds_Marsh",
+          "SeedIndex": 0,
+          "Weight": 90
+        },
+        {
+          "Block": "Plant_Grass_Sharp",
+          "SeedIndex": 1,
+          "Weight": 10
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Mud",
+      "Density": 0.3
+    }
+  ]
+}

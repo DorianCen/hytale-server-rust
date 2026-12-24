@@ -1,0 +1,43 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Volcanic_Cobble_Stairs"
+        },
+        {
+          "Block": "Rock_Volcanic_Brick_Stairs"
+        },
+        {
+          "Block": "Rock_Basalt_Cobble_Stairs"
+        },
+        {
+          "Block": "Rock_Basalt_Brick_Stairs"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Empty"
+        }
+      ],
+      "Rule": [
+        {
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

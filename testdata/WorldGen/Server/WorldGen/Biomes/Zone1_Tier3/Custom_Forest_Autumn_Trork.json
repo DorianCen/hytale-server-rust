@@ -1,0 +1,180 @@
+{
+  "Type": "Custom",
+  "SeedName": "Forest_Autumn_Trork",
+  "Zones": [
+    {
+      "Zone": "Zone1_Tier3",
+      "Order": 6,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      125
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0xe0962e",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "A66033",
+          "Weight": 32.5
+        },
+        {
+          "SeedIndex": 2,
+          "Color": "C07321",
+          "Weight": 32.5
+        }
+      ],
+      "Noise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "OLD_SIMPLEX",
+            "Seed": "Grasslands-Tint-Forest",
+            "FractalMode": "OLDSCHOOL",
+            "Octaves": 2,
+            "Persistence": 0.5,
+            "Scale": 0.07
+          },
+          {
+            "Type": "OLD_SIMPLEX",
+            "Seed": "Grasslands-Layer-Forest-Patches",
+            "FractalMode": "OLDSCHOOL",
+            "Formula": "RIDGED_SQRT",
+            "Octaves": 2,
+            "Persistence": 0.3,
+            "Scale": 0.01
+          }
+        ],
+        "Factors": [
+          0.4,
+          0.6
+        ]
+      }
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Color": "0xe0962e"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "OLD_SIMPLEX",
+            "Seed": "Grasslands-Tint-Forest",
+            "FractalMode": "OLDSCHOOL",
+            "Octaves": 2,
+            "Persistence": 0.5,
+            "Scale": 0.07
+          },
+          "Threshold": [
+            0,
+            0.37
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Color": "0xa35321"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Gully_Cliffs",
+                "FractalMode": "OLDSCHOOL",
+                "Octaves": 4,
+                "Persistence": 0.4,
+                "Scale": 0.05
+              },
+              {
+                "Type": "CELL",
+                "Seed": "Pattern_Monuments",
+                "CellMode": "DISTANCE",
+                "DistanceRange": [
+                  3,
+                  4
+                ],
+                "Density": 0.65,
+                "Jitter": 0.75,
+                "Scale": 0.005
+              }
+            ],
+            "Factors": [
+              0.45,
+              0.55
+            ]
+          },
+          "Threshold": [
+            0,
+            0.315
+          ]
+        }
+      }
+    ]
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Trork"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": "Faction",
+  "MapColor": "#9E4D2F",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Faction_Trorks"
+      ],
+      "Normalize": 0.4
+    },
+    "Threshold": [
+      0,
+      0.9
+    ],
+    "BiomeMask": [
+      "Forest_Autumn",
+      "Forest_Autumn"
+    ],
+    "Priority": 3
+  }
+}

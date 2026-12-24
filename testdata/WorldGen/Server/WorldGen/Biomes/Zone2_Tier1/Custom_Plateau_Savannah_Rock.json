@@ -1,0 +1,84 @@
+{
+  "Type": "Custom",
+  "SeedName": "Plateau_Savannah_Rock",
+  "Zones": [
+    {
+      "Zone": "Zone2_Tier1",
+      "Order": 8,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      210
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "ddc965",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "e6ce69",
+          "Weight": 0.5
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Plant_Grass_Sharp",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 5,
+        "Persistence": 0.6,
+        "Scale": 0.015
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Plateaus"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [],
+  "HeightmapNoise": {
+    "Type": "MIN",
+    "Noise": [
+      "Plateau_Heightmap"
+    ]
+  },
+  "MapColor": "#c1b98b",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Plateau_Heightmap"
+      ]
+    },
+    "Threshold": [
+      0,
+      0.99
+    ],
+    "BiomeMask": [
+      "Savannah_Rock"
+    ],
+    "Priority": 3
+  }
+}

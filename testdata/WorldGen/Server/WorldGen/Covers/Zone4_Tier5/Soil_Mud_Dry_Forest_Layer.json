@@ -1,0 +1,124 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Soil_Mud_Dry",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Firelands-Tint-Forest",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 4,
+              "Persistence": 0.3,
+              "Scale": 0.08
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Firelands-Layer-Forest-Patches",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "RIDGED_SQRT",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.02
+            }
+          ],
+          "Factors": [
+            0.4,
+            0.6
+          ]
+        },
+        "Threshold": [
+          0,
+          0.32
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          38,
+          39
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Soil_Mud_Dry",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Firelands-Tint-Forest",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 4,
+              "Persistence": 0.3,
+              "Scale": 0.08
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Firelands-Layer-Forest-Patches",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "RIDGED_SQRT",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.02
+            }
+          ],
+          "Factors": [
+            0.4,
+            0.6
+          ]
+        },
+        "Threshold": [
+          0,
+          0.32
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          38,
+          39
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    }
+  ]
+}

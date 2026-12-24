@@ -1,0 +1,176 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Test2.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Lower_Caves_Type_1_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 0
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Lower_Caves_Type_2_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 0
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Lower_Caves_Type_3_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 0
+    },
+    {
+      "SeedIndex": 3,
+      "Node": [
+        "Lower_Caves_Type_4_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 10
+    },
+    {
+      "$Comment": "bridge cave",
+      "SeedIndex": 4,
+      "Node": [
+        "Lower_Caves_Type_5_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Bamboo 2",
+      "SeedIndex": 5,
+      "Node": [
+        "Lower_Caves_Type_6_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "red crystal 2",
+      "SeedIndex": 6,
+      "Node": [
+        "Lower_Caves_Type_7_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "trex",
+      "SeedIndex": 7,
+      "Node": [
+        "Lower_Caves_Type_8_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Green jungle2",
+      "SeedIndex": 8,
+      "Node": [
+        "Lower_Caves_Type_9_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Skeleton",
+      "SeedIndex": 9,
+      "Node": [
+        "Lower_Caves_Type_10_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

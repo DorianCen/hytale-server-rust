@@ -1,0 +1,55 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Deep.Type_7.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Type_7_Line1_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        60
+      ],
+      "YawAdd": [
+        97
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Type_7_Line4_Grasslands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        85
+      ],
+      "YawAdd": [
+        278
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone1_Caves_Plains",
+  "Prefab": [
+    "Cave.Nodes.Rock_Stone.Boomshroom_Deep.*"
+  ]
+}

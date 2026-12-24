@@ -1,0 +1,184 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Savannah_Boab",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Stamina1",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wheat_Small"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          145,
+          150
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 0.003
+    },
+    {
+      "Biome": "Custom_Plateau_Savannah_Forest",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Stamina1",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wheat_Small"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          145,
+          150
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 0.003
+    },
+    {
+      "Biome": "Custom_Plateau_Savannah_Plains",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Stamina1",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wheat_Small"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          145,
+          150
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 0.003
+    },
+    {
+      "Biome": "Custom_Plateau_Savannah_Rock",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Stamina1",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wheat_Small"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          145,
+          150
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 0.003
+    },
+    {
+      "Biome": "Custom_Plateau_Scrub_Bushland",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Stamina1",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wheat_Small"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          145,
+          150
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 0.003
+    }
+  ]
+}

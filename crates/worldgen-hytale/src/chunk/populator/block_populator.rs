@@ -28,8 +28,8 @@
 //! 3. The *guaranteed* part adds the **current** `y` (which is
 //!    `min - 1` after the conditional loop) to the surface list when no hit
 //!    was recorded, and then fills the column down to `y = 0`.
-//! 4. The static-layer loop `return`s from the **whole method** when
-//!    `layerY <= min` — every remaining static layer is skipped.
+//! 4. The static-layer loop continues to the next static layer when
+//!    `layerY <= min` (build-299 fix replacing the old whole-method `return`).
 //! 5. The cover draw order is parity-critical (see [`generate_covers`]).
 use std::rc::Rc;
 
@@ -478,7 +478,7 @@ mod layer_populator {
         biome: &Rc<dyn Biome>,
     ) {
         let layers = biome.get_layer_container();
-        for layer in layers.get_static_layers() {
+        'layer_loop: for layer in layers.get_static_layers() {
             let entry = match layer.get_active_entry(seed, x, z) {
                 Some(entry) => entry,
                 None => continue,
@@ -522,10 +522,10 @@ mod layer_populator {
                             );
                         }
                         if layer_y <= min {
-                            // ⚠ Java quirk: this `return` leaves the **whole**
-                            // `generateStaticLayers` method — every remaining
-                            // static layer is skipped.
-                            return;
+                            // Build-299 fix: `continue layerLoop` skips the
+                            // remaining blocks of this layer, not the following
+                            // static layers.
+                            continue 'layer_loop;
                         }
                     }
                 }
@@ -785,6 +785,49 @@ mod tests {
         assert_eq!(execution.get_block(0, 64, 0), 7);
         assert_eq!(execution.get_priority_chunk().get(0, 64, 0), COVER);
         assert_eq!(execution.get_block(0, 63, 0), FILLING);
+    }
+
+    #[test]
+    fn reaching_the_layer_min_continues_to_the_next_static_layer() {
+        let first = Rc::new(StaticLayer::new(
+            vec![Rc::new(StaticLayerEntry::new(
+                block_array(8, 1),
+                Rc::new(DefaultCoordinateCondition::True),
+                Rc::new(ConstantSupplier(0.0)),
+                Rc::new(ConstantSupplier(1.0)),
+            ))],
+            Rc::new(DefaultCoordinateCondition::True),
+            ENVIRONMENT_NOT_SET,
+        ));
+        let second = Rc::new(StaticLayer::new(
+            vec![Rc::new(StaticLayerEntry::new(
+                block_array(9, 1),
+                Rc::new(DefaultCoordinateCondition::True),
+                Rc::new(ConstantSupplier(0.0)),
+                Rc::new(ConstantSupplier(1.0)),
+            ))],
+            Rc::new(DefaultCoordinateCondition::True),
+            ENVIRONMENT_NOT_SET,
+        ));
+        let container = Rc::new(LayerContainer::new(
+            FILLING,
+            0,
+            vec![first, second],
+            Vec::new(),
+        ));
+        let biome = tile_biome(
+            container,
+            Rc::new(CoverContainer::new(Vec::new())),
+            Rc::new(WaterContainer::new(Vec::new())),
+        );
+        let mut execution = execution_for(biome);
+        let mut resource = ChunkGeneratorResource::new();
+
+        BlockPopulator::populate(SEED, &mut execution, &mut resource);
+
+        // The first layer hits layerY == min and moves to the next layer;
+        // the second layer still writes y=0.
+        assert_eq!(execution.get_block(0, 0, 0), 9);
     }
 
     #[test]

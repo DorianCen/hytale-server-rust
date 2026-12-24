@@ -1,0 +1,84 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Dry",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Grass_Dry_Tall",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Bush_Arid",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslands-Base",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.006
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Dry_And_Dirt",
+      "Density": 0.4
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Rock",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Dry",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Grass_Dry_Tall",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Bush_Arid",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslands-Base",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.006
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Dry_And_Dirt",
+      "Density": 0.4
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "GridGenerator": {
+    "Seed": "Pattern_Monuments",
+    "Scale": 0.004,
+    "Density": [
+      0.8125,
+      1
+    ],
+    "Jitter": 0.75
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "Mask": "Replace_All_For_Plants_And_Quartzite_Rocks",
+  "FitHeightmap": true,
+  "MaxSize": 100,
+  "Biomes": [
+    {
+      "Biome": "Tile_Savannah_Boab",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier1.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Savannah_Forest",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier1.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Savannah_Plains",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier1.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Savannah_Rock",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier1.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Scrub_Bushland",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier1.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Oasis",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier2.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Red",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier2.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Rock",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier2.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Springs",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier2.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Oasis",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier2.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Red",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier2.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Rock",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier2.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Springs",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier2.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Barren",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier3.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Mushroom",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier3.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Desert_Mushroom_Foot",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Feran.Tier2.Layout.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    }
+  ]
+}

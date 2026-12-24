@@ -1,0 +1,58 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Spawn",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MAX",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "Normalize": 0.6
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Grasslands-Pattern-Plains-Smooth-Grove",
+              "Density": [
+                0,
+                0.15
+              ],
+              "CellMode": "DISTANCE",
+              "Scale": 0.02
+            }
+          ]
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pathway",
+      "Density": 0.01
+    }
+  ]
+}

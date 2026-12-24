@@ -1,0 +1,309 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          33,
+          34
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Ghost",
+      "Order": 13,
+      "ConvertedPin": true,
+      "$Comment": " Top layer",
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          33,
+          34
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Swamp",
+      "Order": 12,
+      "ConvertedPin": true,
+      "$Comment": " Top layer",
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          33,
+          34
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Geysers",
+      "Order": 5,
+      "ConvertedPin": true,
+      "$Comment": " Top layer",
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          33,
+          34
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Grasslands",
+      "Order": 4,
+      "ConvertedPin": true,
+      "$Comment": " Top layer",
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          33,
+          34
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Desert_Ash",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          33,
+          34
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Burned",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          33,
+          34
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Roots",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          33,
+          34
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Ash",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          33,
+          34
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Lava",
+      "Order": 9,
+      "ConvertedPin": true,
+      "$Comment": " Top layer",
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          33,
+          34
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    }
+  ]
+}

@@ -41,13 +41,14 @@ fn world(name: &str) -> Option<(WorldThread, PathBuf)> {
         GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         save_dir.clone(),
     );
     let (thread, _start) = WorldThread::spawn(options).expect("spawn the world thread");
     while thread.tick().expect("tick").remaining > 0 {}
+    thread.load_chunk(0, 0).expect("load the edit chunk");
     Some((thread, save_dir))
 }
 
@@ -231,7 +232,7 @@ fn forced_weather_overrides_the_real_environment_forecast() {
         GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         save_dir.clone(),

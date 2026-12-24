@@ -1,0 +1,12 @@
+{
+  "$Comment": "Grid for Zone4_Tier5/Monuments_Dungeon_Challenge",
+  "Type": "CELL",
+  "Seed": "Monuments-Firelands",
+  "CellMode": "DISTANCE",
+  "Scale": 0.005,
+  "Jitter": 0.75,
+  "Density": [
+    0,
+    0.1
+  ]
+}

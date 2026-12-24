@@ -1,0 +1,37 @@
+{
+  "Type": "SUM",
+  "Noise": [
+    {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Outcropnoise",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "INVERTED",
+      "Octaves": 5,
+      "Persistence": 0.9,
+      "Scale": 0.0004
+    },
+    {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "The_thing",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "NORMAL",
+      "Octaves": 3,
+      "Persistence": 0.4,
+      "Scale": 0.002
+    },
+    {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Outcroppos",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "INVERTED",
+      "Octaves": 5,
+      "Persistence": 0.9,
+      "Scale": 0.02
+    }
+  ],
+  "Factors": [
+    0.11,
+    0.18,
+    0.71
+  ]
+}

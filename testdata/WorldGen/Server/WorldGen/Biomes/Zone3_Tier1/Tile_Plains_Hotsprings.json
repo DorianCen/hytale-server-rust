@@ -1,0 +1,157 @@
+{
+  "Type": "Tile",
+  "SeedName": "Plains_Hotsprings",
+  "Zones": [
+    {
+      "Zone": "Zone3_Tier1",
+      "Order": 3,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      117,
+      118,
+      127,
+      136,
+      150
+    ],
+    "Values": [
+      1,
+      0.95,
+      0.89,
+      0.77,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Shale"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "3D6922"
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "5C5B30"
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Biome1_Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone3_Tundra"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone3_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone3_Outlander_Village"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Outlanders_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "MIN",
+        "Noise": [
+          "River"
+        ],
+        "Formula": "INVERTED_RIDGED"
+      },
+      {
+        "Type": "MIN",
+        "Noise": [
+          "Base"
+        ],
+        "Formula": "INVERTED",
+        "Normalize": [
+          0.5,
+          0.8
+        ]
+      },
+      {
+        "Type": "CELL",
+        "Seed": "Grasslands-Base",
+        "Formula": "INVERTED_SQRT",
+        "Scale": 0.025,
+        "CellMode": "DISTANCE",
+        "Jitter": 0.6
+      },
+      {
+        "Type": "CELL",
+        "Seed": "Grasslands-Base",
+        "Formula": "INVERTED_SQRT",
+        "Scale": 0.011,
+        "CellMode": "DISTANCE",
+        "Jitter": 0.6
+      }
+    ],
+    "Factors": [
+      0.75,
+      0.08,
+      0.135,
+      0.135
+    ]
+  },
+  "MapColor": "#415611",
+  "Weight": 20,
+  "SizeModifier": 1
+}

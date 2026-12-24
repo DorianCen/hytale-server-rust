@@ -1,0 +1,140 @@
+{
+  "GridGenerator": {
+    "Seed": "Jungle-Forest-Small",
+    "Scale": 0.055,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.65
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      31,
+      32,
+      38,
+      39
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008,
+          "Normalize": 0.6
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Jungle-Forest",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Density": [
+            0,
+            1
+          ],
+          "Scale": 0.05,
+          "Jitter": 0.65,
+          "Normalize": 0.45
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.5
+    ]
+  },
+  "Mask": "Replace_Plants_And_Rubble_For_Leaves_And_Fire_And_Empty",
+  "DeepSearch": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Fig_Blue.Stage_2.*",
+          "Weight": 33
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Jungle3.Stage_3_Crystal_Red.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Fig_Blue.Stage_3.*",
+          "Weight": 8
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Jungle_Crystal_Red.*",
+          "Weight": 33
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Fig_Blue.Stage_2.*",
+          "Weight": 33
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Jungle3.Stage_3_Crystal_Red.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Fig_Blue.Stage_3.*",
+          "Weight": 8
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Jungle_Crystal_Red.*",
+          "Weight": 33
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 17,
+      "ConvertedPin": true,
+      "SeedIndex": 17,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Fig_Blue.Stage_2.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Fig_Blue.Stage_3.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    }
+  ]
+}

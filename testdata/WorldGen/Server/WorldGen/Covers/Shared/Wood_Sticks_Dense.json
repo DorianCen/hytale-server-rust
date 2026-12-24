@@ -1,0 +1,142 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Plains_Spawn",
+      "Order": 0,
+      "ConvertedPin": true,
+      "$Comment": "Sticks under trees",
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Wood_Sticks",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Grasslands-Pattern-River-Smooth-Trees",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Jitter": 0.9,
+          "Density": [
+            0.1,
+            0.5
+          ],
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          123
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Deep_Before_Full",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_River_Plains_Temple",
+      "Order": 0,
+      "ConvertedPin": true,
+      "$Comment": "Sticks under trees",
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Wood_Sticks",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Grasslands-Pattern-River-Smooth-Trees",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Jitter": 0.9,
+          "Density": [
+            0.1,
+            0.5
+          ],
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          123
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Deep_Before_Full",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_River_Plains_Smooth",
+      "Order": 0,
+      "ConvertedPin": true,
+      "$Comment": "Sticks under trees",
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Wood_Sticks",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Grasslands-Pattern-River-Smooth-Trees",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Jitter": 0.9,
+          "Density": [
+            0.1,
+            0.5
+          ],
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          123
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Deep_Before_Full",
+      "Density": 0.2
+    }
+  ]
+}

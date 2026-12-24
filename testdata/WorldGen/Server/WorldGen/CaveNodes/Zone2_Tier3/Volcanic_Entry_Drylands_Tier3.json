@@ -1,0 +1,60 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Volcanic.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Volcanic_Type_0_Entry_Drylands_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 0.4
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Volcanic_Type_1_Entry_Drylands_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Volcanic_Type_2_Entry_Drylands_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 0.5
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

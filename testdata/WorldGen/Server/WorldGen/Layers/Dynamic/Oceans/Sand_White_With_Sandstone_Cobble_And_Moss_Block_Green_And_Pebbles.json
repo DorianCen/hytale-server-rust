@@ -1,0 +1,251 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Sandstone_Cobble"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "SUM",
+              "Noise": [
+                {
+                  "Type": "DISTANCE",
+                  "Seed": "Oceans-City-Roads-Large",
+                  "Distance2Mode": "DIV",
+                  "Formula": "SQUARED",
+                  "Jitter": 0.75,
+                  "Normalize": 0.85,
+                  "Scale": 0.008
+                },
+                {
+                  "Type": "CELL",
+                  "Seed": "Oceans-City",
+                  "Formula": "INVERTED",
+                  "Jitter": 0.5,
+                  "Density": [
+                    0,
+                    0.25
+                  ],
+                  "DistanceRange": 2.0,
+                  "CellMode": "DISTANCE",
+                  "Scale": 0.003,
+                  "Normalize": 0.6
+                },
+                {
+                  "Type": "DISTANCE",
+                  "Seed": "Oceans-City-Buildings-Small",
+                  "Distance2Mode": "DIV",
+                  "DistanceRange": 3.0,
+                  "Offset": 7,
+                  "Scale": 0.035,
+                  "Normalize": 0.85,
+                  "Jitter": 0.2
+                }
+              ],
+              "Factors": [
+                0.25,
+                0.4,
+                0.25
+              ]
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Oceans_Seaweed_Patches",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.04,
+              "Normalize": 0.4
+            }
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Plant_Moss_Block_Green"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Gravel"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Oceans_Seaweed_Patches",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Lacunarity": 2.5,
+          "Scale": 0.004
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Pebbles",
+            "Repeat": [
+              2,
+              8
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.7,
+              "Scale": 0.05
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "548888h9",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "NORMAL",
+              "Octaves": 5,
+              "Persistence": 0.8,
+              "Scale": 0.002
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "55444hh9",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "NORMAL",
+              "Octaves": 5,
+              "Persistence": 0.8,
+              "Scale": 0.02
+            }
+          ],
+          "Factors": [
+            0.7,
+            0.3
+          ]
+        },
+        "Threshold": [
+          0,
+          0.38
+        ]
+      }
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Gravel_Sand_White",
+            "Repeat": [
+              2,
+              8
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.7,
+              "Scale": 0.05
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "5e899999h9",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "NORMAL",
+              "Octaves": 5,
+              "Persistence": 0.8,
+              "Scale": 0.002
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "5e22h9",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "NORMAL",
+              "Octaves": 5,
+              "Persistence": 0.8,
+              "Scale": 0.02
+            }
+          ],
+          "Factors": [
+            0.7,
+            0.3
+          ]
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      }
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Sand_White",
+            "Repeat": [
+              3,
+              8
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "groundlayer",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.08
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Tempreate_Cities",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

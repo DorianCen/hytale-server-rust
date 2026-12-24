@@ -1,0 +1,41 @@
+{
+  "GridGenerator": {
+    "Seed": "Pattern_Monuments",
+    "Scale": 0.005,
+    "Density": [
+      0.75,
+      0.8
+    ],
+    "Jitter": 0.75
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115,
+      180,
+      181
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_All_For_Rock_Shale_And_Basalt",
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Forest_Hedera",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Poisoned.Stage_4.*"
+        }
+      ]
+    }
+  ]
+}

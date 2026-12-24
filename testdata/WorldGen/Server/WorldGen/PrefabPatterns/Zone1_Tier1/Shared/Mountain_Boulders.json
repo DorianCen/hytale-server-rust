@@ -1,0 +1,180 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Mountain-Boulders",
+    "Scale": 0.025,
+    "Density": [
+      0,
+      0.5
+    ],
+    "Jitter": 0.9
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Gravel_And_Leaves_With_Full",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        "Base",
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base-2",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.6,
+          "Scale": 0.004
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base-3",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.6,
+          "Scale": 0.011
+        }
+      ],
+      "Factors": [
+        0.5,
+        0.25,
+        0.25
+      ]
+    },
+    "Threshold": [
+      0,
+      0.45
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Birch",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Chalk.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Forest_Birch_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Chalk.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Flower",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Large.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Forest_Flower_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Large.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Large.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plains_Birch_Kweebec",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Large.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plains_Birch_Trork",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Large.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Large.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plains_Smooth_Kweebec",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Large.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plains_Smooth_Trork",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Large.*"
+        }
+      ]
+    }
+  ]
+}

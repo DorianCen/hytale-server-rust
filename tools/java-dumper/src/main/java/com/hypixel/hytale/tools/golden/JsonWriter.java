@@ -79,6 +79,7 @@ final class JsonWriter {
     }
 
     JsonWriter value(String value) {
+        openChild();
         expectValue = false;
         if (value == null) {
             out.append("null");
@@ -89,18 +90,21 @@ final class JsonWriter {
     }
 
     JsonWriter value(int value) {
+        openChild();
         expectValue = false;
         out.append(value);
         return this;
     }
 
     JsonWriter value(long value) {
+        openChild();
         expectValue = false;
         out.append(value);
         return this;
     }
 
     JsonWriter value(boolean value) {
+        openChild();
         expectValue = false;
         out.append(value);
         return this;
@@ -108,6 +112,7 @@ final class JsonWriter {
 
     /** Floating-point values are written as Java hex strings. */
     JsonWriter value(double value) {
+        openChild();
         expectValue = false;
         quote(Double.toHexString(value));
         return this;

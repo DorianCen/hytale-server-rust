@@ -137,13 +137,13 @@ block/item golden tests**, a clean
   `.hytale-source` checkout is kept for the old asset/worldgen goldens and
   rollback. A different client build requires regenerating the protocol, not
   editing constants by hand.
-- **Asset pack is now build 299; worldgen goldens still follow the archived
-  folder layout.** T80 installed the deterministic build-299 pack (built by
-  `tools/build-asset-pack.py`) as `Assets/Assets.zip` + `Assets/extracted`;
-  the old pack is archived under `target/assets-archive-build258/`. T80
-  re-baselined the non-worldgen asset/entity/fluid/NPC/player/block-component
-  fixtures; worldgen fixtures remain archived until T81/T82. See
-  [`JAVA_VERSION_DIFF.md`](JAVA_VERSION_DIFF.md).
+- **Asset pack and worldgen fixtures are build 299.** T80/T82 installed
+  the deterministic build-299 pack (built by `tools/build-asset-pack.py`) as
+  `Assets/Assets.zip` + `Assets/extracted` and regenerated the asset/gameplay
+  and worldgen fixtures; the old pack is archived under
+  `target/assets-archive-build258/`. The build-258 folder-worldgen fixture and
+  its goldens remain explicitly versioned under
+  `testdata/legacy/build258/`. See [`JAVA_VERSION_DIFF.md`](JAVA_VERSION_DIFF.md).
 
 ---
 

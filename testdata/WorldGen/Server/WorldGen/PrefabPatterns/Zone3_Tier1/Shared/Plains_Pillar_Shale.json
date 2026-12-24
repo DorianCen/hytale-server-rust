@@ -1,0 +1,128 @@
+{
+  "GridGenerator": {
+    "Scale": 0.0132,
+    "Density": 0.75,
+    "Jitter": 0.65
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      116,
+      117
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "MIN",
+            "Noise": [
+              "River"
+            ],
+            "Formula": "INVERTED_RIDGED"
+          },
+          {
+            "Type": "MIN",
+            "Noise": [
+              "Base"
+            ],
+            "Formula": "INVERTED",
+            "Normalize": [
+              0.45,
+              0.6
+            ]
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Formula": "INVERTED_SQRT",
+            "Scale": 0.025,
+            "CellMode": "DISTANCE",
+            "Jitter": 0.6
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Formula": "INVERTED_SQRT",
+            "Scale": 0.011,
+            "CellMode": "DISTANCE",
+            "Jitter": 0.6
+          }
+        ],
+        "Factors": [
+          0.65,
+          0.2,
+          0.075,
+          0.075
+        ],
+        "Normalize": [
+          0.38,
+          0.7
+        ]
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 15,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Octaves": 3,
+              "Persistence": 0.6,
+              "Scale": 0.006
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0.74,
+      1.0
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Shire",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Pillars.Shale.Plains.Small.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Pillars.Shale.Plains.Medium.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Shire",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Pillars.Shale.Plains.Small.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Pillars.Shale.Plains.Medium.*",
+          "Weight": 0.75
+        }
+      ]
+    }
+  ]
+}

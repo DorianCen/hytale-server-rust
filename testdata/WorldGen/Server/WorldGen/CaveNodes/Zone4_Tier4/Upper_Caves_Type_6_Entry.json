@@ -1,0 +1,75 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Test.Type_6.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Upper_Caves_Type_6_Line1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        88
+      ],
+      "YawAdd": [
+        195
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Upper_Caves_Type_6_Line2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        82
+      ],
+      "YawAdd": [
+        66
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Type_6_Line3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        82
+      ],
+      "YawAdd": [
+        300
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 0,
+  "Prefab": [
+    "Cave.Nodes.Rock_Volcanic.Stalag-spike.*"
+  ],
+  "Mask": "Protect_Wood_And_Rocks"
+}

@@ -1,0 +1,11 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Outlander_Temple.Stage2.Layout1.Door_Green",
+  "Priority": 1,
+  "Environment": "Env_Zone3_Dungeons",
+  "Prefab": [
+    "Dungeon.Outlander_Temple.Stage2.Door_Green.*"
+  ],
+  "Mask": "Replace_All",
+  "MaskCacheKey": "Zones.Zone3_Tier1.Cave.Dungeons.Mask"
+}

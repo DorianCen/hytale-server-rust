@@ -1,0 +1,219 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Model_Grey",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Bush_Grey",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Bedrock"
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          30,
+          31
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.62
+    },
+    {
+      "Biome": "Custom_Canyon_Desert_Ash",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Model_Grey",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Bush_Grey",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Bedrock"
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          30,
+          31
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.62
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Burned",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Model_Grey",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Bush_Grey",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Bedrock"
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          30,
+          31
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.62
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Roots",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Model_Grey",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Bush_Grey",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Bedrock"
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          30,
+          31
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.62
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Ash",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Model_Grey",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Bush_Grey",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Bedrock"
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          30,
+          31
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.62
+    }
+  ]
+}

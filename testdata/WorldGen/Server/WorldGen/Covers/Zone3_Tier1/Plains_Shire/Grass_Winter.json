@@ -1,0 +1,33 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Shire",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Winter",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Biome1_Tint",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.54,
+          0.68
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Cold",
+      "Density": 0.45
+    }
+  ]
+}

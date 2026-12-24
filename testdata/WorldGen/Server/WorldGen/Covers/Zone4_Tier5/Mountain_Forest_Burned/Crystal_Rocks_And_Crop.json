@@ -1,0 +1,58 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Forest_Burned",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rock_Crystal_Red_Medium",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Rock_Crystal_Red_Small",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Crop_Health1",
+          "SeedIndex": 2,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Forest_Burned_Trees",
+              "Formula": "INVERTED",
+              "CellMode": "DISTANCE",
+              "Density": 0.65,
+              "Scale": 0.065,
+              "Jitter": 0.6,
+              "Normalize": 0.7
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Monuments-Firelands",
+              "CellMode": "DISTANCE",
+              "Scale": 0.005,
+              "Jitter": 0.7,
+              "Normalize": 0.25
+            }
+          ]
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Burnt",
+      "Density": 0.1
+    }
+  ]
+}

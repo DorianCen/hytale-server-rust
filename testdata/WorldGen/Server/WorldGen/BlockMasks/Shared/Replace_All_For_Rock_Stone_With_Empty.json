@@ -1,0 +1,127 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Stone"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Rock_Stone"
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Empty"
+        }
+      ],
+      "Rule": [
+        {
+          "Fluid": "Water_Source",
+          "Replace": false
+        },
+        {
+          "Wildcard": true
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Stone_Brick_Stairs"
+        },
+        {
+          "Block": "Rock_Basalt_Cobble_Stairs"
+        },
+        {
+          "Block": "Rock_Stone_Brick_Pillar_Base"
+        },
+        {
+          "Block": "Rock_Stone_Brick_Pillar_Middle"
+        },
+        {
+          "Block": "Plant_Vine_Wall"
+        },
+        {
+          "Block": "Plant_Vine"
+        },
+        {
+          "Block": "Plant_Moss_Short_Green_Dark"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Soil_Dirt",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Gravel",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Grass",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Grass_Full",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Grass_Deep",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Stone",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Pebbles",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Mud_Dry",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Pathway",
+          "Replace": false
+        },
+        {
+          "Wildcard": true
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Basalt_Cobble"
+        },
+        {
+          "Block": "Rock_Basalt_Cobble_Half"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Rock_Marble",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Pebbles",
+          "Replace": false
+        },
+        {
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

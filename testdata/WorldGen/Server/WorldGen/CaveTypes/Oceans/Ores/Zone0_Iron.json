@@ -1,0 +1,36 @@
+{
+  "Name": "Iron",
+  "SeedName": "Iron",
+  "Entry": "Zone0_IronPlacement",
+  "EntryPoints": {
+    "$Comment": "Horizontal Density",
+    "Seed": "Caves-Ore-Iron",
+    "Scale": 0.2,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.5
+  },
+  "Pitch": 0,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Water_Source_With_Basalt_And_Quartzite",
+  "FixedEntryHeight": 0,
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Oceans",
+      "Order": 2,
+      "ConvertedPin": true
+    }
+  ]
+}

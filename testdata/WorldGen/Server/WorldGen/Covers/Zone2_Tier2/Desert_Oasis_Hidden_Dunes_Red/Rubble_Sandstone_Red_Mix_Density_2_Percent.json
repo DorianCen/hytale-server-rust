@@ -1,0 +1,35 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Dunes_Red",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Rubble_Sandstone_Red",
+          "SeedIndex": 0,
+          "Weight": 0.7
+        },
+        {
+          "Block": "Rubble_Sandstone_Red_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Sandstone_White_Sparse"
+          ]
+        },
+        "Threshold": [
+          0.725,
+          1
+        ]
+      },
+      "Density": 0.025
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "Type": "Custom",
+  "SeedName": "Lake_Forest_Frozen_Light",
+  "Zones": [
+    {
+      "Zone": "Zone3_Tier3",
+      "Order": 4,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "lake_noise",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "NORMAL",
+      "Octaves": 4,
+      "Persistence": 0.4,
+      "Scale": 0.05
+    },
+    "Keys": [
+      0.2,
+      0.4
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            100,
+            106,
+            118,
+            121,
+            138
+          ],
+          "Values": [
+            1,
+            0.75,
+            0.66,
+            0.57,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            95,
+            97,
+            109,
+            114,
+            118,
+            135
+          ],
+          "Values": [
+            1,
+            0.75,
+            0.66,
+            0.62,
+            0.57,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Shale"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "998E3E",
+          "Weight": 60
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "7B6244",
+          "Weight": 40
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Biome1_Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone3_Glacial"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Block": "Rock_Ice",
+      "Min": [
+        111,
+        165
+      ],
+      "MinNoise": {
+        "Type": "DISTANCE",
+        "Seed": "Snowlands-Ice",
+        "DistanceMode": "NATURAL",
+        "Jitter": 0.8,
+        "Distance2Mode": "DIV",
+        "Formula": "SQUARED",
+        "Octaves": 2,
+        "Lacunarity": 1.25,
+        "Scale": 0.032,
+        "Normalize": [
+          0.3,
+          0.65
+        ]
+      },
+      "Max": [
+        118,
+        125
+      ],
+      "MaxNoise": {
+        "Type": "SIMPLEX",
+        "Seed": "Icebergs",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.008
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MAX",
+          "Noise": [
+            {
+              "Type": "SUM",
+              "Noise": [
+                {
+                  "Type": "SIMPLEX",
+                  "Seed": "Glacier_Base",
+                  "Octaves": 3,
+                  "Persistence": 0.5,
+                  "Scale": 0.0015
+                },
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "River"
+                  ],
+                  "Formula": "INVERTED_RIDGED",
+                  "Normalize": [
+                    0,
+                    0.8
+                  ]
+                },
+                {
+                  "Type": "DISTANCE",
+                  "Seed": "Snowlands-Ice",
+                  "DistanceMode": "NATURAL",
+                  "Jitter": 0.8,
+                  "Distance2Mode": "DIV",
+                  "Formula": "SQUARED",
+                  "Scale": 0.032
+                }
+              ],
+              "Factors": [
+                0.55,
+                0.4,
+                0.05
+              ],
+              "Normalize": [
+                0.72
+              ]
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Snowlands-Ice",
+              "DistanceMode": "NATURAL",
+              "Jitter": 0.8,
+              "Scale": 0.032
+            }
+          ]
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "DISTORTED",
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED_SQRT",
+          "Normalize": [
+            0.6,
+            0.9
+          ]
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.45,
+          "Scale": 0.002,
+          "Normalize": [
+            0.55,
+            0.75
+          ]
+        }
+      ],
+      "Factors": [
+        0.3,
+        0.7
+      ]
+    },
+    "Randomizer": {
+      "Generators": [
+        {
+          "Amplitude": 15,
+          "Noise": {
+            "Type": "SIMPLEX",
+            "Seed": "Grasslands-River-Noise",
+            "Octaves": 3,
+            "Persistence": 0.6,
+            "Scale": 0.006
+          }
+        }
+      ]
+    }
+  },
+  "MapColor": "#507c71",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "MIN",
+            "Noise": [
+              "River"
+            ],
+            "Formula": "INVERTED_RIDGED_SQRT",
+            "Normalize": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "Type": "OLD_SIMPLEX",
+            "Seed": "Grasslands-Base",
+            "FractalMode": "OLDSCHOOL",
+            "Formula": "INVERTED",
+            "Octaves": 4,
+            "Persistence": 0.45,
+            "Scale": 0.002,
+            "Normalize": [
+              0.6,
+              0.75
+            ]
+          }
+        ],
+        "Factors": [
+          0.2,
+          0.8
+        ]
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 15,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Octaves": 3,
+              "Persistence": 0.6,
+              "Scale": 0.006
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0.6,
+      1
+    ],
+    "BiomeMask": [
+      "Forest_Frozen_Light"
+    ],
+    "Priority": 3
+  }
+}

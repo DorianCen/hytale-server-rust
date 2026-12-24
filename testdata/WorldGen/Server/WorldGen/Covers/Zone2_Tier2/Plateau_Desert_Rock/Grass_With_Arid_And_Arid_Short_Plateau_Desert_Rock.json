@@ -1,0 +1,41 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Desert_Rock",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Dry",
+          "SeedIndex": 0,
+          "Weight": 0.45
+        },
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 1,
+          "Weight": 0.35
+        },
+        {
+          "Block": "Plant_Grass_Arid_Short",
+          "SeedIndex": 2,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid_Bushland"
+          ]
+        },
+        "Threshold": [
+          0.3,
+          0.35
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Dry_And_Gravel_With_Gravel_Sand_White",
+      "Density": 0.1
+    }
+  ]
+}

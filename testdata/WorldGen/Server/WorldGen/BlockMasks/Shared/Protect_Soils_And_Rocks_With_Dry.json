@@ -1,0 +1,28 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    },
+    {
+      "Block": "Soil_Grass_Dry",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Stone",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Dirt",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Basalt",
+      "Replace": false
+    }
+  ],
+  "Type": "Replacement"
+}

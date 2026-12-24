@@ -1,0 +1,11 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Outlander_Temple.Stage2.Layout1.Room_17x17_X_001",
+  "Priority": 1,
+  "Environment": "Env_Zone3_Dungeons",
+  "Prefab": [
+    "Dungeon.Outlander_Temple.Stage2.Room.17x17.X.*"
+  ],
+  "Mask": "Replace_All",
+  "MaskCacheKey": "Zones.Zone3_Tier1.Cave.Dungeons.Mask"
+}

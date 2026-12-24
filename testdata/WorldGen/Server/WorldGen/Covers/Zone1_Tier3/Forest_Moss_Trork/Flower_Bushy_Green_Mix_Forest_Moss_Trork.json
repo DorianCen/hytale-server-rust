@@ -1,0 +1,47 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Forest_Moss_Trork",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Green",
+          "SeedIndex": 0,
+          "Weight": 0.43
+        },
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common_Medium"
+          ]
+        },
+        "Threshold": [
+          0.77,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full",
+      "Density": 0.35
+    }
+  ]
+}

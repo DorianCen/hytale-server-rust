@@ -1,0 +1,118 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Forest_Cedar",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Cedar"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Dirt_Soils_And_Grass_And_Gravel",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Cedar_Mixed",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Cedar"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Dirt_Soils_And_Grass_And_Gravel",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Cedar",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Cedar"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Dirt_Soils_And_Grass_And_Gravel",
+      "Density": 0.2
+    }
+  ]
+}

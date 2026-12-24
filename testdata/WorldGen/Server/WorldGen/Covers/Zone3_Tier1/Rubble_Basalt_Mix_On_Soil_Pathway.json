@@ -1,0 +1,90 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Hotsprings",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Rubble_Basalt_Medium",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Rubble_Basalt",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Cliffs"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          115,
+          122
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Pathway",
+      "Density": 0.3
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Hotsprings",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Rubble_Basalt_Medium",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Rubble_Basalt",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Cliffs"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          115,
+          122
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Pathway",
+      "Density": 0.3
+    }
+  ]
+}

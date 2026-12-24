@@ -1,0 +1,96 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Gorge_Tier2",
+      "Order": 7,
+      "ConvertedPin": true,
+      "$Comment": "This cover places mushrooms at the base of Plains Ash",
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Grasslands-Pattern-Plains-Chalk-Ash",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Density": [
+            0,
+            0.3
+          ],
+          "Scale": 0.067,
+          "Jitter": 0.9
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Leaves_And_Pathway",
+      "Density": 0.065
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier3",
+      "Order": 7,
+      "ConvertedPin": true,
+      "$Comment": "This cover places mushrooms at the base of Plains Ash",
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Grasslands-Pattern-Plains-Chalk-Ash",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Density": [
+            0,
+            0.3
+          ],
+          "Scale": 0.067,
+          "Jitter": 0.9
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Leaves_And_Pathway",
+      "Density": 0.065
+    }
+  ]
+}

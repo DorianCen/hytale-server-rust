@@ -1,0 +1,51 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Deep.Type_4.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Spawn_Deep_Type_4_Line2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        92
+      ],
+      "YawAdd": [
+        3
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Spawn_Deep_Type_4_Line3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        105
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone1_Caves_Spiders",
+  "Prefab": [
+    "Cave.Nodes.Rock_Stone.Spider_Deep.*"
+  ]
+}

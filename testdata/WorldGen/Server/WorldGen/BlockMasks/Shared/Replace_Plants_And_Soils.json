@@ -1,0 +1,143 @@
+{
+  "Default": [
+    {
+      "Block": "Soil_Grass"
+    },
+    {
+      "Block": "Soil_Pathway"
+    },
+    {
+      "Block": "Soil_Grass_Full"
+    },
+    {
+      "Block": "Soil_Grass_Deep"
+    },
+    {
+      "Block": "Soil_Grass_Sunny"
+    },
+    {
+      "Block": "Soil_Leaves"
+    },
+    {
+      "Block": "Soil_Pebbles"
+    },
+    {
+      "Block": "Soil_Dirt"
+    },
+    {
+      "Block": "Soil_Pathway"
+    },
+    {
+      "Block": "Rock_Quartzite"
+    },
+    {
+      "Block": "Rock_Stone"
+    },
+    {
+      "Block": "Rock_Marble"
+    },
+    {
+      "Block": "Rock_Stone_Mossy"
+    },
+    {
+      "Block": "Rock_Basalt"
+    },
+    {
+      "Block": "Rock_Chalk"
+    },
+    {
+      "Block": "Rock_Volcanic"
+    },
+    {
+      "Block": "Soil_Mud"
+    },
+    {
+      "Block": "Ore_Copper_Stone"
+    },
+    {
+      "Block": "Ore_Copper_Stone"
+    },
+    {
+      "Block": "Ore_Iron_Volcanic"
+    },
+    {
+      "Block": "Ore_Iron_Stone"
+    },
+    {
+      "Block": "Ore_Silver_Volcanic"
+    },
+    {
+      "Block": "Ore_Silver_Stone"
+    },
+    {
+      "Block": "Ore_Gold_Volcanic"
+    },
+    {
+      "Block": "Ore_Gold_Stone"
+    },
+    {
+      "Block": "Soil_Gravel"
+    },
+    {
+      "Block": "Plant_Fern_Winter"
+    },
+    {
+      "Block": "Plant_Flower_Bushy_Green"
+    },
+    {
+      "Block": "Plant_Grass_Sharp"
+    },
+    {
+      "Block": "Plant_Grass_Lush_Short"
+    },
+    {
+      "Block": "Plant_Bush_Green"
+    },
+    {
+      "Block": "Plant_Leaves_Autumn_Floor"
+    },
+    {
+      "Block": "Plant_Grass_Lush"
+    },
+    {
+      "Block": "Plant_Grass_Sharp_Tall"
+    },
+    {
+      "Block": "Plant_Grass_Lush_Tall"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Common_Brown"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Cap_Brown"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Cap_Red"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Flatcap_Green"
+    },
+    {
+      "Block": "Rubble_Stone"
+    },
+    {
+      "Block": "Plant_Flower_Tall_Yellow"
+    },
+    {
+      "Block": "Plant_Moss_Rug_Green"
+    },
+    {
+      "Block": "Plant_Bush_Lush"
+    },
+    {
+      "Block": "Plant_Bramble_Moss_Twisted"
+    },
+    {
+      "Block": "Plant_Bush"
+    },
+    {
+      "Block": "Plant_Grass_Sharp_Short"
+    }
+  ],
+  "Type": "Replacement"
+}

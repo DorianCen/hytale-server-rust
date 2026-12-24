@@ -1,0 +1,74 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Volcanic.Type_0.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Volcanic_Type_0_Straight1_Grasslands_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Volcanic_Type_0_Straight1_Grasslands_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchSet": [
+        110
+      ],
+      "YawAdd": [
+        120
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Volcanic_Type_0_Straight1_Grasslands_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchSet": [
+        110
+      ],
+      "YawAdd": [
+        240
+      ],
+      "Chance": 0.5
+    }
+  ],
+  "Priority": 1,
+  "Radius": [
+    2,
+    3
+  ],
+  "Length": [
+    0
+  ]
+}

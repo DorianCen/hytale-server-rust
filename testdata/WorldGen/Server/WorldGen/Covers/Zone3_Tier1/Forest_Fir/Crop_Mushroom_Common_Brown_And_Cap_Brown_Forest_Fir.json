@@ -1,0 +1,47 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Fir",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Common_Brown",
+          "SeedIndex": 0,
+          "Weight": 1
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown",
+          "SeedIndex": 1,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Forest"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_And_Gravel_With_Cold",
+      "Density": 0.25
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Beach",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Stone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "wasabi",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 5,
+          "Persistence": 0.5,
+          "Scale": 0.04
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Density": 0.15
+    }
+  ]
+}

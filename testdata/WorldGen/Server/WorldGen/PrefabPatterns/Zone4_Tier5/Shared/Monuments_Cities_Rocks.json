@@ -1,0 +1,113 @@
+{
+  "GridGenerator": {
+    "Seed": "Monuments-Firelands",
+    "Scale": 0.1,
+    "Density": [
+      0.45,
+      0.673
+    ],
+    "Jitter": 1
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Gully_Cliffs",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.05
+        },
+        {
+          "Type": "CELL",
+          "CellMode": "DISTANCE",
+          "Jitter": 0.5,
+          "Density": [
+            0,
+            0.3
+          ],
+          "Scale": 0.12
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "Monuments-Firelands",
+          "DistanceMode": "NATURAL",
+          "Distance2Mode": "DIV",
+          "Scale": 0.003,
+          "Jitter": 0.75
+        }
+      ],
+      "Factors": [
+        0.12,
+        0.15,
+        1
+      ]
+    },
+    "Threshold": [
+      0.58,
+      0.765
+    ]
+  },
+  "Mask": "Replace_All_For_Wood_And_Rock_Stone_Cobble_Half_With_Crystal",
+  "FitHeightmap": false,
+  "Biomes": [
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Slate.Large.*",
+          "Weight": 0.795
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone4.Tier5.Village.Ash.Slate.Large.*",
+          "Weight": 0.095
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Slate.Pillar.*",
+          "Weight": 0.025
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Encounter.Zone4.Tier5.Village.Ash.Slate.Pillar.*",
+          "Weight": 0.075
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Town_Wastes_Ash",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Slate.Large.*",
+          "Weight": 0.795
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone4.Tier5.Village.Ash.Slate.Large.*",
+          "Weight": 0.095
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Slate.Pillar.*",
+          "Weight": 0.025
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Encounter.Zone4.Tier5.Village.Ash.Slate.Pillar.*",
+          "Weight": 0.075
+        }
+      ]
+    }
+  ]
+}

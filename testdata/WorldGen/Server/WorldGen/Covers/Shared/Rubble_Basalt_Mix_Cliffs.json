@@ -1,0 +1,128 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Cliffs_Rocky_Tier1",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Rubble_Basalt_Medium",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Rubble_Basalt",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Cliffs"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "Density": 0.3
+    },
+    {
+      "Biome": "Custom_Cliffs_Tundra_Tier1",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rubble_Basalt_Medium",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Rubble_Basalt",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Cliffs"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "Density": 0.3
+    },
+    {
+      "Biome": "Custom_Cliffs_Rocky_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Rubble_Basalt_Medium",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Rubble_Basalt",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Cliffs"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "Density": 0.3
+    },
+    {
+      "Biome": "Custom_Cliffs_Tundra_Tier2",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rubble_Basalt_Medium",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Rubble_Basalt",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Cliffs"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "Density": 0.3
+    }
+  ]
+}

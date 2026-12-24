@@ -1,0 +1,156 @@
+{
+  "Type": "Tile",
+  "SeedName": "Plains_Tallgrass",
+  "Zones": [
+    {
+      "Zone": "Zone1_Tier2",
+      "Order": 3,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      125
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "7ea629",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "5b9e28",
+          "Weight": 60
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Tint-Plains",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Color": "0x358026"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "DISTORTED",
+            "Noise": {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "Density": [
+                0,
+                0.5
+              ],
+              "Normalize": 0.94
+            },
+            "Randomizer": {
+              "Generators": [
+                {
+                  "Amplitude": 11,
+                  "Noise": {
+                    "Type": "OLD_SIMPLEX",
+                    "Seed": "Grasslands-Tint-Forest",
+                    "FractalMode": "OLDSCHOOL",
+                    "Octaves": 1,
+                    "Persistence": 0.1,
+                    "Scale": 0.08
+                  }
+                }
+              ]
+            }
+          },
+          "Threshold": [
+            0.5,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Plains"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone1_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      "River",
+      {
+        "Type": "SIMPLEX",
+        "Seed": "GrasslandsNoise",
+        "Octaves": 2,
+        "Persistence": 0.5,
+        "Scale": 0.01
+      }
+    ],
+    "Factors": [
+      1,
+      0.2
+    ]
+  },
+  "MapColor": "#78ac39",
+  "Weight": 12.5,
+  "SizeModifier": 0.8
+}

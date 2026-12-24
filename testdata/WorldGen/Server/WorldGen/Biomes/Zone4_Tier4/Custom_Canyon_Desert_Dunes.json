@@ -1,0 +1,385 @@
+{
+  "Type": "Custom",
+  "SeedName": "Canyon_Desert_Dunes",
+  "Zones": [
+    {
+      "Zone": "Zone4_Tier4",
+      "Order": 8,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Cell_Noise",
+      "CellMode": "NOISE_LOOKUP",
+      "NoiseLookup": {
+        "Type": "SIMPLEX",
+        "Seed": "Firelands-Base",
+        "Octaves": 3,
+        "Persistence": 0.4,
+        "Scale": 0.004
+      },
+      "Scale": 0.25
+    },
+    "Keys": [
+      0.15,
+      0.35,
+      0.5,
+      0.55
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            5,
+            10,
+            27,
+            35,
+            60,
+            75,
+            80,
+            108,
+            114,
+            121,
+            126,
+            129
+          ],
+          "Values": [
+            1,
+            0.5,
+            0.65,
+            0,
+            0,
+            0.5,
+            1,
+            1,
+            0.6,
+            0.5,
+            0.3,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            5,
+            10,
+            27,
+            35,
+            60,
+            75,
+            80,
+            108,
+            114,
+            121,
+            129,
+            132
+          ],
+          "Values": [
+            1,
+            0.5,
+            0.65,
+            0,
+            0,
+            0.5,
+            1,
+            1,
+            0.6,
+            0.5,
+            0.3,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 2,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            5,
+            10,
+            27,
+            35,
+            60,
+            75,
+            80,
+            108,
+            114,
+            121,
+            132,
+            139
+          ],
+          "Values": [
+            1,
+            0.5,
+            0.65,
+            0,
+            0,
+            0.5,
+            1,
+            1,
+            0.6,
+            0.5,
+            0.3,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 3,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            5,
+            10,
+            27,
+            35,
+            60,
+            75,
+            80,
+            108,
+            114,
+            121,
+            139,
+            145
+          ],
+          "Values": [
+            1,
+            0.5,
+            0.65,
+            0,
+            0,
+            0.5,
+            1,
+            1,
+            0.6,
+            0.5,
+            0.3,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Slate"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "505552",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "64666A",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Base-Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone4_Wastes",
+          "Weight": 1
+        }
+      ]
+    }
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Lava_Source",
+      "Min": 108,
+      "Max": 114
+    },
+    {
+      "SeedIndex": 1,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 31
+    }
+  ],
+  "Fade": {
+    "FadeStart": 0,
+    "FadeLength": 0,
+    "TerrainStart": -50,
+    "TerrainLength": 100,
+    "FadeHeightmap": 0
+  },
+  "HeightmapNoise": {
+    "Type": "CELL",
+    "Seed": "Cell_Noise",
+    "Scale": 0.25,
+    "CellMode": "NOISE_LOOKUP",
+    "NoiseLookup": {
+      "Type": "MULTIPLY",
+      "Noise": [
+        {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Firelands-Base",
+              "Formula": "INVERTED",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.004
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Firelands-Hills",
+              "Formula": "INVERTED",
+              "Octaves": 4,
+              "Persistence": 0.3,
+              "Scale": 0.032
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "4554845555",
+              "Distance2Mode": "DIV",
+              "Formula": "INVERTED_SQUARED",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.032
+            }
+          ],
+          "Factors": [
+            0.75,
+            0.15,
+            0.1
+          ],
+          "Normalize": [
+            0.43,
+            0.55
+          ]
+        },
+        {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "DISTANCE",
+            "Seed": "Firelands_Biomes_Pattern",
+            "DistanceMode": "NATURAL",
+            "Distance2Mode": "DIV",
+            "Scale": 0.012,
+            "Jitter": 0.711
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 8,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "Firelands-Hills",
+                  "Octaves": 4,
+                  "Persistence": 0.3,
+                  "Scale": 0.032
+                }
+              }
+            ]
+          },
+          "Normalize": [
+            0.85,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "MapColor": "#998fa3",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Cell_Noise",
+      "Scale": 0.25,
+      "CellMode": "NOISE_LOOKUP",
+      "NoiseLookup": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "DISTORTED",
+            "Noise": {
+              "Type": "DISTANCE",
+              "Seed": "Firelands_Biomes_Pattern",
+              "DistanceMode": "NATURAL",
+              "Distance2Mode": "DIV",
+              "Scale": 0.012,
+              "Jitter": 0.711
+            },
+            "Randomizer": {
+              "Generators": [
+                {
+                  "Amplitude": 8,
+                  "Noise": {
+                    "Type": "SIMPLEX",
+                    "Seed": "Firelands-Hills",
+                    "Octaves": 4,
+                    "Persistence": 0.3,
+                    "Scale": 0.032
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Ash_Dunes",
+            "Formula": "INVERTED_RIDGED_SQRT",
+            "Octaves": 2,
+            "Persistence": 0.3,
+            "Scale": 0.024,
+            "Normalize": [
+              0.75,
+              1
+            ]
+          },
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Ash_Dunes",
+            "Formula": "INVERTED_RIDGED_SQRT",
+            "Octaves": 2,
+            "Persistence": 0.3,
+            "Scale": 0.044,
+            "Normalize": [
+              0.75,
+              1
+            ]
+          }
+        ],
+        "Factors": [
+          0.9,
+          0.075,
+          0.025
+        ]
+      }
+    },
+    "Threshold": [
+      0.8,
+      1
+    ],
+    "BiomeMask": [
+      "Desert_Dunes"
+    ],
+    "Priority": 6
+  }
+}

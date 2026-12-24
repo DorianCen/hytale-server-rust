@@ -1,0 +1,31 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Hotsprings",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Pathway",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          129,
+          130
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 1
+    }
+  ]
+}

@@ -1,0 +1,891 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Test.Type_4.Straight1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Upper_Caves_Type_4_Straight1"
+      ],
+      "PitchAdd": [
+        -10,
+        -5
+      ],
+      "YawAdd": [
+        -45,
+        -5
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Upper_Caves_Type_4_Straight1"
+      ],
+      "PitchAdd": [
+        5,
+        10
+      ],
+      "YawAdd": [
+        5,
+        45
+      ],
+      "Chance": 1
+    }
+  ],
+  "Prefabs": {
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Prefab": [
+          "Cave.Stalagmites.Rock_Basalt_Large.Floor.*"
+        ],
+        "Weight": [
+          90
+        ],
+        "Config": {
+          "Rotations": [
+            "ROTATION_0",
+            "ROTATION_90",
+            "ROTATION_180",
+            "ROTATION_270"
+          ],
+          "Placement": "FLOOR",
+          "Mask": "Protect_Rocks_And_Soils_For_Basalt_Rocks",
+          "Iterations": 1,
+          "NoiseMask": {
+            "Noise": {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "DISTANCE",
+                "Seed": "Firelands_Biomes_Pattern",
+                "DistanceMode": "NATURAL",
+                "Distance2Mode": "DIV",
+                "Scale": 0.003,
+                "Jitter": 1
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 30,
+                    "Noise": {
+                      "Type": "SIMPLEX",
+                      "Seed": "Firelands-Hills",
+                      "Octaves": 4,
+                      "Persistence": 0.3,
+                      "Scale": 0.008
+                    }
+                  }
+                ]
+              }
+            },
+            "Threshold": [
+              0,
+              0.7
+            ]
+          },
+          "HeightThreshold": {
+            "Type": "Basic",
+            "Positions": [
+              54,
+              55,
+              100,
+              101
+            ],
+            "Values": [
+              0,
+              1,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Prefab": [
+          "Cave.Stalagmites.Rock_Basalt_Large.Ceiling.*"
+        ],
+        "Weight": [
+          90
+        ],
+        "Config": {
+          "Rotations": [
+            "ROTATION_0",
+            "ROTATION_90",
+            "ROTATION_180",
+            "ROTATION_270"
+          ],
+          "Placement": "CEILING",
+          "Mask": "Protect_Rocks_And_Soils_For_Basalt_Rocks",
+          "Iterations": 1,
+          "NoiseMask": {
+            "Noise": {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "DISTANCE",
+                "Seed": "Firelands_Biomes_Pattern",
+                "DistanceMode": "NATURAL",
+                "Distance2Mode": "DIV",
+                "Scale": 0.003,
+                "Jitter": 1
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 30,
+                    "Noise": {
+                      "Type": "SIMPLEX",
+                      "Seed": "Firelands-Hills",
+                      "Octaves": 4,
+                      "Persistence": 0.3,
+                      "Scale": 0.008
+                    }
+                  }
+                ]
+              }
+            },
+            "Threshold": [
+              0,
+              0.7
+            ]
+          },
+          "HeightThreshold": {
+            "Type": "Basic",
+            "Positions": [
+              45,
+              46,
+              100,
+              101
+            ],
+            "Values": [
+              0,
+              1,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "SeedIndex": 2,
+        "Prefab": [
+          "Cave.Organics.Vines_Empty.*"
+        ],
+        "Weight": [
+          90
+        ],
+        "Config": {
+          "Rotations": [
+            "ROTATION_0",
+            "ROTATION_90",
+            "ROTATION_180",
+            "ROTATION_270"
+          ],
+          "Placement": "CEILING",
+          "Mask": "Replace_Plants_And_Rocks",
+          "Iterations": 1,
+          "HeightThreshold": {
+            "Type": "Basic",
+            "Positions": [
+              31,
+              32,
+              80,
+              90
+            ],
+            "Values": [
+              0,
+              1,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "SeedIndex": 3,
+        "Prefab": [
+          "Cave.Formations.Rock_Volcanic.*",
+          "Cave.Stalagmites.Rock_Volcanic_Large.Floor.*"
+        ],
+        "Weight": [
+          10,
+          90
+        ],
+        "Config": {
+          "Rotations": [
+            "ROTATION_0",
+            "ROTATION_90",
+            "ROTATION_180",
+            "ROTATION_270"
+          ],
+          "Placement": "FLOOR",
+          "Mask": "Protect_Rocks_And_Soils_With_Grass_And_Red",
+          "Iterations": 1,
+          "NoiseMask": {
+            "Noise": {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "DISTANCE",
+                "Seed": "Firelands_Biomes_Pattern",
+                "DistanceMode": "NATURAL",
+                "Distance2Mode": "DIV",
+                "Scale": 0.003,
+                "Jitter": 1
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 30,
+                    "Noise": {
+                      "Type": "SIMPLEX",
+                      "Seed": "Firelands-Hills",
+                      "Octaves": 4,
+                      "Persistence": 0.3,
+                      "Scale": 0.008
+                    }
+                  }
+                ]
+              }
+            },
+            "Threshold": [
+              0,
+              0.7
+            ]
+          },
+          "HeightThreshold": {
+            "Type": "Basic",
+            "Positions": [
+              24,
+              25,
+              39,
+              40
+            ],
+            "Values": [
+              0,
+              1,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "SeedIndex": 4,
+        "Prefab": [
+          "Cave.Stalagmites.Rock_Volcanic_Large.Ceiling.*"
+        ],
+        "Weight": [
+          100
+        ],
+        "Config": {
+          "Rotations": [
+            "ROTATION_90"
+          ],
+          "Placement": "CEILING",
+          "Mask": "Protect_Rocks_And_Soils_For_Volcanic_Rocks",
+          "Iterations": 2,
+          "NoiseMask": {
+            "Noise": {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "DISTANCE",
+                "Seed": "Firelands_Biomes_Pattern",
+                "DistanceMode": "NATURAL",
+                "Distance2Mode": "DIV",
+                "Scale": 0.003,
+                "Jitter": 1
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 30,
+                    "Noise": {
+                      "Type": "SIMPLEX",
+                      "Seed": "Firelands-Hills",
+                      "Octaves": 4,
+                      "Persistence": 0.3,
+                      "Scale": 0.008
+                    }
+                  }
+                ]
+              }
+            },
+            "Threshold": [
+              0,
+              0.7
+            ]
+          },
+          "HeightThreshold": {
+            "Type": "Basic",
+            "Positions": [
+              24,
+              25,
+              39,
+              40
+            ],
+            "Values": [
+              0,
+              1,
+              1,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "ChildCountBounds": 1,
+  "Covers": [
+    {
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Dirt_Burnt",
+          "Weight": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          90,
+          100,
+          150,
+          151
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 2,
+          "Persistence": 0.2,
+          "Scale": 0.2
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Dirt_Burnt",
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          90,
+          100,
+          150,
+          151
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 2,
+          "Persistence": 0.2,
+          "Scale": 0.2
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass_Deep",
+          "Weight": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          80,
+          90
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Soil_Dirt",
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          80,
+          90
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Jungle_Tall",
+          "Weight": 0.4,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Grass_Jungle",
+          "Weight": 0.6,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          80,
+          90
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base-Tint",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Density": 0.5,
+      "Parent": "Match_Grass_Soils_Grass_Before_Deep"
+    },
+    {
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Jungle",
+          "Weight": 0.4,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Grass_Jungle_Short",
+          "Weight": 0.6,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          80,
+          90
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base-Tint",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.64,
+          1
+        ]
+      },
+      "Density": 0.6,
+      "Parent": "Match_Grass_Soils_Grass_Before_Deep"
+    },
+    {
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Jungle_Short",
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          80,
+          90
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 0.05,
+      "Parent": "Match_Grass_Soils_Grass_Before_Deep"
+    },
+    {
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Lime",
+          "Weight": 1,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          80,
+          90
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.12
+        },
+        "Threshold": [
+          0.55,
+          1
+        ]
+      },
+      "Density": 0.7,
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Dirt_And_Deep"
+    },
+    {
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Leaves_Jungle_Floor",
+          "Weight": 1,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          80,
+          90
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Jungle_Forests",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.017,
+              "Normalize": [
+                0.5,
+                0.7
+              ]
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Jungle_Trees",
+              "CellMode": "DISTANCE",
+              "Density": 0.8,
+              "Scale": 0.04,
+              "Jitter": 0.6
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "Density": 0.4,
+      "Parent": "Match_Soil_Dirt_And_Grass_With_Grass"
+    },
+    {
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Arid_Palm",
+          "Weight": 1,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          80,
+          90
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.06
+        },
+        "Threshold": [
+          0.65,
+          1
+        ]
+      },
+      "Density": 0.4,
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Dirt_And_Deep"
+    },
+    {
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Pink",
+          "Weight": 0.3,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Cyan",
+          "Weight": 0.7,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          80,
+          90
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.042
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "Density": 0.4,
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Dirt_And_Deep"
+    },
+    {
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Jungle",
+          "Weight": 1,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          80,
+          90
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.042
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "Density": 0.62,
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Dirt_And_Deep"
+    },
+    {
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Flatcap_Green",
+          "Weight": 1,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          80,
+          90
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.07
+        },
+        "Threshold": [
+          0.72,
+          1
+        ]
+      },
+      "Density": 0.4,
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Dirt_And_Deep"
+    },
+    {
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Tall_Cyan2",
+          "Weight": 1,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          80,
+          90
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 0.001,
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Dirt_And_Deep"
+    }
+  ],
+  "Priority": 2,
+  "Radius": [
+    2.5,
+    3.5
+  ],
+  "Length": [
+    4,
+    6
+  ]
+}

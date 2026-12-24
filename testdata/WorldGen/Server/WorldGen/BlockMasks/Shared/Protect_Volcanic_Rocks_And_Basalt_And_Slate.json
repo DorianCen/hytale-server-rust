@@ -1,0 +1,28 @@
+{
+  "Default": [
+    {
+      "Block": "Rock_Basalt",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Slate",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Volcanic",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Volcanic_Cracked_Lava",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Volcanic_Cracked_Poisoned",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    }
+  ],
+  "Type": "Replacement"
+}

@@ -1,0 +1,82 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Volcanic_Cracked_Lava"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "4554845555",
+          "CellMode": "DISTANCE",
+          "Formula": "INVERTED",
+          "Scale": 0.008,
+          "Density": [
+            0,
+            0.3
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "Min": [
+        158,
+        175
+      ],
+      "Max": [
+        190,
+        200
+      ],
+      "MinNoise": {
+        "Type": "DISTANCE",
+        "Seed": "Small_Cracks",
+        "Distance2Mode": "DIV",
+        "Formula": "INVERTED_SQUARED",
+        "Scale": 0.1
+      },
+      "MaxNoise": {
+        "Type": "SIMPLEX",
+        "Seed": "Volcanic_Layers",
+        "Octaves": 3,
+        "Persistence": 0.4,
+        "Scale": 0.065
+      }
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "4554845555",
+      "CellMode": "DISTANCE",
+      "Formula": "INVERTED",
+      "Scale": 0.008,
+      "Density": [
+        0,
+        0.3
+      ]
+    },
+    "Threshold": [
+      0.85,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Volcano_Wastes_Lava",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

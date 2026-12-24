@@ -1,0 +1,78 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Birch",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Soil_Pebbles",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Forest_Birch_Trork",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Soil_Pebbles",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    }
+  ]
+}

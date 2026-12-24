@@ -1,0 +1,127 @@
+{
+  "Type": "Tile",
+  "SeedName": "Beach",
+  "Zones": [
+    {
+      "Zone": "Zone1_Shore",
+      "Order": 0,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "lake_noise",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 4,
+      "Persistence": 0.4,
+      "Scale": 0.05
+    },
+    "Keys": [
+      0.28,
+      0.36
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            106,
+            116,
+            120,
+            122
+          ],
+          "Values": [
+            1,
+            0.8,
+            0.35,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            102,
+            114,
+            117,
+            118
+          ],
+          "Values": [
+            1,
+            0.75,
+            0.3,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0x79af2d",
+          "Weight": 60
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "0x6e9e34",
+          "Weight": 40
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Tint-Plains",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Shores"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "Fade": {
+    "TerrainStart": 0,
+    "TerrainLength": 8,
+    "FadeHeightmap": 0.6
+  },
+  "HeightmapNoise": {
+    "Type": "OLD_SIMPLEX",
+    "Seed": "Grasslands-Height-Threshold",
+    "FractalMode": "OLDSCHOOL",
+    "Formula": "INVERTED",
+    "Octaves": 4,
+    "Persistence": 0.3,
+    "Scale": 0.02
+  },
+  "MapColor": "#bfbfa1",
+  "Weight": 25
+}

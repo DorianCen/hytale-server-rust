@@ -1,0 +1,99 @@
+{
+  "GridGenerator": {
+    "Seed": "Wasteland_Trees_Sallow_Grid",
+    "Scale": 0.06,
+    "Density": 1,
+    "Jitter": 0.8
+  },
+  "ParentBlocks": "Match_Soils_With_Mud_Dry_And_Grass",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      116,
+      169,
+      170
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Monuments_Mask_Tier4",
+        {
+          "Type": "CELL",
+          "Seed": "Wasteland_Trees_Sallow",
+          "CellMode": "DISTANCE",
+          "Density": 0.7,
+          "Formula": "INVERTED",
+          "Scale": 0.01,
+          "Jitter": 0.75,
+          "Normalize": [
+            0.85
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0.6,
+      1
+    ]
+  },
+  "Mask": "Replace_Plants_And_Rubble_For_Leaves_And_Empty_With_Water_Source",
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Wastes_Grasslands",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Sallow.Stage_1.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Sallow.Stage_2.*",
+          "Weight": 0.55
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Sallow.Stage_3.*",
+          "Weight": 0.2
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier4.Masks.Trees"
+    },
+    {
+      "Biome": "Tile_Wastes_Grasslands",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Sallow.Stage_1.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Sallow.Stage_2.*",
+          "Weight": 0.55
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Sallow.Stage_3.*",
+          "Weight": 0.2
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier4.Masks.Trees"
+    }
+  ]
+}

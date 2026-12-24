@@ -1,0 +1,91 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Stone_Cobble_Half"
+        },
+        {
+          "Block": "Wood_Deadwood_Planks_Half"
+        },
+        {
+          "Block": "Wood_Deadwood_Stairs"
+        },
+        {
+          "Block": "Wood_Deadwood_Beam"
+        },
+        {
+          "Block": "Wood_Softwood_Stairs"
+        },
+        {
+          "Block": "Furniture_Ancient_Ladder"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled_Short"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled_Tall"
+        },
+        {
+          "Block": "Plant_Crop_Wheat_Stage_4_Burnt"
+        },
+        {
+          "Block": "Plant_Reeds_Water"
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Empty"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Plant_Grass_Gnarled_Short"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled_Tall"
+        },
+        {
+          "Block": "Plant_Crop_Wheat_Stage_4_Burnt"
+        },
+        {
+          "Block": "Plant_Reeds_Water"
+        },
+        {
+          "Block": "Soil_Dirt_Burnt"
+        },
+        {
+          "Block": "Soil_Dirt_Cold"
+        },
+        {
+          "Block": "Soil_Grass_Burnt"
+        },
+        {
+          "Block": "Soil_Dirt_Poisoned"
+        },
+        {
+          "Block": "Rock_Basalt"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

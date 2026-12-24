@@ -1,0 +1,42 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Forest_Redwood",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Winter_Sharp",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Snow",
+      "Density": 0.05
+    }
+  ]
+}

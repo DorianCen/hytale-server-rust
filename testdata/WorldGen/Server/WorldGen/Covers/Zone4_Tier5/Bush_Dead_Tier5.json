@@ -1,0 +1,85 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Wastes_Ash",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Ghost_Forest"
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Sand",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Town_Wastes_Ash",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Ghost_Forest"
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Sand",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Ghost_Forest"
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Sand",
+      "Density": 0.2
+    }
+  ]
+}

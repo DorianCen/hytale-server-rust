@@ -1,0 +1,83 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Deep.Type_3.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Deep_Type_3_Line1_Grasslands_Tier2"
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        60
+      ],
+      "YawAdd": [
+        97
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Deep_Type_3_Line2_Grasslands_Tier2"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        92
+      ],
+      "YawAdd": [
+        3
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Deep_Type_3_Line3_Grasslands_Tier2"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        105
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 3,
+      "Node": [
+        "Deep_Type_3_Line4_Tier2"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        85
+      ],
+      "YawAdd": [
+        278
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone1_Caves_Goblins",
+  "Prefab": [
+    "Cave.Nodes.Rock_Stone.Goblin.*"
+  ]
+}

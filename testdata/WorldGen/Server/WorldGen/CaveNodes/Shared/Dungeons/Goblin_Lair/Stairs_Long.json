@@ -1,0 +1,39 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Entrance_Library.Stairs_Long",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Layout_01_Small_Entry",
+        "Layout_02_Small_Entry",
+        "Layout_03_Small_Entry",
+        "Layout_01_Entry",
+        "Layout_02_Entry"
+      ],
+      "Weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "Offset": [
+        3,
+        -33,
+        7
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Caves_Goblins",
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Entrance_Goblin.Library.Stairs.Long.*"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

@@ -1,0 +1,107 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "DirectEntry": true,
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        },
+        "Threshold": [
+          0.45,
+          1
+        ]
+      },
+      "Min": [
+        27,
+        31
+      ],
+      "Max": 38,
+      "MinNoise": {
+        "Type": "OLD_SIMPLEX",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.8,
+        "Scale": 0.05
+      }
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "Firelands-Hills",
+      "Octaves": 4,
+      "Persistence": 0.3,
+      "Scale": 0.008
+    },
+    "Threshold": [
+      0.45,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Town_Wastes_Ash",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9
+    }
+  ]
+}

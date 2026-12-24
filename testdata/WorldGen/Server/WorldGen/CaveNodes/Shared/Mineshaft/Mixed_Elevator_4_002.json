@@ -1,0 +1,193 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Mixed.Shaft.Elevator.Elevator_4.Elevator_002",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Mixed_Elevator_0_001",
+        "Mixed_Elevator_1_001",
+        "Mixed_Elevator_2_001",
+        "Mixed_Elevator_3_001",
+        "Mixed_Elevator_4_001"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        0,
+        -11,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Back",
+      "SeedIndex": 1,
+      "Node": [
+        "Shaft_Stage_01_Straight_006",
+        "Shaft_Stage_01_Straight_Up_006",
+        "Shaft_Stage_01_Stope_Above_006",
+        "Shaft_Stage_01_Stope_Below_006",
+        "Shaft_Stage_01_Room_006",
+        "Shaft_Stage_01_Room_4Way_006",
+        "Shaft_Stage_01_Branch_Left_003",
+        "Shaft_Stage_01_Branch_Right_003",
+        "Shaft_Stage_01_Slide_Left_003",
+        "Shaft_Stage_01_Slide_Right_003",
+        "Shaft_Stage_01_End_001"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        90
+      ],
+      "Offset": [
+        12,
+        -10,
+        0
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 2,
+      "Node": [
+        "Shaft_Stage_01_Straight_006",
+        "Shaft_Stage_01_Straight_Up_006",
+        "Shaft_Stage_01_Stope_Above_006",
+        "Shaft_Stage_01_Stope_Below_006",
+        "Shaft_Stage_01_Room_006",
+        "Shaft_Stage_01_Room_4Way_006",
+        "Shaft_Stage_01_Branch_Left_003",
+        "Shaft_Stage_01_Branch_Right_003",
+        "Shaft_Stage_01_Slide_Left_003",
+        "Shaft_Stage_01_Slide_Right_003",
+        "Shaft_Stage_01_End_001"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        90
+      ],
+      "Offset": [
+        -12,
+        -10,
+        0
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right",
+      "SeedIndex": 3,
+      "Node": [
+        "Shaft_Stage_01_Straight_006",
+        "Shaft_Stage_01_Straight_Up_006",
+        "Shaft_Stage_01_Stope_Above_006",
+        "Shaft_Stage_01_Stope_Below_006",
+        "Shaft_Stage_01_Room_006",
+        "Shaft_Stage_01_Room_4Way_006",
+        "Shaft_Stage_01_Branch_Left_003",
+        "Shaft_Stage_01_Branch_Right_003",
+        "Shaft_Stage_01_Slide_Left_003",
+        "Shaft_Stage_01_Slide_Right_003",
+        "Shaft_Stage_01_End_001"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        90
+      ],
+      "Offset": [
+        0,
+        -10,
+        -12
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left",
+      "SeedIndex": 4,
+      "Node": [
+        "Shaft_Stage_01_Straight_006",
+        "Shaft_Stage_01_Straight_Up_006",
+        "Shaft_Stage_01_Stope_Above_006",
+        "Shaft_Stage_01_Stope_Below_006",
+        "Shaft_Stage_01_Room_006",
+        "Shaft_Stage_01_Room_4Way_006",
+        "Shaft_Stage_01_Branch_Left_003",
+        "Shaft_Stage_01_Branch_Right_003",
+        "Shaft_Stage_01_Slide_Left_003",
+        "Shaft_Stage_01_Slide_Right_003",
+        "Shaft_Stage_01_End_001"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        90
+      ],
+      "Offset": [
+        0,
+        -10,
+        12
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Shaft.Elevator.Elevator_4.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

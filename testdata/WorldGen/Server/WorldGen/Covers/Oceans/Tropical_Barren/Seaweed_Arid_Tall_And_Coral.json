@@ -1,0 +1,38 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Tropical_Barren",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Arid_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Coral_Model_Yellow",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Oceans_Seaweed_Plants_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand",
+      "Density": 0.35
+    }
+  ]
+}

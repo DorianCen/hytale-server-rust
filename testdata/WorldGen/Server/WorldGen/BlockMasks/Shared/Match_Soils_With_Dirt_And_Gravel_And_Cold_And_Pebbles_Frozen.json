@@ -1,0 +1,26 @@
+{
+  "Blocks": [
+    {
+      "Block": "Soil_Pebbles_Frozen"
+    },
+    {
+      "Block": "Soil_Dirt"
+    },
+    {
+      "Block": "Soil_Grass"
+    },
+    {
+      "Block": "Soil_Grass_Cold"
+    },
+    {
+      "Block": "Soil_Gravel"
+    },
+    {
+      "Block": "Soil_Leaves"
+    },
+    {
+      "Block": "Soil_Pathway"
+    }
+  ],
+  "Type": "Blocks"
+}

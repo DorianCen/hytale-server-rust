@@ -1,0 +1,49 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Red",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "*Plant_Crop_Wheat_Block_State_Definitions_StageFinal",
+          "SeedIndex": 0,
+          "Weight": 0.9
+        },
+        {
+          "Block": "*Plant_Crop_Wheat_Block_State_Definitions_Stage3",
+          "SeedIndex": 1,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Patch",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.8,
+          "Scale": 0.15
+        },
+        "Threshold": [
+          0,
+          0.33
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Dry_And_Dirt",
+      "Density": 0.6
+    }
+  ]
+}

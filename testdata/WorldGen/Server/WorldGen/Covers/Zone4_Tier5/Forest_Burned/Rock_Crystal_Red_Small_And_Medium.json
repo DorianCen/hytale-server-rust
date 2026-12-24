@@ -1,0 +1,64 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rock_Crystal_Red_Small",
+          "SeedIndex": 0,
+          "Weight": 50
+        },
+        {
+          "Block": "Rock_Crystal_Red_Medium",
+          "SeedIndex": 1,
+          "Weight": 50
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Forest_Burned_Trees",
+              "Formula": "INVERTED",
+              "CellMode": "DISTANCE",
+              "Density": [
+                0.65,
+                1
+              ],
+              "Scale": 0.065,
+              "Jitter": 0.6,
+              "Normalize": 0.7
+            },
+            "Monuments_Mask_Tier5"
+          ]
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          10,
+          11,
+          100,
+          101
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Burnt",
+      "Density": 0.1
+    }
+  ]
+}

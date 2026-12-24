@@ -1,0 +1,78 @@
+{
+  "Type": "Dynamic",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Dirt",
+            "Repeat": 3
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mountain_Full"
+          ],
+          "Gradient": {
+            "Mode": "MAGNITUDE",
+            "Distance": 2.0,
+            "Normalize": 0.1
+          }
+        },
+        "Threshold": [
+          0,
+          0.1
+        ]
+      }
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Mountain_Full"
+      ],
+      "Gradient": {
+        "Mode": "MAGNITUDE",
+        "Distance": 2.0,
+        "Normalize": 0.1
+      }
+    },
+    "Threshold": [
+      0,
+      0.1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier1",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier2",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier3",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    }
+  ]
+}

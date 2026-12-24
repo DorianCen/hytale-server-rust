@@ -1,0 +1,100 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Ghost",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Rubble_Slate",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Slate_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Parent": "Match_Soils_And_Rocks_With_Grass_Burnt_And_Sand_Ashen_And_Leaves_And_Cold",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Forest_Ghost_Town",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Rubble_Slate",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Slate_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Parent": "Match_Soils_And_Rocks_With_Grass_Burnt_And_Sand_Ashen_And_Leaves_And_Cold",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Forest_Ghost_Village",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Rubble_Slate",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Slate_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Parent": "Match_Soils_And_Rocks_With_Grass_Burnt_And_Sand_Ashen_And_Leaves_And_Cold",
+      "Density": 0.2
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Island_Tropical",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Arid_Short",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Oceans_Seaweed_Plants_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.64,
+          0.75
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Tile_Tropical_Barren",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Arid_Short",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Oceans_Seaweed_Plants_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.64,
+          0.75
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Custom_Tropical_Cities",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Arid_Short",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Oceans_Seaweed_Plants_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.64,
+          0.75
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Tile_Tropical_Kelp",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Arid_Short",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Oceans_Seaweed_Plants_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.64,
+          0.75
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Tile_Tropical_Reef",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Arid_Short",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Oceans_Seaweed_Plants_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.64,
+          0.75
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Tile_Tropical_Sandy",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Arid_Short",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Oceans_Seaweed_Plants_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.64,
+          0.75
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Tile_Tropical_Tubes",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Arid_Short",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Oceans_Seaweed_Plants_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.64,
+          0.75
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand",
+      "Density": 0.8
+    }
+  ]
+}

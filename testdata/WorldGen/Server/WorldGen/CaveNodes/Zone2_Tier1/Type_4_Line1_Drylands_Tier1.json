@@ -1,0 +1,39 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Shallow.Type_4.Line1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Type_4_Straight1_Drylands_Tier1"
+      ],
+      "PitchSet": [
+        100
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Type_4_Straight1_Drylands_Tier1"
+      ],
+      "PitchSet": [
+        100
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Radius": [
+    0
+  ],
+  "Length": [
+    6
+  ]
+}

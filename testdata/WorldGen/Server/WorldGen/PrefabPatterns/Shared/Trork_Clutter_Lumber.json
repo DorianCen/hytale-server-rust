@@ -1,0 +1,72 @@
+{
+  "GridGenerator": {
+    "Seed": "Trork-Clutter-Lumber",
+    "Scale": 0.09,
+    "Density": [
+      0,
+      0.21
+    ],
+    "Jitter": 0.7
+  },
+  "ParentBlocks": "Match_Soil_Pathway_And_Dirt",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Pattern_Monuments",
+      "CellMode": "DISTANCE",
+      "DistanceRange": [
+        3,
+        4
+      ],
+      "Density": [
+        0.625,
+        0.7875
+      ],
+      "Scale": 0.005,
+      "Jitter": 0.75
+    },
+    "Threshold": [
+      0.2,
+      0.4
+    ]
+  },
+  "Mask": "Replace_All_For_Wood_And_Deco",
+  "Biomes": [
+    {
+      "Biome": "Custom_Forest_Aspen_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Trork.Resource.Lumber.Forest_Aspen.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Forest_Gully_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Trork.Resource.Lumber.Forest_Gully.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Forest_Autumn_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Trork.Resource.Lumber.Forest_Autumn.*"
+        }
+      ]
+    }
+  ]
+}

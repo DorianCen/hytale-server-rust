@@ -17,20 +17,33 @@
 //! `--provider` / `--world-gen`); the archived folder-layout loader is the
 //! explicit `--world <folder>` / `--legacy-fixture` mode.
 
+use std::cell::RefCell;
 use std::fs::File;
 use std::io::BufWriter;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use std::rc::Rc;
 use std::time::Instant;
 
 use clap::{Args, Parser, Subcommand};
 use serde_json::{json, Value};
 
-use worldgen_hytale::assets::WorldGenAssets;
+use hytale_world::chunk::column::ChunkColumn;
+use hytale_world::chunk::generation::CubicWorldGen;
+use hytale_world::chunk::providers::{
+    generate_legacy_column, CubicTestWorldGenProvider, DummyWorldGenProvider, FlatWorldGenProvider,
+    VoidWorldGenProvider,
+};
+use worldgen_hytale::assets::{
+    build_world_generator_with_options, RuntimeBuildOptions, WorldGenAssets,
+};
+use worldgen_hytale::chunk::chunk_generator::ChunkGenerator;
+use worldgen_hytale::chunk::chunk_generator_resource::ChunkGeneratorResource;
 use worldgen_hytale::chunk::validation_util::ValidationUtil;
 use worldgen_hytale::loader::chunk_generator_json_loader::ChunkGeneratorJsonLoader;
 use worldgen_hytale::world_gen::{
-    WorldGen, WorldGenOptions, WorldGenRequest, WorldGenService, WorldGenStats,
+    generate_chunk as generate_asset_chunk, WorldGen, WorldGenOptions, WorldGenRequest,
+    WorldGenService, WorldGenStats,
 };
 use worldgen_hytale::world_gen_config::WorldGenConfig;
 use worldgen_hytale::world_gen_provider::HytaleWorldGenProvider;
@@ -84,7 +97,7 @@ enum ProviderArg {
 
 /// The shared world-resolution arguments.
 ///
-/// The legacy folder fixture (`testdata/Default`, `World.json`) is available
+/// The legacy folder fixture (`testdata/legacy/build258/Default`, `World.json`) is available
 /// only through the explicit `--world` / `--legacy-fixture` mode; the default
 /// provider selection is the build-299 `HytaleAssets` config.
 #[derive(Args, Clone)]
@@ -92,7 +105,7 @@ struct WorldArgs {
     /// Explicit archived world-gen fixture folder (`World.json`).
     #[arg(long)]
     world: Option<PathBuf>,
-    /// Explicit archived fixture mode (uses `--world` or `testdata/Default`).
+    /// Explicit archived fixture mode (uses `--world` or `testdata/legacy/build258/Default`).
     #[arg(long)]
     legacy_fixture: bool,
     /// Legacy provider name / `HytaleAssets` legacy `Name` mapping.
@@ -129,7 +142,7 @@ impl WorldArgs {
     fn config(&self) -> Result<WorldGenConfig, String> {
         if !self.legacy_requested() {
             return Err(
-                "asset-backed world generation runtime is T82; pass --legacy-fixture or --world <folder> for the explicit archived fixture mode"
+                "the legacy folder loader needs --legacy-fixture or --world <folder>; omit both to use the selected build-299 provider (`HytaleAssets` by default)"
                     .to_string(),
             );
         }
@@ -232,7 +245,143 @@ fn procedural_seed_label() -> procedural::json::SeedString {
 
 /// The explicit archived folder fixture used only with `--legacy-fixture`.
 fn legacy_fixture_world_path() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../testdata/Default")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../testdata/legacy/build258/Default")
+}
+fn load_world_registries(world: &WorldArgs) -> Result<Registries, String> {
+    match &world.registries {
+        Some(path) => {
+            Registries::load_from(path).map_err(|error| format!("{}: {error}", path.display()))
+        }
+        None => Ok(Registries::load()),
+    }
+}
+
+fn default_assets_root(world: &WorldArgs) -> Option<PathBuf> {
+    if let Some(root) = &world.assets_root {
+        return Some(root.clone());
+    }
+    let extracted = PathBuf::from("Assets/extracted");
+    extracted
+        .join("Server")
+        .join("Prefabs")
+        .is_dir()
+        .then_some(extracted)
+}
+
+enum ActiveProvider {
+    Asset {
+        generator: Rc<ChunkGenerator>,
+        registries: Rc<Registries>,
+        resource: Box<RefCell<ChunkGeneratorResource>>,
+    },
+    Synthetic(Box<dyn CubicWorldGen>),
+}
+
+impl ActiveProvider {
+    fn generate_json(&self, seed: i32, chunk_x: i32, chunk_z: i32) -> Result<Value, String> {
+        match self {
+            Self::Asset {
+                generator,
+                registries,
+                resource,
+            } => {
+                let mut resource = resource.borrow_mut();
+                let result = generate_asset_chunk(
+                    generator,
+                    Rc::clone(registries),
+                    &mut resource,
+                    &WorldGenRequest::new(seed, chunk_x, chunk_z),
+                )
+                .map_err(|error| error.to_string())?;
+                Ok(chunk_json(&result.chunk))
+            }
+            Self::Synthetic(provider) => {
+                let column = generate_legacy_column(provider.as_ref(), seed, chunk_x, chunk_z)
+                    .ok_or_else(|| "the synthetic provider returned no column".to_string())?;
+                Ok(column_json(&column))
+            }
+        }
+    }
+}
+
+fn active_provider(world: &WorldArgs) -> Result<ActiveProvider, String> {
+    let provider = world.provider_config()?;
+    let registries = Rc::new(load_world_registries(world)?);
+    match &provider {
+        WorldGenProviderConfig::HytaleAssets(_) | WorldGenProviderConfig::HytaleLegacy(_) => {
+            let pack = world.assets_pack_path()?;
+            let assets = WorldGenAssets::load(&pack).map_err(|error| error.to_string())?;
+            let diagnostics = assets.validate(Some(&registries));
+            if !diagnostics.is_valid() {
+                let external_prefabs = default_assets_root(world)
+                    .is_some_and(|root| root.join("Server").join("Prefabs").is_dir());
+                let errors: Vec<String> = diagnostics
+                    .errors()
+                    .filter(|issue| {
+                        !(external_prefabs && issue.message.contains("missing prefab selection"))
+                    })
+                    .map(ToString::to_string)
+                    .collect();
+                if !errors.is_empty() {
+                    return Err(errors.join("; "));
+                }
+            }
+            let mut options = RuntimeBuildOptions::default();
+            if let Some(root) = default_assets_root(world) {
+                if root.join("Server").join("Prefabs").is_dir() {
+                    options.assets_root = Some(root);
+                }
+            }
+            let world_key = provider.world_asset_key().unwrap_or("Default");
+            let built = build_world_generator_with_options(
+                &assets,
+                Rc::clone(&registries),
+                world_key,
+                options,
+            )
+            .map_err(|error| error.to_string())?;
+            Ok(ActiveProvider::Asset {
+                generator: built.generator,
+                registries: built.registries,
+                resource: Box::new(RefCell::new(ChunkGeneratorResource::new())),
+            })
+        }
+        _ => {
+            provider
+                .validate(Some(&registries))
+                .map_err(|error| error.message)?;
+            let generator: Box<dyn CubicWorldGen> = match &provider {
+                WorldGenProviderConfig::Flat(flat) => Box::new(
+                    FlatWorldGenProvider::from_config(flat, &registries)
+                        .map_err(|error| error.to_string())?,
+                ),
+                WorldGenProviderConfig::Void(void) => Box::new(
+                    VoidWorldGenProvider::from_config(void, &registries)
+                        .map_err(|error| error.to_string())?,
+                ),
+                WorldGenProviderConfig::Dummy => Box::new(DummyWorldGenProvider::new()),
+                WorldGenProviderConfig::CubicTest(cubic) => {
+                    let built = if cubic.prefab_paths.is_empty() {
+                        CubicTestWorldGenProvider::from_config(cubic, &registries)
+                    } else {
+                        let root = default_assets_root(world).ok_or_else(|| {
+                            "CubicTest prefabs require --assets-root or Assets/extracted"
+                                .to_string()
+                        })?;
+                        CubicTestWorldGenProvider::from_config_with_assets_root(
+                            cubic,
+                            &registries,
+                            &root,
+                        )
+                    }
+                    .map_err(|error| error.to_string())?;
+                    Box::new(built)
+                }
+                _ => unreachable!(),
+            };
+            Ok(ActiveProvider::Synthetic(generator))
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -287,18 +436,24 @@ fn parse_chunk(value: &str) -> Result<(i32, i32), String> {
 }
 
 fn run_generate(args: &GenerateArgs) -> Result<(), String> {
-    let config = args.world.config()?;
-    let service = WorldGenService::new(config, args.world.service_options(args.workers.max(1)))
-        .map_err(|error| error.to_string())?;
-
     let mut chunks = Vec::with_capacity(args.chunks.len());
-    for &(chunk_x, chunk_z) in &args.chunks {
-        let result = service
-            .generate(WorldGenRequest::new(args.seed, chunk_x, chunk_z))
+    if args.world.legacy_requested() {
+        let config = args.world.config()?;
+        let service = WorldGenService::new(config, args.world.service_options(args.workers.max(1)))
             .map_err(|error| error.to_string())?;
-        chunks.push(chunk_json(&result.chunk));
+        for &(chunk_x, chunk_z) in &args.chunks {
+            let result = service
+                .generate(WorldGenRequest::new(args.seed, chunk_x, chunk_z))
+                .map_err(|error| error.to_string())?;
+            chunks.push(chunk_json(&result.chunk));
+        }
+        service.shutdown();
+    } else {
+        let provider = active_provider(&args.world)?;
+        for &(chunk_x, chunk_z) in &args.chunks {
+            chunks.push(provider.generate_json(args.seed, chunk_x, chunk_z)?);
+        }
     }
-    service.shutdown();
 
     let document = json!({
         "seed": args.seed,
@@ -362,6 +517,50 @@ fn chunk_json(chunk: &worldgen_model::chunk::GeneratedChunk) -> Value {
     })
 }
 
+/// The compact per-column run-length encoding of a runtime column.
+fn column_json(column: &ChunkColumn) -> Value {
+    let mut columns: Vec<Value> = vec![Value::Null; 1024];
+    for x in 0..32 {
+        for z in 0..32 {
+            let mut runs: Vec<Vec<i64>> = Vec::new();
+            for y in 0..HEIGHT {
+                let state = [
+                    column.get_block(x, y, z) as i64,
+                    column.get_rotation(x, y, z) as i64,
+                    column.get_filler(x, y, z) as i64,
+                    column.get_fluid_id(x, y, z) as i64,
+                    column.get_fluid_level(x, y, z) as i64,
+                ];
+                match runs.last_mut() {
+                    Some(last) if last[2..] == state[..] && last[1] + 1 == y as i64 => {}
+                    _ => {
+                        let mut run = vec![y as i64, y as i64];
+                        run.extend_from_slice(&state);
+                        runs.push(run);
+                    }
+                }
+                if let Some(last) = runs.last_mut() {
+                    last[1] = y as i64;
+                }
+            }
+            columns[((z << 5) | x) as usize] = json!({
+                "x": x,
+                "z": z,
+                "tint": column.tint(x, z),
+                "runs": runs
+            });
+        }
+    }
+    json!({
+        "x": column.x(),
+        "z": column.z(),
+        "index": hytale_math::chunk_util::index_chunk(column.x(), column.z()),
+        "columns": columns,
+        "columnOrder": "ChunkUtil.indexColumn(x, z) = (z << 5) | x",
+        "runFormat": "[yStart, yEnd, blockId, rotation, filler, fluidId, fluidLevel]",
+    })
+}
+
 fn write_json(document: Value, out: Option<&Path>) -> Result<(), String> {
     let text = serde_json::to_string_pretty(&document).map_err(|error| error.to_string())?;
     match out {
@@ -410,7 +609,16 @@ struct RenderMapArgs {
 }
 
 fn run_render_map(args: &RenderMapArgs) -> Result<(), String> {
-    let generator = args.world.loader()?.load();
+    let legacy_generator = if args.world.legacy_requested() {
+        Some(args.world.loader()?.load())
+    } else {
+        None
+    };
+    let active = if legacy_generator.is_none() {
+        Some(active_provider(&args.world)?)
+    } else {
+        None
+    };
     let size = args.size.max(1);
     let scale = args.scale.max(1);
     let half = (size as i32 * scale) / 2;
@@ -422,23 +630,70 @@ fn run_render_map(args: &RenderMapArgs) -> Result<(), String> {
         for px in 0..size {
             let x = origin_x + px as i32 * scale;
             let z = origin_z + py as i32 * scale;
-            let rgb = match args.mode {
-                MapMode::Height => height_color(generator.get_height(args.seed, x, z)),
-                MapMode::Zone => {
-                    let result = generator.get_zone_biome_result_at(args.seed, x, z);
-                    let name = result
-                        .get_zone_result()
-                        .and_then(|zone| zone.get_zone().map(|zone| zone.name.clone()))
-                        .unwrap_or_default();
-                    name_color(&name, 0)
+            let rgb = if let Some(generator) = &legacy_generator {
+                match args.mode {
+                    MapMode::Height => height_color(generator.get_height(args.seed, x, z)),
+                    MapMode::Zone => {
+                        let result = generator.get_zone_biome_result_at(args.seed, x, z);
+                        let name = result
+                            .get_zone_result()
+                            .and_then(|zone| zone.get_zone().map(|zone| zone.name.clone()))
+                            .unwrap_or_default();
+                        name_color(&name, 0)
+                    }
+                    MapMode::Biome => {
+                        let result = generator.get_zone_biome_result_at(args.seed, x, z);
+                        let name = result
+                            .get_biome()
+                            .map(|biome| biome.get_name().to_string())
+                            .unwrap_or_default();
+                        name_color(&name, 0)
+                    }
                 }
-                MapMode::Biome => {
-                    let result = generator.get_zone_biome_result_at(args.seed, x, z);
-                    let name = result
-                        .get_biome()
-                        .map(|biome| biome.get_name().to_string())
-                        .unwrap_or_default();
-                    name_color(&name, 0)
+            } else {
+                let provider = active.as_ref().expect("active provider");
+                match provider {
+                    ActiveProvider::Asset { generator, .. } => match args.mode {
+                        MapMode::Height => height_color(generator.get_height(args.seed, x, z)),
+                        MapMode::Zone => {
+                            let result = generator.get_zone_biome_result_at(args.seed, x, z);
+                            let name = result
+                                .get_zone_result()
+                                .and_then(|zone| zone.get_zone().map(|zone| zone.name.clone()))
+                                .unwrap_or_default();
+                            name_color(&name, 0)
+                        }
+                        MapMode::Biome => {
+                            let result = generator.get_zone_biome_result_at(args.seed, x, z);
+                            let name = result
+                                .get_biome()
+                                .map(|biome| biome.get_name().to_string())
+                                .unwrap_or_default();
+                            name_color(&name, 0)
+                        }
+                    },
+                    ActiveProvider::Synthetic(provider) => {
+                        let cx = x >> 5;
+                        let cz = z >> 5;
+                        let column = generate_legacy_column(provider.as_ref(), args.seed, cx, cz)
+                            .ok_or_else(|| {
+                            "the synthetic provider returned no column".to_string()
+                        })?;
+                        let lx = x & 31;
+                        let lz = z & 31;
+                        match args.mode {
+                            MapMode::Height => {
+                                let mut top = 0;
+                                for y in 0..HEIGHT {
+                                    if column.get_block(lx, y, lz) != 0 {
+                                        top = y;
+                                    }
+                                }
+                                height_color(top)
+                            }
+                            MapMode::Zone | MapMode::Biome => name_color("Synthetic", 0),
+                        }
+                    }
                 }
             };
             pixels.extend_from_slice(&rgb);
@@ -515,10 +770,19 @@ fn run_validate(args: &ValidateArgs) -> Result<(), String> {
         };
         let diagnostics = assets.validate(registries.as_ref());
         if !diagnostics.is_valid() {
+            let external_prefabs = default_assets_root(&args.world)
+                .is_some_and(|root| root.join("Server").join("Prefabs").is_dir());
+            let mut errors = Vec::new();
             for issue in diagnostics.errors() {
+                if external_prefabs && issue.message.contains("missing prefab selection") {
+                    continue;
+                }
                 eprintln!("{issue}");
+                errors.push(issue);
             }
-            return Err("world generation asset validation failed".to_string());
+            if !errors.is_empty() {
+                return Err("world generation asset validation failed".to_string());
+            }
         }
         let world = assets
             .resolve_world(world_key)
@@ -569,32 +833,43 @@ fn run_bench(args: &BenchArgs) -> Result<(), String> {
     let workers = args
         .workers
         .unwrap_or_else(worldgen_hytale::world_gen::default_worker_count);
-    let config = args.world.config()?;
-    let service = WorldGenService::new(config, args.world.service_options(workers))
-        .map_err(|error| error.to_string())?;
-
     let side = (args.chunks as f64).sqrt().ceil() as i32;
     let started = Instant::now();
     let mut totals = worldgen_hytale::chunk::chunk_generator_execution::StageTimings::default();
     let mut done = 0usize;
-    for index in 0..args.chunks {
-        let chunk_x = args.start.0 + index as i32 % side;
-        let chunk_z = args.start.1 + index as i32 / side;
-        let result = service
-            .generate(WorldGenRequest::new(args.seed, chunk_x, chunk_z))
+    if args.world.legacy_requested() {
+        let config = args.world.config()?;
+        let service = WorldGenService::new(config, args.world.service_options(workers))
             .map_err(|error| error.to_string())?;
-        let timings = result.timings;
-        totals.tint_nanos += timings.tint_nanos;
-        totals.environment_nanos += timings.environment_nanos;
-        totals.blocks_nanos += timings.blocks_nanos;
-        totals.caves_nanos += timings.caves_nanos;
-        totals.prefabs_nanos += timings.prefabs_nanos;
-        totals.water_nanos += timings.water_nanos;
-        totals.total_nanos += timings.total_nanos;
-        done += 1;
+        for index in 0..args.chunks {
+            let chunk_x = args.start.0 + index as i32 % side;
+            let chunk_z = args.start.1 + index as i32 / side;
+            let result = service
+                .generate(WorldGenRequest::new(args.seed, chunk_x, chunk_z))
+                .map_err(|error| error.to_string())?;
+            let timings = result.timings;
+            totals.tint_nanos += timings.tint_nanos;
+            totals.environment_nanos += timings.environment_nanos;
+            totals.blocks_nanos += timings.blocks_nanos;
+            totals.caves_nanos += timings.caves_nanos;
+            totals.prefabs_nanos += timings.prefabs_nanos;
+            totals.water_nanos += timings.water_nanos;
+            totals.total_nanos += timings.total_nanos;
+            done += 1;
+        }
+        service.shutdown();
+    } else {
+        let provider = active_provider(&args.world)?;
+        for index in 0..args.chunks {
+            let chunk_x = args.start.0 + index as i32 % side;
+            let chunk_z = args.start.1 + index as i32 / side;
+            let chunk_start = Instant::now();
+            let _ = provider.generate_json(args.seed, chunk_x, chunk_z)?;
+            totals.total_nanos += chunk_start.elapsed().as_nanos() as u64;
+            done += 1;
+        }
     }
     let elapsed = started.elapsed();
-    service.shutdown();
 
     let divisor = done.max(1) as f64;
     let average = |nanos: u64| nanos as f64 * 1.0e-9 / divisor;

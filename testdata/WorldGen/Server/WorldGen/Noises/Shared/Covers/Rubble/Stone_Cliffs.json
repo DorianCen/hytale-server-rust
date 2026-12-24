@@ -1,0 +1,8 @@
+{
+  "Type": "OLD_SIMPLEX",
+  "Seed": "13246346146",
+  "FractalMode": "OLDSCHOOL",
+  "Octaves": 5,
+  "Persistence": 0.5,
+  "Scale": 0.08
+}

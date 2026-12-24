@@ -1,0 +1,93 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Forest-Bushes",
+    "Scale": 0.09,
+    "Density": [
+      0,
+      0.25
+    ],
+    "Jitter": 0.6
+  },
+  "ParentBlocks": "Match_Soil_Grass",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-River-Noise-2",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED_RIDGED_FIX",
+              "Octaves": 3,
+              "Persistence": 0.3,
+              "Scale": 0.01,
+              "Normalize": [
+                0,
+                0.98
+              ]
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Grasslands-Moss-Ponds",
+              "CellMode": "DISTANCE",
+              "Density": 0.25,
+              "Jitter": 0.6,
+              "Formula": "INVERTED_SQUARED",
+              "Scale": 0.025
+            }
+          ],
+          "Normalize": [
+            0.7,
+            0.8
+          ]
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Monuments_Encounter_Mask"
+          ],
+          "Density": [
+            0,
+            1
+          ],
+          "Normalize": 0.57
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "Mask": "Protect_Soils_For_Plant_Bush_Jungle_And_Jungle",
+  "FitHeightmap": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Moss",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Green.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Bushes"
+    }
+  ]
+}

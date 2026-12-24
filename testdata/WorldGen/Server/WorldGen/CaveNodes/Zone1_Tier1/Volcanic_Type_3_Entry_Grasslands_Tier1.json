@@ -1,0 +1,50 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Volcanic.Type_3.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Volcanic_Type_3_Line1_Grasslands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        20
+      ],
+      "PitchAdd": [
+        60
+      ],
+      "YawAdd": [
+        97
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Volcanic_Type_3_Line4_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        85
+      ],
+      "YawAdd": [
+        278
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Nodes.Rock_Volcanic.Ruins.*"
+  ]
+}

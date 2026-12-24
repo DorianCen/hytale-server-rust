@@ -1,0 +1,83 @@
+{
+  "Name": "Drylands_Dungeons",
+  "SeedName": "Drylands_Dungeons",
+  "Entry": "Dungeons_Entry_Drylands_Tier1",
+  "EntryPoints": {
+    "Seed": "Drylands-Pattern-Monuments-Tier-3",
+    "Scale": 0.0050012,
+    "Density": [
+      0,
+      0.0625
+    ],
+    "Jitter": 0.6
+  },
+  "Pitch": 0,
+  "Depth": 100,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Drylands-Canyon-Noise",
+          "Octaves": 1,
+          "Persistence": 0.8,
+          "Scale": 0.0012
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Drylands-Canyon-Noise-3",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.02
+        }
+      ],
+      "Factors": [
+        0.95,
+        0.05
+      ]
+    },
+    "Threshold": [
+      0.55,
+      1
+    ]
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      116,
+      139,
+      140
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 10
+  },
+  "Environment": "Env_Zone2_Dungeons",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone2_Tier3",
+      "Order": 7,
+      "ConvertedPin": true
+    }
+  ]
+}

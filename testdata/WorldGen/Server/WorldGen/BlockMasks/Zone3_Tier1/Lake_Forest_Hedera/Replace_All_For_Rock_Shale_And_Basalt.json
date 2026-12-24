@@ -1,0 +1,29 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Shale"
+        },
+        {
+          "Block": "Rock_Basalt"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Rock_Slate",
+          "Replace": false
+        },
+        {
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

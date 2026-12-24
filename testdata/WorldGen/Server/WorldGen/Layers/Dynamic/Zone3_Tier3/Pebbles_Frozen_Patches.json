@@ -1,0 +1,99 @@
+{
+  "$Comment": "Paths around small houses outside fence",
+  "Type": "Dynamic",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "$Comment": "Paths around small houses outside fence",
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Pebbles_Frozen",
+            "Repeat": 3
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Outlander_Houses",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.015,
+              "Normalize": [
+                0,
+                0.5
+              ]
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Outlander_Houses",
+              "DistanceMode": "NATURAL",
+              "Jitter": 0.6,
+              "Distance2Mode": "DIV",
+              "FractalMode": "MAX",
+              "Scale": 0.05
+            }
+          ],
+          "Factors": [
+            0.55,
+            0.45
+          ]
+        },
+        "Threshold": [
+          0.96,
+          1
+        ]
+      }
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Outlander_Houses",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.015,
+          "Normalize": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "Outlander_Houses",
+          "DistanceMode": "NATURAL",
+          "Jitter": 0.6,
+          "Distance2Mode": "DIV",
+          "FractalMode": "MAX",
+          "Scale": 0.05
+        }
+      ],
+      "Factors": [
+        0.55,
+        0.45
+      ]
+    },
+    "Threshold": [
+      0.96,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Village_Outlander_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Forest_Cedar_Mixed",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Stone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_And_Dirt_With_Dirt_Cold",
+      "Density": 0.2
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "GridGenerator": {
+    "Seed": "HiddenOasis-Boulders",
+    "Scale": 0.08,
+    "Density": 0.1,
+    "Jitter": 0.7
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      100,
+      100,
+      106,
+      106
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "HiddenOasis-Monuments",
+      "Scale": 0.015,
+      "Jitter": 0.5,
+      "DistanceRange": 15,
+      "CellMode": "DISTANCE",
+      "Density": 0.2,
+      "Normalize": [
+        0.5,
+        0.5
+      ]
+    },
+    "Threshold": [
+      0.01,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Sandstone.Oasis.*",
+          "Weight": 100
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Sandstone.Oasis.*",
+          "Weight": 100
+        }
+      ]
+    }
+  ]
+}

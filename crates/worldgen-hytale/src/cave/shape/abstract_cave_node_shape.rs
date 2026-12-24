@@ -78,8 +78,7 @@ pub fn populate_chunk<S: CaveNodeShape + ?Sized>(
             let mut height = max_y;
             let mut height_limited = false;
             if surface_limited {
-                let chunk_height =
-                    chunk_height(execution.get_chunk(), execution.registry(), cx, cz);
+                let chunk_height = execution.get_cave_surface_height(cx, cz);
                 if height >= chunk_height {
                     height = chunk_height;
                     height_limited = true;
@@ -123,6 +122,12 @@ pub fn populate_chunk<S: CaveNodeShape + ?Sized>(
                             &block_entry,
                             environment,
                         ) {
+                            execution.record_accepted_cave_block_write(
+                                cx,
+                                y,
+                                cz,
+                                block_entry.block_id,
+                            );
                             if y < lowest {
                                 lowest = y;
                             }
@@ -175,14 +180,16 @@ pub fn populate_chunk<S: CaveNodeShape + ?Sized>(
                     && cover.get_map_condition().eval2(seed, x, z)
                     && is_cover_matching_parent(cx, cz, y, execution, cover)
                 {
-                    execution.set_block_entry_with_environment(
+                    if execution.set_block_entry_with_environment(
                         cx,
                         y,
                         cz,
                         block_priority::CAVE_COVER,
                         &cover_entry,
                         environment,
-                    );
+                    ) {
+                        execution.record_accepted_cave_block_write(cx, y, cz, cover_entry.block_id);
+                    }
                     execution.set_fluid_with_environment(
                         cx,
                         y,
@@ -212,6 +219,12 @@ pub fn populate_chunk<S: CaveNodeShape + ?Sized>(
                     cz,
                     block_priority::CAVE,
                     &block_entry,
+                );
+                execution.record_accepted_cave_block_write(
+                    cx,
+                    lowest.wrapping_sub(1),
+                    cz,
+                    block_entry.block_id,
                 );
                 let fluid_level = execution
                     .registry()
@@ -245,6 +258,12 @@ pub fn populate_chunk<S: CaveNodeShape + ?Sized>(
                     cz,
                     block_priority::CAVE,
                     &block_entry,
+                );
+                execution.record_accepted_cave_block_write(
+                    cx,
+                    highest.wrapping_add(1),
+                    cz,
+                    block_entry.block_id,
                 );
                 let fluid_level = execution
                     .registry()

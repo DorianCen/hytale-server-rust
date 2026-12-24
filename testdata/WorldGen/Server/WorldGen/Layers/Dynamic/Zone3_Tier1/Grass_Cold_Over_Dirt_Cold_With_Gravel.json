@@ -1,0 +1,146 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Cold"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Cold"
+          },
+          {
+            "SeedIndex": 2,
+            "Primitive": true,
+            "Block": "Rock_Basalt"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED_RIDGED_SQRT",
+              "Octaves": 4,
+              "Persistence": 0.4,
+              "Scale": 0.004
+            },
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Base"
+              ],
+              "Formula": "INVERTED"
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Base-2",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED",
+              "Octaves": 4,
+              "Persistence": 0.6,
+              "Scale": 0.02
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.3,
+            0.2
+          ]
+        },
+        "Threshold": [
+          0,
+          0.57
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Gravel",
+            "Repeat": 3
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.1
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Hotsprings_Bone",
+              "Formula": "INVERTED",
+              "Scale": 0.02,
+              "Density": [
+                0,
+                0.3
+              ],
+              "CellMode": "DISTANCE",
+              "Jitter": 1
+            }
+          ],
+          "Factors": [
+            0.65,
+            0.35
+          ]
+        },
+        "Threshold": [
+          0.45,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Cold"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Cold",
+            "Repeat": 3
+          },
+          {
+            "SeedIndex": 2,
+            "Primitive": true,
+            "Block": "Rock_Basalt"
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Hotsprings",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

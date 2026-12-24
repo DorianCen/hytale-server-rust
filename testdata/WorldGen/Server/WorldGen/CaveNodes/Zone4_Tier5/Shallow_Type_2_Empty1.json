@@ -1,0 +1,26 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Shallow.Type_2.Empty1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Shallow_Type_2_Straight1_Tier5"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        -2,
+        5
+      ],
+      "Chance": 1
+    }
+  ],
+  "Length": [
+    3
+  ]
+}

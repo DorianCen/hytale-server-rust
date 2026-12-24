@@ -1,0 +1,18 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Jungle_Short",
+          "SeedIndex": 0
+        }
+      ],
+      "Parent": "Match_Soil_Grass_Deep",
+      "Density": 0.05
+    }
+  ]
+}

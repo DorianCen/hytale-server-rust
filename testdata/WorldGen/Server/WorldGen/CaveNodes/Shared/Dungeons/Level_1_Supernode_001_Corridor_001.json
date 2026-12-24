@@ -1,0 +1,11 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon.Level_1.Supernode_001.Corridor_001",
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Stone.Level_1.Corridors.*"
+  ],
+  "Mask": "Protect_Empty_With_Anything",
+  "MaskCacheKey": "Zones.Zone1_Tier1.Cave.Dungeons.Dungeon.Mask"
+}

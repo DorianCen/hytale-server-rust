@@ -1,0 +1,31 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Cedar",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Cedar"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "Parent": "Match_Dirt_Soils_And_Grass_And_Gravel",
+      "Density": 0.2
+    }
+  ]
+}

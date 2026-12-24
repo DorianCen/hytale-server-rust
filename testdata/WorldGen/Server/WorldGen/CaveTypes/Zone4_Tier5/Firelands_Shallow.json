@@ -1,0 +1,62 @@
+{
+  "Name": "Firelands_Shallow",
+  "SeedName": "Firelands_Shallow",
+  "Entry": "Shallow_Entry_Firelands_Tier5",
+  "EntryPoints": {
+    "Seed": "Grasslands-Caves-Density",
+    "Scale": 0.025,
+    "Density": [
+      0.15,
+      1
+    ],
+    "Jitter": 0.5
+  },
+  "Yaw": [
+    0,
+    360
+  ],
+  "Pitch": 90,
+  "Depth": 200,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Replace_All",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Grasslands-Cave-Mask",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 3,
+      "Persistence": 0.4,
+      "Scale": 0.006
+    },
+    "Threshold": [
+      0,
+      0.55
+    ]
+  },
+  "FixedEntryHeight": [
+    88,
+    98
+  ],
+  "FluidLevel": {
+    "Fluid": "Water_Source",
+    "Height": 31
+  },
+  "Environment": "Env_Zone4_Caves",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone4_Tier5",
+      "Order": 2,
+      "ConvertedPin": true
+    }
+  ]
+}

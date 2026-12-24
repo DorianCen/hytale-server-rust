@@ -1,0 +1,154 @@
+{
+  "Type": "Tile",
+  "SeedName": "Beach_Tundra",
+  "Zones": [
+    {
+      "Zone": "Zone3_Shore_Tier1",
+      "Order": 1,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Rock_Outcrops",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 4,
+      "Persistence": 0.4,
+      "Scale": 0.05
+    },
+    "Keys": [
+      0.28,
+      0.36
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            114,
+            119,
+            125,
+            135
+          ],
+          "Values": [
+            1,
+            0.9,
+            0.5,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            110,
+            114,
+            115,
+            117,
+            120,
+            130
+          ],
+          "Values": [
+            1,
+            0.9,
+            0.75,
+            0.6,
+            0.5,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Basalt"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0xc08348",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "0x954306",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Base-Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone3_Shores"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "MIN",
+        "Noise": [
+          "River"
+        ],
+        "Formula": "INVERTED_RIDGED_SQRT"
+      },
+      {
+        "Type": "MIN",
+        "Noise": [
+          "Base"
+        ],
+        "Formula": "INVERTED",
+        "Normalize": [
+          0.35,
+          0.55
+        ]
+      },
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Height-Threshold",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED",
+        "Octaves": 4,
+        "Persistence": 0.3,
+        "Scale": 0.02
+      }
+    ],
+    "Factors": [
+      0.5,
+      0.35,
+      0.2
+    ]
+  },
+  "MapColor": "#bfbfa1",
+  "Weight": 25
+}

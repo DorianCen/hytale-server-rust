@@ -1,0 +1,76 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "DirectEntry": true,
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Bedrock"
+          }
+        ]
+      },
+      "Min": 0,
+      "Max": [
+        2,
+        10
+      ],
+      "MaxNoise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Bedrock",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.8,
+        "Scale": 1
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Beach",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Cliffs",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Lake_Shore",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Shore",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Rocks_Shallow_Ocean",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Shore",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Trenches",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    }
+  ]
+}

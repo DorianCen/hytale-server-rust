@@ -1,0 +1,80 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier1",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Winter_Tall",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.5
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          175,
+          177
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier2",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Winter_Tall",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.5
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          175,
+          177
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.1
+    }
+  ]
+}

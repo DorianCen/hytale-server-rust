@@ -1,0 +1,90 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Mushroom_Foot",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 0,
+          "Weight": 60
+        },
+        {
+          "Block": "Plant_Grass_Arid_Short",
+          "SeedIndex": 1,
+          "Weight": 40
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          135
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Dry",
+      "Density": 0.42
+    },
+    {
+      "Biome": "Custom_Desert_Mushroom_Patch",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 0,
+          "Weight": 60
+        },
+        {
+          "Block": "Plant_Grass_Arid_Short",
+          "SeedIndex": 1,
+          "Weight": 40
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          135
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Dry",
+      "Density": 0.42
+    }
+  ]
+}

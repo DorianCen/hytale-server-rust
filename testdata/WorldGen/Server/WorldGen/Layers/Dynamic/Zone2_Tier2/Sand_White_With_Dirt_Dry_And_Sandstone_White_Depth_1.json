@@ -1,0 +1,214 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "$Comment": "This layer places dry grass around Palo trees",
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Dry",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Drylands-Plateau-Palo",
+              "CellMode": "DISTANCE",
+              "DistanceRange": 20.0,
+              "Formula": "INVERTED",
+              "Density": [
+                0,
+                0.6
+              ],
+              "Scale": 0.018,
+              "Jitter": 0.75
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Drylands-Plateau-Palo",
+              "Formula": "NORMAL",
+              "Octaves": 2,
+              "Persistence": 0.6,
+              "Scale": 0.05,
+              "Normalize": 0.75
+            }
+          ],
+          "Normalize": 0.2
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      }
+    },
+    {
+      "$Comment": "This layer places Dry Dirt around Cactus",
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Dry",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Drylands-Pattern-Desert-Cactus",
+              "CellMode": "DISTANCE",
+              "DistanceRange": 60.0,
+              "Formula": "INVERTED",
+              "Density": [
+                0,
+                0.3
+              ],
+              "Scale": 0.02,
+              "Jitter": 0.5
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.04,
+              "Normalize": 0.6
+            }
+          ],
+          "Normalize": 0.2
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      }
+    },
+    {
+      "$Comment": "This layer places Dry Dirt around Bones",
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Dry",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Drylands-Pattern-Desert-Bones",
+              "CellMode": "DISTANCE",
+              "DistanceRange": 40.0,
+              "Formula": "INVERTED",
+              "Density": [
+                0,
+                0.3
+              ],
+              "Scale": 0.013,
+              "Jitter": 1
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.04,
+              "Normalize": 0.6
+            }
+          ],
+          "Normalize": 0.2
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      }
+    },
+    {
+      "$Comment": "This layer places Sandstone around Bones",
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Sandstone_White",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Drylands-Pattern-Desert-Bones",
+              "CellMode": "DISTANCE",
+              "DistanceRange": 25.0,
+              "Formula": "INVERTED",
+              "Density": [
+                0,
+                0.3
+              ],
+              "Scale": 0.013,
+              "Jitter": 1
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.04,
+              "Normalize": 0.7
+            }
+          ],
+          "Normalize": 0.2
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Sand_White"
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Rock",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Aspen-River-Boulders",
+    "Scale": 0.14,
+    "Density": [
+      0.4,
+      0.9
+    ],
+    "Jitter": 0.9
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      112,
+      113,
+      115,
+      116
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "$Comment": "Keeps boulders spawning only on soil pebbles, since the parent field stopped working",
+    "Noise": {
+      "$Comment": "Keeps boulders spawning only on soil pebbles, since the parent field stopped working",
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "MIN",
+            "Noise": [
+              "River"
+            ],
+            "Formula": "INVERTED_RIDGED_SQRT",
+            "Normalize": [
+              0.5876,
+              0.9999
+            ]
+          },
+          {
+            "Type": "MIN",
+            "Noise": [
+              "Base"
+            ],
+            "Normalize": [
+              0.32,
+              0.55
+            ]
+          }
+        ],
+        "Factors": [
+          0.85,
+          0.15
+        ]
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 13,
+            "Noise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Gravel_Patches",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.06
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0.675,
+      1
+    ]
+  },
+  "Mask": "Replace_Empty_For_Stone_Rocks_And_Chalk_And_Marble",
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Plains_Birch",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Chalk.Small.*"
+        }
+      ]
+    }
+  ]
+}

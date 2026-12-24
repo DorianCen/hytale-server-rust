@@ -246,6 +246,8 @@ pub fn generate_chunk(
         request.chunk_x,
         request.chunk_z,
     );
+    let previous = resource.bind(Some(generator));
+    generator.begin_generation();
     let mut execution =
         ChunkGeneratorExecution::with_registry(request.seed, Rc::clone(generator), chunk, registry);
     let completed = execution.execute_with_mode(
@@ -254,6 +256,14 @@ pub fn generate_chunk(
         request.cancel.as_deref(),
         request.surface_only,
     );
+    let timings = execution.get_timings();
+    let generated = if completed {
+        Some(execution.into_chunk())
+    } else {
+        None
+    };
+    generator.end_generation();
+    resource.bind(previous.as_ref());
     if !completed || request.is_cancelled() {
         return Err(WorldGenError::Cancelled);
     }
@@ -261,8 +271,8 @@ pub fn generate_chunk(
         seed: request.seed,
         chunk_x: request.chunk_x,
         chunk_z: request.chunk_z,
-        timings: execution.get_timings(),
-        chunk: execution.into_chunk(),
+        timings,
+        chunk: generated.expect("completed generation produced a chunk"),
     })
 }
 

@@ -1,0 +1,33 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Cedar",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Flatcap_Blue",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Plant_Crop_Mushroom_Flatcap_Blue",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "Parent": "Match_Soil_Grass_And_Dirt_And_Gravel",
+      "Density": 0.3
+    }
+  ]
+}

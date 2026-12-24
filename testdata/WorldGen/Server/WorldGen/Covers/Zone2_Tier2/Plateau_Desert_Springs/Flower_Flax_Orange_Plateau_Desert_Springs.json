@@ -1,0 +1,30 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Desert_Springs",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Flax_Orange",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flax_Orange_Plateau"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "Density": 0.006
+    }
+  ]
+}

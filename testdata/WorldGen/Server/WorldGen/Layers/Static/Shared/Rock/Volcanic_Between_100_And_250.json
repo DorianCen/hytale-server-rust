@@ -1,0 +1,88 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Volcanic"
+          }
+        ]
+      },
+      "Min": 100,
+      "Max": [
+        100,
+        250
+      ],
+      "MaxNoise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Firelands-Base",
+            "Octaves": 3,
+            "Persistence": 0.4,
+            "Scale": 0.001
+          },
+          {
+            "Type": "DISTANCE",
+            "Seed": "5683568",
+            "Distance2Mode": "DIV",
+            "Formula": "SQUARED",
+            "Octaves": 2,
+            "Persistence": 0.3,
+            "Scale": 0.025
+          },
+          {
+            "Type": "DISTANCE",
+            "Seed": "4554845555",
+            "Distance2Mode": "DIV",
+            "Formula": "SQUARED",
+            "Octaves": 2,
+            "Persistence": 0.3,
+            "Scale": 0.008
+          }
+        ],
+        "Factors": [
+          0.76,
+          0.07,
+          0.17
+        ],
+        "Normalize": [
+          0.5,
+          1
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Beach_Lava",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Cliff_Beach_Lava",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Cliff_Beach_Wastes",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Rocks_Ocean_Wastes",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    }
+  ]
+}

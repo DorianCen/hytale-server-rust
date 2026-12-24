@@ -1,5 +1,5 @@
 //! Structural tests for the loader context tree (`FileContextLoader`) against
-//! the real Default world assets (`testdata/Default/Zones/`).
+//! the real Default world assets (`testdata/legacy/build258/Default/Zones/`).
 //!
 //! These verify the id-assignment ORDER determinism (sorted zone folders;
 //! per-zone `Tile.` before `Custom.` biome files, each alphabetically). The
@@ -15,7 +15,7 @@ use worldgen_hytale::loader::zone::zone_requirement_json_loader::ZoneRequirement
 
 fn manifest_root() -> String {
     format!(
-        "{}/../../testdata/Default",
+        "{}/../../testdata/legacy/build258/Default",
         std::env::var("CARGO_MANIFEST_DIR").unwrap()
     )
 }

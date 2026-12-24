@@ -1,0 +1,56 @@
+{
+  "Default": [
+    {
+      "Block": "Empty"
+    },
+    {
+      "Block": "Deco_Coral_Shell"
+    },
+    {
+      "Block": "Deco_Coral_Shell_Swirly"
+    },
+    {
+      "Block": "Rubble_Shale"
+    },
+    {
+      "Block": "Rubble_Shale_Medium"
+    },
+    {
+      "Block": "Plant_Seaweed_Winter_Tall"
+    },
+    {
+      "Block": "Plant_Seaweed_Winter_Blue"
+    },
+    {
+      "Block": "Plant_Seaweed_Winter_Tall"
+    },
+    {
+      "Block": "Plant_Seaweed_Grass"
+    },
+    {
+      "Block": "Plant_Seaweed_Grass_Tall"
+    },
+    {
+      "Block": "Rubble_Stone"
+    },
+    {
+      "Block": "Rubble_Stone_Medium"
+    },
+    {
+      "Block": "Rubble_Stone_Mossy"
+    },
+    {
+      "Block": "Rubble_Stone_Mossy_Medium"
+    },
+    {
+      "Block": "Plant_Seaweed_Arid_Short"
+    },
+    {
+      "Block": "Plant_Seaweed_Arid_Tall"
+    },
+    {
+      "Block": "Plant_Seaweed_Arid_Yellow"
+    }
+  ],
+  "Type": "Replacement"
+}

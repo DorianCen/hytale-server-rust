@@ -1,0 +1,75 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Shallow.Type_4.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Type_4_Line1_Drylands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        75
+      ],
+      "YawAdd": [
+        122
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Type_4_Line2_Drylands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        82
+      ],
+      "YawAdd": [
+        8
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Type_4_Line3_Drylands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        82
+      ],
+      "YawAdd": [
+        272
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone2_Caves_Savanna",
+  "Prefab": [
+    "Cave.Nodes.Rock_Sandstone.Boomshroom.*"
+  ]
+}

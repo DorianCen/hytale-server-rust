@@ -1,0 +1,43 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Savannah_Rock",
+      "Order": 6,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Boulders",
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Rubble_Sandstone",
+          "SeedIndex": 0,
+          "Weight": 80
+        },
+        {
+          "Block": "Rubble_Sandstone_Medium",
+          "SeedIndex": 1,
+          "Weight": 20
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Drylands-Plateau-Clusters",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Density": [
+            0,
+            0.2
+          ],
+          "Scale": 0.011,
+          "Jitter": 0.9
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "Density": 0.005
+    }
+  ]
+}

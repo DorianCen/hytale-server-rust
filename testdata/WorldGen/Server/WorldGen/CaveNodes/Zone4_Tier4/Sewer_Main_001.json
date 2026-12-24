@@ -1,0 +1,67 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Sewer.Main.Main_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Main_Both_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -8,
+        -29,
+        17
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left",
+      "SeedIndex": 1,
+      "Node": [
+        "Main_3Way_Right_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        17,
+        -29,
+        -8
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right",
+      "SeedIndex": 2,
+      "Node": [
+        "LBRA_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -15,
+        -29,
+        -8
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Sewer.Tier_1.Main.*"
+  ],
+  "Mask": "Protect_Empty_And_Source_And_Source_For_Empty"
+}

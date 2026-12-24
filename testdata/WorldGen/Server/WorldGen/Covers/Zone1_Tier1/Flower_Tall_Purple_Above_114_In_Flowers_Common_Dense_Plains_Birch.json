@@ -1,0 +1,115 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Tall_Purple",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full_And_Sunny",
+      "Density": 0.5
+    },
+    {
+      "Biome": "Custom_Plains_Birch_Kweebec",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Tall_Purple",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full_And_Sunny",
+      "Density": 0.5
+    },
+    {
+      "Biome": "Custom_Plains_Birch_Trork",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Tall_Purple",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full_And_Sunny",
+      "Density": 0.5
+    }
+  ]
+}

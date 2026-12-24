@@ -35,7 +35,7 @@ fn assets_available() -> bool {
 
 fn default_config() -> WorldGenConfig {
     WorldGenConfig::new(
-        manifest_dir().join("../../testdata/Default"),
+        manifest_dir().join("../../testdata/legacy/build258/Default"),
         "Default".to_string(),
         "0.0.0".to_string(),
     )

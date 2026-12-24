@@ -1,0 +1,51 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Forest_Gully",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Sharp_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.43
+        },
+        {
+          "Block": "Plant_Reeds_Marsh",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Ferns"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114,
+          116,
+          117
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass_And_Pathway",
+      "Density": 0.35
+    }
+  ]
+}

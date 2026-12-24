@@ -1,0 +1,156 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Beach",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Grey2",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grey_Plateau"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_And_Rubble_Sandstone_White",
+      "Density": 0.0035
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Rock",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Grey2",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grey_Plateau"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_And_Rubble_Sandstone_White",
+      "Density": 0.0035
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Springs",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Grey2",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grey_Plateau"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_And_Rubble_Sandstone_White",
+      "Density": 0.0035
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Barren",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Grey2",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grey_Plateau"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_And_Rubble_Sandstone_White",
+      "Density": 0.0035
+    }
+  ]
+}

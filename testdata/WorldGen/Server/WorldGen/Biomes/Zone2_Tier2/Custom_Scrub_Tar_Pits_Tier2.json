@@ -1,0 +1,247 @@
+{
+  "Type": "Custom",
+  "SeedName": "Scrub_Tar_Pits",
+  "Zones": [
+    {
+      "Zone": "Zone2_Tier2",
+      "Order": 16,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      112,
+      114,
+      116,
+      119,
+      145,
+      165,
+      169
+    ],
+    "Values": [
+      1,
+      0.65,
+      0.55,
+      0.46,
+      0.33,
+      0.27,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "#da7037"
+        }
+      ]
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Scrub"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone2_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone2_Feran"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Drylands-Pattern-Monuments-Tier-2",
+                "Formula": "INVERTED_SQRT",
+                "CellMode": "DISTANCE",
+                "Scale": 0.005,
+                "Jitter": 0.6,
+                "Density": [
+                  0.8125,
+                  1
+                ]
+              }
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Tar_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "MAX",
+    "Noise": [
+      {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "OLD_SIMPLEX",
+            "Seed": "Grasslayer1",
+            "FractalMode": "OLDSCHOOL",
+            "Formula": "RIDGED_SQRT",
+            "Octaves": 3,
+            "Persistence": 0.4,
+            "Scale": 0.01
+          },
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Drylands-Canyon-Noise",
+            "FractalMode": "OLDSCHOOL",
+            "Formula": "INVERTED",
+            "Octaves": 1,
+            "Persistence": 0.8,
+            "Scale": 0.0012,
+            "Normalize": [
+              0.19,
+              0.81
+            ]
+          },
+          {
+            "Type": "OLD_SIMPLEX",
+            "Seed": "Grasslands-River-Noise",
+            "FractalMode": "OLDSCHOOL",
+            "Formula": "INVERTED_RIDGED",
+            "Octaves": 4,
+            "Persistence": 0.478,
+            "Scale": 0.004
+          }
+        ],
+        "Factors": [
+          0.1,
+          0.45,
+          0.35
+        ]
+      },
+      {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "CELL",
+            "Seed": "Drylands-Pattern-Monuments-Tier-2",
+            "CellMode": "DISTANCE",
+            "Formula": "INVERTED",
+            "DistanceRange": [
+              1,
+              5
+            ],
+            "Density": [
+              0.625,
+              0.8125
+            ],
+            "Jitter": 0.6,
+            "Scale": 0.005
+          },
+          {
+            "Type": "DISTANCE",
+            "Seed": "Tar_Pits_Noise",
+            "Distance2Mode": "DIV",
+            "DistanceMode": "NATURAL",
+            "Formula": "INVERTED",
+            "Scale": 0.035
+          }
+        ],
+        "Factors": [
+          0.85,
+          0.15
+        ],
+        "Normalize": [
+          -0.35,
+          1
+        ]
+      }
+    ]
+  },
+  "MapColor": "#ba8045",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Pattern-Monuments-Tier-2",
+          "CellMode": "DISTANCE",
+          "Formula": "INVERTED",
+          "DistanceRange": [
+            1,
+            5
+          ],
+          "Density": [
+            0.625,
+            0.8125
+          ],
+          "Jitter": 0.6,
+          "Scale": 0.005
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Tar_Pits_Noise",
+          "CellMode": "DISTANCE",
+          "Formula": "INVERTED",
+          "Scale": 0.035
+        }
+      ],
+      "Factors": [
+        0.8,
+        0.2
+      ]
+    },
+    "Threshold": [
+      0.2,
+      1
+    ],
+    "BiomeMask": [
+      "Desert_Oasis",
+      "Desert_Red",
+      "Desert_Rock",
+      "Desert_Springs"
+    ],
+    "Priority": 3
+  }
+}

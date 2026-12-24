@@ -1,0 +1,50 @@
+{
+  "GridGenerator": {
+    "Seed": "Tar_Pits_Noise",
+    "Scale": 0.035,
+    "Density": [
+      0,
+      0.15
+    ],
+    "Jitter": 1
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Drylands-Pattern-Monuments-Tier-2",
+      "Formula": "INVERTED_SQRT",
+      "Scale": 0.005,
+      "CellMode": "DISTANCE",
+      "Jitter": 0.6
+    },
+    "Threshold": [
+      0,
+      0.6
+    ]
+  },
+  "Mask": "Replace_All_For_Bone_Deco_And_Empty_Over_Grass_And_Bone_Deco",
+  "Displacement": [
+    0,
+    -3
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Scrub_Tar_Pits_Tier2",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Fossils.Large.*",
+          "Weight": 0.8
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Fossils.Gigantic.*",
+          "Weight": 0.2
+        }
+      ]
+    }
+  ]
+}

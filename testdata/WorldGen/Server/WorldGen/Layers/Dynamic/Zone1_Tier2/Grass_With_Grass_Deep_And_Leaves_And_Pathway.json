@@ -1,0 +1,256 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "$Comment": "This layer places Gravel around Monuments/Ruins",
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Deep"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Monuments_Encounter"
+            ],
+            "Density": [
+              0,
+              0.5
+            ],
+            "Normalize": 0.94
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 11,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Grasslands-Tint-Forest",
+                  "FractalMode": "OLDSCHOOL",
+                  "Octaves": 1,
+                  "Persistence": 0.1,
+                  "Scale": 0.08
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Leaves"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MULTIPLY",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Grasslands-Pattern-Gully-Mixed",
+                "Formula": "INVERTED_SQRT",
+                "CellMode": "DISTANCE",
+                "Density": [
+                  0.1,
+                  0.3
+                ],
+                "Scale": 0.09,
+                "Jitter": 0.7,
+                "Normalize": 0.5
+              },
+              {
+                "Type": "MIN",
+                "Noise": [
+                  "Monuments_Encounter"
+                ],
+                "Density": [
+                  0,
+                  1
+                ],
+                "Normalize": 0.6
+              }
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 3,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Grasslands-Tint-Forest",
+                  "FractalMode": "OLDSCHOOL",
+                  "Octaves": 1,
+                  "Persistence": 0.1,
+                  "Scale": 0.2
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Pathway"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MULTIPLY",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Grasslands-Pattern-Gully-Mixed",
+                "Formula": "INVERTED_SQRT",
+                "CellMode": "DISTANCE",
+                "Density": [
+                  0.3,
+                  0.5
+                ],
+                "Scale": 0.09,
+                "Jitter": 0.7,
+                "Normalize": 0.5
+              },
+              {
+                "Type": "MIN",
+                "Noise": [
+                  "Monuments_Encounter"
+                ],
+                "Density": [
+                  0,
+                  1
+                ],
+                "Normalize": 0.6
+              }
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 3,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Grasslands-Tint-Forest-2",
+                  "FractalMode": "OLDSCHOOL",
+                  "Octaves": 1,
+                  "Persistence": 0.1,
+                  "Scale": 0.2
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Mud"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Layers-Mud",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 2,
+          "Persistence": 0.5,
+          "Scale": 0.04
+        },
+        "Threshold": [
+          0,
+          0.22
+        ]
+      }
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Deep"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Forest-Gully-Grass",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.32
+        ]
+      }
+    },
+    {
+      "SeedIndex": 5,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass"
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Gully",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

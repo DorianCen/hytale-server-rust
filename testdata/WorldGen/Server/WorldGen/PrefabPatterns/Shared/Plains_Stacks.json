@@ -1,0 +1,74 @@
+{
+  "GridGenerator": {
+    "Seed": "Plains-Stacks",
+    "Scale": 0.037,
+    "Density": 0.38,
+    "Jitter": 1
+  },
+  "ParentBlocks": "Match_Grass_Soils_With_Full_Grass_Before_Full",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Grasslayer111",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 3,
+      "Persistence": 0.4,
+      "Scale": 0.0008
+    },
+    "Threshold": [
+      0.4,
+      1
+    ]
+  },
+  "Mask": "Replace_All_For_Grass_And_Fern_And_Flower",
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Gorge_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Marble.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Tallgrass",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Chalk.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallsgrass",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Chalk.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Marble.*"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Forest_Birch",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Rubble_Marble",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Marble_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mixed_River"
+          ]
+        },
+        "Threshold": [
+          0.84,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Pebbles_And_Gravel",
+      "Density": 0.3
+    },
+    {
+      "Biome": "Custom_River_Forest_Aspen",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Rubble_Marble",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Marble_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mixed_River"
+          ]
+        },
+        "Threshold": [
+          0.84,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Pebbles_And_Gravel",
+      "Density": 0.3
+    },
+    {
+      "Biome": "Custom_River_Plains_Gorge_Tier2",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Rubble_Marble",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Marble_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mixed_River"
+          ]
+        },
+        "Threshold": [
+          0.84,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Pebbles_And_Gravel",
+      "Density": 0.3
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallgrass",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Rubble_Marble",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Marble_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mixed_River"
+          ]
+        },
+        "Threshold": [
+          0.84,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Pebbles_And_Gravel",
+      "Density": 0.3
+    },
+    {
+      "Biome": "Custom_River_Plains_Gorge_Tier3",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Rubble_Marble",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Marble_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mixed_River"
+          ]
+        },
+        "Threshold": [
+          0.84,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Pebbles_And_Gravel",
+      "Density": 0.3
+    }
+  ]
+}

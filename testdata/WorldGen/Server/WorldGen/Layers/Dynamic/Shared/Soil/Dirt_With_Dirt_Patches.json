@@ -1,0 +1,146 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Dirt",
+            "Repeat": [
+              0,
+              2
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Layers-Ground",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.08
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Gully_Cliffs",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Dirt",
+            "Repeat": [
+              0,
+              2
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Layers-Ground",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.08
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Gully_Cliffs",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Dirt",
+            "Repeat": [
+              2,
+              3
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Layers-Ground",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.08
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Aspen",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Forest_Aspen_Kweebec",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Forest_Aspen_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Forest_Autumn",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Forest_Autumn_Kweebec",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Forest_Autumn_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Forest_Gully_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    }
+  ]
+}

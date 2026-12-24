@@ -1,0 +1,143 @@
+{
+  "Default": [
+    {
+      "Block": "Deco_Bone_Pile"
+    },
+    {
+      "Block": "Deco_Bone_Skulls"
+    },
+    {
+      "Block": "Soil_Grass_Dry"
+    },
+    {
+      "Block": "Soil_Dirt_Dry"
+    },
+    {
+      "Block": "Soil_Dirt"
+    },
+    {
+      "Block": "Soil_Sand_White"
+    },
+    {
+      "Block": "Soil_Sand_Red"
+    },
+    {
+      "Block": "Soil_Sand"
+    },
+    {
+      "Block": "Soil_Mud_Dry"
+    },
+    {
+      "Block": "Soil_Dirt_Poisoned"
+    },
+    {
+      "Block": "Soil_Roots_Poisoned"
+    },
+    {
+      "Block": "Soil_Gravel_Sand"
+    },
+    {
+      "Block": "Soil_Gravel_Sand_White"
+    },
+    {
+      "Block": "Soil_Hive"
+    },
+    {
+      "Block": "Soil_Hive"
+    },
+    {
+      "Block": "Rock_Sandstone"
+    },
+    {
+      "Block": "Rock_Sandstone_Brick"
+    },
+    {
+      "Block": "Rock_Sandstone_Cobble"
+    },
+    {
+      "Block": "Rock_Sandstone_White"
+    },
+    {
+      "Block": "Rock_Sandstone_Red"
+    },
+    {
+      "Block": "Soil_Clay"
+    },
+    {
+      "Block": "Rock_Volcanic"
+    },
+    {
+      "Block": "Rock_Volcanic_Cracked_Lava"
+    },
+    {
+      "Block": "Ore_Copper_Sandstone"
+    },
+    {
+      "Block": "Ore_Copper_Stone"
+    },
+    {
+      "Block": "Ore_Iron_Sandstone"
+    },
+    {
+      "Block": "Ore_Iron_Stone"
+    },
+    {
+      "Block": "Ore_Silver_Sandstone"
+    },
+    {
+      "Block": "Ore_Silver_Stone"
+    },
+    {
+      "Block": "Ore_Silver_Volcanic"
+    },
+    {
+      "Block": "Ore_Gold_Sandstone"
+    },
+    {
+      "Block": "Ore_Gold_Stone"
+    },
+    {
+      "Block": "Ore_Gold_Volcanic"
+    },
+    {
+      "Block": "Ore_Cobalt_Shale"
+    },
+    {
+      "Block": "Ore_Cobalt_Shale"
+    },
+    {
+      "Block": "Ore_Thorium_Sandstone"
+    },
+    {
+      "Block": "Ore_Thorium_Sandstone"
+    },
+    {
+      "Block": "Ore_Thorium_Sandstone"
+    },
+    {
+      "Block": "Plant_Grass_Arid_Tall"
+    },
+    {
+      "Block": "Plant_Grass_Arid"
+    },
+    {
+      "Block": "Rubble_Sandstone_Medium"
+    },
+    {
+      "Block": "Plant_Bramble_Dry_Magic"
+    },
+    {
+      "Block": "Plant_Bramble_Dead_Twisted"
+    },
+    {
+      "Block": "Plant_Bramble_Dead_Lavathorn"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Cap_Green"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Flatcap_Green"
+    }
+  ],
+  "Type": "Replacement"
+}

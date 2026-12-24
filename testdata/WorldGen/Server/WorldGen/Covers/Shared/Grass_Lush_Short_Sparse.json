@@ -1,0 +1,80 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Plains_Gorge_Tier2",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lush_Birch"
+          ]
+        },
+        "Threshold": [
+          0.54,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass",
+      "Density": 0.4
+    },
+    {
+      "Biome": "Custom_River_Plains_Gorge_Tier3",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lush_Birch"
+          ]
+        },
+        "Threshold": [
+          0.54,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass",
+      "Density": 0.4
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Cold_Barren",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Barrel",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Furniture_Ancient_Crate",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Density": [
+            0.25,
+            1
+          ],
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0.95,
+          1
+        ]
+      },
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Cold_Kelp",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Barrel",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Furniture_Ancient_Crate",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Density": [
+            0.25,
+            1
+          ],
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0.95,
+          1
+        ]
+      },
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Cold_Reef",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Barrel",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Furniture_Ancient_Crate",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Density": [
+            0.25,
+            1
+          ],
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0.95,
+          1
+        ]
+      },
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Cold_Sandy",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Barrel",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Furniture_Ancient_Crate",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Density": [
+            0.25,
+            1
+          ],
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0.95,
+          1
+        ]
+      },
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Temperate_Barren",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Barrel",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Furniture_Ancient_Crate",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Density": [
+            0.25,
+            1
+          ],
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0.95,
+          1
+        ]
+      },
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Temperate_Kelp",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Barrel",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Furniture_Ancient_Crate",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Density": [
+            0.25,
+            1
+          ],
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0.95,
+          1
+        ]
+      },
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Temperate_Reef",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Barrel",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Furniture_Ancient_Crate",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Density": [
+            0.25,
+            1
+          ],
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0.95,
+          1
+        ]
+      },
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Temperate_Sandy",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Barrel",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Furniture_Ancient_Crate",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Density": [
+            0.25,
+            1
+          ],
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0.95,
+          1
+        ]
+      },
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Tropical_Barren",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Barrel",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Furniture_Ancient_Crate",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Density": [
+            0.25,
+            1
+          ],
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0.95,
+          1
+        ]
+      },
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Tropical_Kelp",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Barrel",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Furniture_Ancient_Crate",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Density": [
+            0.25,
+            1
+          ],
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0.95,
+          1
+        ]
+      },
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Tropical_Reef",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Barrel",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Furniture_Ancient_Crate",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Density": [
+            0.25,
+            1
+          ],
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0.95,
+          1
+        ]
+      },
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Tropical_Sandy",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Barrel",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Furniture_Ancient_Crate",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Density": [
+            0.25,
+            1
+          ],
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0.95,
+          1
+        ]
+      },
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Tropical_Tubes",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Barrel",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Furniture_Ancient_Crate",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Density": [
+            0.25,
+            1
+          ],
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0.95,
+          1
+        ]
+      },
+      "Density": 0.015
+    }
+  ]
+}

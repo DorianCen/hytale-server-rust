@@ -1,0 +1,115 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Savannah_Boab",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Poisoned",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Poisoned_Savannah"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.15
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_With_Mud_Dry_And_Hive",
+      "Density": 0.0025
+    },
+    {
+      "Biome": "Tile_Savannah_Forest",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Poisoned",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Poisoned_Savannah"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.15
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_With_Mud_Dry_And_Hive",
+      "Density": 0.0025
+    },
+    {
+      "Biome": "Tile_Savannah_Plains",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Poisoned",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Poisoned_Savannah"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.15
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_With_Mud_Dry_And_Hive",
+      "Density": 0.0025
+    }
+  ]
+}

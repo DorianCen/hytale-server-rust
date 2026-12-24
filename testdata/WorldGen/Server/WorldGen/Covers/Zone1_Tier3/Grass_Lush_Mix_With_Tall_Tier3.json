@@ -1,0 +1,133 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Moss",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common_Medium"
+          ]
+        },
+        "Threshold": [
+          0.66,
+          0.77
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Pathway_With_Full",
+      "Density": 0.5
+    },
+    {
+      "Biome": "Custom_Lake_Moss",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common_Medium"
+          ]
+        },
+        "Threshold": [
+          0.66,
+          0.77
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Pathway_With_Full",
+      "Density": 0.5
+    },
+    {
+      "Biome": "Custom_River_Forest_Moss",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common_Medium"
+          ]
+        },
+        "Threshold": [
+          0.66,
+          0.77
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Pathway_With_Full",
+      "Density": 0.5
+    }
+  ]
+}

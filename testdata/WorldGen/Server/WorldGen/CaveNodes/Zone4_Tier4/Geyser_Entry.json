@@ -1,0 +1,26 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Geyser.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Geyser_Type_1_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

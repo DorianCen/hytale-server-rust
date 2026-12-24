@@ -1,0 +1,40 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Forest_Roots",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rubble_Slate_Medium",
+          "SeedIndex": 0,
+          "Weight": 0.72
+        },
+        {
+          "Block": "Rubble_Slate",
+          "SeedIndex": 1,
+          "Weight": 0.38
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "CellMode": "DISTANCE",
+          "Jitter": 0.5,
+          "Density": [
+            0,
+            0.025
+          ],
+          "Scale": 0.2
+        },
+        "Threshold": [
+          0,
+          0.56
+        ]
+      },
+      "Parent": "Match_Rock_Slate",
+      "Density": 0.35
+    }
+  ]
+}

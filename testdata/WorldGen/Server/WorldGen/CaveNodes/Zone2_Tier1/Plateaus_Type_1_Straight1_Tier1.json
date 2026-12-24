@@ -1,0 +1,40 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Plateaus.Type_1.Straight1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Plateaus_Type_1_Straight1_Tier1"
+      ],
+      "PitchAdd": [
+        -5,
+        5
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Plateaus_Type_1_Cavern1"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "Radius": [
+    1
+  ],
+  "Length": [
+    5
+  ]
+}

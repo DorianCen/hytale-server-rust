@@ -1,0 +1,47 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Town_Wastes_Ash",
+      "Order": 20,
+      "ConvertedPin": true,
+      "SeedIndex": 20,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Red",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Red",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.06
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          72,
+          73
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_And_Mud",
+      "Density": 0.35
+    }
+  ]
+}

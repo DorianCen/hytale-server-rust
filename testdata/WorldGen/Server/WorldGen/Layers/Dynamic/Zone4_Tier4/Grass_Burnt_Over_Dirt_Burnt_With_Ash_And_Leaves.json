@@ -1,0 +1,154 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "$Comment": "This layer adds dirt pathways.",
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Ash"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Burnt",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light_1"
+          ]
+        },
+        "Threshold": [
+          0.01,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Burnt"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Burnt",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Medium_1"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      }
+    },
+    {
+      "$Comment": "This layer adds leaves around trees in the forest.",
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Leaves"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light_3"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.99
+        ]
+      }
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Ash",
+            "Repeat": 3
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Medium_2"
+          ]
+        },
+        "Threshold": [
+          0.74,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Burnt"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Burnt",
+            "Repeat": 3
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Ghost",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Forest_Ghost_Town",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Forest_Ghost_Village",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

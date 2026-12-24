@@ -1,0 +1,37 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Forest-Boulders",
+    "Scale": 0.04,
+    "Density": 0.3,
+    "Jitter": 0.9
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "3.14159",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 3,
+      "Persistence": 0.5,
+      "Scale": 0.01
+    },
+    "Threshold": 0.3
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Swamp_Tier3",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Small.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Stone.Small.*"
+        }
+      ]
+    }
+  ]
+}

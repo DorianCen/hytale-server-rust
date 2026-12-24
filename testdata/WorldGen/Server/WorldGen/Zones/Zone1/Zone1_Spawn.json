@@ -1,0 +1,51 @@
+{
+  "SeedName": "Zone1_Spawn",
+  "Worlds": [
+    {
+      "World": "Default",
+      "Order": 3,
+      "ConvertedPin": true,
+      "Colors": [
+        {
+          "Color": "#ff0000",
+          "Rank": 0,
+          "ConvertedPin": true
+        }
+      ],
+      "UniqueZones": []
+    },
+    {
+      "World": "Instance_Default_Old",
+      "Order": 3,
+      "ConvertedPin": true,
+      "Colors": [],
+      "UniqueZones": [
+        {
+          "Color": "#ff0000",
+          "ParentColors": [
+            "#78ff27"
+          ],
+          "Radius": 3,
+          "Padding": 2,
+          "Rank": 0,
+          "ConvertedPin": true
+        }
+      ]
+    }
+  ],
+  "CaveConfig": "Zone1_Spawn",
+  "BiomeGenerator": {
+    "GridGenerator": {
+      "Seed": "Grasslands-Biomes-Distrobution",
+      "Scale": 0.004
+    }
+  },
+  "Discovery": {
+    "ZoneName": "Emerald_Wilds",
+    "Display": true,
+    "Major": true,
+    "Duration": 4.0,
+    "FadeInDuration": 1.5,
+    "FadeOutDuration": 1.5
+  }
+}

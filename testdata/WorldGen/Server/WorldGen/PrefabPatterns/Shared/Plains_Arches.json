@@ -1,0 +1,453 @@
+{
+  "GridGenerator": {
+    "Scale": 0.02,
+    "Density": 0.15,
+    "Jitter": 0.3
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "Displacement": [
+    -4
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Fir",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Fir.Large.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Fir.Small.*",
+          "Weight": 3
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Redwood",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Redwood.Large.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Redwood.Small.*",
+          "Weight": 3
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Fir",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Fir.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Fir.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Redwood",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Redwood.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Redwood.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Tundra",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Tundra.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Tundra.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Cedar",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Cedar.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Cedar.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Cedar_Mixed",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Cedar.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Cedar.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Cedar",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Cedar.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Cedar.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Cedar_Mixed",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Cedar.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Cedar.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Frozen",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Snowy.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Snowy.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Tundra",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Tundra.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Tundra.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Frozen",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Snowy.Large.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Snowy.Small.*",
+          "Weight": 3
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Tundra",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Fir.Large.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Fir.Small.*",
+          "Weight": 3
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Cedar_Mixed",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Cedar.Large.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Cedar.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Snowy.Large.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Snowy.Small.*",
+          "Weight": 3
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Tundra",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Fir.Large.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Fir.Small.*",
+          "Weight": 3
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Frozen",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Snowy.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Snowy.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Frozen_Light",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Snowy.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Snowy.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Frozen_Light",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Snowy.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Snowy.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Frozen_Frost",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Snowy.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Snowy.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Frozen_Frost",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Snowy.Large.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Snowy.Small.*",
+          "Weight": 3
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Frozen",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Snowy.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Snowy.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Frozen_Light",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Snowy.Large.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Snowy.Small.*",
+          "Weight": 0.75
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen_Frost",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Snowy.Large.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Arches.Snowy.Small.*",
+          "Weight": 3
+        }
+      ]
+    }
+  ]
+}

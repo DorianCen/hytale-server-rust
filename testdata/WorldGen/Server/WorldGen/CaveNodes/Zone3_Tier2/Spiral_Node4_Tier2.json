@@ -1,0 +1,32 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Shallow.Spiral.Node4",
+  "Children": [
+    {
+      "$Comment": "Top",
+      "SeedIndex": 0,
+      "Node": [
+        "Spiral_Straight1_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        0,
+        0,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Priority": 1,
+  "Environment": "Env_Zone3_Caves_Forests",
+  "Prefab": [
+    "Cave.Nodes.Tree_Spiral.Side.Tree_Spiral_Side_004"
+  ],
+  "Mask": "Protect_Spiral_Wood_And_Plants"
+}

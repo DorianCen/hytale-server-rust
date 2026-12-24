@@ -1,0 +1,39 @@
+{
+  "Zones": [
+    {
+      "Zone": "Zone1_Spawn",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Name": "Spawn",
+      "Prefabs": [
+        {
+          "Prefab": "Spawn.Room.*",
+          "Weight": 1
+        }
+      ],
+      "Config": {
+        "Mask": "Replace_All_For_Quartzite_Rocks",
+        "Rotations": [
+          "ROTATION_270"
+        ],
+        "BiomeMask": [
+          "Plains_Spawn"
+        ],
+        "Anchor": {
+          "X": 0,
+          "Y": 0
+        },
+        "SpawnOffset": {
+          "X": 0,
+          "Y": 3,
+          "Z": 16
+        },
+        "IsSpawn": true,
+        "ExclusionRadius": 300,
+        "BorderExclusion": 30,
+        "MaxDistance": 30
+      }
+    }
+  ]
+}

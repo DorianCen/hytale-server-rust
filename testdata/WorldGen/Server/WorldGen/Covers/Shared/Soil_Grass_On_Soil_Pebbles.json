@@ -1,0 +1,166 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Forest_Birch",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pebbles",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_River_Forest_Aspen",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pebbles",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_River_Plains_Gorge_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pebbles",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallgrass",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pebbles",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_River_Forest_Autumn",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pebbles",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_River_Plains_Gorge_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pebbles",
+      "Density": 1
+    }
+  ]
+}

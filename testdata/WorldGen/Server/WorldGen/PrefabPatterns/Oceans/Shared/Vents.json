@@ -1,0 +1,75 @@
+{
+  "GridGenerator": {
+    "Seed": "Oceans-Vents",
+    "Scale": 0.09,
+    "Jitter": 0.5
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      18,
+      19
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Oceans_Seaweed_Plants_Patches",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 3,
+      "Persistence": 0.5,
+      "Scale": 0.08
+    },
+    "Threshold": [
+      0.68,
+      1
+    ]
+  },
+  "Mask": "Replace_All_For_Coral",
+  "Displacement": [
+    -2,
+    1
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Cold_Trench",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Ocean.Vent.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Temperate_Trench",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Ocean.Vent.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Tropical_Trench",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Ocean.Vent.*"
+        }
+      ]
+    }
+  ]
+}

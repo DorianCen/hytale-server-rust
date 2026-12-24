@@ -1,0 +1,186 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Volcanic"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Firelands-Base",
+              "Formula": "INVERTED",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.001,
+              "Normalize": [
+                0,
+                0.5
+              ]
+            },
+            {
+              "Type": "SUM",
+              "Noise": [
+                {
+                  "Type": "DISTORTED",
+                  "Noise": {
+                    "Type": "DISTANCE",
+                    "Seed": "Firelands_Biomes_Pattern",
+                    "DistanceMode": "NATURAL",
+                    "Distance2Mode": "DIV",
+                    "Scale": 0.003,
+                    "Jitter": 0.711
+                  },
+                  "Randomizer": {
+                    "Generators": [
+                      {
+                        "Amplitude": 30,
+                        "Noise": {
+                          "Type": "SIMPLEX",
+                          "Seed": "Firelands-Hills",
+                          "Octaves": 4,
+                          "Persistence": 0.3,
+                          "Scale": 0.008
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Type": "DISTANCE",
+                  "Seed": "Lava_Cracks",
+                  "DistanceMode": "NATURAL",
+                  "DistanceRange": [
+                    1,
+                    3
+                  ],
+                  "Distance2Mode": "DIV",
+                  "Formula": "SQUARED",
+                  "Scale": 0.05,
+                  "Jitter": 0.75
+                }
+              ],
+              "Factors": [
+                0.9,
+                0.1
+              ]
+            }
+          ]
+        },
+        "Threshold": [
+          0.87,
+          1
+        ]
+      },
+      "Min": 110,
+      "Max": 255
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MULTIPLY",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Base",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.001,
+          "Normalize": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "DISTANCE",
+                "Seed": "Firelands_Biomes_Pattern",
+                "DistanceMode": "NATURAL",
+                "Distance2Mode": "DIV",
+                "Scale": 0.003,
+                "Jitter": 0.711
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 30,
+                    "Noise": {
+                      "Type": "SIMPLEX",
+                      "Seed": "Firelands-Hills",
+                      "Octaves": 4,
+                      "Persistence": 0.3,
+                      "Scale": 0.008
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Lava_Cracks",
+              "DistanceMode": "NATURAL",
+              "DistanceRange": [
+                1,
+                3
+              ],
+              "Distance2Mode": "DIV",
+              "Formula": "SQUARED",
+              "Scale": 0.05,
+              "Jitter": 0.75
+            }
+          ],
+          "Factors": [
+            0.9,
+            0.1
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0.87,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Forest_Ghost",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Roots",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Swamp",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Geysers",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

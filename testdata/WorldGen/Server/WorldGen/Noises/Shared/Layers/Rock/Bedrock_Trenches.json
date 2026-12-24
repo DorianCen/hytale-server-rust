@@ -1,0 +1,8 @@
+{
+  "Type": "OLD_SIMPLEX",
+  "Seed": "Rock_Outcrops",
+  "FractalMode": "OLDSCHOOL",
+  "Octaves": 4,
+  "Persistence": 0.4,
+  "Scale": 0.05
+}

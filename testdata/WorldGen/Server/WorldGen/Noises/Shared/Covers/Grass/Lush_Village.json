@@ -1,0 +1,7 @@
+{
+  "Type": "SIMPLEX",
+  "Seed": "Forest_Cover",
+  "Octaves": 3,
+  "Persistence": 0.5,
+  "Scale": 0.04
+}

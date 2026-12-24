@@ -1,0 +1,292 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Shore_Cold_Tier1",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rubble_Shale",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Rubble_Shale_Medium",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Trenches"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.12
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          77,
+          78,
+          113,
+          114
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 0.375
+    },
+    {
+      "Biome": "Custom_Trenches_Cold_Tier1",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Rubble_Shale",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Rubble_Shale_Medium",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Trenches"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.12
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          77,
+          78,
+          113,
+          114
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 0.375
+    },
+    {
+      "Biome": "Tile_Shore_Cold_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rubble_Shale",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Rubble_Shale_Medium",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Trenches"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.12
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          77,
+          78,
+          113,
+          114
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 0.375
+    },
+    {
+      "Biome": "Custom_Trenches_Cold_Tier2",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Rubble_Shale",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Rubble_Shale_Medium",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Trenches"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.12
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          77,
+          78,
+          113,
+          114
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 0.375
+    },
+    {
+      "Biome": "Tile_Shore_Cold_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rubble_Shale",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Rubble_Shale_Medium",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Trenches"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.12
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          77,
+          78,
+          113,
+          114
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 0.375
+    },
+    {
+      "Biome": "Custom_Trenches_Cold_Tier3",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Rubble_Shale",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Rubble_Shale_Medium",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Trenches"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.12
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          77,
+          78,
+          113,
+          114
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 0.375
+    }
+  ]
+}

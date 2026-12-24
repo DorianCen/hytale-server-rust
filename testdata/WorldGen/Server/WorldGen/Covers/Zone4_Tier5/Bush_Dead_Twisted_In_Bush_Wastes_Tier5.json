@@ -1,0 +1,58 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Forest_Roots",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wastes"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.36
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Burnt",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Roots",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wastes"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.36
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Burnt",
+      "Density": 0.6
+    }
+  ]
+}

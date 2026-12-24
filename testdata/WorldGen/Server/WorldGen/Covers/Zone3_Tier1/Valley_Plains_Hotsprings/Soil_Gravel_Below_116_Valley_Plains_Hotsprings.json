@@ -1,0 +1,42 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Plains_Hotsprings",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          116
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    }
+  ]
+}

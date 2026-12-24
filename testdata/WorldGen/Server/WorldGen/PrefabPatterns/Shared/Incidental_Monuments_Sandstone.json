@@ -1,0 +1,131 @@
+{
+  "GridGenerator": {
+    "Seed": "HiddenOasis-Monuments",
+    "Scale": 0.015,
+    "Density": 0.2,
+    "Jitter": 0.5
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      101,
+      101,
+      105,
+      105,
+      126,
+      126,
+      128,
+      128
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MULTIPLY",
+      "Noise": [
+        {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MULTIPLY",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Drylands-Biomes-Distrobution",
+                "Scale": 0.0011,
+                "Jitter": 0.5,
+                "DistanceRange": 70,
+                "Formula": "INVERTED",
+                "CellMode": "DISTANCE",
+                "Density": 1,
+                "Normalize": [
+                  0,
+                  0.35
+                ]
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Drylands-HiddenOasis2",
+                "FractalMode": "OLDSCHOOL",
+                "Octaves": 2,
+                "Persistence": 0.3,
+                "Scale": 0.015
+              }
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 10,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Drylands-Randomizer",
+                  "Formula": "SQUARED",
+                  "Octaves": 3,
+                  "Persistence": 0.8,
+                  "Scale": 0.02
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "CELL",
+          "Seed": "HiddenOasis-Pillars",
+          "Scale": 0.05,
+          "Jitter": 0.75,
+          "DistanceRange": 1.5,
+          "CellMode": "DISTANCE",
+          "Density": 0.05,
+          "Normalize": [
+            0.6,
+            0.6
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0.01,
+      0.68
+    ]
+  },
+  "Mask": "Replace_All_For_Sandstone_Rocks_And_Vine",
+  "Displacement": 2,
+  "DeepSearch": false,
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier2",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Oasis.Rock_Camp.*",
+          "Weight": 100
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier3",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Oasis.Rock_Camp.*",
+          "Weight": 100
+        }
+      ]
+    }
+  ]
+}

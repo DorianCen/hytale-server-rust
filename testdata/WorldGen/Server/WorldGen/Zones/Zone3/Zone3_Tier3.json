@@ -1,0 +1,80 @@
+{
+  "SeedName": "Zone3_Tier3",
+  "Worlds": [
+    {
+      "World": "Default",
+      "Order": 21,
+      "ConvertedPin": true,
+      "Colors": [
+        {
+          "Color": "#0779d1",
+          "Rank": 0,
+          "ConvertedPin": true
+        },
+        {
+          "Color": "#ffffff",
+          "Rank": 9,
+          "ConvertedPin": true
+        }
+      ],
+      "UniqueZones": []
+    },
+    {
+      "World": "Instance_Default_Old",
+      "Order": 21,
+      "ConvertedPin": true,
+      "Colors": [
+        {
+          "Color": "#0779d1",
+          "Rank": 0,
+          "ConvertedPin": true
+        },
+        {
+          "Color": "#ffffff",
+          "Rank": 9,
+          "ConvertedPin": true
+        }
+      ],
+      "UniqueZones": []
+    }
+  ],
+  "CaveConfig": "Zone3_Tier3",
+  "BiomeGenerator": {
+    "GridGenerator": {
+      "Scale": 0.003,
+      "Randomizer": {
+        "Generators": [
+          {
+            "SeedIndex": 0,
+            "Noise": {
+              "Type": "OLD_SIMPLEX",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.005
+            },
+            "Amplitude": 150
+          },
+          {
+            "SeedIndex": 1,
+            "Noise": {
+              "Type": "OLD_SIMPLEX",
+              "Octaves": 4,
+              "Persistence": 0.5,
+              "Scale": 0.025
+            },
+            "Amplitude": 40
+          }
+        ]
+      }
+    }
+  },
+  "Discovery": {
+    "ZoneName": "Whisperfrost_Frontiers",
+    "Display": true,
+    "SoundEventId": "SFX_Discovery_Z3_Medium",
+    "Major": true,
+    "Duration": 4.0,
+    "FadeInDuration": 1.5,
+    "FadeOutDuration": 1.5
+  }
+}

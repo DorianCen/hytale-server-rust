@@ -1,0 +1,110 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Scrub_Tar_Pits_Tier2",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Deco_Bone_Skulls",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Deco_Bone_Pile",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Red",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Scrub_Tar_Pit_Bones",
+          "Scale": 0.077,
+          "CellMode": "DISTANCE",
+          "Jitter": 0.75,
+          "Density": [
+            0,
+            0.4
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_And_Rock_Sandstone_Red_With_Clay_And_Mud",
+      "Density": 0.05
+    },
+    {
+      "Biome": "Custom_Scrub_Tar_Pits_Tier3",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Deco_Bone_Skulls",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Deco_Bone_Pile",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Red",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Scrub_Tar_Pit_Bones",
+          "Scale": 0.077,
+          "CellMode": "DISTANCE",
+          "Jitter": 0.75,
+          "Density": [
+            0,
+            0.4
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_And_Rock_Sandstone_Red_With_Clay_And_Mud",
+      "Density": 0.05
+    }
+  ]
+}

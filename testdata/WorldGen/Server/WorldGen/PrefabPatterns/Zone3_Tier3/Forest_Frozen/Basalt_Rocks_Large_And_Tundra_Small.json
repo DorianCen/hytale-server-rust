@@ -1,0 +1,28 @@
+{
+  "GridGenerator": {
+    "Scale": 0.04,
+    "Density": 0.18,
+    "Jitter": 1
+  },
+  "ParentBlocks": "Match_Soils_With_Dirt_And_Gravel_And_Cold_And_Pebbles_Frozen",
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Frozen",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Tundra.Small.*",
+          "Weight": 0.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Leaves"
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Soil_Dirt",
+            "Repeat": [
+              3,
+              5
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Layers-Ground",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.08
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Layer-Forest-Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 5,
+          "Persistence": 0.6,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.36
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Grass_Full"
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Soil_Dirt",
+            "Repeat": [
+              3,
+              5
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Layers-Ground",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.08
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Forest-Azure-Grass",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 5,
+          "Persistence": 0.5,
+          "Scale": 0.06
+        },
+        "Threshold": [
+          0,
+          0.43
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Grass"
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Soil_Dirt",
+            "Repeat": [
+              3,
+              5
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Layers-Ground",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.08
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Azure",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

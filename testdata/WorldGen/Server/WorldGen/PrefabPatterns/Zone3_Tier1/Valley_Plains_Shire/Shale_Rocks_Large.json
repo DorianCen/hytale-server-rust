@@ -1,0 +1,57 @@
+{
+  "GridGenerator": {
+    "Scale": 0.1,
+    "Density": 0.4,
+    "Jitter": 0.8
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED_SQRT"
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "Grasslands-River-Noise",
+          "Formula": "INVERTED",
+          "DistanceMode": "NATURAL",
+          "Distance2Mode": "DIV",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.02,
+          "Normalize": [
+            0.0,
+            0.005
+          ]
+        }
+      ],
+      "Factors": [
+        0.90,
+        0.40
+      ]
+    },
+    "Threshold": [
+      0.0,
+      0.7
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Plains_Shire",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Shale.Large.*"
+        }
+      ]
+    }
+  ]
+}

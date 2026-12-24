@@ -1,0 +1,85 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Tallgrass",
+      "Order": 20,
+      "ConvertedPin": true,
+      "SeedIndex": 20,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Yellow",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Violet_Yellow"
+          ]
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full",
+      "Density": 0.025
+    },
+    {
+      "Biome": "Custom_Plains_Tallgrass_Trork",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Yellow",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Violet_Yellow"
+          ]
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full",
+      "Density": 0.025
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallsgrass",
+      "Order": 18,
+      "ConvertedPin": true,
+      "SeedIndex": 18,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Yellow",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Violet_Yellow"
+          ]
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full",
+      "Density": 0.025
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "Type": "Custom",
+  "SeedName": "Valley_Forest_Cedar",
+  "Zones": [
+    {
+      "Zone": "Zone3_Tier2",
+      "Order": 10,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED_SQRT",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.004
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Base"
+          ],
+          "Formula": "INVERTED"
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base-2",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED_SQRT",
+          "Octaves": 4,
+          "Persistence": 0.6,
+          "Scale": 0.03
+        }
+      ],
+      "Factors": [
+        0.2,
+        0.2,
+        0.6
+      ]
+    },
+    "Keys": [
+      0.565,
+      0.6
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            111,
+            113,
+            118,
+            122,
+            139,
+            142,
+            144,
+            145,
+            146
+          ],
+          "Values": [
+            1,
+            0.94,
+            0.92,
+            0.86,
+            0.7,
+            0.65,
+            0.6,
+            0.51,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            108,
+            110,
+            114,
+            118,
+            135,
+            137,
+            139,
+            140,
+            141
+          ],
+          "Values": [
+            1,
+            0.94,
+            0.92,
+            0.86,
+            0.7,
+            0.65,
+            0.6,
+            0.51,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Shale"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "886E35"
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "87733F"
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Biome1_Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone3_Forests"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone3_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone3_Outlander_Village"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Outlanders_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "DISTORTED",
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED_SQRT"
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Base"
+          ],
+          "Formula": "INVERTED",
+          "Normalize": [
+            0.35,
+            0.55
+          ]
+        }
+      ],
+      "Factors": [
+        0.6,
+        0.4
+      ]
+    },
+    "Randomizer": {
+      "Generators": [
+        {
+          "Amplitude": 15,
+          "Noise": {
+            "Type": "SIMPLEX",
+            "Seed": "Grasslands-River-Noise",
+            "Octaves": 3,
+            "Persistence": 0.6,
+            "Scale": 0.006
+          }
+        }
+      ]
+    }
+  },
+  "MapColor": "#915d37",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "MIN",
+            "Noise": [
+              "River"
+            ],
+            "Formula": "INVERTED_RIDGED_SQRT"
+          },
+          {
+            "Type": "MIN",
+            "Noise": [
+              "Base"
+            ],
+            "Formula": "INVERTED",
+            "Normalize": [
+              0.37,
+              0.55
+            ]
+          }
+        ],
+        "Factors": [
+          0.6,
+          0.4
+        ]
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 15,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Octaves": 3,
+              "Persistence": 0.6,
+              "Scale": 0.006
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0.7,
+      1
+    ],
+    "BiomeMask": [
+      "Forest_Cedar"
+    ],
+    "Priority": 1
+  }
+}

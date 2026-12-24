@@ -1,0 +1,31 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Caldera_Forest_Ghost",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Swamp"
+          ]
+        },
+        "Threshold": [
+          0.72,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Grass_And_Sand",
+      "Density": 0.4
+    }
+  ]
+}

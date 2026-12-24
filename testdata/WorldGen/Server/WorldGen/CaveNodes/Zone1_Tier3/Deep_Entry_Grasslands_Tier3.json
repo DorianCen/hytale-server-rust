@@ -1,0 +1,131 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Deep.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Deep_Type_0_Entry_Grasslands_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Deep_Type_1_Entry_Grasslands_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Goblin",
+      "SeedIndex": 2,
+      "Node": [
+        "Deep_Type_3_Entry_Grasslands_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Spider",
+      "SeedIndex": 3,
+      "Node": [
+        "Deep_Type_4_Entry_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Water",
+      "SeedIndex": 4,
+      "Node": [
+        "Deep_Type_5_Entry_Grasslands_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "lava",
+      "SeedIndex": 5,
+      "Node": [
+        "Type_6_Entry_Grasslands_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "boomshroom",
+      "SeedIndex": 6,
+      "Node": [
+        "Type_7_Entry_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

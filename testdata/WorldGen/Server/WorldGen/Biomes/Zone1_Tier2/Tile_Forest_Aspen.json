@@ -1,0 +1,212 @@
+{
+  "Type": "Tile",
+  "SeedName": "Forest_Aspen",
+  "Zones": [
+    {
+      "Zone": "Zone1_Tier2",
+      "Order": 0,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Gully_Cliffs",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 4,
+      "Persistence": 0.4,
+      "Scale": 0.05
+    },
+    "Keys": [
+      0.4,
+      0.5,
+      0.6
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            114,
+            115,
+            117,
+            122,
+            132,
+            139
+          ],
+          "Values": [
+            1,
+            0.9,
+            0.78,
+            0.782,
+            0.625,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            114,
+            115,
+            117,
+            123,
+            133,
+            140
+          ],
+          "Values": [
+            1,
+            0.9,
+            0.8,
+            0.75,
+            0.625,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 2,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            114,
+            115,
+            117,
+            123,
+            126,
+            140
+          ],
+          "Values": [
+            1,
+            0.9,
+            0.8,
+            0.73,
+            0.732,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0xe0962e",
+          "Weight": 30
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "0x55881a",
+          "Weight": 70
+        }
+      ],
+      "Noise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "OLD_SIMPLEX",
+            "Seed": "Grasslands-Tint-Forest",
+            "FractalMode": "OLDSCHOOL",
+            "Octaves": 4,
+            "Persistence": 0.5,
+            "Scale": 0.07
+          },
+          {
+            "Type": "OLD_SIMPLEX",
+            "Seed": "Grasslands-Layer-Forest-Patches",
+            "FractalMode": "OLDSCHOOL",
+            "Formula": "RIDGED_SQRT",
+            "Octaves": 2,
+            "Persistence": 0.3,
+            "Scale": 0.02
+          }
+        ],
+        "Factors": [
+          0.4,
+          0.6
+        ]
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Forests"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone1_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-River-Noise",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED_RIDGED",
+        "Octaves": 3,
+        "Persistence": 0.3,
+        "Scale": 0.004
+      },
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Plains-Heightmap",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED",
+        "Octaves": 3,
+        "Persistence": 0.1,
+        "Scale": 0.02
+      }
+    ],
+    "Factors": [
+      0.8,
+      0.2
+    ]
+  },
+  "MapColor": "#4e8015",
+  "Weight": 12.5,
+  "SizeModifier": 1
+}

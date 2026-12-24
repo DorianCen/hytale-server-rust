@@ -1,0 +1,30 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Level_1_Stair_001"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        0,
+        0,
+        5
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Stone.Entrance.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

@@ -1,0 +1,36 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Arid_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 1,
+          "Weight": 0.7
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid_Bushland"
+          ]
+        },
+        "Threshold": [
+          0.35,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Dry_And_Dirt",
+      "Density": 0.02
+    }
+  ]
+}

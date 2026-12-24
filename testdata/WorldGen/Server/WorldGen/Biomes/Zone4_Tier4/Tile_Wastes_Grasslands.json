@@ -1,0 +1,189 @@
+{
+  "Type": "Tile",
+  "SeedName": "Wastes_Grasslands",
+  "Zones": [
+    {
+      "Zone": "Zone4_Tier4",
+      "Order": 4,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      126,
+      142,
+      170
+    ],
+    "Values": [
+      1,
+      0.5,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Basalt"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "786133",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "766633",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Base-Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Color": "74603D",
+            "Weight": 50
+          },
+          {
+            "SeedIndex": 1,
+            "Color": "685943",
+            "Weight": 50
+          }
+        ],
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base-Tint",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "NoiseMask": {
+          "Noise": {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Grasslands-Height-Threshold",
+                "FractalMode": "OLDSCHOOL",
+                "Formula": "INVERTED",
+                "Octaves": 4,
+                "Persistence": 0.3,
+                "Scale": 0.02
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "Lava_Cracks",
+                "DistanceMode": "NATURAL",
+                "DistanceRange": [
+                  1,
+                  3
+                ],
+                "Distance2Mode": "DIV",
+                "Scale": 0.05
+              }
+            ],
+            "Factors": [
+              0.72,
+              0.28
+            ]
+          },
+          "Threshold": [
+            0.62,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone4_Wastes"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone4_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "CELL",
+        "Seed": "Lava_Cracks",
+        "DistanceMode": "NATURAL",
+        "DistanceRange": [
+          1,
+          3
+        ],
+        "CellMode": "NOISE_LOOKUP",
+        "NoiseLookup": {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Base",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.02
+        },
+        "Scale": 0.05
+      },
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Firelands-Hills",
+        "Octaves": 4,
+        "Persistence": 0.3,
+        "Scale": 0.008
+      }
+    ],
+    "Factors": [
+      0.7,
+      0.3
+    ]
+  },
+  "MapColor": "#705643",
+  "Weight": 60
+}

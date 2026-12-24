@@ -1,0 +1,135 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Pebbles_Frozen",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Oceans_Seaweed_Patches",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Lacunarity": 2.5,
+          "Scale": 0.004
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Pebbles_Frozen",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Oceans_Seaweed_Patches_Small",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Lacunarity": 2.5,
+          "Scale": 0.004
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Pebbles",
+            "Repeat": [
+              2,
+              8
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.7,
+              "Scale": 0.05
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "548888h9",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "NORMAL",
+              "Octaves": 5,
+              "Persistence": 0.8,
+              "Scale": 0.002
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "55444hh9",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "NORMAL",
+              "Octaves": 5,
+              "Persistence": 0.8,
+              "Scale": 0.02
+            }
+          ],
+          "Factors": [
+            0.7,
+            0.3
+          ]
+        },
+        "Threshold": [
+          0,
+          0.38
+        ]
+      }
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Gravel",
+            "Repeat": 2
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Cold_Kelp",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

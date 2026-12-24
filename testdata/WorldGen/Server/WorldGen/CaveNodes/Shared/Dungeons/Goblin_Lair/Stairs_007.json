@@ -1,0 +1,80 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Entrance_Mine.Stairs_007",
+  "Children": [
+    {
+      "$Comment": "up",
+      "SeedIndex": 0,
+      "Node": [
+        "Medium_008"
+      ],
+      "Offset": [
+        16,
+        -25,
+        0
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "left",
+      "SeedIndex": 1,
+      "Node": [
+        "End_Secret_001",
+        "Corridors_End_001"
+      ],
+      "Offset": [
+        0,
+        -25,
+        -16
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "down",
+      "SeedIndex": 2,
+      "Node": [
+        "Short_009"
+      ],
+      "Offset": [
+        -16,
+        -25,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "right",
+      "SeedIndex": 3,
+      "Node": [
+        "Side_004",
+        "Mineshaft_Corridors_Long_001",
+        "Transition_Goblin_Stairs"
+      ],
+      "Offset": [
+        0,
+        -25,
+        16
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Mineshafts",
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Entrance_Mine.Abandoned_Village.Stairs.*"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

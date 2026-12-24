@@ -1,0 +1,96 @@
+{
+  "GridGenerator": {
+    "Seed": "Outlander_Houses",
+    "Scale": 0.05,
+    "Density": 0.8,
+    "Jitter": 0.6
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      116,
+      150,
+      151
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "MIN",
+        "Noise": [
+          "Faction_Outlanders"
+        ],
+        "Formula": "INVERTED",
+        "Normalize": [
+          0,
+          0.8
+        ]
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 15,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Octaves": 3,
+              "Persistence": 0.6,
+              "Scale": 0.006
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0,
+      0.72
+    ]
+  },
+  "Mask": "Protect_Ice_Rocks_And_Fir_For_Rocks_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Custom_Village_Outlander_Shore_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Houses.Tier0.*",
+          "Weight": 0.8
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Npc.Outlander.Houses.Tier1.*",
+          "Weight": 0.2
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Village_Outlander_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Houses.Tier0.*",
+          "Weight": 0.8
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Npc.Outlander.Houses.Tier1.*",
+          "Weight": 0.2
+        }
+      ]
+    }
+  ]
+}

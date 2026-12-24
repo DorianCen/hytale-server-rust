@@ -1,0 +1,31 @@
+{
+  "Default": [
+    {
+      "Block": "Empty"
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Stone"
+        },
+        {
+          "Block": "Soil_Pathway"
+        },
+        {
+          "Block": "Soil_Dirt_Cold"
+        },
+        {
+          "Block": "Soil_Grass_Cold"
+        }
+      ],
+      "Rule": [
+        {
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

@@ -1,0 +1,288 @@
+{
+  "Type": "Tile",
+  "SeedName": "Forest_Moss",
+  "Zones": [
+    {
+      "Zone": "Zone1_Tier3",
+      "Order": 2,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "Gully_Cliffs",
+      "Octaves": 1,
+      "Persistence": 0.2,
+      "Scale": 0.025
+    },
+    "Keys": [
+      0.4,
+      0.5,
+      0.6
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            115,
+            116,
+            117,
+            117,
+            118,
+            122,
+            131,
+            132,
+            133
+          ],
+          "Values": [
+            1,
+            0.87,
+            0.835,
+            0.82,
+            0.78,
+            0.782,
+            0.625,
+            0.5,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            115,
+            116,
+            117,
+            117,
+            118,
+            123,
+            131,
+            132
+          ],
+          "Values": [
+            1,
+            0.87,
+            0.835,
+            0.82,
+            0.8,
+            0.75,
+            0.625,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 2,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            115,
+            116,
+            117,
+            117,
+            118,
+            123,
+            127,
+            131,
+            132
+          ],
+          "Values": [
+            1,
+            0.87,
+            0.835,
+            0.82,
+            0.8,
+            0.73,
+            0.732,
+            0.6,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "65750d",
+          "Weight": 100
+        }
+      ]
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Swamps"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone1_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "Fade": {
+    "FadeStart": 0,
+    "FadeLength": 0,
+    "TerrainStart": 5,
+    "TerrainLength": 25,
+    "FadeHeightmap": 1
+  },
+  "HeightmapNoise": {
+    "Type": "MAX",
+    "Noise": [
+      {
+        "Type": "DISTORTED",
+        "Noise": {
+          "Type": "DISTANCE",
+          "Seed": "Grasslands-Biomes-Distrobution",
+          "Distance2Mode": "DIV",
+          "Formula": "SQRT",
+          "Scale": 0.004
+        },
+        "Randomizer": {
+          "Generators": [
+            {
+              "Amplitude": 75,
+              "Noise": {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Grasslands-Base-Randomizer-1",
+                "Octaves": 3,
+                "Persistence": 0.5,
+                "Scale": 0.005
+              }
+            },
+            {
+              "Amplitude": 30,
+              "Noise": {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Grasslands-Base-Randomizer-2",
+                "Octaves": 4,
+                "Persistence": 0.5,
+                "Scale": 0.01
+              }
+            }
+          ]
+        },
+        "Normalize": [
+          0,
+          1.2
+        ]
+      },
+      {
+        "Type": "MULTIPLY",
+        "Noise": [
+          {
+            "Type": "OLD_SIMPLEX",
+            "Seed": "Grasslands-River-Noise-2",
+            "FractalMode": "OLDSCHOOL",
+            "Formula": "INVERTED_RIDGED_FIX",
+            "Octaves": 3,
+            "Persistence": 0.3,
+            "Scale": 0.01,
+            "Normalize": [
+              0,
+              0.98
+            ]
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Moss-Ponds",
+            "CellMode": "DISTANCE",
+            "Density": 0.25,
+            "Jitter": 0.6,
+            "Formula": "INVERTED_SQUARED",
+            "Scale": 0.025
+          }
+        ],
+        "Normalize": [
+          0.75,
+          0.85
+        ]
+      },
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-River-Noise",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED_RIDGED_FIX",
+        "Octaves": 3,
+        "Persistence": 0.3,
+        "Scale": 0.004,
+        "Normalize": [
+          0,
+          1.1
+        ]
+      },
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-River-Noise-2",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED_RIDGED_SQRT",
+        "Octaves": 3,
+        "Persistence": 0.3,
+        "Scale": 0.01,
+        "Normalize": [
+          0,
+          0.98
+        ]
+      },
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Base",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED",
+        "Octaves": 4,
+        "Persistence": 0.45,
+        "Scale": 0.002,
+        "Normalize": [
+          0.52,
+          0.75
+        ]
+      }
+    ]
+  },
+  "MapColor": "#65750d",
+  "Weight": 12.5,
+  "SizeModifier": 1
+}

@@ -1,0 +1,82 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Island_Cold",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Deep_And_Leaves",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Island_Temperate",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Deep_And_Leaves",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Island_Tropical",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Deep_And_Leaves",
+      "Density": 0.2
+    }
+  ]
+}

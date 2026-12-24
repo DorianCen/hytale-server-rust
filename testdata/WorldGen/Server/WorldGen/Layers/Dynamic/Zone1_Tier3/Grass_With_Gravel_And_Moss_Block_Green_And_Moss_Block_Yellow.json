@@ -1,0 +1,246 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "$Comment": "This layer places Gravel around Monuments/Ruins",
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Gravel",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Gorge"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Plant_Moss_Block_Green",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Medium_Firelands"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.34
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Plant_Moss_Block_Yellow",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Medium_Firelands"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.34
+        ]
+      }
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Mud_Dry",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-River-Noise-2",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED_RIDGED_SQRT_FIX",
+              "Octaves": 3,
+              "Persistence": 0.31,
+              "Scale": 0.01,
+              "Normalize": [
+                0,
+                0.99
+              ]
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise-3",
+              "Lacunarity": 5,
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.015,
+              "Normalize": [
+                0,
+                0.5
+              ]
+            }
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Mud_Dry",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-River-Noise-2",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED_RIDGED_SQRT",
+              "Octaves": 3,
+              "Persistence": 0.3,
+              "Scale": 0.04,
+              "Normalize": [
+                0,
+                0.85
+              ]
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise-3",
+              "Octaves": 1,
+              "Persistence": 0.1,
+              "Scale": 0.012,
+              "Normalize": [
+                0,
+                0.85
+              ]
+            }
+          ]
+        },
+        "Threshold": [
+          0.9,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 5,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Plant_Moss_Block_Green",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-River-Noise-2",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED_RIDGED_SQRT",
+              "Octaves": 3,
+              "Persistence": 0.3,
+              "Scale": 0.04,
+              "Normalize": [
+                0,
+                0.85
+              ]
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise-3",
+              "Octaves": 1,
+              "Persistence": 0.1,
+              "Scale": 0.012,
+              "Normalize": [
+                0,
+                0.85
+              ]
+            }
+          ]
+        },
+        "Threshold": [
+          0.87,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 6,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass"
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Moss",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

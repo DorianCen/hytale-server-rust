@@ -1,0 +1,84 @@
+{
+  "Type": "Custom",
+  "SeedName": "Plateau_Scrub_Bushland",
+  "Zones": [
+    {
+      "Zone": "Zone2_Tier1",
+      "Order": 9,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      210
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "da9137",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "d49837",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Plant_Grass_Sharp",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 5,
+        "Persistence": 0.6,
+        "Scale": 0.015
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Plateaus"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [],
+  "HeightmapNoise": {
+    "Type": "MIN",
+    "Noise": [
+      "Plateau_Heightmap"
+    ]
+  },
+  "MapColor": "#c89b6b",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Plateau_Heightmap"
+      ]
+    },
+    "Threshold": [
+      0,
+      0.99
+    ],
+    "BiomeMask": [
+      "Scrub_Bushland"
+    ],
+    "Priority": 3
+  }
+}

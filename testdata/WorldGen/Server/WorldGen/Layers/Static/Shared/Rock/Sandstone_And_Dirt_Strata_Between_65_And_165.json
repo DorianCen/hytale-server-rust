@@ -1,0 +1,139 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Rock_Sandstone",
+            "Repeat": [
+              0,
+              5
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "1",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED",
+              "Octaves": 4,
+              "Persistence": 0.5,
+              "Scale": 0.004
+            }
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Rock_Sandstone_White",
+            "Repeat": [
+              -15,
+              15
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "1",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED",
+              "Octaves": 4,
+              "Persistence": 0.5,
+              "Scale": 0.004
+            }
+          },
+          {
+            "SeedIndex": 2,
+            "Block": "Soil_Dirt_Dry",
+            "Repeat": [
+              -2,
+              8
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "21",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.7,
+              "Scale": 0.01
+            }
+          },
+          {
+            "SeedIndex": 3,
+            "Block": "Rock_Sandstone_Red",
+            "Repeat": [
+              -2,
+              8
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "2",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.7,
+              "Scale": 0.01
+            }
+          },
+          {
+            "SeedIndex": 4,
+            "Block": "Soil_Dirt_Dry",
+            "Repeat": [
+              -2,
+              8
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "21",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.7,
+              "Scale": 0.01
+            }
+          },
+          {
+            "SeedIndex": 5,
+            "Block": "Rock_Sandstone_White",
+            "Repeat": [
+              -15,
+              20
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "3",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED",
+              "Octaves": 4,
+              "Persistence": 0.5,
+              "Scale": 0.004
+            }
+          },
+          {
+            "SeedIndex": 6,
+            "Primitive": true,
+            "Block": "Rock_Sandstone",
+            "Repeat": 10
+          },
+          {
+            "SeedIndex": 7,
+            "Primitive": true,
+            "Block": "Rock_Sandstone_Red"
+          }
+        ]
+      },
+      "Min": 65,
+      "Max": 165
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier2",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier3",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    }
+  ]
+}

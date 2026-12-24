@@ -1,6 +1,6 @@
 # T82 — WorldGenerator runtime delta and worldgen golden migration
 
-**Status:** proposed (filed session 110)
+**Status:** done (session 110; runtime deltas, asset-graph runtime, cubic providers, build-299 worldgen dumpers/fixtures/goldens)
 **Package:** `worldgen-hytale`, `worldgen-model`, `worldgen-cli`,
 `worldgen-server`, `hytale-server`, `hytale-world`, `tools/java-dumper`, `testdata`, docs
 **Depends on:** T81, T85
@@ -85,3 +85,21 @@ cargo fmt --all -- --check
 
 - Split into Java-oracle vs Rust-runtime slices if scope exceeds ~200k tokens.
 - Chunk storage/BSON fixtures belong to T84; cubic section/packet fixtures to T85.
+- Completed implementation: `CaveSurfaceHeightTracker` + execution/cave hooks;
+  `BlockPopulator` static-layer `continue` fix; `ChunkGeneratorExecution.get_height`
+  fallback; generator work binding/cache eviction/generating counters; prefab key
+  validation/cache reset; `StagedWorldGenProvider` candidate install/epoch/rollback
+  and `AssetGeneratorReloadCoordinator`; synthetic Flat/Void/Dummy/CubicTest
+  section providers and spawn points/fallbacks; `assets::runtime` build299 graph
+  builder matching build-299 chunks (0/9216 columns), loader graph/samples and
+  zoom/climate goldens; build-299 Java dumpers and regenerated goldens.
+- Fixture migration: old folder fixture and old goldens explicitly versioned
+  under `testdata/legacy/build258/{Default,golden}`; small build-299 fixture at
+  `testdata/WorldGen/` (Default closure + six worlds + mask PNGs; prefabs from
+  `Assets/extracted`). Legacy folder-loader tests still run against the
+  versioned fixture/goldens; default CLI/server provider selection runs the
+  build-299 asset/synthetic providers.
+- Server boot regression fix: spawn search and provider height fitting discard
+  temporary generated chunks (`World::discard_chunk`) so the initial view plan,
+  load/generate/save counts and persisted region contents stay exact; tests
+  editing chunk (0,0) load it explicitly.

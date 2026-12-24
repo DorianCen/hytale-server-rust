@@ -1,0 +1,78 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Plateau-Clusters",
+    "Scale": 0.011,
+    "Density": [
+      0,
+      0.2
+    ],
+    "Jitter": 0.9
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Pattern-Monuments-Tier-1",
+          "Formula": "INVERTED_SQRT",
+          "Scale": 0.005,
+          "CellMode": "DISTANCE",
+          "Jitter": 0.75,
+          "Density": [
+            0,
+            1
+          ],
+          "Normalize": 0.6
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Caves-Density-Surface",
+          "Scale": 0.01501,
+          "Jitter": 0.4001,
+          "DistanceRange": 6,
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Density": [
+            0.7501,
+            0.9999
+          ],
+          "Normalize": 0.4501
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.99
+    ]
+  },
+  "Mask": "Replace_All_For_Soil_Sand_White",
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Savannah_Rock",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Savannah.*",
+          "Weight": 100
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Savannah_Rock",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Savannah.*",
+          "Weight": 100
+        }
+      ]
+    }
+  ]
+}

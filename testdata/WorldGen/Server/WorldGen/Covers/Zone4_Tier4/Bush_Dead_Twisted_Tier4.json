@@ -1,0 +1,133 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Forest_Swamp",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 5,
+          "Persistence": 0.5,
+          "Scale": 0.07
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          115,
+          116,
+          122,
+          123
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Poisoned",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Geysers",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 5,
+          "Persistence": 0.5,
+          "Scale": 0.07
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          115,
+          116,
+          122,
+          123
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Poisoned",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Grasslands",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 5,
+          "Persistence": 0.5,
+          "Scale": 0.07
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          115,
+          116,
+          122,
+          123
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Poisoned",
+      "Density": 0.8
+    }
+  ]
+}

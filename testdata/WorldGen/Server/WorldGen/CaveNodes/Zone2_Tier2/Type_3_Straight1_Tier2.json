@@ -1,0 +1,293 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Shallow.Type_3.Straight1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Type_3_Straight1_Tier2"
+      ],
+      "PitchAdd": [
+        -10,
+        -5
+      ],
+      "YawAdd": [
+        -55,
+        -5
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Type_3_Straight1_Tier2"
+      ],
+      "PitchAdd": [
+        5,
+        10
+      ],
+      "YawAdd": [
+        5,
+        55
+      ],
+      "Chance": 1
+    }
+  ],
+  "Prefabs": {
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Prefab": [
+          "Cave.Stalagmites.Rock_Sandstone.Ceiling.*",
+          "Cave.Stalagmites.Wood_Dry_Roots.*",
+          "Rock_Formations.Rocks.Empty.Large.*"
+        ],
+        "Weight": [
+          45,
+          45,
+          30
+        ],
+        "Config": {
+          "Rotations": [
+            "ROTATION_90",
+            "ROTATION_180"
+          ],
+          "Placement": "CEILING",
+          "Mask": "Protect_Soils_And_Rocks_For_Sandstone_Rocks",
+          "Iterations": 1,
+          "HeightThreshold": {
+            "Type": "Basic",
+            "Positions": [
+              62,
+              63,
+              100,
+              101
+            ],
+            "Values": [
+              0,
+              1,
+              1,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "ChildCountBounds": 1,
+  "Covers": [
+    {
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          97,
+          100
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Sandstone_Rocks_And_Dirt"
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "Weight": 100,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          97,
+          100
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Sandstone_Rocks_And_Dirt"
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Arid",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          85,
+          98,
+          104,
+          106,
+          108,
+          110
+        ],
+        "Values": [
+          0,
+          0.5,
+          1,
+          1,
+          0.5,
+          0
+        ]
+      },
+      "Density": 0.1
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_White",
+          "Weight": 20,
+          "Offset": 1
+        },
+        {
+          "Block": "Rubble_Sandstone",
+          "Weight": 80,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          85,
+          98,
+          104,
+          106,
+          108,
+          110
+        ],
+        "Values": [
+          0,
+          0.5,
+          1,
+          1,
+          0.5,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.35
+        },
+        "Threshold": [
+          0,
+          0.55
+        ]
+      },
+      "Density": 0.1
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Cave_Yellow|Pitch=180",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          95,
+          100
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.35
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      },
+      "Density": 0.75,
+      "Parent": "Match_Sandstone_Rocks_And_Dirt",
+      "AnchorType": "CEILING"
+    },
+    {
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Rubble_Sandstone_Red",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          77,
+          78,
+          98,
+          99
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.35
+        },
+        "Threshold": [
+          0,
+          0.55
+        ]
+      },
+      "Density": 0.2
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone2_Caves_Scrub",
+  "Radius": [
+    1.5,
+    3
+  ],
+  "Length": [
+    4,
+    6
+  ]
+}

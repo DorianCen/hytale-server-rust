@@ -1,0 +1,573 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "$Comment": "This layer places poison dirt around the water.",
+            "Block": "Soil_Dirt_Poisoned"
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Soil_Dirt",
+            "Repeat": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "MULTIPLY",
+                "Noise": [
+                  {
+                    "Type": "CELL",
+                    "Seed": "Drylands-Biomes-Distrobution",
+                    "Scale": 0.0011,
+                    "Jitter": 0.5,
+                    "DistanceRange": 70,
+                    "Formula": "INVERTED",
+                    "CellMode": "DISTANCE",
+                    "Density": 1,
+                    "Normalize": [
+                      0,
+                      0.35
+                    ]
+                  },
+                  {
+                    "Type": "OLD_SIMPLEX",
+                    "Seed": "Drylands-HiddenOasis2",
+                    "FractalMode": "OLDSCHOOL",
+                    "Octaves": 2,
+                    "Persistence": 0.3,
+                    "Scale": 0.015
+                  }
+                ]
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 10,
+                    "Noise": {
+                      "Type": "OLD_SIMPLEX",
+                      "Seed": "Drylands-Randomizer",
+                      "Formula": "SQUARED",
+                      "Octaves": 3,
+                      "Persistence": 0.8,
+                      "Scale": 0.02
+                    }
+                  }
+                ]
+              },
+              "Normalize": [
+                0.66,
+                0.66
+              ]
+            },
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "MAX",
+                "Noise": [
+                  {
+                    "Type": "CELL",
+                    "Seed": "Drylands-HiddenOasis2",
+                    "Scale": 0.1,
+                    "Jitter": 1,
+                    "DistanceRange": 1,
+                    "Formula": "INVERTED",
+                    "CellMode": "DISTANCE",
+                    "Density": [
+                      0.6,
+                      1
+                    ],
+                    "Normalize": [
+                      0.73,
+                      0.73
+                    ]
+                  },
+                  {
+                    "Type": "CELL",
+                    "Seed": "Drylands-HiddenOasis2",
+                    "Scale": 0.1,
+                    "Jitter": 1,
+                    "DistanceRange": 2,
+                    "Formula": "INVERTED",
+                    "CellMode": "DISTANCE",
+                    "Density": [
+                      0.4,
+                      1
+                    ],
+                    "Normalize": [
+                      0.73,
+                      0.73
+                    ]
+                  }
+                ]
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 5,
+                    "Noise": {
+                      "Type": "OLD_SIMPLEX",
+                      "Seed": "Drylands-Randomizer",
+                      "Formula": "SQUARED",
+                      "Octaves": 3,
+                      "Persistence": 0.8,
+                      "Scale": 0.02
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Threshold": [
+          0.01,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "$Comment": "This layer places Mud in the water.",
+            "Block": "Soil_Mud",
+            "Repeat": [
+              0,
+              2
+            ]
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Soil_Dirt",
+            "Repeat": [
+              2,
+              3
+            ]
+          },
+          {
+            "SeedIndex": 2,
+            "Block": "Rock_Sandstone",
+            "Repeat": [
+              3,
+              8
+            ]
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MULTIPLY",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Drylands-Biomes-Distrobution",
+                "Scale": 0.0011,
+                "Jitter": 0.5,
+                "DistanceRange": 70,
+                "Formula": "INVERTED",
+                "CellMode": "DISTANCE",
+                "Density": 1,
+                "Normalize": [
+                  0,
+                  0.35
+                ]
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Drylands-HiddenOasis2",
+                "FractalMode": "OLDSCHOOL",
+                "Octaves": 2,
+                "Persistence": 0.3,
+                "Scale": 0.015
+              }
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 10,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Drylands-Randomizer",
+                  "Formula": "SQUARED",
+                  "Octaves": 3,
+                  "Persistence": 0.8,
+                  "Scale": 0.02
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.72,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "$Comment": "This layer places dirt at the bottom.",
+            "Block": "Soil_Dirt",
+            "Repeat": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "MULTIPLY",
+                "Noise": [
+                  {
+                    "Type": "CELL",
+                    "Seed": "Drylands-Biomes-Distrobution",
+                    "Scale": 0.0011,
+                    "Jitter": 0.5,
+                    "DistanceRange": 70,
+                    "Formula": "INVERTED",
+                    "CellMode": "DISTANCE",
+                    "Density": 1,
+                    "Normalize": [
+                      0,
+                      0.35
+                    ]
+                  },
+                  {
+                    "Type": "OLD_SIMPLEX",
+                    "Seed": "Drylands-HiddenOasis2",
+                    "FractalMode": "OLDSCHOOL",
+                    "Octaves": 2,
+                    "Persistence": 0.3,
+                    "Scale": 0.015
+                  }
+                ]
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 10,
+                    "Noise": {
+                      "Type": "OLD_SIMPLEX",
+                      "Seed": "Drylands-Randomizer",
+                      "Formula": "SQUARED",
+                      "Octaves": 3,
+                      "Persistence": 0.8,
+                      "Scale": 0.02
+                    }
+                  }
+                ]
+              },
+              "Normalize": [
+                0.5,
+                0.5
+              ]
+            },
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "CELL",
+                "Seed": "Drylands-DirtPatches",
+                "Scale": 0.06,
+                "Jitter": 1,
+                "DistanceRange": [
+                  1,
+                  4
+                ],
+                "Formula": "INVERTED",
+                "CellMode": "DISTANCE",
+                "Density": 0.6,
+                "Normalize": [
+                  0.6,
+                  0.6
+                ]
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 5,
+                    "Noise": {
+                      "Type": "OLD_SIMPLEX",
+                      "Seed": "Drylands-Randomizer",
+                      "Formula": "SQUARED",
+                      "Octaves": 3,
+                      "Persistence": 0.8,
+                      "Scale": 0.02
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Threshold": [
+          0.01,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "$Comment": "This layer places grass at the bottom.",
+            "Block": "Soil_Grass"
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Soil_Dirt",
+            "Repeat": [
+              1,
+              3
+            ]
+          },
+          {
+            "SeedIndex": 2,
+            "Block": "Rock_Sandstone",
+            "Repeat": [
+              3,
+              8
+            ]
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MULTIPLY",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Drylands-Biomes-Distrobution",
+                "Scale": 0.0011,
+                "Jitter": 0.5,
+                "DistanceRange": 70,
+                "Formula": "INVERTED",
+                "CellMode": "DISTANCE",
+                "Density": 1,
+                "Normalize": [
+                  0,
+                  0.35
+                ]
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Drylands-HiddenOasis2",
+                "FractalMode": "OLDSCHOOL",
+                "Octaves": 2,
+                "Persistence": 0.3,
+                "Scale": 0.015
+              }
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 10,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Drylands-Randomizer",
+                  "Formula": "SQUARED",
+                  "Octaves": 3,
+                  "Persistence": 0.8,
+                  "Scale": 0.02
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "$Comment": "This layer places sandstone around the edge of the biome.",
+            "Block": "Rock_Sandstone",
+            "Repeat": [
+              -1,
+              2
+            ]
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MULTIPLY",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Drylands-Biomes-Distrobution",
+                "Scale": 0.0011,
+                "Jitter": 0.5,
+                "DistanceRange": 70,
+                "Formula": "INVERTED",
+                "CellMode": "DISTANCE",
+                "Density": 1,
+                "Normalize": [
+                  0,
+                  0.35
+                ]
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Drylands-HiddenOasis2",
+                "FractalMode": "OLDSCHOOL",
+                "Octaves": 2,
+                "Persistence": 0.3,
+                "Scale": 0.015
+              }
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 10,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Drylands-Randomizer",
+                  "Formula": "SQUARED",
+                  "Octaves": 3,
+                  "Persistence": 0.8,
+                  "Scale": 0.02
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          [
+            0,
+            0.26
+          ],
+          [
+            0.46,
+            0.48
+          ]
+        ]
+      }
+    },
+    {
+      "SeedIndex": 5,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "$Comment": "This layer places dry grass at the top.",
+            "Block": "Soil_Grass_Dry"
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Soil_Dirt_Dry",
+            "Repeat": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MULTIPLY",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Drylands-Biomes-Distrobution",
+                "Scale": 0.0011,
+                "Jitter": 0.5,
+                "DistanceRange": 90,
+                "Formula": "INVERTED",
+                "CellMode": "DISTANCE",
+                "Density": 1,
+                "Normalize": [
+                  0,
+                  0.35
+                ]
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Drylands-HiddenOasis2",
+                "FractalMode": "OLDSCHOOL",
+                "Octaves": 2,
+                "Persistence": 0.3,
+                "Scale": 0.015
+              }
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 10,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Drylands-Randomizer",
+                  "Formula": "SQUARED",
+                  "Octaves": 3,
+                  "Persistence": 0.8,
+                  "Scale": 0.02
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.25,
+          0.5
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

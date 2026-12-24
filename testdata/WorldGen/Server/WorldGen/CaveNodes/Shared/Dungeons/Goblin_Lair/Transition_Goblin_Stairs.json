@@ -1,0 +1,39 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Entrance_Mine.Transition_Goblin_Stairs",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Layout_01_Entry",
+        "Layout_02_Entry",
+        "Layout_01_Small_Entry",
+        "Layout_02_Small_Entry",
+        "Layout_03_Small_Entry"
+      ],
+      "Weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "Offset": [
+        -15,
+        -5,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Mineshafts",
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Prefabs_Mine.Transition_Goblin.Stairs.*"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

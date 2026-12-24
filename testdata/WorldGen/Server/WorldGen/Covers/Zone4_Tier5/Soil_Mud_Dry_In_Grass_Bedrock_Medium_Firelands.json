@@ -1,0 +1,124 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Soil_Mud_Dry",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Medium_Firelands"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.34
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          38,
+          39
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Soil_Mud_Dry",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Medium_Firelands"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.34
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          38,
+          39
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Soil_Mud_Dry",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Medium_Firelands"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.34
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          38,
+          39
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    }
+  ]
+}

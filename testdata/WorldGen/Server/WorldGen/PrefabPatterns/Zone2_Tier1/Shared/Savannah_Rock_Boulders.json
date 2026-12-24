@@ -1,0 +1,130 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Savannah-Rocks",
+    "Scale": 0.025,
+    "Density": [
+      0,
+      0.16
+    ],
+    "Jitter": 0.4
+  },
+  "ParentBlocks": "Match_Soil_Grass_Dry_And_Gravel_And_Mud",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Pattern-Monuments-Tier-1",
+          "Formula": "INVERTED_SQRT",
+          "Scale": 0.005,
+          "CellMode": "DISTANCE",
+          "Jitter": 0.75,
+          "Density": [
+            0,
+            1
+          ],
+          "Normalize": 0.6
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Caves-Density-Surface",
+          "Scale": 0.01501,
+          "Jitter": 0.4001,
+          "DistanceRange": 6,
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Density": [
+            0.7501,
+            0.9999
+          ],
+          "Normalize": 0.4501
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.99
+    ]
+  },
+  "Mask": "Replace_Plants_And_Empty_With_Arid",
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Savannah_Boab",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Sandstone.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plateau_Savannah_Forest",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Sandstone.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plateau_Scrub_Bushland",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Sandstone_Red.Large.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Sandstone_Red.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Savannah_Boab",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Sandstone.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Savannah_Plains",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Sandstone.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Savannah_Rock",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Sandstone.Savannah.*",
+          "Weight": 100
+        }
+      ]
+    }
+  ]
+}

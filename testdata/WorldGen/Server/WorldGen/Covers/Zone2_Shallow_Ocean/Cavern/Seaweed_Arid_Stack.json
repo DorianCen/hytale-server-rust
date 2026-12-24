@@ -1,0 +1,45 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Cavern",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Arid_Stack",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "seacavernpatches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.3
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          99,
+          100
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Mossy",
+      "Density": 0.2
+    }
+  ]
+}

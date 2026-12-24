@@ -13,12 +13,15 @@ tooling and deterministic pack; T79 regenerated protocol IR/generated Rust/tests
 and adapted consumers mechanically; T80 installed the build-299 pack as the
 default `Assets/Assets.zip` + `Assets/extracted` (old pack archived under
 `target/assets-archive-build258/`) and re-baselined the non-worldgen
-asset/entity/fluid/NPC/player/block-component fixtures. Worldgen fixtures and
-the old `testdata/Default` folder layout still track the archived checkout
+asset/entity/fluid/NPC/player/block-component fixtures. T81/T82 migrated the
+worldgen assets, runtime, Java dumpers and goldens to build 299's
+`Server/WorldGen` graph; the archived folder fixture and legacy goldens are
+versioned under `testdata/legacy/build258/` and the small build-299 fixture is
+`testdata/WorldGen/`. The archived checkout
 `.hytale-source/hytale-shared-source` (`387dc7e0a`, 2026-10-14, build 258,
-CRC `3908406161`, 119 schemas / 54 stores) until T81/T82; `Server/World`
-moved to `Server/WorldGen` (6,212 files) and `WorldConfig` is v5 in the new
-source. T81–T107 track the remaining upgrade (see
+CRC `3908406161`, 119 schemas / 54 stores) remains only for the legacy fixture
+mode; `Server/World` moved to `Server/WorldGen` (6,212 files) and `WorldConfig`
+is v5 in the new source. T81–T107 track the remaining upgrade (see
 [`tasks/README.md`](tasks/README.md) and [`JAVA_VERSION_DIFF.md`](JAVA_VERSION_DIFF.md)).
 Counts below describe the archived baseline where not refreshed.
 

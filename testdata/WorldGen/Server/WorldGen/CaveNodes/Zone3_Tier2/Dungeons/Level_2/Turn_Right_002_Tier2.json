@@ -1,0 +1,30 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Level_2.Turn_Right.Turn_Right_002",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Stairs_Down_003_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        10,
+        0,
+        -9
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Shale.Level_2.Turn_Right.*"
+  ],
+  "Mask": "Replace_All",
+  "MaskCacheKey": "Zones.Zone3_Tier2.Cave.Dungeons.Mask"
+}

@@ -1,0 +1,32 @@
+{
+  "Default": [
+    {
+      "Fluid": "Water_Source",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Bedrock",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Dirt",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Dirt_Poisoned",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Mud",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    }
+  ],
+  "Type": "Replacement"
+}

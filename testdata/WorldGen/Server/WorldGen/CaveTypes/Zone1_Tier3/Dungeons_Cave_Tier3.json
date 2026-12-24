@@ -1,0 +1,43 @@
+{
+  "$Comment": "Environment is in the node files",
+  "Name": "Dungeons_Cave",
+  "SeedName": "Dungeons_Cave",
+  "Entry": "Cave_Entry_Tier3",
+  "EntryPoints": {
+    "Seed": "Pattern_Monuments",
+    "Scale": 0.004,
+    "Density": [
+      0,
+      0.015
+    ],
+    "Jitter": 0.75
+  },
+  "Pitch": 0,
+  "Depth": 100,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "FixedEntryHeight": [
+    88,
+    98
+  ],
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 24
+  },
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone1_Tier3",
+      "Order": 6,
+      "ConvertedPin": true
+    }
+  ]
+}

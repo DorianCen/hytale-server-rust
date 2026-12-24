@@ -1,0 +1,9 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Slope.Mines.Stage_02.End.End_001",
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Slope.Mines.Stage_02.End.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

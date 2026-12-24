@@ -1,0 +1,22 @@
+{
+  "Type": "DISTORTED",
+  "Noise": {
+    "Type": "POINT",
+    "X": 0.0,
+    "Y": 0.0,
+    "InnerRadius": 2850.0,
+    "OuterRadius": 3600.0
+  },
+  "Randomizer": {
+    "Generators": [
+      {
+        "Amplitude": 450,
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "CONTINENT-OUTER-WARP-1",
+          "Scale": 0.00085
+        }
+      }
+    ]
+  }
+}

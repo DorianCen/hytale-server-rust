@@ -1,0 +1,49 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Coral_Red",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Model_Purple",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.2
+        },
+        {
+          "Block": "Plant_Coral_Model_Violet",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.8
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Tube"
+          ]
+        },
+        "Threshold": [
+          0.72,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          112,
+          113
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Rock_Quartzite_And_Gravel",
+      "Density": 0.8
+    }
+  ]
+}

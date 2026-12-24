@@ -1,0 +1,131 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Deep.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Spawn_Deep_Type_0_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Spawn_Deep_Type_1_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Goblin",
+      "SeedIndex": 2,
+      "Node": [
+        "Spawn_Deep_Type_3_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Spider",
+      "SeedIndex": 3,
+      "Node": [
+        "Spawn_Deep_Type_4_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Water",
+      "SeedIndex": 4,
+      "Node": [
+        "Spawn_Deep_Type_5_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "lava",
+      "SeedIndex": 5,
+      "Node": [
+        "Spawn_Type_6_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "boomshroom",
+      "SeedIndex": 6,
+      "Node": [
+        "Spawn_Type_7_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

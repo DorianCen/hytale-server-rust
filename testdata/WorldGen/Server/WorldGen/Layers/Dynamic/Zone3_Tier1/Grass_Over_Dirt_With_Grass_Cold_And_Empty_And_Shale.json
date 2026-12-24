@@ -1,0 +1,284 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Grass_Cold"
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Soil_Dirt_Cold",
+            "Repeat": [
+              1,
+              2
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "groundlayer",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.08
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "MIN",
+                "Noise": [
+                  "River"
+                ],
+                "Formula": "RIDGED",
+                "Normalize": [
+                  0.05,
+                  0.35
+                ]
+              },
+              {
+                "Type": "MIN",
+                "Noise": [
+                  "Base"
+                ],
+                "Formula": "INVERTED",
+                "Normalize": [
+                  0.35,
+                  0.55
+                ]
+              }
+            ],
+            "Factors": [
+              0.6,
+              0.4
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 15,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "Grasslands-River-Noise",
+                  "Octaves": 3,
+                  "Persistence": 0.6,
+                  "Scale": 0.006
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Empty",
+            "Repeat": [
+              1,
+              4
+            ],
+            "RepeatNoise": {
+              "Type": "SUM",
+              "Noise": [
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "River"
+                  ],
+                  "Formula": "INVERTED_RIDGED_SQRT"
+                },
+                {
+                  "Type": "DISTANCE",
+                  "Seed": "Grasslands-River-Noise",
+                  "DistanceMode": "NATURAL",
+                  "Distance2Mode": "DIV",
+                  "Scale": 0.03,
+                  "Normalize": [
+                    0,
+                    0.95
+                  ]
+                }
+              ],
+              "Factors": [
+                0.25,
+                0.75
+              ],
+              "Normalize": [
+                0.925,
+                1
+              ]
+            }
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Soil_Pebbles_Frozen"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "River"
+              ],
+              "Formula": "INVERTED_RIDGED_SQRT"
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Grasslands-River-Noise",
+              "DistanceMode": "NATURAL",
+              "Distance2Mode": "DIV",
+              "Scale": 0.03,
+              "Normalize": [
+                0,
+                0.95
+              ]
+            }
+          ],
+          "Factors": [
+            0.25,
+            0.75
+          ]
+        },
+        "Threshold": [
+          0.925,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Shale"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "River"
+              ],
+              "Formula": "INVERTED_RIDGED_SQRT"
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Valley_Hills",
+              "Octaves": 3,
+              "Persistence": 0.32,
+              "Scale": 0.009
+            }
+          ],
+          "Factors": [
+            0.6,
+            0.4
+          ]
+        },
+        "Threshold": [
+          0.495,
+          0.52
+        ]
+      }
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Grass_Cold"
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Soil_Dirt_Cold",
+            "Repeat": [
+              1,
+              2
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "groundlayer",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.08
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light_16"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      }
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Grass"
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Soil_Dirt",
+            "Repeat": [
+              1,
+              2
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "groundlayer",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.08
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Plains_Shire",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Plains_Shire",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Empty",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Flowerswater",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.06
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "Parent": "Match_Soil_Pebbles_Frozen",
+      "Density": 1
+    }
+  ]
+}

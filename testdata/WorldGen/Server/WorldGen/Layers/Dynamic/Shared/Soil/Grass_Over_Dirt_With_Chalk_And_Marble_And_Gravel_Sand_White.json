@@ -1,0 +1,184 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Chalk",
+            "Repeat": 3
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Rock_Marble",
+            "Repeat": 3
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "lake_noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.34
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Rock_Marble",
+            "Repeat": [
+              5,
+              7
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "NORMAL",
+              "Octaves": 2,
+              "Persistence": 0.7,
+              "Scale": 0.05
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "lake_noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.36
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Gravel_Sand_White",
+            "Repeat": [
+              4,
+              6
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "NORMAL",
+              "Octaves": 2,
+              "Persistence": 0.7,
+              "Scale": 0.05
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED_RIDGED_SQRT",
+              "Octaves": 4,
+              "Persistence": 0.6,
+              "Scale": 0.004
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Base",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED",
+              "Octaves": 5,
+              "Persistence": 0.6,
+              "Scale": 0.002
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Base-2",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.04
+            }
+          ],
+          "Factors": [
+            0.27,
+            0.8,
+            0.03
+          ]
+        },
+        "Threshold": [
+          0.765,
+          0.8
+        ]
+      }
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Grass"
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Soil_Dirt",
+            "Repeat": [
+              2,
+              3
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "NORMAL",
+              "Octaves": 2,
+              "Persistence": 0.7,
+              "Scale": 0.05
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Chalk_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Lake_Chalk_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

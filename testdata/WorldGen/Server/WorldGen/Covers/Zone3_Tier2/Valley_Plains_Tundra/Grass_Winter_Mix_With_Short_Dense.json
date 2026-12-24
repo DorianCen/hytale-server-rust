@@ -1,0 +1,36 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Plains_Tundra",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Winter_Short",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Grass_Winter",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lush_Forest"
+          ]
+        },
+        "Threshold": [
+          0.54,
+          0.65
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold_And_Pathway",
+      "Density": 0.8
+    }
+  ]
+}

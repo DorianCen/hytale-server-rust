@@ -1,0 +1,51 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Forest_Frozen",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Winter_Snow",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Cliffs_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115,
+          140,
+          141
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Snow_And_Gravel",
+      "Density": 0.1
+    }
+  ]
+}

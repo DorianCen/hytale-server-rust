@@ -1,0 +1,115 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Shallow.Type_5.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Shallow_Type_5_Line1_Grasslands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        96
+      ],
+      "YawAdd": [
+        82
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Type_5_Line2_Grasslands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        92
+      ],
+      "YawAdd": [
+        3
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Type_5_Line3_Grasslands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        105
+      ],
+      "YawAdd": [
+        187
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 3,
+      "Node": [
+        "Type_5_Line4_Grasslands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        68
+      ],
+      "YawAdd": [
+        285
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 4,
+      "Node": [
+        "Type_5_Line4_Grasslands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        110
+      ],
+      "YawAdd": [
+        255
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone1_Caves_Rats",
+  "Prefab": [
+    "Cave.Nodes.Rock_Stone.Rat.*"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "Default": [
+    {
+      "Block": "Rock_Basalt"
+    },
+    {
+      "Block": "Soil_Dirt_Burnt"
+    },
+    {
+      "Block": "Rock_Crystal_Green_Small"
+    },
+    {
+      "Block": "Rock_Crystal_Green_Medium"
+    },
+    {
+      "Block": "Rock_Crystal_Green_Large"
+    },
+    {
+      "Block": "Plant_Reeds_Water"
+    },
+    {
+      "Block": "Rock_Stone"
+    },
+    {
+      "Block": "Soil_Clay_Brick"
+    },
+    {
+      "Block": "Soil_Clay_Brick_Half"
+    },
+    {
+      "Block": "Furniture_Crude_Platform"
+    },
+    {
+      "Block": "Rail"
+    },
+    {
+      "Block": "*Rail_State_Definitions_Corner_Left"
+    },
+    {
+      "Block": "*Rail_State_Definitions_Corner_Right"
+    },
+    {
+      "Block": "*Rail_State_Definitions_T"
+    },
+    {
+      "Block": "*Rail_State_Definitions_Cross"
+    },
+    {
+      "Block": "*Rail_State_Definitions_Slope"
+    },
+    {
+      "Block": "Deco_Iron_Chain_Small"
+    },
+    {
+      "Block": "Rock_Crystal_Red_Small"
+    },
+    {
+      "Block": "Rock_Crystal_Red_Medium"
+    },
+    {
+      "Block": "Wood_Burnt_Roots"
+    },
+    {
+      "Block": "Plant_Coral_Model_Orange"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Glowing_Purple"
+    },
+    {
+      "Block": "Plant_Bush_Dead_Tall"
+    },
+    {
+      "Block": "Plant_Bush_Dead_Twisted"
+    }
+  ],
+  "Type": "Replacement"
+}

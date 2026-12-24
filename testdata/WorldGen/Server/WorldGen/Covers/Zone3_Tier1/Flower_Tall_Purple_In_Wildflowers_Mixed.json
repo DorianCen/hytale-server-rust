@@ -1,0 +1,58 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Hotsprings",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Tall_Purple",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Mixed"
+          ]
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Hotsprings",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Tall_Purple",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Mixed"
+          ]
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.1
+    }
+  ]
+}

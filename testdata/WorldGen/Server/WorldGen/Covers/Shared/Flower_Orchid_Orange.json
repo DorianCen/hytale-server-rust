@@ -1,0 +1,139 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Cliff_Beach_Wastes",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Orchid_Orange",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Swamp"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Burnt",
+      "Density": 0.15
+    },
+    {
+      "Biome": "Custom_Cliff_Beach_Lava",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Orchid_Orange",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Swamp"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Burnt",
+      "Density": 0.15
+    },
+    {
+      "Biome": "Custom_Mountain_Wastes_Grasslands",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Orchid_Orange",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Swamp"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Burnt",
+      "Density": 0.15
+    },
+    {
+      "Biome": "Tile_Wastes_Grasslands",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Orchid_Orange",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Swamp"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Burnt",
+      "Density": 0.15
+    },
+    {
+      "Biome": "Custom_Wastes_Grasslands_Village",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Orchid_Orange",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Swamp"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Burnt",
+      "Density": 0.15
+    }
+  ]
+}

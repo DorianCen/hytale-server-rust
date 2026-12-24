@@ -1,0 +1,49 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Caldera_Forest_Ghost",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Dead_Short",
+          "SeedIndex": 0,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Short",
+          "SeedIndex": 1,
+          "Weight": 0.85
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base-Tint",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.45,
+          0.6
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          125,
+          126
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Cold",
+      "Density": 0.21
+    }
+  ]
+}

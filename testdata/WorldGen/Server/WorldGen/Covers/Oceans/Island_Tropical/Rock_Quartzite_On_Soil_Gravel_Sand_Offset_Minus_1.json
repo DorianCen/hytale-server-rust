@@ -1,0 +1,50 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Island_Tropical",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rock_Quartzite",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "this_is_a_seed",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED_SQRT",
+          "Octaves": 3,
+          "Persistence": 0.3,
+          "Scale": 0.04
+        },
+        "Threshold": [
+          0.82,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          94,
+          95,
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand",
+      "Density": 1
+    }
+  ]
+}

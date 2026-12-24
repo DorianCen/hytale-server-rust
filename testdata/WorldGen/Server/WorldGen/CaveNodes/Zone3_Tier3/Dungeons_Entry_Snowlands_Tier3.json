@@ -1,0 +1,22 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Dungeons.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Entry_Hidden",
+        "Entry_Ruined"
+      ],
+      "Weights": [
+        0.5,
+        0.5
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Length": [
+    0
+  ]
+}

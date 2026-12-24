@@ -1,0 +1,72 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Mushroom-Rocks",
+    "Scale": 0.05,
+    "Density": [
+      0,
+      0.7
+    ],
+    "Jitter": 0.7
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      122,
+      130,
+      142,
+      151
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Octaves": 3,
+      "Scale": 0.03
+    },
+    "Threshold": [
+      0,
+      1
+    ]
+  },
+  "Mask": "Replace_All_For_Sandstone_Rubble_And_Plants",
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Mushroom_Patch",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Mushrooms.Rock.Large.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Mushrooms.Rock.Ore.Large.*"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Mushrooms.Rock.Rune.Large.*"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Rock_Formations.Mushrooms.Rock.Rune.Ore.Large.*"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Rock_Formations.Mushrooms.Rock.Rune.Ore.Large_Stamina.*"
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Rock_Formations.Mushrooms.Rock.Ore.Large_Stamina.*"
+        }
+      ]
+    }
+  ]
+}

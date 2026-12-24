@@ -1,0 +1,132 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "$Comment": "This layer places dirt in groves",
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Pathway"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MAX",
+              "Noise": [
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "Monuments_Encounter"
+                  ],
+                  "Normalize": 0.6
+                },
+                {
+                  "Type": "CELL",
+                  "Seed": "Grasslands-Pattern-Plains-Smooth-Grove",
+                  "Density": [
+                    0,
+                    0.15
+                  ],
+                  "CellMode": "DISTANCE",
+                  "Scale": 0.02
+                }
+              ],
+              "Normalize": [
+                0,
+                0.8
+              ]
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Formula": "INVERTED",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.17
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0,
+          0.34
+        ]
+      }
+    },
+    {
+      "$Comment": "This layer places Soil_Gravel around Plains_Boulders",
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Gravel"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Grasslands-Pattern-Boulders",
+              "CellMode": "DISTANCE",
+              "DistanceRange": 5.0,
+              "Formula": "INVERTED",
+              "Scale": 0.05,
+              "Jitter": 0.4,
+              "Density": [
+                0,
+                0.4
+              ]
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 2,
+              "Persistence": 0.6,
+              "Scale": 0.1,
+              "Normalize": 0.5
+            }
+          ],
+          "Normalize": 0.2
+        },
+        "Threshold": [
+          0.01,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Full"
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Spawn",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

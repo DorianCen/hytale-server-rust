@@ -137,6 +137,10 @@ impl PrefabCaveNodeShape {
 }
 
 impl CaveNodeShape for PrefabCaveNodeShape {
+    fn is_prefab_shape(&self) -> bool {
+        true
+    }
+
     /// Java `@Nonnull @Override public Vector3d getStart()`.
     fn get_start(&self) -> Vector3d {
         self.o

@@ -1,0 +1,87 @@
+{
+  "GridGenerator": {
+    "Scale": 0.07,
+    "Density": 0.9,
+    "Jitter": 0.6
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Ash_And_Gravel",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114,
+      119,
+      120,
+      140,
+      200
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0,
+      0.6,
+      0.2
+    ]
+  },
+  "Mask": "Replace_Plants_And_Rubble_For_Leaves_And_Empty",
+  "Biomes": [
+    {
+      "Biome": "Custom_Island_Cold",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Banyan.Stage_1.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Oceans.Masks.Trees"
+    },
+    {
+      "Biome": "Custom_Island_Temperate",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Banyan.Stage_1.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Oceans.Masks.Trees"
+    },
+    {
+      "Biome": "Custom_Island_Tropical",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Banyan.Stage_1.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Oceans.Masks.Trees"
+    }
+  ]
+}

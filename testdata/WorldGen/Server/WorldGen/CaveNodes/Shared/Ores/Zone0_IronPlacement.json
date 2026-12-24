@@ -1,0 +1,88 @@
+{
+  "$Comment": "Length = Column Height. Repeat = Count per Column.",
+  "Type": "EMPTY_LINE",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        {
+          "Type": "EMPTY_LINE",
+          "Children": [
+            {
+              "SeedIndex": 0,
+              "Node": [
+                {
+                  "Type": "PIPE",
+                  "Filling": "Ore_Iron_Basalt_Cracked",
+                  "Radius": [
+                    1.5,
+                    2
+                  ],
+                  "Length": [
+                    2.75,
+                    2.75
+                  ]
+                }
+              ],
+              "Weights": [
+                100
+              ]
+            },
+            {
+              "SeedIndex": 1,
+              "Node": [
+                {
+                  "Type": "EMPTY_LINE",
+                  "Children": [
+                    {
+                      "SeedIndex": 0,
+                      "Node": [
+                        {
+                          "Type": "PIPE",
+                          "Filling": "Ore_Iron_Basalt",
+                          "Radius": [
+                            0.75,
+                            1
+                          ],
+                          "Length": [
+                            2,
+                            2
+                          ]
+                        }
+                      ],
+                      "Weights": [
+                        100
+                      ]
+                    }
+                  ],
+                  "Length": [
+                    0.5,
+                    0.5
+                  ]
+                }
+              ],
+              "Weights": [
+                100
+              ]
+            }
+          ]
+        }
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0,
+        180
+      ],
+      "YawSet": [
+        0,
+        360
+      ]
+    }
+  ],
+  "Length": [
+    0,
+    80
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Slope.Elevator.Middle.Normal.Normal_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Junction_End_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        0,
+        -7,
+        15
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Slope.Elevator.Middle.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

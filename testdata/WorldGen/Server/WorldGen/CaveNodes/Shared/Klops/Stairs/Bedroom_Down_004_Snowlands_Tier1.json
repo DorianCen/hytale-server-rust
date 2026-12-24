@@ -1,0 +1,31 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Stairs.Stairs_bedroom.Down_004",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Bedroom_001_Snowlands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        2,
+        -6,
+        -4
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Basalt.Stairs_Down.004.*"
+  ],
+  "Mask": "Replace_Rocks_And_Soils",
+  "MaskCacheKey": "Zones.Zone3_Tier1.Cave.Klops.Mask"
+}

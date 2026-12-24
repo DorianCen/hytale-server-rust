@@ -1,0 +1,9 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Deep.Type_5.Water",
+  "Priority": 3,
+  "Environment": "Env_Zone2_Caves_Savanna",
+  "Prefab": [
+    "Cave.Nodes.Rock_Sandstone.Water.*"
+  ]
+}

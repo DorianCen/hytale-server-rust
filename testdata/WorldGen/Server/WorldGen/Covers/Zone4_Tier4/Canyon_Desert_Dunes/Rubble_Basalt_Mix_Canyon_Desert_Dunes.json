@@ -1,0 +1,35 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Rubble_Basalt",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Basalt_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Wastes"
+          ]
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      },
+      "Density": 0.1
+    }
+  ]
+}

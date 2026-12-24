@@ -1,0 +1,114 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Mountain.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Offset"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0,
+        360
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Mountain_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        25,
+        30
+      ],
+      "PitchSet": [
+        45,
+        80
+      ],
+      "YawAdd": [
+        0,
+        180
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Mountain_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        25,
+        30
+      ],
+      "PitchSet": [
+        45,
+        80
+      ],
+      "YawAdd": [
+        180,
+        360
+      ],
+      "Chance": 0.5
+    },
+    {
+      "SeedIndex": 3,
+      "Node": [
+        "Mountain_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        25,
+        30
+      ],
+      "PitchSet": [
+        70,
+        120
+      ],
+      "YawAdd": [
+        0,
+        180
+      ],
+      "Chance": 0.5
+    },
+    {
+      "SeedIndex": 4,
+      "Node": [
+        "Mountain_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        25,
+        30
+      ],
+      "PitchSet": [
+        70,
+        120
+      ],
+      "YawAdd": [
+        180,
+        360
+      ],
+      "Chance": 1
+    }
+  ],
+  "Length": [
+    0
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "DirectEntry": true,
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Burnt"
+          }
+        ]
+      },
+      "Min": 110,
+      "Max": 180
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Forest_Roots",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Swamp",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

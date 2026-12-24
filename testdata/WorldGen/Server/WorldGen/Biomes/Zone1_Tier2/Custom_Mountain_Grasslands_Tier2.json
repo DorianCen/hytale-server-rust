@@ -1,0 +1,92 @@
+{
+  "Type": "Custom",
+  "SeedName": "Mountain_Tier2",
+  "Zones": [
+    {
+      "Zone": "Zone1_Tier2",
+      "Order": 8,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      230
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "7f9b1f",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "69970f",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Tint-Plains",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "NORMAL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Mountains",
+          "Weight": 1
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": "Mountain_Full",
+  "MapColor": "#9ec752",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Mountain_Full"
+      ]
+    },
+    "Threshold": [
+      0,
+      0.98
+    ],
+    "BiomeMask": [
+      "Forest_Aspen",
+      "Forest_Gully",
+      "Plains_Gorge",
+      "Plains_Tallgrass"
+    ],
+    "Priority": 10
+  }
+}

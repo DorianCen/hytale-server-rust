@@ -1,0 +1,99 @@
+{
+  "GridGenerator": {
+    "Seed": "Monuments-Firelands",
+    "Scale": 0.003,
+    "Density": 1,
+    "Jitter": 0.75
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115,
+      150,
+      151
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        {
+          "Type": "DISTANCE",
+          "Seed": "Monuments-Firelands",
+          "DistanceMode": "NATURAL",
+          "Distance2Mode": "DIV",
+          "Scale": 0.003,
+          "Jitter": 0.75
+        },
+        {
+          "Type": "DISTANCE",
+          "DistanceMode": "NATURAL",
+          "Distance2Mode": "DIV",
+          "Seed": "Monuments-Firelands",
+          "Density": [
+            0.1,
+            0.5
+          ],
+          "Scale": 0.005,
+          "Jitter": 0.7,
+          "Normalize": [
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0.01,
+      0.42
+    ]
+  },
+  "Mask": "Replace_All_For_Rock_Stone_Brick_Smooth_Half_With_Cobble_Half",
+  "FitHeightmap": true,
+  "MaxSize": 100,
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.City_Ruins.Base_Slate.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.City_Ruins.Base_Slate.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.City_Ruins.Base_Slate.*"
+        }
+      ]
+    }
+  ]
+}

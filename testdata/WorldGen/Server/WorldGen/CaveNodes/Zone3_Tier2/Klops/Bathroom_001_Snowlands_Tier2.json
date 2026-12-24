@@ -1,0 +1,10 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Bathroom.Bathroom_001",
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Basalt.Bathroom.*"
+  ],
+  "Mask": "Replace_Rocks_And_Soils",
+  "MaskCacheKey": "Zones.Zone3_Tier2.Cave.Klops.Mask"
+}

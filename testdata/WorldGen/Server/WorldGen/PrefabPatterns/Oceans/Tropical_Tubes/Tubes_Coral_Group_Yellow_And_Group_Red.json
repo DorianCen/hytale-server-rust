@@ -1,0 +1,42 @@
+{
+  "GridGenerator": {
+    "Seed": "Oceans_Coral_Tubes",
+    "Scale": 0.01,
+    "Density": 0.8,
+    "Jitter": 0.8
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      70,
+      71
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_Soils_And_Stone_Rubble",
+  "Displacement": [
+    2,
+    4
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Tropical_Tubes",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Coral.Tubes.Group.Yellow.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Coral.Tubes.Group.Red.*"
+        }
+      ]
+    }
+  ]
+}

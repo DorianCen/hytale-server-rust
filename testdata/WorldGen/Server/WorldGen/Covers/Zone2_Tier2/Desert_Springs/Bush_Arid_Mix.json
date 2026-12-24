@@ -1,0 +1,24 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Springs",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Arid_Sharp",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Bush_Arid",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.4
+    }
+  ]
+}

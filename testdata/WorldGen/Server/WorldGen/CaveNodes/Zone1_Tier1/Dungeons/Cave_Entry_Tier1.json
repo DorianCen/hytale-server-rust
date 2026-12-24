@@ -1,0 +1,86 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon.Cave.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Cave_Straight1_Tier1",
+        "Cave_Straight2_Tier1"
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        100
+      ],
+      "YawAdd": [
+        97
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Cave_Straight1_Tier1",
+        "Cave_Straight2_Tier1"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        100
+      ],
+      "YawAdd": [
+        3
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Cave_Straight1_Tier1",
+        "Cave_Straight2_Tier1"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        100
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 3,
+      "Node": [
+        "Level_2_Stair_001"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -2,
+        0,
+        -15
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Stone.Entrance_Cave.*"
+  ]
+}

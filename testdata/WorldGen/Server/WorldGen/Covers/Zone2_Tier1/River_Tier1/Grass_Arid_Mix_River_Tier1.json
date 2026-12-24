@@ -1,0 +1,38 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Tier1",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Arid_Short",
+          "SeedIndex": 0,
+          "Weight": 40
+        },
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 1,
+          "Weight": 60
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Plant_Grass_Sharp_Tall",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 5,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0.4,
+          0.55
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Dry",
+      "Density": 0.42
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Savannah_Boab",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Yellow",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Mixed"
+          ]
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.0125
+    }
+  ]
+}

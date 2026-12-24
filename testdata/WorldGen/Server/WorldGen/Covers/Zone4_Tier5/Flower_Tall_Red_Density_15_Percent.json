@@ -1,0 +1,118 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Tall_Red",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flowers_Cave_Sparse"
+          ]
+        },
+        "Threshold": [
+          0.8,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          40,
+          50
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Dirt_And_Deep",
+      "Density": 0.15
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Tall_Red",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flowers_Cave_Sparse"
+          ]
+        },
+        "Threshold": [
+          0.8,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          40,
+          50
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Dirt_And_Deep",
+      "Density": 0.15
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Tall_Red",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flowers_Cave_Sparse"
+          ]
+        },
+        "Threshold": [
+          0.8,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          40,
+          50
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Dirt_And_Deep",
+      "Density": 0.15
+    }
+  ]
+}

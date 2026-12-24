@@ -1,0 +1,75 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Forest-Moss-Oak",
+    "Scale": 0.045,
+    "Density": [
+      0.9,
+      1
+    ],
+    "Jitter": 0.65
+  },
+  "ParentBlocks": "Match_Soils_With_Dirt_And_Leaves",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Monuments_Encounter_Mask"
+          ],
+          "Density": [
+            0,
+            1
+          ]
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Monuments_Encounter_Mask"
+          ],
+          "DistanceRange": [
+            3,
+            4
+          ],
+          "Density": 0.65
+        }
+      ],
+      "Factors": [
+        0.25,
+        0.75
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Custom_Forest_Moss_Trork",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Ash.Stumps.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

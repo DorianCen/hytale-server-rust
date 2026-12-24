@@ -1,0 +1,90 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Beach",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rubble_Sandstone",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Sandstone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Shells_Coral_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          122,
+          123
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Sandstone_Rocks_And_Dirt_And_Clay",
+      "Density": 0.05
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Barren",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Rubble_Sandstone",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Sandstone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Shells_Coral_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          122,
+          123
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Sandstone_Rocks_And_Dirt_And_Clay",
+      "Density": 0.05
+    }
+  ]
+}

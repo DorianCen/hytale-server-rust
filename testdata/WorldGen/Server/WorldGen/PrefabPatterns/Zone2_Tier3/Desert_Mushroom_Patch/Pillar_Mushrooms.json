@@ -1,0 +1,48 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Mushroom-Rocks",
+    "Scale": 0.06,
+    "Density": [
+      0,
+      0.7
+    ],
+    "Jitter": 0.7
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      129,
+      145
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Octaves": 3,
+      "Scale": 0.03
+    },
+    "Threshold": [
+      0,
+      1
+    ]
+  },
+  "Mask": "Replace_All_For_Sandstone_Rubble_And_Sandstone_Rocks",
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Mushroom_Patch",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Mushrooms.Pillar.*"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "GridGenerator": {
+    "Seed": "Pattern_Monuments",
+    "Scale": 0.004,
+    "Density": [
+      0.65,
+      0.69
+    ],
+    "Jitter": 0.75
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115,
+      156,
+      157
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "MIN",
+            "Noise": [
+              "River"
+            ],
+            "Formula": "INVERTED_RIDGED"
+          },
+          {
+            "Type": "MIN",
+            "Noise": [
+              "Base"
+            ],
+            "Formula": "INVERTED",
+            "Normalize": [
+              0.45,
+              0.6
+            ]
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Formula": "INVERTED_SQRT",
+            "Scale": 0.025,
+            "CellMode": "DISTANCE",
+            "Jitter": 0.6
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Formula": "INVERTED_SQRT",
+            "Scale": 0.011,
+            "CellMode": "DISTANCE",
+            "Jitter": 0.6
+          }
+        ],
+        "Factors": [
+          0.65,
+          0.15,
+          0.1,
+          0.1
+        ],
+        "Normalize": [
+          0.4,
+          0.7
+        ]
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 15,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Octaves": 3,
+              "Persistence": 0.6,
+              "Scale": 0.006
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0.75,
+      1
+    ]
+  },
+  "Mask": "Protect_Ice_Rocks_And_Source_And_Fir_For_Block_Cloth",
+  "FitHeightmap": true,
+  "Biomes": [
+    {
+      "Biome": "Custom_Village_Outlander_Tier3",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Dungeon.Outlander_Temple.Stage1.Base.*"
+        }
+      ]
+    }
+  ]
+}

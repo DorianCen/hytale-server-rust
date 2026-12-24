@@ -1,0 +1,153 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Burnt"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Firelands_Shore_Noise",
+              "CellMode": "DISTANCE",
+              "Formula": "INVERTED_SQUARED",
+              "Scale": 0.015
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Lava_Cracks",
+              "DistanceMode": "NATURAL",
+              "DistanceRange": [
+                1,
+                3
+              ],
+              "Distance2Mode": "DIV",
+              "Scale": 0.05
+            }
+          ],
+          "Factors": [
+            0.4,
+            0.6
+          ]
+        },
+        "Threshold": [
+          0.73,
+          1
+        ]
+      },
+      "Min": [
+        77,
+        87
+      ],
+      "Max": [
+        90,
+        100
+      ],
+      "MinNoise": {
+        "Type": "MAX",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Firelands-Hills",
+            "Formula": "INVERTED",
+            "Octaves": 4,
+            "Persistence": 0.3,
+            "Scale": 0.008,
+            "Normalize": [
+              0.4,
+              0.6
+            ]
+          },
+          {
+            "Type": "DISTANCE",
+            "Seed": "Lava_Cracks",
+            "DistanceMode": "NATURAL",
+            "DistanceRange": [
+              1,
+              3
+            ],
+            "Distance2Mode": "DIV",
+            "Formula": "INVERTED_SQUARED",
+            "Scale": 0.05,
+            "Jitter": 0.75,
+            "Normalize": [
+              0,
+              0.65
+            ]
+          }
+        ]
+      },
+      "MaxNoise": {
+        "Type": "DISTANCE",
+        "Seed": "Lava_Cracks",
+        "DistanceMode": "NATURAL",
+        "DistanceRange": [
+          1,
+          3
+        ],
+        "Distance2Mode": "DIV",
+        "Formula": "INVERTED_SQUARED",
+        "Scale": 0.05,
+        "Jitter": 0.75
+      }
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "CELL",
+          "Seed": "Firelands_Shore_Noise",
+          "CellMode": "DISTANCE",
+          "Formula": "INVERTED_SQUARED",
+          "Scale": 0.015
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "Lava_Cracks",
+          "DistanceMode": "NATURAL",
+          "DistanceRange": [
+            1,
+            3
+          ],
+          "Distance2Mode": "DIV",
+          "Scale": 0.05
+        }
+      ],
+      "Factors": [
+        0.4,
+        0.6
+      ]
+    },
+    "Threshold": [
+      0.73,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Ocean_Lava",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Tile_Ocean_Wastes",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    }
+  ]
+}

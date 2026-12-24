@@ -1,0 +1,49 @@
+{
+  "GridGenerator": {
+    "Seed": "Lava-Wastes-Boulders-Low",
+    "Scale": 0.08,
+    "Density": 0.4,
+    "Jitter": 0.5
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      105,
+      105,
+      120,
+      120
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "OnWater": true,
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Volcanic.Lava_Lakes_Small.*",
+          "Weight": 0.3
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Volcanic.Lava_Lakes_Large.*",
+          "Weight": 0.8
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Volcanic.Lava_Lakes_Small_Crystal.*",
+          "Weight": 0.2
+        }
+      ]
+    }
+  ]
+}

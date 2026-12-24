@@ -1,0 +1,28 @@
+{
+  "GridGenerator": {
+    "Scale": 0.04,
+    "Density": 0.18,
+    "Jitter": 1
+  },
+  "ParentBlocks": "Match_Soils_With_Dirt_And_Gravel_And_Cold_And_Pebbles_Frozen",
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Forest_Cedar",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Small.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.5
+        }
+      ]
+    }
+  ]
+}

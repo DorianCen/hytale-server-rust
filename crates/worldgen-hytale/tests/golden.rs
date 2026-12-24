@@ -5,7 +5,7 @@
 //! Reference data: `testdata/golden/zoom.json`, `testdata/golden/climate.json`
 //! and `testdata/golden/registries.json`, produced by `tools/java-dumper` (see
 //! `Phase2Dumper.java` and `RegistryDumper.java`). The Java side loads
-//! the real `testdata/Default/Mask.json` configuration through the real loaders
+//! the real `testdata/legacy/build258/Default/Mask.json` configuration through the real loaders
 //! (`ClimateNoiseJsonLoader`, `ClimateGraphJsonLoader`,
 //! `CoordinateRandomizerJsonLoader`) and dumps
 //!
@@ -24,11 +24,9 @@
 use std::rc::Rc;
 
 use procedural::noise::cell::evaluator::normal_point_evaluator::NormalPointEvaluator;
-use procedural::noise::cell::grid_cell_distance_function::GridCellDistanceFunction;
 use procedural::noise::constant_noise::ConstantNoise;
 use procedural::noise::function::NoiseFunction;
 use procedural::noise::grid_noise::GridNoise;
-use procedural::noise::point::PointGenerator;
 use procedural::noise::point_noise::PointNoise;
 use procedural::noise::property::blend_noise_property::BlendNoiseProperty;
 use procedural::noise::property::distorted_noise_property::DistortedNoiseProperty;
@@ -45,18 +43,12 @@ use procedural::noise::random::{
 use procedural::noise::simplex_noise::SimplexNoise;
 use serde_json::Value;
 
-use worldgen_hytale::biome::biome_pattern_generator::BiomePatternGenerator;
-use worldgen_hytale::biome::tile_biome::TileBiome;
+use worldgen_hytale::assets::{build_world_generator, WorldGenAssets};
 use worldgen_hytale::climate::direct_grid::direct_grid;
 use worldgen_hytale::climate::{
     Buffer, ClimateColor, ClimateGraph, ClimateNoise, ClimatePoint, ClimateType, FadeMode, Grid,
     Thresholds,
 };
-use worldgen_hytale::weighted_map::{IWeightedMap, WeightedMap};
-use worldgen_hytale::zone::discovery_config::ZoneDiscoveryConfig;
-use worldgen_hytale::zone::unique::UniqueEntry;
-use worldgen_hytale::zone::zone::Zone;
-use worldgen_hytale::zoom::{FuzzyZoom, PixelProvider};
 
 // ---------------------------------------------------------------------
 // Java hex float parsing ("0x1.8p-2", "-0x1.0p0", "0x0.0p0", "Infinity")
@@ -301,55 +293,22 @@ fn build_climate_type(v: &Value) -> Rc<ClimateType> {
     ))
 }
 
-/// A zone with an empty biome pattern generator. The unique-zone scan only
-/// uses the entry's radius, padding and parent colours — the zone handle
-/// itself is never dereferenced (the Java dumper passes `null` there).
-fn stub_zone() -> Rc<Zone> {
-    let tile_biomes: Rc<dyn IWeightedMap<Rc<TileBiome>>> = Rc::new(WeightedMap::builder().build());
-    Rc::new(Zone {
-        id: 1,
-        name: "zone-1".to_string(),
-        discovery_config: Rc::new(ZoneDiscoveryConfig::default()),
-        cave_generator: None,
-        unique_prefab_container: Rc::new(
-            worldgen_hytale::container::unique_prefab_container::UniquePrefabContainer::new(
-                0,
-                Vec::new(),
-            ),
-        ),
-        biome_pattern_generator: Rc::new(BiomePatternGenerator::new(
-            Rc::new(PointGenerator::new(
-                0,
-                GridCellDistanceFunction::distance_function(),
-                NormalPointEvaluator::euclidean(),
-            )),
-            tile_biomes,
-            Vec::new(),
-        )),
-    })
-}
-
-// ---------------------------------------------------------------------
-// Zoom (world mask) parity
-// ---------------------------------------------------------------------
-
-/// `maxPositions` of the `generateUniqueZoneCandidates` calls (must match the
-/// Java dumper).
-const UNIQUE_MAX_POSITIONS: usize = 64;
-
 #[test]
 fn zoom_golden_parity() {
     let Some(root) = load_golden("zoom.json") else {
         return;
     };
 
-    let mask = &root["construction"]["mask"];
-    let width = mask["imageWidth"].as_u64().expect("image width") as usize;
-    let height = mask["imageHeight"].as_u64().expect("image height") as usize;
-    let zoom_x = as_f64(&mask["blocksPerPixel"]);
-    let zoom_y = zoom_x;
-    let offset_x = as_i32(&mask["offsetX"]);
-    let offset_y = as_i32(&mask["offsetY"]);
+    let manifest = env!("CARGO_MANIFEST_DIR");
+    let assets_root = std::path::PathBuf::from(manifest).join("../../Assets/extracted");
+    if !assets_root.is_dir() {
+        eprintln!("the base-game asset pack is not available — zoom golden skipped");
+        return;
+    }
+    let assets = WorldGenAssets::load(&assets_root).expect("load worldgen assets");
+    let registries = Rc::new(worldgen_model::registry::Registries::load());
+    let built = build_world_generator(&assets, Rc::clone(&registries), "Default")
+        .expect("build Default runtime generator");
 
     let coordinates: Vec<(f64, f64)> = root["grid"]["coordinates"]
         .as_array()
@@ -361,20 +320,9 @@ fn zoom_golden_parity() {
     let mut checked = 0usize;
     for (seed_str, entry) in root["seeds"].as_object().expect("seeds object") {
         let seed: i32 = seed_str.parse().expect("seed");
-
-        // The rasterised continent mask (Java PixelProvider array order).
-        let pixels: Vec<i32> = mask["pixels"][seed_str]
-            .as_array()
-            .expect("pixels")
-            .iter()
-            .map(as_i32)
-            .collect();
-        let provider = PixelProvider::from_pixels(width, height, pixels);
-
-        // The real Mask.json randomizer (SIMPLEX, scale 0.01, amplitude 16.0).
-        let randomizer =
-            build_randomizer(&root["construction"]["randomizerConstruction"][seed_str]);
-        let zoom = FuzzyZoom::new(randomizer, provider, zoom_x, zoom_y, offset_x, offset_y);
+        let generator = built.generator.get_zone_pattern_generator(seed);
+        let mask = generator.get_mask_provider();
+        let mut buffer = Buffer::default();
 
         let expected_get_x = entry["getX"].as_array().expect("getX");
         let expected_get_y = entry["getY"].as_array().expect("getY");
@@ -385,9 +333,8 @@ fn zoom_golden_parity() {
 
         assert_eq!(expected_get_x.len(), coordinates.len());
         for (i, (x, z)) in coordinates.iter().enumerate() {
-            // Java FuzzyZoom.getX/getY -- the fuzzy domain warp.
-            let rx = zoom.get_x(seed, *x, *z);
-            let rz = zoom.get_y(seed, *x, *z);
+            let rx = mask.get_x(seed, *x, *z);
+            let rz = mask.get_y(seed, *x, *z);
             assert_eq!(
                 rx.to_bits(),
                 as_f64(&expected_get_x[i]).to_bits(),
@@ -403,18 +350,17 @@ fn zoom_golden_parity() {
                 rz
             );
 
-            // The mask is sampled at the warped coordinates (ZonePatternGenerator).
-            let pixel = zoom.generate(rx, rz) & 0xFFFFFF;
+            let pixel = mask.get_climate(seed, rx, rz, &mut buffer) & 0xFFFFFF;
             assert_eq!(pixel, as_i32(&expected_mask[i]), "seed={seed} idx={i} mask");
 
-            let in_bounds = zoom.in_bounds(rx, rz);
+            let in_bounds = mask.in_bounds(rx, rz);
             assert_eq!(
                 in_bounds,
                 expected_in_bounds[i].as_bool().expect("inBounds"),
                 "seed={seed} idx={i} inBounds"
             );
 
-            let raw = zoom.distance(rx, rz);
+            let raw = mask.distance_climate(&buffer);
             assert_eq!(
                 raw.to_bits(),
                 as_f64(&expected_distance_raw[i]).to_bits(),
@@ -422,9 +368,6 @@ fn zoom_golden_parity() {
                 expected_distance_raw[i],
                 raw
             );
-
-            // ZonePatternGenerator only asks for the distance when the warped
-            // coordinate is inside the mask.
             let distance = if in_bounds { raw } else { f64::INFINITY };
             assert_eq!(
                 distance.to_bits(),
@@ -433,58 +376,38 @@ fn zoom_golden_parity() {
                 expected_distance[i],
                 distance
             );
-
             checked += 1;
         }
 
-        // Java ExactZoom.generateUniqueZoneCandidates — the unique-zone scan
-        // over the rasterised mask.
-        let expected_candidates = entry["uniqueZoneCandidates"]
-            .as_array()
-            .expect("uniqueZoneCandidates");
-        let zone = stub_zone();
-        let unique_entries: Vec<UniqueEntry> = expected_candidates
-            .iter()
-            .map(|c| {
-                UniqueEntry::new(
-                    zone.clone(),
-                    as_i32(&c["color"]),
-                    c["parent"]
-                        .as_array()
-                        .expect("parent colours")
-                        .iter()
-                        .map(as_i32)
-                        .collect(),
-                    as_i32(&c["radius"]),
-                    as_i32(&c["padding"]),
-                )
-            })
-            .collect();
-        let candidates =
-            zoom.generate_unique_zone_candidates(&unique_entries, UNIQUE_MAX_POSITIONS);
-        assert_eq!(candidates.len(), expected_candidates.len());
-        for (i, candidate) in candidates.iter().enumerate() {
-            let expected_positions = expected_candidates[i]["positions"]
-                .as_array()
-                .expect("positions");
+        let expected_unique = entry["uniqueZones"].as_array().expect("uniqueZones");
+        let unique = generator.get_unique_zones();
+        assert_eq!(
+            unique.len(),
+            expected_unique.len(),
+            "seed={seed} unique count"
+        );
+        for (actual, expected) in unique.iter().zip(expected_unique) {
             assert_eq!(
-                candidate.positions.len(),
-                expected_positions.len(),
-                "seed={seed} candidate {i} position count"
+                actual.zone.id,
+                as_i32(&expected["zoneId"]),
+                "seed={seed} unique zone id"
             );
-            for (j, position) in candidate.positions.iter().enumerate() {
-                assert_eq!(
-                    position.x,
-                    as_i32(&expected_positions[j][0]),
-                    "seed={seed} candidate {i} position {j} x"
-                );
-                assert_eq!(
-                    position.y,
-                    as_i32(&expected_positions[j][1]),
-                    "seed={seed} candidate {i} position {j} y"
-                );
-            }
-            checked += candidate.positions.len();
+            assert_eq!(
+                actual.zone.name.as_str(),
+                expected["zoneName"].as_str().expect("zoneName"),
+                "seed={seed} unique zone name"
+            );
+            assert_eq!(
+                actual.position.x,
+                as_i32(&expected["x"]),
+                "seed={seed} unique zone x"
+            );
+            assert_eq!(
+                actual.position.y,
+                as_i32(&expected["z"]),
+                "seed={seed} unique zone z"
+            );
+            checked += 1;
         }
     }
 

@@ -1,0 +1,116 @@
+{
+  "Default": [
+    {
+      "Block": "Empty",
+      "Replace": false
+    },
+    {
+      "Fluid": "Water_Source",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Bedrock",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Sandstone_Red",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Sandstone",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Sandstone_White",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Dirt_Dry",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass_Dry",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Sand",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Camphor_Trunk",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Camphor_Trunk_Full",
+      "Replace": false
+    },
+    {
+      "Block": "Plant_Leaves_Camphor",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Camphor_Branch_Long",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Camphor_Branch_Corner",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Banyan_Trunk",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Banyan_Trunk_Full",
+      "Replace": false
+    },
+    {
+      "Block": "Plant_Leaves_Banyan",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Banyan_Branch_Long",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Banyan_Branch_Corner",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Jungle_Trunk",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Jungle_Trunk_Full",
+      "Replace": false
+    },
+    {
+      "Block": "Plant_Leaves_Jungle",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Jungle_Branch_Long",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Jungle_Branch_Corner",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Bamboo_Branch_Long",
+      "Replace": false
+    },
+    {
+      "Block": "Plant_Leaves_Bamboo",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    }
+  ],
+  "Type": "Replacement"
+}

@@ -1,0 +1,40 @@
+{
+  "Type": "SUM",
+  "Noise": [
+    {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Monuments_Encounter"
+          ],
+          "Formula": "INVERTED"
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslands-Plains-Heightmap",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.01
+        }
+      ],
+      "Factors": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "Type": "MIN",
+      "Noise": [
+        "River"
+      ]
+    }
+  ],
+  "Factors": [
+    0.5,
+    0.5
+  ]
+}

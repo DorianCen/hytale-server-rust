@@ -1,0 +1,66 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Azure",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-Forest-Azure",
+              "Formula": "INVERTED_RIDGED",
+              "Octaves": 6,
+              "Persistence": 0.4,
+              "Scale": 0.02
+            },
+            {
+              "Type": "CELL",
+              "Density": 0.36,
+              "Seed": "Grasslands-Forest-Azure",
+              "Formula": "INVERTED_SQRT",
+              "Scale": 0.0091,
+              "CellMode": "DISTANCE",
+              "DistanceRange": [
+                0.3,
+                1
+              ],
+              "Jitter": 0.8
+            }
+          ],
+          "Factors": [
+            0.25,
+            0.75
+          ]
+        },
+        "Threshold": [
+          0.3,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Full",
+      "Density": 1
+    }
+  ]
+}

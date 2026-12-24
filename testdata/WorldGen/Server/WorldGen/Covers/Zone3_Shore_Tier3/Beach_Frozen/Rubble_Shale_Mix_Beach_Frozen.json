@@ -1,0 +1,35 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Beach_Frozen",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Rubble_Shale_Medium",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Rubble_Shale",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Cliffs"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.32
+        ]
+      },
+      "Density": 0.3
+    }
+  ]
+}

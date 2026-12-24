@@ -1,0 +1,173 @@
+{
+  "GridGenerator": {
+    "Scale": 1,
+    "Density": 0.6,
+    "Jitter": 1
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      85,
+      90
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "seaweed",
+      "Octaves": 2,
+      "Persistence": 0.3,
+      "Scale": 0.1
+    },
+    "Threshold": [
+      0.68,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Shore_Warm_Tier1",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_001"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_002"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_003"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_004"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_005"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Trenches_Warm_Tier1",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_001"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_002"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_003"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_004"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_005"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Shore_Warm_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_001"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_002"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_003"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_004"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_005"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Trenches_Cold_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_001"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_002"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_003"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_004"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_005"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Trenches_Warm_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_001"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_002"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_003"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_004"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_005"
+        }
+      ]
+    }
+  ]
+}

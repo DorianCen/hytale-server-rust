@@ -5,7 +5,7 @@
 //! loader chain (`ChunkGeneratorJsonLoader` → `ZonePatternProviderJsonLoader`
 //! → `FileContextLoader` → `ZoneJsonLoader` → `BiomePatternGeneratorJsonLoader`
 //! → the biome/container loaders) run over the **real** Default world
-//! (`testdata/Default`) for the world seeds 0 / 1 / 42 / 1234567.
+//! (`testdata/legacy/build258/Default`) for the world seeds 0 / 1 / 42 / 1234567.
 //!
 //! The dump contains
 //!
@@ -285,7 +285,7 @@ fn manifest_dir() -> PathBuf {
 }
 
 fn default_world_folder() -> PathBuf {
-    manifest_dir().join("../../testdata/Default")
+    manifest_dir().join("../../testdata/legacy/build258/Default")
 }
 
 /// Loads a JSON object the way Java's lenient gson does.
@@ -373,7 +373,7 @@ fn strip_json_comments(text: &str) -> String {
 }
 
 fn load_golden() -> Value {
-    let path = manifest_dir().join("../../testdata/golden/loader.json");
+    let path = manifest_dir().join("../../testdata/legacy/build258/golden/loader.json");
     let text = std::fs::read_to_string(&path).unwrap_or_else(|e| {
         panic!(
             "cannot read {} ({e}) — run tools/java-dumper/run.sh first",
@@ -850,20 +850,6 @@ fn dummy_fade_container() -> Rc<worldgen_hytale::container::FadeContainer> {
 
 #[test]
 fn the_loader_chain_matches_the_java_golden_dump() {
-    // T82-blocked: `testdata/golden/loader.json` is still the archived
-    // build-258 worldgen golden (block ids such as Rock_Stone=1527), while
-    // `testdata/golden/registries.json` was refreshed to build 299
-    // (Rock_Stone=1528, Rock_Bedrock=449). T82 regenerates loader.json with
-    // the asset-backed worldgen; until then skip instead of failing on stale
-    // fixture ids. Restore/remove this guard after T82 refreshes the golden.
-    if Registries::load().blocks.index_of("Rock_Stone") != Some(1527) {
-        eprintln!(
-            "T82-blocked: loader.json uses archived build-258 block ids; \
-             regenerate it with the build-299 registries in T82"
-        );
-        return;
-    }
-
     // The two biomes with an unsupported `FractalMode` panic inside the
     // loader; their message is filtered out of the test output (the panic is
     // caught and the biome is listed explicitly below).
@@ -885,7 +871,11 @@ fn the_loader_chain_matches_the_java_golden_dump() {
 
     let golden = load_golden();
     let folder = default_world_folder();
-    let registries = Rc::new(Registries::load());
+    let registries_path =
+        manifest_dir().join("../../testdata/legacy/build258/golden/registries.json");
+    let registries = Rc::new(
+        Registries::load_from(&registries_path).expect("load the build-258 legacy registries"),
+    );
 
     // The meta section pins the shared constants.
     let meta = &golden["meta"];

@@ -1,0 +1,68 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Slope.Mines.Stage_03.Branch_Right.Branch_Right_003",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Slope_Stage_03_Straight_005",
+        "Slope_Stage_03_Straight_Up_005",
+        "Slope_Stage_03_Stope_Above_005",
+        "Slope_Stage_03_Stope_Below_005",
+        "Slope_Stage_03_Room_005",
+        "Slope_Stage_03_Room_4Way_005",
+        "Slope_Stage_03_Branch_Left_002",
+        "Slope_Stage_03_Branch_Right_002",
+        "Slope_Stage_03_Slide_Left_002",
+        "Slope_Stage_03_Slide_Right_002"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        5,
+        0,
+        21
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right",
+      "SeedIndex": 1,
+      "Node": [
+        "Slope_Stage_03_End_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -11,
+        0,
+        15
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Slope.Mines.Stage_03.Branch_Right.*"
+  ],
+  "Mask": "Replace_Plants_And_Soils",
+  "MaskCacheKey": "Zones.Zone1_Tier1.Cave.Mineshaft.Mask"
+}

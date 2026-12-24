@@ -1,0 +1,80 @@
+{
+  "SeedName": "Oceans",
+  "Worlds": [
+    {
+      "World": "Default",
+      "Order": 0,
+      "ConvertedPin": true,
+      "Colors": [
+        {
+          "Color": "#008479",
+          "Rank": 0,
+          "ConvertedPin": true
+        },
+        {
+          "Color": "#ffffff",
+          "Rank": 0,
+          "ConvertedPin": true
+        }
+      ],
+      "UniqueZones": []
+    },
+    {
+      "World": "Instance_Default_Old",
+      "Order": 0,
+      "ConvertedPin": true,
+      "Colors": [
+        {
+          "Color": "#008479",
+          "Rank": 0,
+          "ConvertedPin": true
+        },
+        {
+          "Color": "#ffffff",
+          "Rank": 0,
+          "ConvertedPin": true
+        }
+      ],
+      "UniqueZones": []
+    }
+  ],
+  "CaveConfig": "Oceans",
+  "BiomeGenerator": {
+    "GridGenerator": {
+      "Scale": 0.002,
+      "Randomizer": {
+        "Generators": [
+          {
+            "SeedIndex": 0,
+            "Noise": {
+              "Type": "OLD_SIMPLEX",
+              "Octaves": 1,
+              "Persistence": 0.5,
+              "Scale": 0.01
+            },
+            "Amplitude": 20
+          },
+          {
+            "SeedIndex": 1,
+            "Noise": {
+              "Type": "OLD_SIMPLEX",
+              "Octaves": 1,
+              "Persistence": 0.5,
+              "Scale": 0.01
+            },
+            "Amplitude": 20
+          }
+        ]
+      }
+    }
+  },
+  "Discovery": {
+    "ZoneName": "Oceans",
+    "Display": true,
+    "SoundEventId": "SFX_Discovery_Z1_Short",
+    "Major": true,
+    "Duration": 4.0,
+    "FadeInDuration": 1.5,
+    "FadeOutDuration": 1.5
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Dry"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Dry",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Plant_Grass_Sharp",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.2,
+              "Scale": 0.03
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Patch",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.8,
+              "Scale": 0.15
+            }
+          ],
+          "Factors": [
+            0.8,
+            0.2
+          ]
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Dry",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Plant_Grass_Sharp",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.03
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Patch",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.8,
+              "Scale": 0.15
+            }
+          ],
+          "Factors": [
+            0.8,
+            0.2
+          ]
+        },
+        "Threshold": [
+          0,
+          0.33
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Gravel_Sand_Red",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Gravel_Red_Desert"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      }
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Sand_Red",
+            "Repeat": [
+              2,
+              5
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Layers-Ground",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.08
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            {
+              "Type": "INVERT",
+              "Noise": {
+                "Type": "DISTORTED",
+                "Noise": {
+                  "Type": "SUM",
+                  "Noise": [
+                    {
+                      "Type": "MIN",
+                      "Noise": [
+                        "River"
+                      ],
+                      "Formula": "INVERTED_RIDGED_FIX",
+                      "Normalize": [
+                        0.5,
+                        1
+                      ]
+                    },
+                    {
+                      "Type": "SIMPLEX",
+                      "Seed": "Drylands-Canyon-Rougher",
+                      "FractalMode": "OLDSCHOOL",
+                      "Formula": "INVERTED",
+                      "Octaves": 3,
+                      "Persistence": 1,
+                      "Scale": 0.02
+                    }
+                  ],
+                  "Factors": [
+                    0.85,
+                    0.15
+                  ]
+                },
+                "Randomizer": {
+                  "Generators": [
+                    {
+                      "Amplitude": 70,
+                      "Noise": {
+                        "Type": "SIMPLEX",
+                        "Seed": "Drylands-Randomizer",
+                        "Octaves": 3,
+                        "Persistence": 0.8,
+                        "Scale": 0.0014
+                      }
+                    }
+                  ]
+                },
+                "Normalize": 0.6
+              }
+            },
+            {
+              "Type": "MULTIPLY",
+              "Noise": [
+                {
+                  "Type": "DISTORTED",
+                  "Noise": {
+                    "Type": "CELL",
+                    "Seed": "Drylands-Red-Pillars",
+                    "CellMode": "DISTANCE",
+                    "Formula": "SQUARED",
+                    "Scale": 0.04,
+                    "Octaves": 2,
+                    "Persistence": 0.2,
+                    "DistanceRange": [
+                      0.2,
+                      4
+                    ]
+                  },
+                  "Randomizer": {
+                    "Generators": [
+                      {
+                        "Amplitude": 30,
+                        "Noise": {
+                          "Type": "SIMPLEX",
+                          "Seed": "Drylands-Randomizer",
+                          "Octaves": 2,
+                          "Persistence": 1,
+                          "Scale": 0.001
+                        }
+                      },
+                      {
+                        "Amplitude": 4,
+                        "Noise": {
+                          "Type": "SIMPLEX",
+                          "Seed": "Drylands-Canyon-Rougher",
+                          "FractalMode": "OLDSCHOOL",
+                          "Octaves": 3,
+                          "Persistence": 1,
+                          "Scale": 0.04
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "Normalize": [
+                0,
+                0.25
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            {
+              "Type": "MAX",
+              "Noise": [
+                {
+                  "Type": "DISTORTED",
+                  "Noise": {
+                    "Type": "SUM",
+                    "Noise": [
+                      {
+                        "Type": "MIN",
+                        "Noise": [
+                          "River"
+                        ],
+                        "Formula": "INVERTED_RIDGED_FIX",
+                        "Normalize": [
+                          0.5,
+                          1
+                        ]
+                      },
+                      {
+                        "Type": "SIMPLEX",
+                        "Seed": "Drylands-Canyon-Rougher",
+                        "FractalMode": "OLDSCHOOL",
+                        "Formula": "INVERTED",
+                        "Octaves": 3,
+                        "Persistence": 1,
+                        "Scale": 0.02
+                      }
+                    ],
+                    "Factors": [
+                      0.85,
+                      0.15
+                    ]
+                  },
+                  "Randomizer": {
+                    "Generators": [
+                      {
+                        "Amplitude": 70,
+                        "Noise": {
+                          "Type": "SIMPLEX",
+                          "Seed": "Drylands-Randomizer",
+                          "Octaves": 3,
+                          "Persistence": 0.8,
+                          "Scale": 0.0014
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "Normalize": 0.83
+        }
+      ]
+    },
+    "Threshold": [
+      0.7,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Desert_Red",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

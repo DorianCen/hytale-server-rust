@@ -1,0 +1,31 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Forest_Roots",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Blue",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wastes"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Burnt",
+      "Density": 0.2
+    }
+  ]
+}

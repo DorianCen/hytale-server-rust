@@ -1,0 +1,104 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Plains_Frozen",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Tundra",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Frozen_Light",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen_Frost",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    }
+  ]
+}

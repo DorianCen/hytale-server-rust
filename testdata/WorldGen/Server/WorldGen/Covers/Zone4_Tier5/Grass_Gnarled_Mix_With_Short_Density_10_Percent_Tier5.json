@@ -1,0 +1,66 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Gnarled_Short",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Grass_Gnarled",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 16,
+      "ConvertedPin": true,
+      "SeedIndex": 16,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Gnarled_Short",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Grass_Gnarled",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass",
+      "Density": 0.1
+    }
+  ]
+}

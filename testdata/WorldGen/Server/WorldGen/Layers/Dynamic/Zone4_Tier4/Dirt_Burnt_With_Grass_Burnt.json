@@ -1,0 +1,78 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Burnt"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Burnt",
+            "Repeat": 3
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Wastes_Grasslands_Road",
+              "Formula": "INVERTED_RIDGED_SQRT_FIX",
+              "Octaves": 1,
+              "Persistence": 0.4,
+              "Scale": 0.008
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Lava_Cracks",
+              "DistanceMode": "NATURAL",
+              "DistanceRange": [
+                1,
+                3
+              ],
+              "Distance2Mode": "DIV",
+              "Scale": 0.05
+            }
+          ],
+          "Factors": [
+            0.8,
+            0.2
+          ]
+        },
+        "Threshold": [
+          0,
+          0.75
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Burnt",
+            "Repeat": 3
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Wastes_Grasslands",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Dungeons.Dungeon_Labyrinth.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Regular_001"
+      ],
+      "Weights": [
+        1
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Length": [
+    0
+  ]
+}

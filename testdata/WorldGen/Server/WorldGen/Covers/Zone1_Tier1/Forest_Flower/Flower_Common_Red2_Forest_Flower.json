@@ -1,0 +1,41 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Flower",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Red2",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lake"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.36
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass",
+      "Density": 0.176
+    }
+  ]
+}

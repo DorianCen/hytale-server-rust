@@ -1,0 +1,35 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Mixed.Shaft.Elevator.Shaft2Slope.Shaft2Slope_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Mixed_Normal_001",
+        "Mixed_Both_001",
+        "Mixed_Left_001",
+        "Mixed_Right_001"
+      ],
+      "Weights": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "Offset": [
+        0,
+        -7,
+        12
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Shaft.Elevator.Shaft2Slope.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

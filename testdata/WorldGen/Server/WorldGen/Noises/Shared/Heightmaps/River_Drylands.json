@@ -1,0 +1,46 @@
+{
+  "Type": "DISTORTED",
+  "Noise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "MIN",
+        "Noise": [
+          "River"
+        ],
+        "Formula": "INVERTED_RIDGED_SQRT",
+        "Normalize": [
+          0.5876,
+          0.9999
+        ]
+      },
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Drylands-Canyon-Rougher",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED",
+        "Octaves": 3,
+        "Persistence": 0.8,
+        "Scale": 0.02
+      }
+    ],
+    "Factors": [
+      0.85,
+      0.15
+    ]
+  },
+  "Randomizer": {
+    "Generators": [
+      {
+        "Amplitude": 70,
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Drylands-Randomizer",
+          "Octaves": 3,
+          "Persistence": 0.8,
+          "Scale": 0.0014
+        }
+      }
+    ]
+  }
+}

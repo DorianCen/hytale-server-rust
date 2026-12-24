@@ -1,0 +1,140 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Chalk",
+            "Repeat": 25
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MAX",
+          "Noise": [
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "SUM",
+                "Noise": [
+                  {
+                    "Type": "CELL",
+                    "Seed": "GrasslandsPlateau",
+                    "CellType": "HEX",
+                    "CellMode": "DISTANCE",
+                    "Jitter": 0.5,
+                    "Scale": 0.0085,
+                    "DistanceRange": [
+                      1.0,
+                      3.0
+                    ]
+                  },
+                  {
+                    "Type": "CELL",
+                    "Seed": "GrasslandsPlateau",
+                    "CellType": "HEX",
+                    "CellMode": "DISTANCE",
+                    "Jitter": 0.5,
+                    "Scale": 0.02
+                  }
+                ],
+                "Factors": [
+                  1,
+                  1
+                ]
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 8,
+                    "Noise": {
+                      "Type": "SIMPLEX",
+                      "Seed": "GrasslandsErosion",
+                      "Formula": "NORMAL",
+                      "Octaves": 4,
+                      "Persistence": 0.5,
+                      "Scale": 0.025
+                    }
+                  }
+                ]
+              },
+              "Normalize": [
+                0.799,
+                0.8
+              ]
+            },
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "SUM",
+                "Noise": [
+                  {
+                    "Type": "CELL",
+                    "Seed": "GrasslandsPlateau",
+                    "CellType": "HEX",
+                    "CellMode": "DISTANCE",
+                    "Jitter": 0.5,
+                    "Scale": 0.0085,
+                    "DistanceRange": [
+                      1.0,
+                      3.0
+                    ]
+                  },
+                  {
+                    "Type": "CELL",
+                    "Seed": "GrasslandsPlateau",
+                    "CellType": "HEX",
+                    "CellMode": "DISTANCE",
+                    "Jitter": 0.5,
+                    "Scale": 0.02
+                  }
+                ],
+                "Factors": [
+                  1,
+                  1
+                ]
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 8,
+                    "Noise": {
+                      "Type": "SIMPLEX",
+                      "Seed": "GrasslandsErosion",
+                      "Formula": "NORMAL",
+                      "Octaves": 4,
+                      "Persistence": 0.5,
+                      "Scale": 0.025
+                    }
+                  }
+                ]
+              },
+              "Normalize": [
+                0.299,
+                0.3
+              ],
+              "Formula": "INVERTED"
+            }
+          ]
+        },
+        "Threshold": [
+          0,
+          0.1
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Gorge_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

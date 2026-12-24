@@ -1,0 +1,40 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Soil_Sand_White"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Soil_Sand_White"
+        },
+        {
+          "Block": "Rock_Sandstone"
+        },
+        {
+          "Block": "Rock_Sandstone_White"
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Empty"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Soil_Sand_White"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

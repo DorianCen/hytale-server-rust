@@ -1,0 +1,128 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Beach",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 0,
+          "Weight": 60
+        },
+        {
+          "Block": "Plant_Grass_Arid_Short",
+          "SeedIndex": 1,
+          "Weight": 40
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.08
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Oasis",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 0,
+          "Weight": 60
+        },
+        {
+          "Block": "Plant_Grass_Arid_Short",
+          "SeedIndex": 1,
+          "Weight": 40
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.08
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Springs",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 0,
+          "Weight": 60
+        },
+        {
+          "Block": "Plant_Grass_Arid_Short",
+          "SeedIndex": 1,
+          "Weight": 40
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.08
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Barren",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 0,
+          "Weight": 60
+        },
+        {
+          "Block": "Plant_Grass_Arid_Short",
+          "SeedIndex": 1,
+          "Weight": 40
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.08
+    }
+  ]
+}

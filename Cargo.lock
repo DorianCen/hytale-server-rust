@@ -3132,6 +3132,8 @@ name = "worldgen-cli"
 version = "0.1.0"
 dependencies = [
  "clap",
+ "hytale-math",
+ "hytale-world",
  "png",
  "procedural",
  "serde_json",

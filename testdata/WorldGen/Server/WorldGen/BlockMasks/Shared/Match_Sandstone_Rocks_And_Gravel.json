@@ -1,0 +1,14 @@
+{
+  "Blocks": [
+    {
+      "Block": "Soil_Gravel_Sand"
+    },
+    {
+      "Block": "Rock_Sandstone"
+    },
+    {
+      "Block": "Rock_Sandstone_White"
+    }
+  ],
+  "Type": "Blocks"
+}

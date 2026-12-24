@@ -1,0 +1,82 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Beach",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Flax_Orange",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flax_Orange_Plateau"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "Density": 0.02
+    },
+    {
+      "Biome": "Custom_Plateau_Scrub_Bushland",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Flax_Orange",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flax_Orange_Plateau"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "Density": 0.02
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Barren",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Flax_Orange",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flax_Orange_Plateau"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "Density": 0.02
+    }
+  ]
+}

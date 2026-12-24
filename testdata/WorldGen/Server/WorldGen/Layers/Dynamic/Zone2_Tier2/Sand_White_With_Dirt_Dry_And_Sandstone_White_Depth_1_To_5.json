@@ -1,0 +1,118 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "$Comment": "This layer places Dry Dirt around Cactus",
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Dry",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Drylands-Pattern-Desert-Cactus",
+              "CellMode": "DISTANCE",
+              "DistanceRange": 60.0,
+              "Formula": "INVERTED",
+              "Density": [
+                0,
+                0.3
+              ],
+              "Scale": 0.02,
+              "Jitter": 0.5
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.04,
+              "Normalize": 0.6
+            }
+          ],
+          "Normalize": 0.2
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Rock_Sandstone_White",
+            "Repeat": [
+              1,
+              5
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.7,
+              "Scale": 0.05
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Desert_patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.07
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Sand_White",
+            "Repeat": [
+              1,
+              5
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.7,
+              "Scale": 0.05
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Oasis",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

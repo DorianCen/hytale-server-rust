@@ -1,0 +1,58 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Plains_Frozen",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Winter_Short",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lush_Forest"
+          ]
+        },
+        "Threshold": [
+          0.54,
+          0.65
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen_Frost",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Winter_Short",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lush_Forest"
+          ]
+        },
+        "Threshold": [
+          0.54,
+          0.65
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.8
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Forest_Cedar",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Common_Brown",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Forest_Cedar_Thin",
+              "CellMode": "DISTANCE",
+              "Jitter": 0.8,
+              "Density": [
+                0,
+                0.3
+              ],
+              "Scale": 0.071
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "66585658568",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 4,
+              "Persistence": 0.6,
+              "Scale": 0.006,
+              "Normalize": [
+                0.34,
+                0.34
+              ]
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0,
+          0.08
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_And_Pathway_With_Cold",
+      "Density": 0.4
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Cedar_Mixed",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Common_Brown",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Forest_Cedar_Thin",
+              "CellMode": "DISTANCE",
+              "Jitter": 0.8,
+              "Density": [
+                0,
+                0.3
+              ],
+              "Scale": 0.071
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "66585658568",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 4,
+              "Persistence": 0.6,
+              "Scale": 0.006,
+              "Normalize": [
+                0.34,
+                0.34
+              ]
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0,
+          0.08
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_And_Pathway_With_Cold",
+      "Density": 0.4
+    }
+  ]
+}

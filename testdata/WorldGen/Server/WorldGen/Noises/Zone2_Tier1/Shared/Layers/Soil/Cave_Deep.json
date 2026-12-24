@@ -1,0 +1,31 @@
+{
+  "Type": "DISTORTED",
+  "Noise": {
+    "Type": "CELL",
+    "Seed": "Drylands-Pattern-Monuments-Tier-1",
+    "CellMode": "DISTANCE",
+    "Formula": "INVERTED",
+    "Density": [
+      0,
+      0.5
+    ],
+    "Scale": 0.005,
+    "Jitter": 0.75,
+    "Normalize": 0.94
+  },
+  "Randomizer": {
+    "Generators": [
+      {
+        "Amplitude": 11,
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Tint-Forest",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.1,
+          "Scale": 0.08
+        }
+      }
+    ]
+  }
+}

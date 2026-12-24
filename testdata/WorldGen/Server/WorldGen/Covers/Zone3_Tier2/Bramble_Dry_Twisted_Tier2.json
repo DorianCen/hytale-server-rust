@@ -1,0 +1,58 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Cedar",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Sandstone_Beach"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_And_Pathway_And_Grass",
+      "Density": 0.28
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Cedar_Mixed",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Sandstone_Beach"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_And_Pathway_And_Grass",
+      "Density": 0.28
+    }
+  ]
+}

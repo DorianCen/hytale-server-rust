@@ -1,0 +1,34 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Ingredient_Charcoal",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "Parent": "Match_Soils_And_Rock_Volcanic",
+      "Density": 0.005
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Burned",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Ingredient_Charcoal",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "Parent": "Match_Soils_And_Rock_Volcanic",
+      "Density": 0.005
+    }
+  ]
+}

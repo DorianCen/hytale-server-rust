@@ -1,0 +1,41 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Forest_Birch_Trork",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Cyan2",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny",
+      "Density": 0.06
+    }
+  ]
+}

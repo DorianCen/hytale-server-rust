@@ -1,0 +1,73 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Cursed_Crypt.Nodes_Cursed.Transition_Tomb_Backwards",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "End_Transition_Node"
+      ],
+      "Offset": [
+        -9,
+        -24,
+        -22
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "End_Transition_Node"
+      ],
+      "Offset": [
+        0,
+        -24,
+        -32
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "End_Transition_Node"
+      ],
+      "Offset": [
+        0,
+        -24,
+        -13
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 3,
+      "Node": [
+        "Tomb_Stairs_001"
+      ],
+      "Offset": [
+        3,
+        -24,
+        -30
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Cursed_Crypt.Cursed.Transition_Cursed.Stairs.*"
+  ],
+  "Mask": "Replace_Empty_With_Anything_Anything_Before_Empty",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Cursed_Crypt_Cave"
+}

@@ -1,0 +1,31 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Cursed_Crypt.Nodes_Cursed.Rooms.Corner_005",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Cursed_Corridors_S_End_001",
+        "Cursed_Corridors_S_Straight_Medium_003",
+        "Corridors_Cave_S_End_001",
+        "Corridors_Cave_S_Straight_Medium_003"
+      ],
+      "Offset": [
+        -12,
+        0,
+        -11
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Cursed_Crypt.Cursed.Rooms.Corner.*"
+  ],
+  "Mask": "Protect_Empty_For_Rock_Quartzite",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Cursed_Crypt"
+}

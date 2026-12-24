@@ -1,0 +1,28 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Nodes_Goblin.Stage_3.Goblin_City_02_BossLocation_0.Corridors.Straight24_01",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Goblin_City_02_Boss_0_Rooms_Boss_Entrance_01"
+      ],
+      "Offset": [
+        -37,
+        0,
+        14
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Caves_Goblins",
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Prefabs_Goblin.Straight.Length_24.*"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

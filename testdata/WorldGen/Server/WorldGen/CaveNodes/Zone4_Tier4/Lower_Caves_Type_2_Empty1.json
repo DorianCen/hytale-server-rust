@@ -1,0 +1,41 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Test2.Type_2.Empty1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Lower_Caves_Type_2_Straight1"
+      ],
+      "PitchAdd": [
+        -35,
+        -5
+      ],
+      "YawAdd": [
+        -45,
+        -5
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Lower_Caves_Type_2_Straight1"
+      ],
+      "PitchAdd": [
+        5,
+        35
+      ],
+      "YawAdd": [
+        5,
+        75
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Priority": 1,
+  "Length": [
+    6
+  ]
+}

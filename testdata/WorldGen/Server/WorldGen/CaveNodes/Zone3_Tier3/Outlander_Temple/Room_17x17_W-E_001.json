@@ -1,0 +1,101 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Outlander_Temple.Stage3.Layout1.Room_17x17_W-E_001",
+  "Children": [
+    {
+      "$Comment": [
+        "   Left  Up  Forward",
+        "  Right Down Back"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Stage3_Layout1_Room_17x17_X_001"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -9,
+        0,
+        -8
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": [
+        "   Left  Up  Forward",
+        "  Right Down Back"
+      ],
+      "SeedIndex": 1,
+      "Node": [
+        "Room_17x35_E_001"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        9,
+        0,
+        -8
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": [
+        "   Left  Up  Forward",
+        "  Right Down Back"
+      ],
+      "SeedIndex": 2,
+      "Node": [
+        "Stage3_Layout1_Door"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -9,
+        0,
+        -8
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 0.65
+    },
+    {
+      "$Comment": [
+        "   Left  Up  Forward",
+        "  Right Down Back"
+      ],
+      "SeedIndex": 3,
+      "Node": [
+        "Stage3_Layout1_Door"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        8,
+        0,
+        -8
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 0.65
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone3_Dungeons",
+  "Prefab": [
+    "Dungeon.Outlander_Temple.Stage3.Room.17x17.W-E.*"
+  ],
+  "Mask": "Replace_All",
+  "MaskCacheKey": "Zones.Zone3_Tier1.Cave.Dungeons.Mask"
+}

@@ -1,0 +1,76 @@
+{
+  "Name": "Copper",
+  "SeedName": "Copper",
+  "Entry": "Zone3_CopperPlacement",
+  "EntryPoints": {
+    "$Comment": "Horizontal Density",
+    "Seed": "Caves-Ore-Copper",
+    "Scale": 0.1,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.5
+  },
+  "Pitch": 0,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Water_Source_With_Slate_And_Shale",
+  "FixedEntryHeight": 0,
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone3_Shallow_Ocean_Tier1",
+      "Order": 0,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone3_Shallow_Ocean_Tier2",
+      "Order": 0,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone3_Shallow_Ocean_Tier3",
+      "Order": 0,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone3_Shore_Tier1",
+      "Order": 0,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone3_Shore_Tier2",
+      "Order": 0,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone3_Shore_Tier3",
+      "Order": 0,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone3_Tier1",
+      "Order": 7,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone3_Tier2",
+      "Order": 7,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone3_Tier3",
+      "Order": 8,
+      "ConvertedPin": true
+    }
+  ]
+}

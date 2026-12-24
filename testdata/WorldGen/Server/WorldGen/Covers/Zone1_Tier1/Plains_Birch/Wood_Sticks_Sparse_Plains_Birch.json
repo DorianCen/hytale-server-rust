@@ -1,0 +1,43 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 0,
+      "ConvertedPin": true,
+      "$Comment": "Sticks under trees",
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Wood_Sticks",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Glowing"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          123
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Deep_Before_Full",
+      "Density": 0.1
+    }
+  ]
+}

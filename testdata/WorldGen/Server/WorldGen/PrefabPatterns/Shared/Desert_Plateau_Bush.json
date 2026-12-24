@@ -1,0 +1,100 @@
+{
+  "GridGenerator": {
+    "Scale": 0.1,
+    "Density": 0.6,
+    "Jitter": 1
+  },
+  "ParentBlocks": "Match_Soil_Grass_Dry_And_Gravel_With_Gravel_Sand_White",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Drylands-Canyon-Noise",
+          "Formula": "INVERTED_RIDGED_SQRT",
+          "Octaves": 4,
+          "Persistence": 0.8,
+          "Scale": 0.0006
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Drylands-Canyon-Noise-2",
+          "Formula": "INVERTED_RIDGED_SQRT",
+          "Octaves": 2,
+          "Persistence": 0.6,
+          "Scale": 0.015
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Drylands-Canyon-Noise-3",
+          "Octaves": 1,
+          "Persistence": 0.1,
+          "Scale": 0.04
+        }
+      ],
+      "Factors": [
+        0.85,
+        0.055,
+        0.085
+      ]
+    },
+    "Threshold": [
+      0.58,
+      0.59
+    ]
+  },
+  "Mask": "Replace_Plants_And_Empty_With_Bramble_Dry_Twisted",
+  "FitHeightmap": true,
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Savannah_Boab",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Arid.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Savannah_Boab",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Arid.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Rock",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Arid.*",
+          "Weight": 1
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Springs",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Arid.*"
+        }
+      ]
+    }
+  ]
+}

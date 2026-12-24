@@ -1,0 +1,47 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Plains_Shire",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Stone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          120
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Gravel",
+      "Density": 0.3
+    }
+  ]
+}

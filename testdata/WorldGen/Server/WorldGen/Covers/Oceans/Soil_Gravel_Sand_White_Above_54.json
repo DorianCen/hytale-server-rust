@@ -1,0 +1,52 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Temperate_Trench",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          54,
+          55
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "Biome": "Custom_Tropical_Trench",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          54,
+          55
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}

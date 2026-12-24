@@ -1,0 +1,20 @@
+{
+  "Type": "MAX",
+  "Noise": [
+    {
+      "Type": "SIMPLEX",
+      "Formula": "INVERTED",
+      "Octaves": 3,
+      "Persistence": 0.5,
+      "Scale": 0.01,
+      "Normalize": 0.4
+    },
+    {
+      "Type": "SIMPLEX",
+      "Octaves": 3,
+      "Persistence": 0.5,
+      "Scale": 0.035,
+      "Normalize": 0.35
+    }
+  ]
+}

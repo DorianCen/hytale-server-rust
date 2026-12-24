@@ -1,0 +1,11 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Cursed_Crypt.Entrance_Graveyard.Graveyard_Environment",
+  "Children": [],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Graveyard",
+  "Prefab": [
+    "Dungeon.Cursed_Crypt.Entrance.Parts.Environment_Spawner.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Empty"
+}

@@ -1,0 +1,65 @@
+{
+  "Name": "Drylands_Deep",
+  "SeedName": "Drylands_Deep",
+  "Entry": "Deep_Entry_Drylands_Tier3",
+  "EntryPoints": {
+    "Seed": "Drylands-Caves-Density-1",
+    "Scale": 0.02,
+    "Density": 1,
+    "Jitter": 0.5
+  },
+  "Yaw": [
+    0,
+    360
+  ],
+  "Pitch": 90,
+  "Depth": 200,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      80,
+      84
+    ],
+    "Values": [
+      1,
+      1,
+      0
+    ]
+  },
+  "BlockMask": "Protect_Rocks_And_Soils_With_Grass",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Drylands-Pattern-Monuments-Tier-3",
+      "Formula": "INVERTED_SQRT",
+      "Scale": 0.0050012,
+      "CellMode": "DISTANCE",
+      "Jitter": 0.6,
+      "Density": [
+        0,
+        1
+      ]
+    },
+    "Threshold": [
+      0,
+      0.7
+    ]
+  },
+  "FixedEntryHeight": [
+    63,
+    73
+  ],
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 24
+  },
+  "Environment": "Env_Zone2_Caves_Deserts",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone2_Tier3",
+      "Order": 4,
+      "ConvertedPin": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Caldera.Type_0.Entry",
+  "Filling": {
+    "Types": [
+      {
+        "Fluid": "Lava_Source"
+      }
+    ],
+    "Weight": [
+      1
+    ]
+  },
+  "Radius": [
+    8,
+    12
+  ],
+  "Length": [
+    4,
+    6
+  ]
+}

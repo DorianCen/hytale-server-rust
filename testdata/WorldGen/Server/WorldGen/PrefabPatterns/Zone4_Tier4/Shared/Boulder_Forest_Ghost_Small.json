@@ -1,0 +1,78 @@
+{
+  "GridGenerator": {
+    "Seed": "Firelands-Boulders",
+    "Scale": 0.08,
+    "Density": 0.2,
+    "Jitter": 0.7
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      169,
+      170
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Monuments-Firelands",
+      "Density": [
+        0.1,
+        0.4
+      ],
+      "CellMode": "DISTANCE",
+      "Scale": 0.005,
+      "Jitter": 0.7,
+      "Normalize": [
+        0.3
+      ]
+    },
+    "Threshold": [
+      0.01,
+      1
+    ]
+  },
+  "Mask": "Protect_Rocks_And_Soils_For_Slate_Rubble",
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Ghost",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Slate_Forest_Ghost.Boulder_Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Forest_Ghost_Town",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Slate_Forest_Ghost.Boulder_Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Forest_Ghost_Village",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Slate_Forest_Ghost.Boulder_Small.*"
+        }
+      ]
+    }
+  ]
+}

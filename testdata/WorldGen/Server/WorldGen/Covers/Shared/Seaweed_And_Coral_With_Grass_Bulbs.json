@@ -1,0 +1,481 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Forest_Fir",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Bulbs",
+          "SeedIndex": 0,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Green",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Model_Grey",
+          "SeedIndex": 3,
+          "Weight": 0.15
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Bedrock_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.41
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_And_Dirt_With_Dirt",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Hedera",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Bulbs",
+          "SeedIndex": 0,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Green",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Model_Grey",
+          "SeedIndex": 3,
+          "Weight": 0.15
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Bedrock_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.41
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_And_Dirt_With_Dirt",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Redwood",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Bulbs",
+          "SeedIndex": 0,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Green",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Model_Grey",
+          "SeedIndex": 3,
+          "Weight": 0.15
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Bedrock_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.41
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_And_Dirt_With_Dirt",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Tundra",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Bulbs",
+          "SeedIndex": 0,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Green",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Model_Grey",
+          "SeedIndex": 3,
+          "Weight": 0.15
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Bedrock_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.41
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_And_Dirt_With_Dirt",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Shire",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Bulbs",
+          "SeedIndex": 0,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Green",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Model_Grey",
+          "SeedIndex": 3,
+          "Weight": 0.15
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Bedrock_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.41
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_And_Dirt_With_Dirt",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Cedar",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Bulbs",
+          "SeedIndex": 0,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Green",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Model_Grey",
+          "SeedIndex": 3,
+          "Weight": 0.15
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Bedrock_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.41
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_And_Dirt_With_Dirt",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Cedar_Mixed",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Bulbs",
+          "SeedIndex": 0,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Green",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Model_Grey",
+          "SeedIndex": 3,
+          "Weight": 0.15
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Bedrock_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.41
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_And_Dirt_With_Dirt",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Frozen",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Bulbs",
+          "SeedIndex": 0,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Green",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Model_Grey",
+          "SeedIndex": 3,
+          "Weight": 0.15
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Bedrock_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.41
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_And_Dirt_With_Dirt",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Tundra",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Bulbs",
+          "SeedIndex": 0,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Green",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Model_Grey",
+          "SeedIndex": 3,
+          "Weight": 0.15
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Bedrock_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.41
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_And_Dirt_With_Dirt",
+      "Density": 1
+    }
+  ]
+}

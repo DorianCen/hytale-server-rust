@@ -1,0 +1,113 @@
+{
+  "Type": "Custom",
+  "SeedName": "Islands",
+  "Zones": [
+    {
+      "Zone": "Zone2_Shallow_Ocean",
+      "Order": 6,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      110,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118
+    ],
+    "Values": [
+      1,
+      0.8,
+      0.75,
+      0.3,
+      0.25,
+      0.2,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "#D5BA6E"
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "#cfbe6d"
+        },
+        {
+          "SeedIndex": 2,
+          "Color": "CDB868"
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Plant_Grass_Sharp",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 5,
+        "Persistence": 0.6,
+        "Scale": 0.015
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Shores"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "OLD_SIMPLEX",
+    "Seed": "12512515134634",
+    "FractalMode": "OLDSCHOOL",
+    "Formula": "NORMAL",
+    "Octaves": 2,
+    "Persistence": 0.7,
+    "Scale": 0.008
+  },
+  "MapColor": "#1c86ed",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "12512515134634",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "INVERTED",
+      "Octaves": 2,
+      "Persistence": 0.7,
+      "Scale": 0.008
+    },
+    "Threshold": [
+      0.7,
+      1
+    ],
+    "BiomeMask": [
+      "Coral_Red",
+      "Coral_Yellow",
+      "Coral_Orange",
+      "Shallow_Sand",
+      "Grass_Yellow"
+    ]
+  }
+}

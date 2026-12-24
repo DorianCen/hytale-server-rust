@@ -1,0 +1,33 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Forest_Ghost",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Gnarled_Short",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base-Tint",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.64,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Burnt",
+      "Density": 0.8
+    }
+  ]
+}

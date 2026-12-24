@@ -10,8 +10,8 @@
 //!
 //! ```sh
 //! for mode in height zone biome; do
-//!   cargo run -p worldgen-cli -- render-map \
-//!     --world testdata/Default --seed 0 --center 0,0 --size 64 --scale 16 \
+//!   cargo run -p worldgen-cli --bin worldgen-cli -- render-map \
+//!     --seed 0 --center 0,0 --size 64 --scale 16 \
 //!     --mode "$mode" --out "testdata/golden/render/$mode.png"
 //! done
 //! ```
@@ -62,7 +62,8 @@ fn the_fixed_render_views_match_the_committed_goldens() {
     }
 
     let root = repo_root();
-    let world = root.join("testdata/Default");
+    let pack = root.join("Assets/Assets.zip");
+    let assets_root = root.join("Assets/extracted");
     let temp = std::env::temp_dir().join(format!(
         "worldgen-render-golden-{}-{}",
         std::process::id(),
@@ -76,9 +77,12 @@ fn the_fixed_render_views_match_the_committed_goldens() {
     for mode in ["height", "zone", "biome"] {
         let produced_path = temp.join(format!("{mode}.png"));
         let status = Command::new(env!("CARGO_BIN_EXE_worldgen-cli"))
+            .current_dir(&root)
             .arg("render-map")
-            .arg("--world")
-            .arg(&world)
+            .arg("--assets-pack")
+            .arg(&pack)
+            .arg("--assets-root")
+            .arg(&assets_root)
             .args([
                 "--seed", "0", "--center", "0,0", "--size", "64", "--scale", "16",
             ])

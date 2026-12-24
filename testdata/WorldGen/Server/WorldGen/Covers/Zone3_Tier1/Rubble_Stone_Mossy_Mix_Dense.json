@@ -1,0 +1,102 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Hotsprings",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone_Mossy_Medium",
+          "SeedIndex": 0,
+          "Weight": 0.25
+        },
+        {
+          "Block": "Rubble_Stone_Mossy",
+          "SeedIndex": 1,
+          "Weight": 0.75
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "13246346146",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.06
+        },
+        "Threshold": [
+          0,
+          0.22
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          109,
+          112,
+          114,
+          117
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Hotsprings",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone_Mossy_Medium",
+          "SeedIndex": 0,
+          "Weight": 0.25
+        },
+        {
+          "Block": "Rubble_Stone_Mossy",
+          "SeedIndex": 1,
+          "Weight": 0.75
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "13246346146",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.06
+        },
+        "Threshold": [
+          0,
+          0.22
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          109,
+          112,
+          114,
+          117
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel",
+      "Density": 0.6
+    }
+  ]
+}

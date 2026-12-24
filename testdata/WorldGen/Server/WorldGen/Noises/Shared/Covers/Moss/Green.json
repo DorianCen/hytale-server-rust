@@ -1,0 +1,25 @@
+{
+  "Type": "SUM",
+  "Noise": [
+    {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Grasslands-Tint-Forest",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 5,
+      "Persistence": 0.6,
+      "Scale": 0.07
+    },
+    {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Grasslands-Layer-Forest-Patches",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 3,
+      "Persistence": 0.4,
+      "Scale": 0.05
+    }
+  ],
+  "Factors": [
+    1,
+    0.2
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Plains_Birch",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Flax_Blue",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flax_Blue_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass",
+      "Density": 0.00725
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Shire",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Rubble_Shale",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Rubble_Shale_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Flowers",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0,
+          0.38
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Shale",
+      "Density": 0.25
+    }
+  ]
+}

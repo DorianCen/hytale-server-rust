@@ -1,0 +1,220 @@
+{
+  "$Comment": "Length = Column Height",
+  "Type": "EMPTY_LINE",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        {
+          "Type": "EMPTY_LINE",
+          "Children": [
+            {
+              "SeedIndex": 0,
+              "Node": [
+                {
+                  "Type": "PIPE",
+                  "Children": [],
+                  "Filling": "Rock_Stone",
+                  "Radius": [
+                    1.5,
+                    1.5
+                  ],
+                  "Length": [
+                    2.5,
+                    3.5
+                  ]
+                }
+              ],
+              "Weights": [
+                100
+              ]
+            },
+            {
+              "SeedIndex": 1,
+              "Node": [
+                {
+                  "Type": "EMPTY_LINE",
+                  "Children": [
+                    {
+                      "SeedIndex": 0,
+                      "Node": [
+                        {
+                          "Type": "PIPE",
+                          "Children": [],
+                          "Filling": "Ore_Copper_Stone",
+                          "Radius": [
+                            0.5,
+                            0.5
+                          ],
+                          "Length": [
+                            1.5,
+                            2.5
+                          ]
+                        }
+                      ],
+                      "Weights": [
+                        100
+                      ]
+                    }
+                  ],
+                  "Length": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "Weights": [
+                100
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "EMPTY_LINE",
+          "Children": [
+            {
+              "SeedIndex": 0,
+              "Node": [
+                {
+                  "Type": "PIPE",
+                  "Children": [],
+                  "Filling": "Rock_Stone",
+                  "Radius": [
+                    1.5,
+                    1.5
+                  ],
+                  "Length": [
+                    6,
+                    8
+                  ]
+                }
+              ],
+              "Weights": [
+                100
+              ]
+            },
+            {
+              "SeedIndex": 1,
+              "Node": [
+                {
+                  "Type": "EMPTY_LINE",
+                  "Children": [
+                    {
+                      "SeedIndex": 0,
+                      "Node": [
+                        {
+                          "Type": "PIPE",
+                          "Children": [],
+                          "Filling": "Ore_Copper_Stone",
+                          "Radius": [
+                            1,
+                            1.25
+                          ],
+                          "Length": [
+                            4,
+                            6
+                          ]
+                        }
+                      ],
+                      "Weights": [
+                        100
+                      ]
+                    }
+                  ],
+                  "Length": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "Weights": [
+                100
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "EMPTY_LINE",
+          "Children": [
+            {
+              "SeedIndex": 0,
+              "Node": [
+                {
+                  "Type": "PIPE",
+                  "Children": [],
+                  "Filling": "Rock_Stone",
+                  "Radius": [
+                    1.25,
+                    1.5
+                  ],
+                  "Length": [
+                    20,
+                    20
+                  ]
+                }
+              ],
+              "Weights": [
+                100
+              ]
+            },
+            {
+              "SeedIndex": 1,
+              "Node": [
+                {
+                  "Type": "EMPTY_LINE",
+                  "Children": [
+                    {
+                      "SeedIndex": 0,
+                      "Node": [
+                        {
+                          "Type": "PIPE",
+                          "Children": [],
+                          "Filling": "Ore_Copper_Stone",
+                          "Radius": [
+                            0.75,
+                            1
+                          ],
+                          "Length": [
+                            15,
+                            15
+                          ]
+                        }
+                      ],
+                      "Weights": [
+                        100
+                      ]
+                    }
+                  ],
+                  "Length": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "Weights": [
+                100
+              ]
+            }
+          ]
+        }
+      ],
+      "Weights": [
+        99,
+        1,
+        0.1
+      ],
+      "PitchSet": [
+        0,
+        180
+      ],
+      "YawSet": [
+        0,
+        360
+      ]
+    }
+  ],
+  "Length": [
+    55,
+    118
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "Default": [
+    {
+      "Block": "Soil_Dirt",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Petrified_Trunk",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass_Deep",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Gravel",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Stone",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Quartzite",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Basalt",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Volcanic",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Slate",
+      "Replace": false
+    },
+    {
+      "Block": "Ore_Cobalt_Slate_Cracked",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Volcanic_Cracked_Lava",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Pathway",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rubble_Slate"
+        },
+        {
+          "Block": "Rubble_Slate_Medium"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Violet"
+        },
+        {
+          "Block": "Plant_Moss_Rug_Blue"
+        },
+        {
+          "Block": "Plant_Moss_Wall_Blue"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

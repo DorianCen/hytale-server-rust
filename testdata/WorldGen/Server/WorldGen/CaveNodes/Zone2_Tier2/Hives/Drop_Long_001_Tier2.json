@@ -1,0 +1,31 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Hives.Drop.Long.Long_001",
+  "Children": [
+    {
+      "$Comment": "Down",
+      "SeedIndex": 0,
+      "Node": [
+        "Large_001_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        0,
+        -8,
+        0
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Npc.Scarak.Scarak_Hives.Tier_2.Drop.Long.*"
+  ],
+  "Mask": "Protect_Empty_For_Soil_Mud_Dry",
+  "MaskCacheKey": "Zones.Zone2_Tier2.Cave.Hives.Mask"
+}

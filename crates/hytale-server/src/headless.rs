@@ -25,7 +25,7 @@ pub struct HeadlessOptions {
     /// The unpacked asset tree used for prefabs, environments and tint
     /// gradients (normally `Assets/extracted`).
     pub assets_root: PathBuf,
-    /// The world-gen data folder (normally `testdata/Default`).
+    /// The world-gen data folder (normally `testdata/legacy/build258/Default`).
     pub world_dir: PathBuf,
     /// World save root; the region file is written below `chunks/`.
     pub save_dir: PathBuf,
@@ -46,7 +46,7 @@ impl HeadlessOptions {
         Self {
             assets_pack: repo_root.join("Assets/Assets.zip"),
             assets_root: repo_root.join("Assets/extracted"),
-            world_dir: repo_root.join("testdata/Default"),
+            world_dir: repo_root.join("testdata/legacy/build258/Default"),
             save_dir: save_dir.into(),
             seed: 0,
             chunk_x: 0,

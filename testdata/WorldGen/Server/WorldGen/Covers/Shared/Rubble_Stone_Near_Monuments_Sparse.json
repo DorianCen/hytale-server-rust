@@ -1,0 +1,653 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Birch",
+      "Order": 11,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Monuments/Ruins",
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "DistanceRange": 40.0,
+              "Formula": "INVERTED",
+              "Normalize": 0.35
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.02,
+              "Normalize": 0.85
+            }
+          ],
+          "Factors": [
+            1,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0.2,
+          0.9
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Tile_Forest_Flower",
+      "Order": 3,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Monuments/Ruins",
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "DistanceRange": 40.0,
+              "Formula": "INVERTED",
+              "Normalize": 0.35
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.02,
+              "Normalize": 0.85
+            }
+          ],
+          "Factors": [
+            1,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0.2,
+          0.9
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 8,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Monuments/Ruins",
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "DistanceRange": 40.0,
+              "Formula": "INVERTED",
+              "Normalize": 0.35
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.02,
+              "Normalize": 0.85
+            }
+          ],
+          "Factors": [
+            1,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0.2,
+          0.9
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Order": 5,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Monuments/Ruins",
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "DistanceRange": 40.0,
+              "Formula": "INVERTED",
+              "Normalize": 0.35
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.02,
+              "Normalize": 0.85
+            }
+          ],
+          "Factors": [
+            1,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0.2,
+          0.9
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Tile_Forest_Aspen",
+      "Order": 14,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Monuments/Ruins",
+      "SeedIndex": 14,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "DistanceRange": 40.0,
+              "Formula": "INVERTED",
+              "Normalize": 0.35
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.02,
+              "Normalize": 0.85
+            }
+          ],
+          "Factors": [
+            1,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0.2,
+          0.9
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Tile_Forest_Gully",
+      "Order": 4,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Monuments/Ruins",
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "DistanceRange": 40.0,
+              "Formula": "INVERTED",
+              "Normalize": 0.35
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.02,
+              "Normalize": 0.85
+            }
+          ],
+          "Factors": [
+            1,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0.2,
+          0.9
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier2",
+      "Order": 12,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Monuments/Ruins",
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "DistanceRange": 40.0,
+              "Formula": "INVERTED",
+              "Normalize": 0.35
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.02,
+              "Normalize": 0.85
+            }
+          ],
+          "Factors": [
+            1,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0.2,
+          0.9
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Tile_Plains_Tallgrass",
+      "Order": 5,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Monuments/Ruins",
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "DistanceRange": 40.0,
+              "Formula": "INVERTED",
+              "Normalize": 0.35
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.02,
+              "Normalize": 0.85
+            }
+          ],
+          "Factors": [
+            1,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0.2,
+          0.9
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Tile_Forest_Autumn",
+      "Order": 13,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Monuments/Ruins",
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "DistanceRange": 40.0,
+              "Formula": "INVERTED",
+              "Normalize": 0.35
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.02,
+              "Normalize": 0.85
+            }
+          ],
+          "Factors": [
+            1,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0.2,
+          0.9
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Tile_Forest_Moss",
+      "Order": 2,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Monuments/Ruins",
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "DistanceRange": 40.0,
+              "Formula": "INVERTED",
+              "Normalize": 0.35
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.02,
+              "Normalize": 0.85
+            }
+          ],
+          "Factors": [
+            1,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0.2,
+          0.9
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier3",
+      "Order": 12,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Monuments/Ruins",
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "DistanceRange": 40.0,
+              "Formula": "INVERTED",
+              "Normalize": 0.35
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.02,
+              "Normalize": 0.85
+            }
+          ],
+          "Factors": [
+            1,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0.2,
+          0.9
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.1
+    }
+  ]
+}

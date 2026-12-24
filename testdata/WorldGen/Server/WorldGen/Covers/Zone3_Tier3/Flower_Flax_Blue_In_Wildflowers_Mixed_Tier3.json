@@ -1,0 +1,58 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Frozen",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Flax_Blue",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Mixed"
+          ]
+        },
+        "Threshold": [
+          0.712,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Frozen",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Flax_Blue",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Mixed"
+          ]
+        },
+        "Threshold": [
+          0.712,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.2
+    }
+  ]
+}

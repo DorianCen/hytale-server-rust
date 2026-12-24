@@ -1,0 +1,146 @@
+{
+  "GridGenerator": {
+    "Scale": 0.15,
+    "Density": 0.8,
+    "Jitter": 1
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      25,
+      26,
+      39,
+      40
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "Shore_Boulders",
+      "Octaves": 2,
+      "Persistence": 0.3,
+      "Scale": 0.03
+    },
+    "Threshold": [
+      0.75,
+      1
+    ]
+  },
+  "DeepSearch": true,
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Small.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Desert_Ash",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Small.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Burned",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Small.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Roots",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Small.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Ash",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Small.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Lava",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Small.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.4
+        }
+      ]
+    }
+  ]
+}

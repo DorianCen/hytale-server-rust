@@ -1,0 +1,98 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Wastes_Geysers",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Green",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Bramble_Moss_Twisted",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Rock_Crystal_Green_Medium",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Rock_Crystal_Green_Small",
+          "SeedIndex": 3,
+          "Weight": 0.05
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Green",
+          "SeedIndex": 4,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      },
+      "Parent": "Match_Plant_Moss_Block_Green_Dark",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Wastes_Geysers_Village",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Green",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Bramble_Moss_Twisted",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Rock_Crystal_Green_Medium",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Rock_Crystal_Green_Small",
+          "SeedIndex": 3,
+          "Weight": 0.05
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Green",
+          "SeedIndex": 4,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      },
+      "Parent": "Match_Plant_Moss_Block_Green_Dark",
+      "Density": 0.6
+    }
+  ]
+}

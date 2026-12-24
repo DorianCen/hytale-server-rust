@@ -1,0 +1,21 @@
+{
+  "Default": [
+    {
+      "Block": "Rock_Shale"
+    },
+    {
+      "Block": "Rock_Slate"
+    },
+    {
+      "Block": "Rock_Volcanic"
+    },
+    {
+      "Block": "Rock_Basalt"
+    },
+    {
+      "Fluid": "Water_Source",
+      "Replace": false
+    }
+  ],
+  "Type": "Replacement"
+}

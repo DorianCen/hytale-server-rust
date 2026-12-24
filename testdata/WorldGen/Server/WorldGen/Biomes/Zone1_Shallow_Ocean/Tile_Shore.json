@@ -1,0 +1,142 @@
+{
+  "Type": "Tile",
+  "SeedName": "Shore",
+  "Zones": [
+    {
+      "Zone": "Zone1_Shallow_Ocean",
+      "Order": 0,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "lake_noise",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 4,
+      "Persistence": 0.4,
+      "Scale": 0.05
+    },
+    "Keys": [
+      0.3,
+      0.35
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            101,
+            108,
+            112,
+            113,
+            114
+          ],
+          "Values": [
+            1,
+            0.68,
+            0.6,
+            0.5,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            97,
+            101,
+            108,
+            110,
+            111,
+            113
+          ],
+          "Values": [
+            1,
+            0.7,
+            0.6,
+            0.58,
+            0.5,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0x3cb878",
+          "Weight": 1
+        }
+      ]
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Shores"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-River-Noise",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED_RIDGED",
+        "Octaves": 4,
+        "Persistence": 0.4,
+        "Scale": 0.004
+      },
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Base",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED",
+        "Octaves": 5,
+        "Persistence": 0.6,
+        "Scale": 0.002
+      },
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Base-2",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED",
+        "Octaves": 3,
+        "Persistence": 0.4,
+        "Scale": 0.04
+      }
+    ],
+    "Factors": [
+      0.25,
+      0.7,
+      0.05
+    ]
+  },
+  "MapColor": "#1c86ed",
+  "Weight": 100
+}

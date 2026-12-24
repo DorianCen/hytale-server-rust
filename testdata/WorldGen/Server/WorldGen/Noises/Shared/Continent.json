@@ -1,0 +1,131 @@
+{
+  "Type": "BLEND",
+  "Alpha": "Blend_Outer",
+  "Thresholds": [
+    0.0,
+    1.0
+  ],
+  "Noise": [
+    {
+      "$Comment": [
+        "Controls the shape of the continent at the center of the world.",
+        "Uses Blend_Inner to fade between land and ocean. This (generally) produces",
+        "a single disconnected landmass at the center of the world."
+      ],
+      "Type": "BLEND",
+      "Alpha": {
+        "Type": "DISTORTED",
+        "Noise": {
+          "Type": "POINT",
+          "X": 0.0,
+          "Y": 0.0,
+          "InnerRadius": 1700.0,
+          "OuterRadius": 2500.0
+        },
+        "Randomizer": {
+          "Generators": [
+            {
+              "Amplitude": 450,
+              "Noise": {
+                "Type": "SIMPLEX",
+                "Seed": "CONTINENT-INNER-WARP-1",
+                "Scale": 0.00085,
+                "Octaves": 1,
+                "Persistence": 0.5,
+                "Lacunarity": 2.5
+              }
+            }
+          ]
+        }
+      },
+      "Thresholds": [
+        0.0,
+        1.0
+      ],
+      "Noise": [
+        {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "SIMPLEX",
+            "Seed": "CONTINENT-CENTER",
+            "Octaves": 2,
+            "Lacunarity": 2.5,
+            "Persistence": 0.4,
+            "Scale": 0.0004,
+            "Normalize": [
+              0.45,
+              1.0
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 100,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "CONTINENT-CENTER-WARP-1",
+                  "Scale": 0.001,
+                  "Octaves": 2,
+                  "Persistence": 0.5,
+                  "Lacunarity": 2.5
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "SUM",
+          "Factors": [
+            0.25,
+            1.0
+          ],
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "CONTINENT-ISLANDS",
+              "Scale": 0.0005,
+              "Normalize": [
+                0.4,
+                0.8
+              ]
+            },
+            {
+              "Type": "CONSTANT",
+              "Value": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "$Comment": [
+        "Controls the shape of the landmass for the outer world.",
+        "Generally produces a more continuous connected landmass to aid infinite exploration."
+      ],
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "SIMPLEX",
+        "Seed": "CONTINENT",
+        "Octaves": 2,
+        "Lacunarity": 2.0,
+        "Persistence": 0.4,
+        "Scale": 0.0004
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 100,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "CONTINENT-WARP-1",
+              "Scale": 0.001,
+              "Octaves": 2,
+              "Persistence": 0.5,
+              "Lacunarity": 2.75
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

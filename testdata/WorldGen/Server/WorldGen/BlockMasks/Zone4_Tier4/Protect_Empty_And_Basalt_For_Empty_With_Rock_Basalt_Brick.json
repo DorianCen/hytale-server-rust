@@ -1,0 +1,30 @@
+{
+  "Default": [
+    {
+      "Block": "Empty",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Basalt_Brick",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Empty"
+        }
+      ],
+      "Rule": [
+        {
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

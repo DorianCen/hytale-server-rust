@@ -1,0 +1,157 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Temple",
+      "Order": 2,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Plains_Boulders",
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 75
+        },
+        {
+          "Block": "Rubble_Stone_Medium",
+          "SeedIndex": 1,
+          "Weight": 25
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Grasslands-Pattern-Boulders",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Density": [
+            0,
+            0.16
+          ],
+          "Scale": 0.025,
+          "Jitter": 0.4
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_And_Stone",
+      "Density": 0.25
+    },
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 5,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Plains_Boulders",
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 75
+        },
+        {
+          "Block": "Rubble_Stone_Medium",
+          "SeedIndex": 1,
+          "Weight": 25
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Grasslands-Pattern-Boulders",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Density": [
+            0,
+            0.16
+          ],
+          "Scale": 0.025,
+          "Jitter": 0.4
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_And_Stone",
+      "Density": 0.25
+    },
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Order": 2,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Plains_Boulders",
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 75
+        },
+        {
+          "Block": "Rubble_Stone_Medium",
+          "SeedIndex": 1,
+          "Weight": 25
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Grasslands-Pattern-Boulders",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Density": [
+            0,
+            0.16
+          ],
+          "Scale": 0.025,
+          "Jitter": 0.4
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_And_Stone",
+      "Density": 0.25
+    }
+  ]
+}

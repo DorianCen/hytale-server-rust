@@ -36,7 +36,7 @@ fn assets_available() -> bool {
 
 fn manifest_root() -> String {
     format!(
-        "{}/../../testdata/Default",
+        "{}/../../testdata/legacy/build258/Default",
         std::env::var("CARGO_MANIFEST_DIR").unwrap()
     )
 }

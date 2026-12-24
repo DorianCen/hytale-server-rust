@@ -1,0 +1,35 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Outlander_Temple.Stage2.Layout1.Corridor_Turn_18x9_E_001",
+  "Children": [
+    {
+      "$Comment": [
+        "   Left  Up  Forward",
+        "  Right Down Back"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Stage2_Layout1_Corridor_Straight_9x_002"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        9,
+        0,
+        -17
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone3_Dungeons",
+  "Prefab": [
+    "Dungeon.Outlander_Temple.Stage2.Corridor.Turn.18x9.E.*"
+  ],
+  "Mask": "Replace_All",
+  "MaskCacheKey": "Zones.Zone3_Tier1.Cave.Dungeons.Mask"
+}

@@ -1,0 +1,157 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Trenches_Cold_Tier1",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Bulbs",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.2
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Green",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Seaweed_Winter_Tall",
+          "Fluid": "Water_Source",
+          "SeedIndex": 2,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Cave_Sparse"
+          ]
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Gravel_Soils_With_Mossy_Gravel_Before_Mossy",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Trenches_Cold_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Bulbs",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.2
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Green",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Seaweed_Winter_Tall",
+          "Fluid": "Water_Source",
+          "SeedIndex": 2,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Cave_Sparse"
+          ]
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Gravel_Soils_With_Mossy_Gravel_Before_Mossy",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Trenches_Cold_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Bulbs",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.2
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Green",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Seaweed_Winter_Tall",
+          "Fluid": "Water_Source",
+          "SeedIndex": 2,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Cave_Sparse"
+          ]
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Gravel_Soils_With_Mossy_Gravel_Before_Mossy",
+      "Density": 0.6
+    }
+  ]
+}

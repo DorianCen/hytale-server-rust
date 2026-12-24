@@ -1,0 +1,56 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Forest_Swamp_Village",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Green",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Swamp"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Burnt_And_Dirt",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Swamp",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Green",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Swamp"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Burnt_And_Dirt",
+      "Density": 0.2
+    }
+  ]
+}

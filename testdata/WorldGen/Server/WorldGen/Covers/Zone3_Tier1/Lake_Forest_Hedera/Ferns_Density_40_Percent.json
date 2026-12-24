@@ -1,0 +1,53 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Forest_Hedera",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Fern_Forest",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Forest_Cover",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.04
+            }
+          ]
+        },
+        "Threshold": [
+          0.63,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.4
+    }
+  ]
+}

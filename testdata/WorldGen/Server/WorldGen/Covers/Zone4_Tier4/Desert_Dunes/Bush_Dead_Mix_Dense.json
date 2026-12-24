@@ -1,0 +1,54 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Grey",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Ash_Dunes",
+              "Formula": "RIDGED_SQRT",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.006
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Red_Bushes",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.06
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "Parent": "Match_Soil_Sand_Ashen",
+      "Density": 0.4
+    }
+  ]
+}

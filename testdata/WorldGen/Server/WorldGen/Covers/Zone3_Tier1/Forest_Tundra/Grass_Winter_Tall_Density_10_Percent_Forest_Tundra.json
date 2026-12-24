@@ -1,0 +1,31 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Tundra",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Winter_Tall",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.5
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold_And_Pathway",
+      "Density": 0.1
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Level_1.Corridors_Drop.Corridor_Drop_001",
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Shale.Level_1.Corridors_Drop.*"
+  ],
+  "Mask": "Replace_All",
+  "MaskCacheKey": "Zones.Zone3_Tier1.Cave.Dungeons.Mask"
+}

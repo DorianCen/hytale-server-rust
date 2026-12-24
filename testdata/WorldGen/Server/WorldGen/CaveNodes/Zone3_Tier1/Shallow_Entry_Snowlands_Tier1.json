@@ -1,0 +1,116 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Shallow.Entry",
+  "Children": [
+    {
+      "$Comment": "Spiral",
+      "SeedIndex": 0,
+      "Node": [
+        "Spiral_Entry_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 0.1
+    },
+    {
+      "$Comment": "Normal",
+      "SeedIndex": 1,
+      "Node": [
+        "Type_0_Entry_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Normal",
+      "SeedIndex": 2,
+      "Node": [
+        "Shallow_Type_1_Entry_Snowlands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Ice",
+      "SeedIndex": 3,
+      "Node": [
+        "Shallow_Type_3_Entry_Snowlands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Mine",
+      "SeedIndex": 4,
+      "Node": [
+        "Type_4_Entry_Snowlands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Crypt",
+      "SeedIndex": 5,
+      "Node": [
+        "Type_5_Entry_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "Width": 10000,
+  "Height": 10000,
+  "OffsetX": 0,
+  "OffsetY": 0,
+  "Randomizer": {
+    "Generators": [
+      {
+        "SeedIndex": 0,
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Octaves": 3,
+          "Scale": 0.01
+        },
+        "Amplitude": 50
+      }
+    ]
+  },
+  "Masks": [
+    {
+      "Weight": 1.0,
+      "Mask": {
+        "Type": "Image",
+        "Resource": "WorldGen/MaskImages/Creative_Hub.png"
+      }
+    }
+  ],
+  "ZonePattern": {
+    "Scale": 0.0004,
+    "Jitter": 0.4,
+    "Randomizer": {
+      "Generators": [
+        {
+          "SeedIndex": 0,
+          "Noise": {
+            "Type": "OLD_SIMPLEX",
+            "Octaves": 3,
+            "Persistence": 0.5,
+            "Scale": 0.008
+          },
+          "Amplitude": 200
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Dirt",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "SIMPLEX",
+                "Seed": "Grasslands-Base",
+                "Octaves": 3,
+                "Scale": 0.002
+              },
+              {
+                "Type": "CELL",
+                "Seed": "Grasslands-Base",
+                "Density": [
+                  0,
+                  0.075
+                ],
+                "DistanceRange": [
+                  10.0,
+                  30.0
+                ],
+                "CellMode": "DISTANCE",
+                "Formula": "RIDGED",
+                "Scale": 0.003
+              },
+              {
+                "Type": "CELL",
+                "Seed": "Grasslands-Base",
+                "Density": [
+                  0,
+                  0.1
+                ],
+                "CellMode": "DISTANCE",
+                "Formula": "NORMAL",
+                "Scale": 0.003
+              },
+              {
+                "Type": "CELL",
+                "Seed": "Grasslands-Base",
+                "Density": [
+                  0.05,
+                  0.15
+                ],
+                "Jitter": 0.2,
+                "CellMode": "DISTANCE",
+                "Formula": "NORMAL",
+                "Scale": 0.003
+              }
+            ],
+            "Factors": [
+              0.25,
+              0.26,
+              0.245,
+              0.245
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 8,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "Grasslands-River-Noise",
+                  "Octaves": 3,
+                  "Persistence": 0.9,
+                  "Scale": 0.006
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0,
+          0.46
+        ]
+      },
+      "Min": 114,
+      "Max": 150
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Grasslands-Base",
+            "Octaves": 3,
+            "Scale": 0.002
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Density": [
+              0,
+              0.075
+            ],
+            "DistanceRange": [
+              10.0,
+              30.0
+            ],
+            "CellMode": "DISTANCE",
+            "Formula": "RIDGED",
+            "Scale": 0.003
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Density": [
+              0,
+              0.1
+            ],
+            "CellMode": "DISTANCE",
+            "Formula": "NORMAL",
+            "Scale": 0.003
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Density": [
+              0.05,
+              0.15
+            ],
+            "Jitter": 0.2,
+            "CellMode": "DISTANCE",
+            "Formula": "NORMAL",
+            "Scale": 0.003
+          }
+        ],
+        "Factors": [
+          0.25,
+          0.26,
+          0.245,
+          0.245
+        ]
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 8,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Octaves": 3,
+              "Persistence": 0.9,
+              "Scale": 0.006
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0,
+      0.46
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Island_Cold",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Island_Temperate",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

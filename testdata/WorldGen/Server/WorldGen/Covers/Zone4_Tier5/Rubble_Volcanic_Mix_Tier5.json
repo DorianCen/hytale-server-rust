@@ -1,0 +1,68 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Wastes_Lava",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Rubble_Volcanic",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Volcanic_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Quartzite"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.99
+        ]
+      },
+      "Parent": "Match_Soils_And_Rocks_With_Grass_Burnt_And_Grass",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Custom_Volcano_Wastes_Lava",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Rubble_Volcanic",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Volcanic_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Quartzite"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.99
+        ]
+      },
+      "Parent": "Match_Soils_And_Rocks_With_Grass_Burnt_And_Grass",
+      "Density": 0.1
+    }
+  ]
+}

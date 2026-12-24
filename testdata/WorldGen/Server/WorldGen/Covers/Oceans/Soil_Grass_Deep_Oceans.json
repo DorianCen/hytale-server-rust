@@ -1,0 +1,88 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Island_Cold",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass_Deep",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Islands_Ferns",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full"
+    },
+    {
+      "Biome": "Custom_Island_Temperate",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass_Deep",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Islands_Ferns",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full"
+    },
+    {
+      "Biome": "Custom_Island_Tropical",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass_Deep",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Islands_Ferns",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full"
+    }
+  ]
+}

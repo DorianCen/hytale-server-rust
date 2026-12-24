@@ -1,0 +1,78 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier1",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Stamina1",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wheat_Small"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          150,
+          160
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Cold_Grass_Before_Cold",
+      "Density": 0.015
+    },
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier2",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Stamina1",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wheat_Small"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          150,
+          160
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Cold_Grass_Before_Cold",
+      "Density": 0.015
+    }
+  ]
+}

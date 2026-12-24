@@ -1,0 +1,55 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Island_Temperate",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Model_Green",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.2
+        },
+        {
+          "Block": "Plant_Coral_Model_Lime",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.8
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "coral_seed",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0.72,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          104,
+          105,
+          112,
+          113
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Plant_Moss_Block_Green",
+      "Density": 0.5
+    }
+  ]
+}

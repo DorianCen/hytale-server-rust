@@ -1,0 +1,39 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Scrub_Bushland",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Dry",
+          "SeedIndex": 0,
+          "Weight": 0.45
+        },
+        {
+          "Block": "Plant_Grass_Dry_Tall",
+          "SeedIndex": 1,
+          "Weight": 0.55
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslands-Base",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.01
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Dry",
+      "Density": 0.3
+    }
+  ]
+}

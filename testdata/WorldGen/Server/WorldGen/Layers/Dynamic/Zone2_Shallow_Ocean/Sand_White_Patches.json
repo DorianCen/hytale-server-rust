@@ -1,0 +1,72 @@
+{
+  "Type": "Dynamic",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Sand_White",
+            "Repeat": [
+              6,
+              8
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.7,
+              "Scale": 0.05
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.3,
+          "Scale": 0.04
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      }
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Octaves": 3,
+      "Persistence": 0.3,
+      "Scale": 0.04
+    },
+    "Threshold": [
+      0.6,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Coral_Orange",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Coral_Red",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Coral_Yellow",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Forest_Frozen",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Rock_Ice_Permafrost",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lake_Surface"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "Density": 1,
+      "OnWater": true
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Frozen_Light",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rock_Ice_Permafrost",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lake_Surface"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "Density": 1,
+      "OnWater": true
+    }
+  ]
+}

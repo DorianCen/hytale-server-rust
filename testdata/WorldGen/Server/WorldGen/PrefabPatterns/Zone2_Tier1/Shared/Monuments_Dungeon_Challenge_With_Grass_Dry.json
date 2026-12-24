@@ -1,0 +1,89 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Pattern-Monuments-Tier-1",
+    "Scale": 0.005,
+    "Density": [
+      0.1875,
+      0.25
+    ],
+    "Jitter": 0.75
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      112,
+      113,
+      124,
+      125
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_All_For_Rock_Stone_Brick_Smooth_Half",
+  "Biomes": [
+    {
+      "Biome": "Tile_Savannah_Boab",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass_Dry.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Savannah_Forest",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass_Dry.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Savannah_Plains",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass_Dry.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Savannah_Rock",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass_Dry.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Scrub_Bushland",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass_Dry.*"
+        }
+      ]
+    }
+  ]
+}

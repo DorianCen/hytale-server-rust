@@ -1,0 +1,116 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "$Comment": "This layer places Gravel around Monuments/Ruins",
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Gravel_Sand"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Cave_Deep"
+          ]
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Leaves"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MULTIPLY",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Drylands-Savannah-Forest",
+                "Formula": "INVERTED_SQRT",
+                "CellMode": "DISTANCE",
+                "Density": [
+                  0,
+                  0.5
+                ],
+                "Scale": 0.04,
+                "Jitter": 0.7,
+                "Normalize": 0.65
+              },
+              {
+                "Type": "CELL",
+                "Seed": "Drylands-Pattern-Monuments-Tier-1",
+                "CellMode": "DISTANCE",
+                "Density": [
+                  0,
+                  1
+                ],
+                "Scale": 0.005,
+                "Jitter": 0.75,
+                "Normalize": 0.55
+              }
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 3,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Grasslands-Tint-Forest",
+                  "FractalMode": "OLDSCHOOL",
+                  "Octaves": 1,
+                  "Persistence": 0.1,
+                  "Scale": 0.2
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Dry"
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Savannah_Forest",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

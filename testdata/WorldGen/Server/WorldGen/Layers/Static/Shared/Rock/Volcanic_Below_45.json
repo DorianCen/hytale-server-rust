@@ -1,0 +1,333 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "DirectEntry": true,
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Volcanic"
+          }
+        ]
+      },
+      "Min": 0,
+      "Max": [
+        35,
+        45
+      ],
+      "MaxNoise": {
+        "Type": "SIMPLEX",
+        "Seed": "Global-Volcanic",
+        "Octaves": 1,
+        "Persistence": 0.1,
+        "Scale": 0.0075
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Aspen",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Forest_Aspen_Kweebec",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Forest_Aspen_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Forest_Autumn",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Forest_Autumn_Kweebec",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Forest_Autumn_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Forest_Azure",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Forest_Birch",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Forest_Birch_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Forest_Flower",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Forest_Flower_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Forest_Gully",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Forest_Gully_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Forest_Moss",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Forest_Moss_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Forest_Swamp_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Lake_Chalk_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Lake_Chalk_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Lake_Moss",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Lake_Swamp",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Lake_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier1",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Plains_Birch_Kweebec",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Plains_Birch_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Plains_Smooth_Kweebec",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Plains_Smooth_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Plains_Spawn",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Plains_Tallgrass",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Plains_Tallgrass_Trork",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Plains_Temple",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Forest_Aspen",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Forest_Autumn",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Forest_Birch",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Forest_Flower",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Forest_Gully",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Forest_Moss",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Plains_Birch",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Plains_Gorge_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Plains_Gorge_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Plains_Smooth",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Plains_Spawn",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallgrass",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallsgrass",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_River_Plains_Temple",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    }
+  ]
+}

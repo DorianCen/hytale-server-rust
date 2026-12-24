@@ -1,0 +1,10 @@
+{
+  "Type": "CELL",
+  "Seed": "Grasslands-Pattern-Aspen-River-Boulders",
+  "CellMode": "DISTANCE",
+  "DistanceRange": 1.0,
+  "Formula": "NORMAL",
+  "Density": 0.4,
+  "Scale": 0.08,
+  "Jitter": 0.9
+}

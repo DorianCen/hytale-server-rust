@@ -1,0 +1,28 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Mineshaft_Drift.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Stage1_Generic_Center_001_Tier1",
+        "Stage1_Generic_Center_002_Tier1",
+        "Stage1_Generic_Center_003_Tier1"
+      ],
+      "Offset": [
+        0,
+        -25,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Mineshafts",
+  "Length": [
+    0
+  ]
+}

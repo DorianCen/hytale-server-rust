@@ -120,7 +120,7 @@ struct Cli {
     #[arg(long, default_value = concat!(env!("CARGO_MANIFEST_DIR"), "/../../Assets/extracted"))]
     assets_root: PathBuf,
     /// World template used by the embedded listener.
-    #[arg(long, default_value = concat!(env!("CARGO_MANIFEST_DIR"), "/../../testdata/Default"))]
+    #[arg(long, default_value = concat!(env!("CARGO_MANIFEST_DIR"), "/../../testdata/legacy/build258/Default"))]
     world_dir: PathBuf,
 }
 

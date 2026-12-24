@@ -1,0 +1,90 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Redwood",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Flax_Blue",
+          "SeedIndex": 0,
+          "Weight": 1
+        },
+        {
+          "Block": "Plant_Flower_Common_White",
+          "SeedIndex": 1,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flowers_Bedrock"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.29
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_With_Gravel_And_Dirt_Cold",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Forest_Redwood_Kweebec",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Flax_Blue",
+          "SeedIndex": 0,
+          "Weight": 1
+        },
+        {
+          "Block": "Plant_Flower_Common_White",
+          "SeedIndex": 1,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flowers_Bedrock"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.29
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_With_Gravel_And_Dirt_Cold",
+      "Density": 0.6
+    }
+  ]
+}

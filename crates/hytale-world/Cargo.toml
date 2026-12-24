@@ -10,6 +10,7 @@ hytale-inventory = { path = "../hytale-inventory" }
 hytale-math = { path = "../hytale-math" }
 hytale-protocol = { path = "../hytale-protocol" }
 hytale-storage = { path = "../hytale-storage" }
+procedural = { path = "../procedural" }
 thiserror = { workspace = true }
 bson = { workspace = true }
 serde = { workspace = true }
@@ -17,6 +18,3 @@ serde_json = { workspace = true }
 worldgen-hytale = { path = "../worldgen-hytale" }
 worldgen-model = { path = "../worldgen-model" }
 worldgen-server = { path = "../worldgen-server" }
-
-[dev-dependencies]
-procedural = { path = "../procedural" }

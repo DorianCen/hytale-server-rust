@@ -1,0 +1,74 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Volcanic.Type_2.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Volcanic_Type_2_Line1_Drylands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        20
+      ],
+      "PitchAdd": [
+        78
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Volcanic_Type_2_Line2_Drylands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        80
+      ],
+      "YawAdd": [
+        90
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Volcanic_Type_2_Line3_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        72
+      ],
+      "YawAdd": [
+        270
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Nodes.Rock_Sandstone.Volcanic_Scarak_Ruin.*"
+  ]
+}

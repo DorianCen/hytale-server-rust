@@ -1,0 +1,134 @@
+{
+  "Type": "Custom",
+  "SeedName": "River",
+  "Zones": [
+    {
+      "Zone": "Zone2_Tier1",
+      "Order": 10,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      110,
+      112,
+      114,
+      115,
+      116,
+      120,
+      200,
+      225
+    ],
+    "Values": [
+      1,
+      0.8,
+      0.66,
+      0.6,
+      0.5,
+      0.2,
+      0.1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "#b0c42c"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Savanna"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "DISTORTED",
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED_SQRT",
+          "Normalize": [
+            0.5876,
+            0.9999
+          ]
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Drylands-Canyon-Rougher",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.8,
+          "Scale": 0.02
+        }
+      ],
+      "Factors": [
+        0.85,
+        0.15
+      ]
+    },
+    "Randomizer": {
+      "Generators": [
+        {
+          "Amplitude": 70,
+          "Noise": {
+            "Type": "SIMPLEX",
+            "Seed": "Drylands-Randomizer",
+            "Octaves": 3,
+            "Persistence": 0.8,
+            "Scale": 0.0014
+          }
+        }
+      ]
+    }
+  },
+  "MapColor": "#d2d2b1",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "River_Drylands"
+      ]
+    },
+    "Threshold": [
+      0.61,
+      1
+    ],
+    "BiomeMask": [
+      "Savannah_Boab",
+      "Savannah_Forest",
+      "Savannah_Plains",
+      "Savannah_Rock",
+      "Scrub_Bushland"
+    ],
+    "Priority": 2
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Snow"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Gravel"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Glacier_Base",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.0015
+            },
+            {
+              "Type": "MIN",
+              "Noise": [
+                "River"
+              ],
+              "Formula": "INVERTED_RIDGED",
+              "Normalize": [
+                0,
+                0.8
+              ]
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Snowlands-Ice",
+              "DistanceMode": "NATURAL",
+              "Jitter": 0.8,
+              "Distance2Mode": "DIV",
+              "Formula": "INVERTED_SQUARED",
+              "Scale": 0.032
+            }
+          ],
+          "Factors": [
+            0.55,
+            0.4,
+            0.05
+          ]
+        },
+        "Threshold": [
+          0,
+          0.74
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Pebbles",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light_10"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Gravel",
+            "Repeat": 2
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Glacier_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

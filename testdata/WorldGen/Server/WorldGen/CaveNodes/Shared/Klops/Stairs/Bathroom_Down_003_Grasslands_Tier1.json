@@ -1,0 +1,29 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Stairs.Bathroom.Down_003",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Bathroom_001_Grasslands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        2,
+        -6,
+        -3
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Oak.Stairs.003.*"
+  ]
+}

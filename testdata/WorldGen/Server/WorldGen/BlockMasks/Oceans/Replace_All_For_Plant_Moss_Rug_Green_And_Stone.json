@@ -1,0 +1,25 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Green"
+        },
+        {
+          "Block": "Rubble_Stone"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

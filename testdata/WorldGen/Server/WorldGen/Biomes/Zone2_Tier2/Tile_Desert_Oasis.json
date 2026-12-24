@@ -1,0 +1,120 @@
+{
+  "Type": "Tile",
+  "SeedName": "Desert_Oasis",
+  "Zones": [
+    {
+      "Zone": "Zone2_Tier2",
+      "Order": 0,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115,
+      117,
+      120
+    ],
+    "Values": [
+      1,
+      0.9,
+      0.5,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "b9b828",
+          "Weight": 0.7
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "7db427",
+          "Weight": 0.3
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Plant_Grass_Sharp",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 5,
+        "Persistence": 0.6,
+        "Scale": 0.015
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Deserts"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone2_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone2_Feran"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Feran_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [],
+  "HeightmapNoise": {
+    "Type": "OLD_SIMPLEX",
+    "Seed": "The_thing",
+    "FractalMode": "OLDSCHOOL",
+    "Formula": "INVERTED",
+    "Octaves": 2,
+    "Persistence": 0.2,
+    "Scale": 0.02
+  },
+  "MapColor": "#dac382",
+  "Weight": 14,
+  "SizeModifier": 0.75
+}

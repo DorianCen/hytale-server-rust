@@ -1,0 +1,115 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Tallgrass",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Violet",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Autumn"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass",
+      "Density": 0.0045
+    },
+    {
+      "Biome": "Custom_Plains_Tallgrass_Trork",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Violet",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Autumn"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass",
+      "Density": 0.0045
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallsgrass",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Violet",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Autumn"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass",
+      "Density": 0.0045
+    }
+  ]
+}

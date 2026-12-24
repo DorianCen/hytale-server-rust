@@ -1,0 +1,42 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Forest_Cedar_Mixed",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Cliffs_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          140,
+          141
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Gravel",
+      "Density": 0.1
+    }
+  ]
+}

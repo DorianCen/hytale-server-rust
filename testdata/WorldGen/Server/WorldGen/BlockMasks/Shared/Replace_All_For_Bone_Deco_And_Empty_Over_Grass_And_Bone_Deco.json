@@ -1,0 +1,55 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Deco_Bone_Ribs"
+        },
+        {
+          "Block": "Deco_Bone_Ribs_Long"
+        },
+        {
+          "Block": "Deco_Bone_Spine"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Sharp"
+        },
+        {
+          "Block": "Plant_Grass_Dry_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Arid"
+        },
+        {
+          "Block": "Deco_Bone_Skulls"
+        },
+        {
+          "Block": "Deco_Bone_Pile"
+        },
+        {
+          "Block": "Rubble_Sandstone_Red"
+        },
+        {
+          "Block": "Rubble_Sandstone_Red_Medium"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

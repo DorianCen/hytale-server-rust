@@ -1,0 +1,171 @@
+{
+  "GridGenerator": {
+    "Seed": "Pattern_Monuments",
+    "Scale": 0.005,
+    "Density": [
+      0.5,
+      0.75
+    ],
+    "Jitter": 0.75
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      120,
+      121
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Mask": "Protect_Rocks_And_Soil_Dirt_Cold_For_Block_Cloth",
+  "OnWater": true,
+  "MaxSize": 100,
+  "Biomes": [
+    {
+      "Biome": "Tile_Shore_Cold_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Camps.Tier2_Lake.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Shore_Warm_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Camps.Tier2_Lake.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Trenches_Cold_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Camps.Tier2_Lake.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Trenches_Warm_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Camps.Tier2_Lake.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Beach_Rocky_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Camps.Tier2_Lake.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Beach_Tundra_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Camps.Tier2_Lake.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Shore_Tier2",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Camps.Tier2_Lake.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_River_Shore_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Camps.Tier2_Lake.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Cedar",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Camps.Tier2_Lake.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Cedar_Mixed",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Camps.Tier2_Lake.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Frozen",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Camps.Tier2_Lake.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Tundra",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Camps.Tier2_Lake.*"
+        }
+      ]
+    }
+  ]
+}

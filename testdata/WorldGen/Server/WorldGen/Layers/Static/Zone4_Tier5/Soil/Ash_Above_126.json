@@ -1,0 +1,35 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "DirectEntry": true,
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Ash"
+          }
+        ]
+      },
+      "Min": 126,
+      "Max": 255
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Town_Wastes_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

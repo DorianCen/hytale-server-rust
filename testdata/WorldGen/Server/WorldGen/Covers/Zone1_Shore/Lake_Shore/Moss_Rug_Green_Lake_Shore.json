@@ -1,0 +1,50 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Shore",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Green",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Base",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "NORMAL",
+              "Octaves": 5,
+              "Persistence": 0.6,
+              "Scale": 0.002
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 5,
+              "Persistence": 0.5,
+              "Scale": 0.065
+            }
+          ],
+          "Factors": [
+            0.2,
+            0.8
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "Density": 1,
+      "OnWater": true
+    }
+  ]
+}

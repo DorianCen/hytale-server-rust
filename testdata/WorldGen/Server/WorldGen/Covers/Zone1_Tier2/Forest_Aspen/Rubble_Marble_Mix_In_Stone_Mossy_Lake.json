@@ -1,0 +1,35 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Aspen",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Blocks": [
+        {
+          "Block": "Rubble_Marble",
+          "SeedIndex": 0,
+          "Weight": 0.7
+        },
+        {
+          "Block": "Rubble_Marble_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Mossy_Lake"
+          ]
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      },
+      "Density": 0.05
+    }
+  ]
+}

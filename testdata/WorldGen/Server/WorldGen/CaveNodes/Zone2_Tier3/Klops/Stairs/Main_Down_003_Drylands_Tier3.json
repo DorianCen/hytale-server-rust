@@ -1,0 +1,35 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Stairs.Main.Down_003",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Main_001_Drylands_Tier3",
+        "Main_002_Drylands_Tier3",
+        "Main_003_Drylands_Tier3"
+      ],
+      "Weights": [
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        3,
+        -5,
+        -2
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Dry.Stairs.003.*"
+  ],
+  "Mask": "Replace_Ores_And_Soils",
+  "MaskCacheKey": "Zones.Zone2_Tier3.Cave.Klops.Mask"
+}

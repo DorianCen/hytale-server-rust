@@ -1,0 +1,51 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Test2.Type_8.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Lower_Caves_Type_8_Line1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        82
+      ],
+      "YawAdd": [
+        90
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Lower_Caves_Type_8_Line2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        90
+      ],
+      "YawAdd": [
+        270
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 0,
+  "Prefab": [
+    "Cave.Nodes.Rock_Volcanic.Jungle.Red_Crystal.*"
+  ],
+  "Mask": "Protect_Wood_And_Rocks"
+}

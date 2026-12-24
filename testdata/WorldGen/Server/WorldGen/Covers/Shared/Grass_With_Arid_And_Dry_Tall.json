@@ -1,0 +1,116 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier2",
+      "Order": 5,
+      "ConvertedPin": true,
+      "$Comment": "This cover places dry grass at the bottom of the oasis",
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Dry",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Grass_Dry_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "HiddenOasis_Flowers",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 1,
+          "Persistence": 0.2,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0.4,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          101,
+          101,
+          110,
+          130
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Dirt_And_Full",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier3",
+      "Order": 6,
+      "ConvertedPin": true,
+      "$Comment": "This cover places dry grass at the bottom of the oasis",
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Dry",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Grass_Dry_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "HiddenOasis_Flowers",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 1,
+          "Persistence": 0.2,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0.4,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          101,
+          101,
+          110,
+          130
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Dirt_And_Full",
+      "Density": 0.6
+    }
+  ]
+}

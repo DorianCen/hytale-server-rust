@@ -1,0 +1,92 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Barren",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Poisoned",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Drylands-Pattern-Monuments-Tier-3",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Density": [
+            0.625,
+            0.8125
+          ],
+          "Scale": 0.0050012,
+          "Jitter": 0.6
+        },
+        "Threshold": [
+          0,
+          0.15
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Hive_And_Mud_And_Sand",
+      "Density": 0.0025
+    },
+    {
+      "Biome": "Tile_Desert_Mushroom",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Poisoned",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Drylands-Pattern-Monuments-Tier-3",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Density": [
+            0.625,
+            0.8125
+          ],
+          "Scale": 0.0050012,
+          "Jitter": 0.6
+        },
+        "Threshold": [
+          0,
+          0.15
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Hive_And_Mud_And_Sand",
+      "Density": 0.0025
+    }
+  ]
+}

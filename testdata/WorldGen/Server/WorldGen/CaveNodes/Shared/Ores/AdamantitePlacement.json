@@ -1,0 +1,88 @@
+{
+  "$Comment": "Length = Column Height",
+  "Type": "EMPTY_LINE",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        {
+          "Type": "EMPTY_LINE",
+          "Children": [
+            {
+              "SeedIndex": 0,
+              "Node": [
+                {
+                  "Type": "PIPE",
+                  "Filling": "Ore_Adamantite_Magma_Cracked",
+                  "Radius": [
+                    1.5,
+                    2
+                  ],
+                  "Length": [
+                    7.25,
+                    7.25
+                  ]
+                }
+              ],
+              "Weights": [
+                100
+              ]
+            },
+            {
+              "SeedIndex": 1,
+              "Node": [
+                {
+                  "Type": "EMPTY_LINE",
+                  "Children": [
+                    {
+                      "SeedIndex": 0,
+                      "Node": [
+                        {
+                          "Type": "PIPE",
+                          "Filling": "Ore_Adamantite_Magma",
+                          "Radius": [
+                            0.75,
+                            0.75
+                          ],
+                          "Length": [
+                            6,
+                            7
+                          ]
+                        }
+                      ],
+                      "Weights": [
+                        100
+                      ]
+                    }
+                  ],
+                  "Length": [
+                    0.5,
+                    0.5
+                  ]
+                }
+              ],
+              "Weights": [
+                100
+              ]
+            }
+          ]
+        }
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        50,
+        130
+      ],
+      "YawSet": [
+        0,
+        360
+      ]
+    }
+  ],
+  "Length": [
+    25,
+    160
+  ]
+}

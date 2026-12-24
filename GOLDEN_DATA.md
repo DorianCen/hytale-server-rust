@@ -16,11 +16,14 @@ pack as the default `Assets/Assets.zip` + `Assets/extracted` (built with
 `target/assets-archive-build258/`) and re-baselined the non-worldgen
 asset/entity/fluid/NPC/player/block-component fixtures. T84/T85 regenerated the
 build-299 storage component/migration fixture and the chunk-packet fixture
-(`chunks-pkts`) from build-299 codecs/builders; the folder-worldgen fixtures
-below (`testdata/Default`, `zoom.json`, `climate.json`, `loader.json`,
-`chunks.json`, render PNGs) still track the archived folder-worldgen baseline
-until T82 migrates the worldgen engine. Historical counts quoted below describe
-the archived baseline where not refreshed.
+(`chunks-pkts`) from build-299 codecs/builders. T82 ported the build-299
+worldgen dumpers and regenerated `zoom.json`, `climate.json`, `loader.json`,
+`chunks.json` and the render PNGs from `HytaleAssetsWorldGenProvider("Default")`
+over `Server/WorldGen`; the archived folder-worldgen fixture moved to
+`testdata/legacy/build258/Default` with its legacy goldens under
+`testdata/legacy/build258/golden/`, and the small build-299 fixture lives at
+`testdata/WorldGen/`. Historical counts quoted below describe the archived
+baseline where not refreshed.
 
 ---
 
@@ -47,11 +50,12 @@ the archived baseline where not refreshed.
 |---|---|---|
 | `fastrandom.json`, `hashutil.json`, `mathutil.json` | `tools/java-dumper` | `crates/hytale-math/tests/golden.rs` |
 | `noise.json` | `tools/java-dumper` | `crates/procedural/tests/golden.rs` |
-| `zoom.json`, `climate.json` | `tools/java-dumper` | `worldgen-hytale` golden tests |
-| `loader.json` | `tools/java-dumper` | `worldgen-hytale/tests/loader_golden_dump.rs` |
+| `zoom.json`, `climate.json` | build-299 `Phase2Dumper` (asset graph) | `worldgen-hytale/tests/golden.rs` |
+| `loader.json` | build-299 `LoaderDumper` | `worldgen-hytale/tests/loader_golden_build299.rs` + legacy `loader_golden_dump.rs` |
 | `registries.json` | `tools/java-dumper` (`RegistryDumper`) | registry parity tests |
-| `chunks.json` | `tools/java-dumper` (`ChunkDumper`) | `worldgen-hytale/tests/chunks_golden.rs` |
-| `render/*.png` | `worldgen-cli render-map` | `worldgen-cli/tests/render_golden.rs` |
+| `chunks.json` | build-299 `ChunkDumper` | `worldgen-hytale/tests/chunks_golden.rs` |
+| `render/*.png` | `worldgen-cli render-map` (build-299 `HytaleAssets` Default) | `worldgen-cli/tests/render_golden.rs` |
+| `testdata/legacy/build258/golden/*` | archived build-258 dumpers | explicit legacy folder-loader tests |
 
 Regenerate and verify:
 
@@ -68,12 +72,13 @@ old folder-worldgen dumpers (`ChunkDumper`, `ChunkPacketDumper`,
 `ChunkProbe`, `StorageDumper`, `LoaderDumper`, `Phase2Dumper`) are quarantined
 in `tools/java-dumper/src/worldgen/java/` behind the `-Pworldgen` profile so
 the non-worldgen dumpers compile against the new APIs; `run.sh` auto-selects
-that profile for the archived checkout and skips worldgen dumps on build 299
-until T82 ports and restores them. T84/T85 added build-299 equivalents in
-`tools/java-dumper/src/build299/java/` (`StorageDumper`,
-`ChunkPacketDumper`) behind `-Pbuild299`, selected automatically by
-`run-storage.sh`/`run-chunks.sh` for a build-299 checkout. See
-[`tools/java-dumper/README.md`](tools/java-dumper/README.md).
+that profile for the archived checkout. T82 added the build-299 asset-graph
+equivalents in `tools/java-dumper/src/build299/java/` (`Phase2Dumper`,
+`LoaderDumper`, `ChunkDumper`, `WorldGenSupport`) alongside T84/T85's
+`StorageDumper`/`ChunkPacketDumper`, so a build-299 checkout regenerates all
+nine JSON goldens deterministically; the legacy goldens remain versioned under
+`testdata/legacy/build258/golden/` for the legacy folder-loader parity tests.
+See [`tools/java-dumper/README.md`](tools/java-dumper/README.md).
 
 ---
 

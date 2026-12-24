@@ -1,0 +1,49 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Shallow.Type_5.Line2",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Type_5_Straight1_Tier2",
+        "Type_5_Straight2_Snowlands_Tier2"
+      ],
+      "Weights": [
+        0.5,
+        0.5
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Type_5_Straight1_Tier2",
+        "Type_5_Straight2_Snowlands_Tier2"
+      ],
+      "Weights": [
+        0.5,
+        0.5
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Radius": [
+    0
+  ],
+  "Length": [
+    14
+  ]
+}

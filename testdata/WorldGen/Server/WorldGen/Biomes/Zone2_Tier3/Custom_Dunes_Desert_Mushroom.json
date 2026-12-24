@@ -1,0 +1,171 @@
+{
+  "Type": "Custom",
+  "SeedName": "Dunes_Desert_Mushroom",
+  "Zones": [
+    {
+      "Zone": "Zone2_Tier3",
+      "Order": 7,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      116,
+      117,
+      119,
+      145,
+      165,
+      169
+    ],
+    "Values": [
+      1,
+      0.48,
+      0.47,
+      0.46,
+      0.33,
+      0.27,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0xd5b656"
+        }
+      ]
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Deserts"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone2_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslayer1",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "RIDGED_SQRT",
+        "Octaves": 3,
+        "Persistence": 0.4,
+        "Scale": 0.01
+      },
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Drylands-Canyon-Noise",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED",
+        "Octaves": 1,
+        "Persistence": 0.8,
+        "Scale": 0.0012,
+        "Normalize": [
+          0.19,
+          0.81
+        ]
+      },
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-River-Noise",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED_RIDGED",
+        "Octaves": 4,
+        "Persistence": 0.478,
+        "Scale": 0.004
+      }
+    ],
+    "Factors": [
+      0.1,
+      0.45,
+      0.35
+    ]
+  },
+  "MapColor": "#e1ce99",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslayer1",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "RIDGED_SQRT",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.01
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Drylands-Canyon-Noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 1,
+          "Persistence": 0.8,
+          "Scale": 0.0012,
+          "Normalize": [
+            0.19,
+            0.81
+          ]
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED",
+          "Octaves": 4,
+          "Scale": 0.004
+        }
+      ],
+      "Factors": [
+        0.1,
+        0.45,
+        0.35
+      ]
+    },
+    "Threshold": [
+      0,
+      0.48
+    ],
+    "BiomeMask": [
+      "Desert_Mushroom"
+    ],
+    "Priority": 2
+  }
+}

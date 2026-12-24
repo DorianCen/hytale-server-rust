@@ -1,0 +1,94 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Plains-Gorge-Chalk",
+    "Scale": 0.067,
+    "Density": [
+      0.4875,
+      0.5
+    ],
+    "Jitter": 0.9
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Leaves_With_Deep_And_Full_Full_Before_Leaves",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED",
+          "Octaves": 3,
+          "Persistence": 0.3,
+          "Scale": 0.004
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Height-Threshold",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.1,
+          "Scale": 0.02
+        }
+      ],
+      "Factors": [
+        0.8,
+        0.2
+      ]
+    },
+    "Threshold": [
+      0,
+      0.75
+    ]
+  },
+  "Mask": "Replace_All_For_Wood_And_Leaves",
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Gorge_Tier2",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Forest.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Oak_Stumps.*",
+          "Weight": 0.3
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Pillars.Rock_Stone.Plains.*",
+          "Weight": 2.2
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier3",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Forest.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Oak_Stumps.*",
+          "Weight": 0.3
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Pillars.Rock_Stone.Plains.*",
+          "Weight": 2.2
+        }
+      ]
+    }
+  ]
+}

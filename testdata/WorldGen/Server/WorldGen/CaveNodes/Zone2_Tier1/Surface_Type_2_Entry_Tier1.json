@@ -1,0 +1,22 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Surface.Type_2.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Type_2_Line0_Tier1"
+      ],
+      "PitchSet": [
+        120
+      ],
+      "YawSet": [
+        90
+      ],
+      "Chance": 1
+    }
+  ],
+  "Length": [
+    0
+  ]
+}

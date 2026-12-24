@@ -1,0 +1,124 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Cold_Barren",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Deco_Coral_Shell",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.09
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Gravel",
+      "Density": 0.01
+    },
+    {
+      "Biome": "Tile_Cold_Kelp",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Deco_Coral_Shell",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.09
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Gravel",
+      "Density": 0.01
+    },
+    {
+      "Biome": "Tile_Cold_Reef",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Deco_Coral_Shell",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.09
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Gravel",
+      "Density": 0.01
+    },
+    {
+      "Biome": "Tile_Cold_Sandy",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Deco_Coral_Shell",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.09
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Gravel",
+      "Density": 0.01
+    }
+  ]
+}

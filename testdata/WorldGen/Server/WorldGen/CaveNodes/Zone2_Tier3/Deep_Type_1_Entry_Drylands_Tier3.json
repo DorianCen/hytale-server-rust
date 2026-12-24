@@ -1,0 +1,86 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Deep.Type_1.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Deep_Type_1_Straight1_Drylands_Tier3",
+        "Deep_Type_1_Straight2_Drylands_Tier3"
+      ],
+      "ChildrenLimit": [
+        15,
+        20
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Deep_Type_1_Straight1_Drylands_Tier3",
+        "Deep_Type_1_Straight2_Drylands_Tier3"
+      ],
+      "ChildrenLimit": [
+        15,
+        20
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        90
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Deep_Type_1_Straight1_Drylands_Tier3",
+        "Deep_Type_1_Straight2_Drylands_Tier3"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 3,
+      "Node": [
+        "Deep_Type_1_Straight1_Drylands_Tier3",
+        "Deep_Type_1_Straight2_Drylands_Tier3"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        270
+      ],
+      "Chance": 1
+    }
+  ],
+  "Environment": "Env_Zone2_Caves_Deserts",
+  "Radius": [
+    2,
+    3
+  ],
+  "Length": [
+    0
+  ]
+}

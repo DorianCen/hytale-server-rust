@@ -1,0 +1,32 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Entrance_Library.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Stairs_Long",
+        "Stairs_Short"
+      ],
+      "Weights": [
+        1,
+        1
+      ],
+      "Offset": [
+        1,
+        -2,
+        -20
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Entrance_Goblin.Library.Layout.*"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

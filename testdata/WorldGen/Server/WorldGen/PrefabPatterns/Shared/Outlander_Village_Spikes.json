@@ -1,0 +1,88 @@
+{
+  "GridGenerator": {
+    "Scale": 1,
+    "Density": 0.75,
+    "Jitter": 0
+  },
+  "ParentBlocks": "Match_Soils_And_Rocks_With_Snow",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      112,
+      113,
+      154,
+      155
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "MIN",
+        "Noise": [
+          "Faction_Outlanders"
+        ],
+        "Formula": "INVERTED",
+        "Normalize": [
+          0,
+          0.8
+        ]
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 20,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Octaves": 3,
+              "Persistence": 0.6,
+              "Scale": 0.006
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0.795,
+      0.8
+    ]
+  },
+  "Mask": "Protect_Rock_Shale_And_Basalt_And_Slate_For_Wood_Fir_Branch_Long_And_Trap",
+  "Displacement": [
+    -8,
+    -2
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Village_Outlander_Shore_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Spikes.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Village_Outlander_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Spikes.*"
+        }
+      ]
+    }
+  ]
+}

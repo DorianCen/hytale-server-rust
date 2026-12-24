@@ -1,0 +1,47 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Shore",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Deco_Coral_Shell",
+          "SeedIndex": 0,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Deco_Coral_Shell",
+          "SeedIndex": 1,
+          "Weight": 0.7
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Shells_OceanFloor"
+          ]
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          100,
+          101
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Stone",
+      "Density": 0.2
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Plains_Birch",
+      "Order": 5,
+      "ConvertedPin": true,
+      "$Comment": "This cover places mushrooms at the base of Birch trees",
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_White",
+          "SeedIndex": 0,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown",
+          "SeedIndex": 1,
+          "Weight": 0.85
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Grasslands-Pattern-River-Trees",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Density": [
+            0.2,
+            0.4
+          ],
+          "Scale": 0.05,
+          "Jitter": 0.9
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Leaves_And_Pathway",
+      "Density": 0.1
+    }
+  ]
+}

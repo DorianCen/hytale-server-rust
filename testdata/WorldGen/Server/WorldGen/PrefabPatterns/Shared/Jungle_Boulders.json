@@ -1,0 +1,110 @@
+{
+  "GridGenerator": {
+    "Scale": 0.075,
+    "Density": 0.9,
+    "Jitter": 0.7
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      25,
+      26,
+      39,
+      40
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "Firelands-Hills",
+      "Octaves": 4,
+      "Persistence": 0.3,
+      "Scale": 0.008
+    },
+    "Threshold": [
+      0.35,
+      1
+    ]
+  },
+  "DeepSearch": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Small.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Small.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Small.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Small.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.4
+        }
+      ]
+    }
+  ]
+}

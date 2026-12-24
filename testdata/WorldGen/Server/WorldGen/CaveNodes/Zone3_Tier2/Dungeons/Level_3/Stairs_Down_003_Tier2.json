@@ -1,0 +1,36 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Level_3.Stairs.Stairs_Down_003",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Turn_T_004_Tier2",
+        "Turn_T_009_Tier2",
+        "Turn_X_003_Tier2",
+        "Corridor_006_Tier2"
+      ],
+      "Weights": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "Offset": [
+        0,
+        -13,
+        -15
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Shale.Level_3.Stairs.*"
+  ],
+  "Mask": "Replace_All",
+  "MaskCacheKey": "Zones.Zone3_Tier2.Cave.Dungeons.Mask"
+}

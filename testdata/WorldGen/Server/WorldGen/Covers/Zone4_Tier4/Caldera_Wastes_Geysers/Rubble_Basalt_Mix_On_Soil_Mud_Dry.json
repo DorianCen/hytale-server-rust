@@ -1,0 +1,36 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Caldera_Wastes_Geysers",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Rubble_Basalt",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Basalt_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Cave"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "Parent": "Match_Soils_And_Rock_Sandstone_Red_With_Dirt_Burnt",
+      "Density": 0.2
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon.Level_1.Supernode_002.Turn_Right_002",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Supernode_002_Room_Small_Left_002",
+        "Level_1_Supernode_002_Room_Small_Right_001"
+      ],
+      "Weights": [
+        45,
+        55
+      ],
+      "Offset": [
+        9,
+        0,
+        -8
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Stone.Level_1.Turn_Right.*"
+  ],
+  "Mask": "Protect_Empty_With_Anything",
+  "MaskCacheKey": "Zones.Zone1_Tier1.Cave.Dungeons.Dungeon.Mask"
+}

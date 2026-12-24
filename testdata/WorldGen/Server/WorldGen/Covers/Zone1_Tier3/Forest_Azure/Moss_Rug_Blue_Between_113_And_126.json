@@ -1,0 +1,47 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Azure",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Blue",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTANCE",
+          "Seed": "Grasslands_Azure_Moss",
+          "Scale": 0.03,
+          "Jitter": 0.8
+        },
+        "Threshold": [
+          0.32,
+          0.4
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114,
+          125,
+          126
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Full",
+      "Density": 1,
+      "OnWater": true
+    }
+  ]
+}

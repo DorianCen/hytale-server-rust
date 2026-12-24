@@ -1,0 +1,38 @@
+{
+  "Default": [
+    {
+      "Block": "Empty"
+    },
+    {
+      "Block": "Soil_Gravel_Sand_White"
+    },
+    {
+      "Block": "Soil_Sand"
+    },
+    {
+      "Block": "Soil_Sand_White"
+    },
+    {
+      "Block": "Soil_Pebbles"
+    },
+    {
+      "Block": "Soil_Gravel_Sand"
+    },
+    {
+      "Block": "Plant_Seaweed_Grass_Tall"
+    },
+    {
+      "Block": "Plant_Seaweed_Grass"
+    },
+    {
+      "Block": "Rubble_Stone"
+    },
+    {
+      "Block": "Rubble_Stone_Mossy"
+    },
+    {
+      "Block": "Rubble_Stone_Medium"
+    }
+  ],
+  "Type": "Replacement"
+}

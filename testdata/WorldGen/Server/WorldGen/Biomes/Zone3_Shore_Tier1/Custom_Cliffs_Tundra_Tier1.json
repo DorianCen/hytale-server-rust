@@ -1,0 +1,286 @@
+{
+  "Type": "Custom",
+  "SeedName": "Cliffs_Tundra",
+  "Zones": [
+    {
+      "Zone": "Zone3_Shore_Tier1",
+      "Order": 3,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Shore_Caves",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "INVERTED_RIDGED_SQRT",
+      "Octaves": 3,
+      "Persistence": 0.35,
+      "Scale": 0.01,
+      "Normalize": [
+        0.5876,
+        0.9999
+      ]
+    },
+    "Keys": [
+      0.65,
+      0.72,
+      0.85
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            114,
+            125,
+            135,
+            145,
+            165
+          ],
+          "Values": [
+            1,
+            0.71,
+            0.65,
+            0.5,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            109,
+            111,
+            119,
+            121,
+            125,
+            135,
+            145,
+            165
+          ],
+          "Values": [
+            1,
+            0,
+            0,
+            0.65,
+            0.7,
+            0.65,
+            0.5,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 2,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            109,
+            111,
+            120,
+            122,
+            125,
+            135,
+            145,
+            165
+          ],
+          "Values": [
+            1,
+            0,
+            0,
+            0.65,
+            0.7,
+            0.65,
+            0.5,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Basalt"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0xc08348",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "0x954306",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Base-Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone3_Shores"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "DISTORTED",
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED"
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Base"
+          ],
+          "Formula": "INVERTED",
+          "Normalize": [
+            0.45,
+            0.6
+          ]
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Grasslands-Base",
+          "Formula": "INVERTED_SQRT",
+          "Scale": 0.011,
+          "CellMode": "DISTANCE",
+          "Jitter": 0.6
+        }
+      ],
+      "Factors": [
+        0.85,
+        0.2,
+        0.1
+      ],
+      "Normalize": [
+        0.4,
+        0.9
+      ]
+    },
+    "Randomizer": {
+      "Generators": [
+        {
+          "Amplitude": 15,
+          "Noise": {
+            "Type": "SIMPLEX",
+            "Seed": "Grasslands-River-Noise",
+            "Octaves": 3,
+            "Persistence": 0.6,
+            "Scale": 0.006
+          }
+        }
+      ]
+    }
+  },
+  "MapColor": "#bfbfa1",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "MIN",
+            "Noise": [
+              "River"
+            ],
+            "Formula": "INVERTED_RIDGED"
+          },
+          {
+            "Type": "MIN",
+            "Noise": [
+              "Base"
+            ],
+            "Formula": "INVERTED",
+            "Normalize": [
+              0.45,
+              0.6
+            ]
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Formula": "INVERTED_SQRT",
+            "Scale": 0.025,
+            "CellMode": "DISTANCE",
+            "Jitter": 0.6
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Formula": "INVERTED_SQRT",
+            "Scale": 0.011,
+            "CellMode": "DISTANCE",
+            "Jitter": 0.6
+          }
+        ],
+        "Factors": [
+          0.85,
+          0.2,
+          0.13,
+          0.13
+        ],
+        "Normalize": [
+          0.52,
+          0.92
+        ]
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 15,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Octaves": 3,
+              "Persistence": 0.6,
+              "Scale": 0.006
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0,
+      0.75
+    ],
+    "BiomeMask": [
+      "Beach_Tundra"
+    ]
+  }
+}

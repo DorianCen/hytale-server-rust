@@ -1,0 +1,89 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Autumn-Trees",
+    "Scale": 0.1,
+    "CellType": "HEX",
+    "Density": [
+      0,
+      0.05
+    ],
+    "Jitter": 0.5
+  },
+  "ParentBlocks": "Match_Soils_With_Dry_And_Grass_And_Full",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Monuments_Encounter"
+          ],
+          "Density": [
+            0,
+            1
+          ],
+          "Normalize": [
+            0.5999,
+            0.6
+          ]
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Grasslands-Autumn-Trees",
+          "CellType": "HEX",
+          "CellMode": "DISTANCE",
+          "Formula": "INVERTED",
+          "Scale": 0.055,
+          "Jitter": 0.5,
+          "Normalize": [
+            0.5,
+            0.51
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.1
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Forest_Autumn",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Beech.Stage_4.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Beech.Stage_3.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Beech.Stage_2.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

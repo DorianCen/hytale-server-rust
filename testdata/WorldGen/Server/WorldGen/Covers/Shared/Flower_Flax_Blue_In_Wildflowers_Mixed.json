@@ -1,0 +1,80 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier1",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Flax_Blue",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Mixed"
+          ]
+        },
+        "Threshold": [
+          0.712,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          175,
+          177
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier2",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Flax_Blue",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Mixed"
+          ]
+        },
+        "Threshold": [
+          0.712,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          175,
+          177
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.2
+    }
+  ]
+}

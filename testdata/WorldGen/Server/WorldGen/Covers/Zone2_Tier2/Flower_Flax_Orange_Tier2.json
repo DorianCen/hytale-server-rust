@@ -1,0 +1,58 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Springs",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Flax_Orange",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flax_Orange_Plateau"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "Parent": "Match_Soil_Sand_White_And_Dirt",
+      "Density": 0.002
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Springs",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Flax_Orange",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flax_Orange_Plateau"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "Parent": "Match_Soil_Sand_White_And_Dirt",
+      "Density": 0.002
+    }
+  ]
+}

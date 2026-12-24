@@ -1,0 +1,100 @@
+{
+  "GridGenerator": {
+    "Scale": 0.073,
+    "Density": 0.23,
+    "Jitter": 0.6
+  },
+  "ParentBlocks": "Match_Rock_Shale_And_Pebbles",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "MIN",
+            "Noise": [
+              "River"
+            ],
+            "Formula": "INVERTED_RIDGED"
+          },
+          {
+            "Type": "MIN",
+            "Noise": [
+              "Base"
+            ],
+            "Formula": "INVERTED",
+            "Normalize": [
+              0.45,
+              0.6
+            ]
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Formula": "INVERTED_SQRT",
+            "Scale": 0.025,
+            "CellMode": "DISTANCE",
+            "Jitter": 0.6
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Formula": "INVERTED_SQRT",
+            "Scale": 0.011,
+            "CellMode": "DISTANCE",
+            "Jitter": 0.6
+          }
+        ],
+        "Factors": [
+          0.65,
+          0.2,
+          0.075,
+          0.075
+        ],
+        "Normalize": [
+          0.5,
+          0.92
+        ]
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 15,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Octaves": 3,
+              "Persistence": 0.6,
+              "Scale": 0.006
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0.49,
+      0.61
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Shire",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Pillars.Shale.Bare.Small.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Pillars.Shale.Bare.Medium.*",
+          "Weight": 0.75
+        }
+      ]
+    }
+  ]
+}

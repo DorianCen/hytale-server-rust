@@ -1,0 +1,96 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Mountain.Offset",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Offset"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0,
+        360
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Mountain_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        20,
+        25
+      ],
+      "PitchSet": [
+        55,
+        80
+      ],
+      "YawAdd": [
+        0,
+        120
+      ],
+      "Chance": 0.75
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Mountain_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        20,
+        25
+      ],
+      "PitchSet": [
+        55,
+        80
+      ],
+      "YawAdd": [
+        120,
+        240
+      ],
+      "Chance": 0.2
+    },
+    {
+      "SeedIndex": 3,
+      "Node": [
+        "Mountain_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        20,
+        25
+      ],
+      "PitchSet": [
+        55,
+        80
+      ],
+      "YawAdd": [
+        240,
+        360
+      ],
+      "Chance": 0.2
+    }
+  ],
+  "Radius": [
+    0
+  ],
+  "Length": [
+    9,
+    13
+  ]
+}

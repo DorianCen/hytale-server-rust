@@ -1,0 +1,46 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dead_Lavathorn",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wastes"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          110,
+          130,
+          140,
+          145
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Burnt",
+      "Density": 0.4
+    }
+  ]
+}

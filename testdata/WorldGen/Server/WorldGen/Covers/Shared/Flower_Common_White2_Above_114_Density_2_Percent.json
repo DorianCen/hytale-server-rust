@@ -1,0 +1,56 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Chalk_Tier2",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_White2",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Sunny",
+      "Density": 0.022
+    },
+    {
+      "Biome": "Custom_Lake_Chalk_Tier3",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_White2",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Sunny",
+      "Density": 0.022
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Forest_Fir",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Cliffs_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115,
+          140,
+          141
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Rock_Calcite",
+      "Density": 0.1
+    }
+  ]
+}

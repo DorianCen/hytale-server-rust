@@ -13,7 +13,7 @@
 //!   [world-dir] [seed]
 //! ```
 //!
-//! Defaults: `testdata/Default`, seed 0.
+//! Defaults: `testdata/legacy/build258/Default`, seed 0.
 //!
 //! The probe runs, one run each, with an all-kinds no-filter
 //! [`PlacementFilter`]: square rects centred on the origin of 256, 512, 1024,
@@ -112,7 +112,7 @@ fn main() {
     let world = args
         .get(1)
         .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("testdata/Default"));
+        .unwrap_or_else(|| PathBuf::from("testdata/legacy/build258/Default"));
     let seed: i32 = args
         .get(2)
         .and_then(|value| value.parse().ok())

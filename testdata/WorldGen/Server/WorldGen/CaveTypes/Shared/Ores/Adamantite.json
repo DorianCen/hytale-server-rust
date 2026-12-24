@@ -1,0 +1,61 @@
+{
+  "Name": "Adamantite",
+  "SeedName": "Adamantite",
+  "Entry": "AdamantitePlacement",
+  "EntryPoints": {
+    "$Comment": "Horizontal Density",
+    "Seed": "Caves-Ore-Adamantite",
+    "Scale": 0.075,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.5
+  },
+  "Pitch": 0,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Water_Source_With_Slate_And_Ore_Adamantite_Magma_Cracked",
+  "FixedEntryHeight": 0,
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone4_Shallow_Ocean_Tier4",
+      "Order": 2,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Shallow_Ocean_Tier5",
+      "Order": 2,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Shore_Tier4",
+      "Order": 2,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Shore_Tier5",
+      "Order": 2,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Tier4",
+      "Order": 10,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Tier5",
+      "Order": 7,
+      "ConvertedPin": true
+    }
+  ]
+}

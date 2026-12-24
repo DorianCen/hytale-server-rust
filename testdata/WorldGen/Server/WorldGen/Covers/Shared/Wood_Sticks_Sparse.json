@@ -1,0 +1,162 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Temple",
+      "Order": 0,
+      "ConvertedPin": true,
+      "$Comment": "Sticks under trees in grove",
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Wood_Sticks",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MAX",
+              "Noise": [
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "Monuments_Encounter"
+                  ],
+                  "Density": [
+                    0,
+                    1
+                  ],
+                  "Normalize": 0.6
+                },
+                {
+                  "Type": "CELL",
+                  "Seed": "Grasslands-Pattern-Plains-Smooth-Grove",
+                  "Density": [
+                    0,
+                    0.15
+                  ],
+                  "CellMode": "DISTANCE",
+                  "Scale": 0.02
+                }
+              ],
+              "Normalize": [
+                0,
+                0.8
+              ]
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Formula": "INVERTED",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.17
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0,
+          0.34
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          123
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Deep_Before_Full",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Order": 0,
+      "ConvertedPin": true,
+      "$Comment": "Sticks under trees in grove",
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Wood_Sticks",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MAX",
+              "Noise": [
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "Monuments_Encounter"
+                  ],
+                  "Density": [
+                    0,
+                    1
+                  ],
+                  "Normalize": 0.6
+                },
+                {
+                  "Type": "CELL",
+                  "Seed": "Grasslands-Pattern-Plains-Smooth-Grove",
+                  "Density": [
+                    0,
+                    0.15
+                  ],
+                  "CellMode": "DISTANCE",
+                  "Scale": 0.02
+                }
+              ],
+              "Normalize": [
+                0,
+                0.8
+              ]
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Formula": "INVERTED",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.17
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0,
+          0.34
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          123
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Deep_Before_Full",
+      "Density": 0.1
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Elevator.Section_C.Section_C_001",
+  "Children": [
+    {
+      "$Comment": "Back ",
+      "SeedIndex": 0,
+      "Node": [
+        "Split_002_Tier3",
+        "Branch_Left_003_Snowlands_Tier3",
+        "Branch_Right_003_Snowlands_Tier3",
+        "Bridge_004_Tier3",
+        "Cave_004_Snowlands_Tier3",
+        "Caved_004_Tier3",
+        "Normal_004_Snowlands_Tier3",
+        "Slide_Left_003_Snowlands_Tier3",
+        "Slide_Right_003_Snowlands_Tier3",
+        "Ice_004_Tier3",
+        "Above_004_Snowlands_Tier3",
+        "Below_004_Snowlands_Tier3",
+        "Sides_004_Snowlands_Tier3"
+      ],
+      "Weights": [
+        40,
+        30,
+        30,
+        30,
+        30,
+        30,
+        20,
+        20,
+        40,
+        40,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        2,
+        -13,
+        -9
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left top",
+      "SeedIndex": 1,
+      "Node": [
+        "Split_002_Tier3",
+        "Branch_Left_003_Snowlands_Tier3",
+        "Caved_004_Tier3",
+        "Normal_004_Snowlands_Tier3",
+        "Slide_Left_003_Snowlands_Tier3",
+        "Slide_Right_003_Snowlands_Tier3",
+        "Ice_004_Tier3",
+        "Above_004_Snowlands_Tier3",
+        "Below_004_Snowlands_Tier3",
+        "Sides_004_Snowlands_Tier3"
+      ],
+      "Weights": [
+        40,
+        30,
+        30,
+        30,
+        20,
+        20,
+        40,
+        40,
+        20,
+        20
+      ],
+      "Offset": [
+        9,
+        -10,
+        5
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left bot",
+      "SeedIndex": 2,
+      "Node": [
+        "Split_002_Tier3",
+        "Branch_Left_003_Snowlands_Tier3",
+        "Caved_004_Tier3",
+        "Normal_004_Snowlands_Tier3",
+        "Slide_Left_003_Snowlands_Tier3",
+        "Slide_Right_003_Snowlands_Tier3",
+        "Ice_004_Tier3",
+        "Above_004_Snowlands_Tier3",
+        "Below_004_Snowlands_Tier3",
+        "Sides_004_Snowlands_Tier3"
+      ],
+      "Weights": [
+        40,
+        30,
+        30,
+        30,
+        20,
+        20,
+        40,
+        40,
+        20,
+        20
+      ],
+      "Offset": [
+        9,
+        -18,
+        4
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 3,
+      "Node": [
+        "Split_002_Tier3",
+        "Branch_Left_003_Snowlands_Tier3",
+        "Branch_Right_003_Snowlands_Tier3",
+        "Bridge_004_Tier3",
+        "Cave_004_Snowlands_Tier3",
+        "Caved_004_Tier3",
+        "Normal_004_Snowlands_Tier3",
+        "Slide_Left_003_Snowlands_Tier3",
+        "Slide_Right_003_Snowlands_Tier3",
+        "Ice_004_Tier3",
+        "Above_004_Snowlands_Tier3",
+        "Below_004_Snowlands_Tier3",
+        "Sides_004_Snowlands_Tier3"
+      ],
+      "Weights": [
+        40,
+        30,
+        30,
+        30,
+        30,
+        30,
+        20,
+        20,
+        40,
+        40,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -2,
+        -10,
+        10
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Fir.Elevator.Mines_Lvl3.Section_C.*"
+  ],
+  "Mask": "Replace_Rocks_And_Ores",
+  "MaskCacheKey": "Zones.Zone3_Tier1.Cave.Mineshaft.Mask"
+}

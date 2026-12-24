@@ -1,0 +1,99 @@
+{
+  "Type": "Tile",
+  "SeedName": "Plains_Temple",
+  "Zones": [
+    {
+      "Zone": "Zone1_Temple",
+      "Order": 0,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      104,
+      117,
+      121,
+      125
+    ],
+    "Values": [
+      1,
+      0.9,
+      0.5,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "5b9e28",
+          "Weight": 60
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "3b8e32",
+          "Weight": 40
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Tint-Plains",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Plains"
+        }
+      ]
+    }
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Grasslands-Plains-Heightmap",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED",
+        "Octaves": 2,
+        "Persistence": 0.3,
+        "Scale": 0.01
+      },
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Grasslands-Plains-Heightmap2",
+        "Octaves": 3,
+        "Persistence": 0.3,
+        "Scale": 0.05
+      }
+    ],
+    "Factors": [
+      0.925,
+      0.075
+    ]
+  },
+  "MapColor": "#709d3a",
+  "Weight": 36.5,
+  "SizeModifier": 0.8
+}

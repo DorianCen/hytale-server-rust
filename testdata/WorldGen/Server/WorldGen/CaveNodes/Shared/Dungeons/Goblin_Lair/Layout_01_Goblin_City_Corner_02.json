@@ -1,0 +1,35 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Nodes_Goblin.Stage_2.Layout_01_Goblin_City.Corners.Corner_02",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Layout_01_Goblin_City_Room_Large1_01_1",
+        "Layout_01_Goblin_City_Room_Large1_01_2",
+        "Layout_01_Goblin_City_Room_Large1_01_3"
+      ],
+      "Weights": [
+        1,
+        2,
+        1
+      ],
+      "Offset": [
+        53,
+        0,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Caves_Goblins",
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Prefabs_Goblin.Corner.*"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

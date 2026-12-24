@@ -1,0 +1,80 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Beach_Tundra_Tier1",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Green",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0,
+          0.18
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Basalt_And_Gravel",
+      "Density": 1
+    },
+    {
+      "Biome": "Tile_Beach_Tundra_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Green",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0,
+          0.18
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Basalt_And_Gravel",
+      "Density": 1
+    }
+  ]
+}

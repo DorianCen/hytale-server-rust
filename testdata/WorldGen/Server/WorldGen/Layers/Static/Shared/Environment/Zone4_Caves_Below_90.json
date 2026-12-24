@@ -1,0 +1,314 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Min": 0,
+      "Max": 90
+    }
+  ],
+  "Environment": "Env_Zone4_Caves",
+  "Biomes": [
+    {
+      "Biome": "Tile_Beach_Lava",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Tile_Beach_Wastes",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Custom_Caldera_Forest_Ghost",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Caldera_Wastes_Geysers",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Caldera_Wastes_Grasslands",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Canyon_Beach_Lava",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_Canyon_Beach_Wastes",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Canyon_Desert_Ash",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Burned",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Ghost",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Roots",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Swamp",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Ash",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Geysers",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Grasslands",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Lava",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8
+    },
+    {
+      "Biome": "Custom_Cliff_Beach_Lava",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Custom_Cliff_Beach_Wastes",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8
+    },
+    {
+      "Biome": "Tile_Forest_Ghost",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Forest_Ghost_Town",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Forest_Ghost_Village",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8
+    },
+    {
+      "Biome": "Tile_Forest_Swamp_Tier4",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Forest_Swamp_Village",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Hills_Wastes_Lava",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Desert_Ash",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Mountain_Desert_Dunes",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Burned",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Ghost",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Roots",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Swamp",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Mountain_Wastes_Ash",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Mountain_Wastes_Geysers",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Mountain_Wastes_Grasslands",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Mountain_Wastes_Lava",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_Rocks_Ocean_Lava",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Rocks_Ocean_Wastes",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Custom_Town_Wastes_Ash",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8
+    },
+    {
+      "Biome": "Custom_Volcano_Wastes_Lava",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8
+    },
+    {
+      "Biome": "Tile_Wastes_Geysers",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Wastes_Geysers_Village",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Tile_Wastes_Grasslands",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Wastes_Grasslands_Village",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11
+    }
+  ]
+}

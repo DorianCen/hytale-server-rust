@@ -1,0 +1,74 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Shallow.Type_0.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Type_0_Straight1_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        18,
+        21
+      ],
+      "PitchSet": [
+        80
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Type_0_Straight1_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        18,
+        21
+      ],
+      "PitchSet": [
+        80
+      ],
+      "YawAdd": [
+        90
+      ],
+      "Chance": 0.5
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Type_0_Straight1_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchSet": [
+        110
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    }
+  ],
+  "Environment": "Env_Zone3_Caves_Forests",
+  "Radius": [
+    2,
+    3
+  ],
+  "Length": [
+    0
+  ]
+}

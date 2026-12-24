@@ -1,0 +1,31 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Hives.Corridors.Right.Right_005",
+  "Children": [
+    {
+      "$Comment": "Right",
+      "SeedIndex": 0,
+      "Node": [
+        "Hives_Left_004"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -14,
+        0,
+        12
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Npc.Scarak.Scarak_Hives.Tier_3.Corridors.Right.*"
+  ],
+  "Mask": "Protect_Empty_For_Soil_Mud_Dry",
+  "MaskCacheKey": "Zones.Zone2_Tier3.Cave.Hives.Mask"
+}

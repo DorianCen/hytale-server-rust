@@ -13,7 +13,7 @@
 //!   [world-dir] [seed] [runs] [chunk-workers]
 //! ```
 //!
-//! Defaults: `testdata/Default`, seed 0, 5 runs, 1 chunk worker (parallel
+//! Defaults: `testdata/legacy/build258/Default`, seed 0, 5 runs, 1 chunk worker (parallel
 //! scaling is measured by `worldgen-cli bench`; this probe keeps the chunk
 //! path deterministic and serial).
 //!
@@ -113,7 +113,7 @@ fn main() {
     let world = args
         .get(1)
         .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("testdata/Default"));
+        .unwrap_or_else(|| PathBuf::from("testdata/legacy/build258/Default"));
     let seed: i32 = args
         .get(2)
         .and_then(|value| value.parse().ok())

@@ -1,0 +1,224 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Forest_Ghost",
+      "Order": 12,
+      "ConvertedPin": true,
+      "$Comment": " Top layer that avoids solid cliff parts of jungles",
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        },
+        "Threshold": [
+          0.35,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          38,
+          39
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Swamp",
+      "Order": 11,
+      "ConvertedPin": true,
+      "$Comment": " Top layer that avoids solid cliff parts of jungles",
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        },
+        "Threshold": [
+          0.35,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          38,
+          39
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Geysers",
+      "Order": 4,
+      "ConvertedPin": true,
+      "$Comment": " Top layer that avoids solid cliff parts of jungles",
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        },
+        "Threshold": [
+          0.35,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          38,
+          39
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Grasslands",
+      "Order": 3,
+      "ConvertedPin": true,
+      "$Comment": " Top layer that avoids solid cliff parts of jungles",
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        },
+        "Threshold": [
+          0.35,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          38,
+          39
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Lava",
+      "Order": 8,
+      "ConvertedPin": true,
+      "$Comment": " Top layer that avoids solid cliff parts of jungles",
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        },
+        "Threshold": [
+          0.35,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26,
+          38,
+          39
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    }
+  ]
+}

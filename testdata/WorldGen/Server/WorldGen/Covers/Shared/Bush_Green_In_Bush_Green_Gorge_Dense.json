@@ -1,0 +1,199 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Forest_Aspen",
+      "Order": 5,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Gorge"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.75
+    },
+    {
+      "Biome": "Custom_River_Forest_Gully",
+      "Order": 0,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Gorge"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.75
+    },
+    {
+      "Biome": "Custom_River_Plains_Gorge_Tier2",
+      "Order": 3,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Gorge"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.75
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallgrass",
+      "Order": 4,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Gorge"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.75
+    },
+    {
+      "Biome": "Custom_River_Plains_Gorge_Tier3",
+      "Order": 3,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Gorge"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.75
+    }
+  ]
+}

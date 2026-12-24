@@ -1,0 +1,23 @@
+{
+  "Default": [
+    {
+      "Block": "Plant_Grass_Arid_Tall"
+    },
+    {
+      "Block": "Plant_Grass_Dry_Tall"
+    },
+    {
+      "Block": "Plant_Bush_Arid"
+    },
+    {
+      "Block": "Plant_Grass_Arid"
+    },
+    {
+      "Block": "Plant_Grass_Dry"
+    },
+    {
+      "Block": "Empty"
+    }
+  ],
+  "Type": "Replacement"
+}

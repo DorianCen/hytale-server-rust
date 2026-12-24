@@ -259,6 +259,15 @@ final class RegistryDumper {
         }
         registerModuleStores();
         registerCodecVariants();
+        try {
+            final Class<?> worldGenStores = Class.forName(
+                "com.hypixel.hytale.tools.golden.WorldGenStoresBootstrap");
+            worldGenStores.getMethod("registerStores").invoke(null);
+        } catch (ClassNotFoundException ignored) {
+            // Archived pre-build-299 source tree has no Server/WorldGen asset stores.
+        } catch (ReflectiveOperationException e) {
+            throw new IOException("Failed to register the build-299 WorldGen asset stores", e);
+        }
 
         // --- mount the pack ---------------------------------------------
         // The FileSystem stays open for the lifetime of the process (see

@@ -1,0 +1,167 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Container_Bucket"
+        },
+        {
+          "Block": "Deco_Bone_Skulls"
+        },
+        {
+          "Block": "Wood_Drywood_Planks_Half"
+        },
+        {
+          "Block": "Wood_Dry_Branch_Long"
+        },
+        {
+          "Block": "Furniture_Feran_Torch"
+        },
+        {
+          "Block": "Deco_Rope_Diagonal"
+        },
+        {
+          "Block": "Deco_Rope"
+        },
+        {
+          "Block": "Rock_Sandstone_White_Cobble_Half"
+        },
+        {
+          "Block": "Rock_Sandstone_White_Brick_Half"
+        },
+        {
+          "Block": "Furniture_Village_Pot"
+        },
+        {
+          "Block": "Deco_Pot_Clay_Broken"
+        },
+        {
+          "Block": "Furniture_Temple_Wind_Pot"
+        },
+        {
+          "Block": "Furniture_Crude_Chest_Small"
+        },
+        {
+          "Block": "Wood_Dry_Branch_Short"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Grass_Arid_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Dry_Tall"
+        },
+        {
+          "Block": "Plant_Bush_Arid"
+        },
+        {
+          "Block": "Plant_Grass_Arid"
+        },
+        {
+          "Block": "Plant_Grass_Dry"
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Arid_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Dry_Tall"
+        },
+        {
+          "Block": "Plant_Bush_Arid"
+        },
+        {
+          "Block": "Plant_Grass_Arid"
+        },
+        {
+          "Block": "Plant_Grass_Dry"
+        },
+        {
+          "Block": "Soil_Grass_Dry"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Empty"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Soil_Gravel_Sand",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Sandstone_White_Cobble",
+          "Replace": false
+        },
+        {
+          "Block": "Deco_Rope_Diagonal",
+          "Replace": false
+        },
+        {
+          "Block": "Deco_Rope",
+          "Replace": false
+        },
+        {
+          "Wildcard": true
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Soil_Dirt_Dry"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Soil_Sand_White"
+        },
+        {
+          "Block": "Soil_Sand_Red"
+        },
+        {
+          "Block": "Soil_Grass_Dry"
+        },
+        {
+          "Block": "Plant_Grass_Arid_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Dry_Tall"
+        },
+        {
+          "Block": "Plant_Bush_Arid"
+        },
+        {
+          "Block": "Plant_Grass_Arid"
+        },
+        {
+          "Block": "Plant_Grass_Dry"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

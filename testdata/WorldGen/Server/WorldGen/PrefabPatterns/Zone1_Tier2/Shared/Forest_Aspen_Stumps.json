@@ -1,0 +1,88 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Forest-Aspen",
+    "Scale": 0.09,
+    "Density": [
+      0.35,
+      0.755
+    ],
+    "Jitter": 0.7
+  },
+  "ParentBlocks": "Match_Soils_With_Dirt_And_Leaves",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Monuments_Encounter_Mask"
+          ],
+          "Density": [
+            0,
+            1
+          ]
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Monuments_Encounter_Mask"
+          ],
+          "DistanceRange": [
+            3,
+            4
+          ],
+          "Density": 0.65
+        }
+      ],
+      "Factors": [
+        0.25,
+        0.75
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Custom_Forest_Aspen_Kweebec",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Aspen.Stumps.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_Forest_Aspen_Trork",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Aspen.Stumps.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

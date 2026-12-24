@@ -1,0 +1,370 @@
+{
+  "Randomizer": {
+    "Generators": [
+      {
+        "SeedIndex": 0,
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "RANDOMIZER",
+          "Scale": 0.01
+        },
+        "Amplitude": 16.0
+      }
+    ]
+  },
+  "Noise": {
+    "Thresholds": {
+      "Land": 0.5,
+      "Island": 0.75,
+      "BeachSize": 0.02,
+      "ShallowOceanSize": 0.08
+    },
+    "Continent": "Continent",
+    "Temperature": "Temperature",
+    "Intensity": "Intensity"
+  },
+  "Climate": {
+    "FadeMode": "CHILDREN",
+    "FadeRadius": 50.0,
+    "FadeDistance": 100.0,
+    "Climates": [
+      {
+        "Name": "Zone 1",
+        "Color": {
+          "Land": "#00ff00"
+        },
+        "Points": [
+          {
+            "Temperature": 0.5,
+            "Intensity": 0.5
+          }
+        ],
+        "Children": [
+          {
+            "Name": "Tier 1",
+            "Color": {
+              "Land": "#78ff27",
+              "Shore": "#6a59c1",
+              "Ocean": "#008479",
+              "ShallowOcean": "#3013c2"
+            },
+            "Island": {
+              "Land": "#f36363",
+              "Shore": "#F4FF9D",
+              "Ocean": "#008479",
+              "ShallowOcean": "#8D994F"
+            },
+            "Points": [
+              {
+                "Temperature": 0.5,
+                "Intensity": 0.15,
+                "Modifier": 0.9
+              },
+              {
+                "Temperature": 0.5,
+                "Intensity": 0.26,
+                "Modifier": 0.8
+              }
+            ],
+            "Children": []
+          },
+          {
+            "Name": "Tier 2",
+            "Color": {
+              "Land": "#5bbf1d",
+              "Shore": "#6a59c1",
+              "Ocean": "#008479",
+              "ShallowOcean": "#3013c2"
+            },
+            "Island": {
+              "Land": "#ff2424",
+              "Shore": "#D2E053",
+              "Ocean": "#008479",
+              "ShallowOcean": "#7E8946"
+            },
+            "Points": [
+              {
+                "Temperature": 0.35,
+                "Intensity": 0.25,
+                "Modifier": 0.98
+              },
+              {
+                "Temperature": 0.65,
+                "Intensity": 0.25,
+                "Modifier": 0.98
+              }
+            ],
+            "Children": []
+          },
+          {
+            "Name": "Tier 3",
+            "Color": {
+              "Land": "#3d8013",
+              "Shore": "#6a59c1",
+              "Ocean": "#008479",
+              "ShallowOcean": "#3013c2"
+            },
+            "Island": {
+              "Land": "#be1111",
+              "Shore": "#AEB745",
+              "Ocean": "#008479",
+              "ShallowOcean": "#6A723B"
+            },
+            "Points": [
+              {
+                "Temperature": 0.28,
+                "Intensity": 0.26,
+                "Modifier": 1.0
+              },
+              {
+                "Temperature": 0.72,
+                "Intensity": 0.26,
+                "Modifier": 1.0
+              },
+              {
+                "Temperature": 0.2,
+                "Intensity": 0.9,
+                "Modifier": 0.3
+              },
+              {
+                "Temperature": 0.8,
+                "Intensity": 0.9,
+                "Modifier": 0.3
+              }
+            ],
+            "Children": []
+          }
+        ]
+      },
+      {
+        "Name": "Zone 3",
+        "Color": {
+          "Land": "#0000ff"
+        },
+        "Points": [
+          {
+            "Temperature": 0.1,
+            "Intensity": 0.5
+          }
+        ],
+        "Children": [
+          {
+            "Name": "Tier 1",
+            "Color": {
+              "Land": "#8ecdff",
+              "Shore": "#8bafab",
+              "Ocean": "#008479",
+              "ShallowOcean": "#63ccc3"
+            },
+            "Island": {
+              "Land": "#f36363",
+              "Shore": "#F4FF9D",
+              "Ocean": "#008479",
+              "ShallowOcean": "#8D994F"
+            },
+            "Points": [
+              {
+                "Temperature": 0.310546875,
+                "Intensity": 0.455078125,
+                "Modifier": 0.9
+              }
+            ],
+            "Children": []
+          },
+          {
+            "Name": "Tier 2",
+            "Color": {
+              "Land": "#38a8ff",
+              "Shore": "#9cc7c2",
+              "Ocean": "#008479",
+              "ShallowOcean": "#00c2b2"
+            },
+            "Island": {
+              "Land": "#ff2424",
+              "Shore": "#D2E053",
+              "Ocean": "#008479",
+              "ShallowOcean": "#7E8946"
+            },
+            "Points": [
+              {
+                "Temperature": 0.185546875,
+                "Intensity": 0.478515625,
+                "Modifier": 0.83
+              }
+            ],
+            "Children": []
+          },
+          {
+            "Name": "Tier 3",
+            "Color": {
+              "Land": "#0779d1",
+              "Shore": "#b5e5df",
+              "Ocean": "#008479",
+              "ShallowOcean": "#56a59f"
+            },
+            "Island": {
+              "Land": "#be1111",
+              "Shore": "#AEB745",
+              "Ocean": "#008479",
+              "ShallowOcean": "#6A723B"
+            },
+            "Points": [
+              {
+                "Temperature": 0.09375,
+                "Intensity": 0.50390625,
+                "Modifier": 0.79
+              }
+            ],
+            "Children": []
+          }
+        ]
+      },
+      {
+        "Name": "Zone 2",
+        "Color": {
+          "Land": "#ff0000"
+        },
+        "Points": [
+          {
+            "Temperature": 0.9,
+            "Intensity": 0.5
+          }
+        ],
+        "Children": [
+          {
+            "Name": "Tier 1",
+            "Color": {
+              "Land": "#ffb835",
+              "Shore": "#60a0c2",
+              "Ocean": "#008479",
+              "ShallowOcean": "#1386c2"
+            },
+            "Island": {
+              "Land": "#f36363",
+              "Shore": "#F4FF9D",
+              "Ocean": "#008479",
+              "ShallowOcean": "#8D994F"
+            },
+            "Points": [
+              {
+                "Temperature": 0.75,
+                "Intensity": 0.2
+              }
+            ],
+            "Children": []
+          },
+          {
+            "Name": "Tier 2",
+            "Color": {
+              "Land": "#cf8805",
+              "Shore": "#60a0c2",
+              "Ocean": "#008479",
+              "ShallowOcean": "#1386c2"
+            },
+            "Island": {
+              "Land": "#ff2424",
+              "Shore": "#D2E053",
+              "Ocean": "#008479",
+              "ShallowOcean": "#7E8946"
+            },
+            "Points": [
+              {
+                "Temperature": 0.95,
+                "Intensity": 0.3,
+                "Modifier": 0.9
+              }
+            ],
+            "Children": []
+          },
+          {
+            "Name": "Tier 3",
+            "Color": {
+              "Land": "#8e5d01",
+              "Shore": "#60a0c2",
+              "Ocean": "#008479",
+              "ShallowOcean": "#1386c2"
+            },
+            "Island": {
+              "Land": "#be1111",
+              "Shore": "#AEB745",
+              "Ocean": "#008479",
+              "ShallowOcean": "#6A723B"
+            },
+            "Points": [
+              {
+                "Temperature": 1.07,
+                "Intensity": 0.525,
+                "Modifier": 0.6
+              }
+            ],
+            "Children": []
+          }
+        ]
+      }
+    ]
+  },
+  "UniqueZones": [
+    {
+      "Name": "Zone1_Spawn",
+      "Color": "#ff0000",
+      "Radius": 35,
+      "OriginX": 0,
+      "OriginY": 0,
+      "Distance": 3000,
+      "Rule": {
+        "Continent": {
+          "Target": 0.0,
+          "Radius": 0.3,
+          "Weight": 1.0
+        },
+        "Temperature": {
+          "Target": 0.5,
+          "Radius": 0.2,
+          "Weight": 1.0
+        },
+        "Intensity": {
+          "Target": 0.1,
+          "Radius": 0.3,
+          "Weight": 1.0
+        },
+        "Fade": {
+          "Target": 1.0,
+          "Radius": 0.5,
+          "Weight": 0.5
+        }
+      }
+    },
+    {
+      "Name": "Zone1_Temple",
+      "Parent": "Zone1_Spawn",
+      "Color": "#ffff00",
+      "Radius": 20,
+      "OriginX": 0,
+      "OriginY": 0,
+      "Distance": 400,
+      "MinDistance": 250,
+      "Rule": {
+        "Continent": {
+          "Target": 0.0,
+          "Radius": 0.5,
+          "Weight": 0.5
+        },
+        "Temperature": {
+          "Target": 0.5,
+          "Radius": 0.3,
+          "Weight": 1.0
+        },
+        "Intensity": {
+          "Target": 0.0,
+          "Radius": 0.5,
+          "Weight": 0.5
+        },
+        "Fade": {
+          "Target": 1.0,
+          "Radius": 1.0,
+          "Weight": 0.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Deep.Type_3.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Spawn_Deep_Type_3_Line1"
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        60
+      ],
+      "YawAdd": [
+        97
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Spawn_Deep_Type_3_Line2"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        92
+      ],
+      "YawAdd": [
+        3
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Spawn_Deep_Type_3_Line3"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        105
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 3,
+      "Node": [
+        "Spawn_Type_3_Line4"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        85
+      ],
+      "YawAdd": [
+        278
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone1_Caves_Goblins",
+  "Prefab": [
+    "Cave.Nodes.Rock_Stone.Goblin.*"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Wastes_Ash",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "Parent": "Match_Soil_Sand_Ashen_And_Ash",
+      "Density": 0.001
+    },
+    {
+      "Biome": "Custom_Town_Wastes_Ash",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "Parent": "Match_Soil_Sand_Ashen_And_Ash",
+      "Density": 0.001
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "Parent": "Match_Soil_Sand_Ashen_And_Ash",
+      "Density": 0.001
+    }
+  ]
+}

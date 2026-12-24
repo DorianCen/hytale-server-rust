@@ -1,0 +1,93 @@
+{
+  "GridGenerator": {
+    "Scale": 1,
+    "Density": 0.65,
+    "Jitter": 1
+  },
+  "ParentBlocks": "Match_Gravel_Soils_With_Mossy",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      99,
+      100
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.004
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Seaweed_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 4,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        }
+      ],
+      "Factors": [
+        0.35,
+        0.65
+      ]
+    },
+    "Threshold": [
+      0.74,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Shore",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_004"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_005"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_006"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Trenches",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_004"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_005"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_006"
+        }
+      ]
+    }
+  ]
+}

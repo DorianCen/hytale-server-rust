@@ -1,0 +1,58 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Tundra",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Winter",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lush_Forest"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold_And_Pathway",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Tile_Plains_Tundra",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Winter",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lush_Forest"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold_And_Pathway",
+      "Density": 0.8
+    }
+  ]
+}

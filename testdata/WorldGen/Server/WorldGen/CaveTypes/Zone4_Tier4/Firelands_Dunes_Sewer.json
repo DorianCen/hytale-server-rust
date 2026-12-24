@@ -1,0 +1,97 @@
+{
+  "$Comment": "Sewer variant 1 (80% of cities) for Desert_Dunes - matches Monuments_Cities_Town threshold [0, 0.42]",
+  "Name": "Firelands_Sewer",
+  "SeedName": "Firelands_Sewer",
+  "Entry": "Sewer_Entry_Tier4",
+  "EntryPoints": {
+    "Seed": "Monuments-Firelands",
+    "Scale": 0.003,
+    "Density": 1,
+    "Jitter": 0.75
+  },
+  "Pitch": 0,
+  "Depth": 60,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BiomeMask": {
+    "Generate": [
+      "Desert_Dunes"
+    ],
+    "Populate": [
+      "*"
+    ],
+    "Terminate": true
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        {
+          "Type": "DISTANCE",
+          "Seed": "Monuments-Firelands",
+          "DistanceMode": "NATURAL",
+          "Distance2Mode": "DIV",
+          "Density": [
+            0,
+            0.8
+          ],
+          "Scale": 0.003,
+          "Jitter": 0.75
+        },
+        {
+          "$Comment": "Lava crack culling - matches city NoiseMask",
+          "Type": "DISTANCE",
+          "DistanceMode": "NATURAL",
+          "Distance2Mode": "DIV",
+          "Seed": "Monuments-Firelands",
+          "Density": [
+            0.1,
+            0.5
+          ],
+          "Scale": 0.005,
+          "Jitter": 0.7,
+          "Normalize": [
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.42
+    ]
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115,
+      150,
+      151
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Environment": "Env_Zone4_Sewers",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone4_Tier4",
+      "Order": 2,
+      "ConvertedPin": true
+    }
+  ]
+}

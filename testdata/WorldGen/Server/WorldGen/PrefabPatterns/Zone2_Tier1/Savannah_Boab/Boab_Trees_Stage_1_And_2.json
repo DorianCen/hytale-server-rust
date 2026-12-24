@@ -1,0 +1,71 @@
+{
+  "GridGenerator": {
+    "Scale": 0.045,
+    "Density": 0.85,
+    "Jitter": 0.6
+  },
+  "ParentBlocks": "Match_Soil_Grass_Dry",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      116,
+      120,
+      125
+    ],
+    "Values": [
+      0,
+      0.25,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Drylands-Pattern-Monuments-Tier-1",
+      "Formula": "INVERTED_SQRT",
+      "Scale": 0.005,
+      "CellMode": "DISTANCE",
+      "Jitter": 0.75,
+      "Density": [
+        0,
+        1
+      ]
+    },
+    "Threshold": [
+      0,
+      0.6
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Tile_Savannah_Boab",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Boab.Stage_0.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Boab.Stage_1.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Boab.Stage_2.*",
+          "Weight": 30
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Boab.Stage_3.*",
+          "Weight": 10
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

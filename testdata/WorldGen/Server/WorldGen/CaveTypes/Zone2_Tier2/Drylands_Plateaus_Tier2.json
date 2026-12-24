@@ -1,0 +1,79 @@
+{
+  "Name": "Drylands_Plateaus",
+  "SeedName": "Drylands_Plateaus",
+  "Entry": "Plateaus_Entry_Tier2",
+  "EntryPoints": {
+    "Seed": "Drylands-Caves-Density",
+    "Scale": 0.0075,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.5
+  },
+  "Yaw": [
+    0,
+    360
+  ],
+  "Pitch": 90,
+  "Depth": 200,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      105,
+      105,
+      255
+    ],
+    "Values": [
+      0,
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Soils_And_Rocks",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Drylands-Canyon-Noise",
+          "Octaves": 1,
+          "Persistence": 0.8,
+          "Scale": 0.0012
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Drylands-Canyon-Noise-3",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.02
+        }
+      ],
+      "Factors": [
+        0.95,
+        0.05
+      ]
+    },
+    "Threshold": [
+      0,
+      0.4
+    ]
+  },
+  "FixedEntryHeight": [
+    115,
+    135
+  ],
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 24
+  },
+  "Environment": "Env_Zone2_Caves_Scrub",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone2_Tier2",
+      "Order": 0,
+      "ConvertedPin": true
+    }
+  ]
+}

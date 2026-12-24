@@ -10,11 +10,11 @@
 //! ```sh
 //! # regenerate the fixture body from the Java golden chunks + the generator
 //! cargo run --release -p worldgen-cli --bin fidelity_check -- extract \
-//!   testdata/Default testdata/golden/chunks.json > fixtures-body.json  # explicit legacy fixture
+//!   testdata/legacy/build258/Default testdata/golden/chunks.json > fixtures-body.json  # explicit legacy fixture
 //!
 //! # verify a fixture file: exits 1 with a readable diff on any mismatch
 //! cargo run --release -p worldgen-cli --bin fidelity_check -- check \
-//!   testdata/Default testdata/golden/chunks.json <path-to>/fidelity-v1.json
+//!   testdata/legacy/build258/Default testdata/golden/chunks.json <path-to>/fidelity-v1.json
 //! ```
 //!
 //! Sources, honestly split (see fixtures/README.md in the explorer repo):
@@ -245,7 +245,7 @@ fn build_fixture(world: &Path, golden: &Path) -> Value {
     json!({
         "schema": 1,
         "generator_version": worldgen_hytale::GENERATOR_VERSION,
-        "world_assets": "Default@0.0.0 (explicit archived legacy fixture testdata/Default)",
+        "world_assets": "Default@0.0.0 (explicit archived legacy fixture testdata/legacy/build258/Default)",
         "cases": cases,
         "features": features
     })
@@ -377,7 +377,7 @@ fn main() {
     let world = args
         .get(2)
         .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("testdata/Default"));
+        .unwrap_or_else(|| PathBuf::from("testdata/legacy/build258/Default"));
     let golden = args
         .get(3)
         .map(PathBuf::from)

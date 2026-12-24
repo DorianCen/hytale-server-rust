@@ -1,0 +1,81 @@
+{
+  "GridGenerator": {
+    "Scale": 0.33,
+    "Density": 0.75,
+    "Jitter": 0.7
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      31,
+      32,
+      38,
+      39
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Jungle_Forest",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Density": [
+            0,
+            1
+          ],
+          "Scale": 0.04,
+          "Jitter": 0.6,
+          "Normalize": 0.72
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.3
+    ]
+  },
+  "Mask": "Protect_Rocks_And_Soils_For_Plant_Leaves_Bamboo",
+  "DeepSearch": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Bamboo.Stage_0.*",
+          "Weight": 0.2
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Bamboo.Stage_1.*",
+          "Weight": 0.4
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Bamboo.Stage_2.*",
+          "Weight": 0.4
+        }
+      ]
+    }
+  ]
+}

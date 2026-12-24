@@ -1,0 +1,84 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Ingredient_Charcoal",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "Parent": "Match_Soil_Ash_And_Sand_And_Dirt",
+      "Density": 0.004
+    },
+    {
+      "Biome": "Custom_Mountain_Desert_Dunes",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Ingredient_Charcoal",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "Parent": "Match_Soil_Ash_And_Sand_And_Dirt",
+      "Density": 0.004
+    },
+    {
+      "Biome": "Custom_Canyon_Desert_Ash",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Ingredient_Charcoal",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "Parent": "Match_Soil_Ash_And_Sand_And_Dirt",
+      "Density": 0.004
+    },
+    {
+      "Biome": "Custom_Mountain_Desert_Ash",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Ingredient_Charcoal",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "Parent": "Match_Soil_Ash_And_Sand_And_Dirt",
+      "Density": 0.004
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Swamp_Tier4",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Green",
+          "SeedIndex": 0,
+          "Weight": 0.65
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Red",
+          "SeedIndex": 1,
+          "Weight": 0.35
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Swamp"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Burnt",
+      "Density": 0.5
+    }
+  ]
+}

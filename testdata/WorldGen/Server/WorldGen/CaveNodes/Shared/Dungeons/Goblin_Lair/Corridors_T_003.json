@@ -1,0 +1,45 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Nodes_Mineshaft.Corridors.T_003",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Shift_004"
+      ],
+      "Offset": [
+        -12,
+        0,
+        7
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Side_004",
+        "Mineshaft_Corridors_Long_001",
+        "Transition_Goblin_Stairs"
+      ],
+      "Offset": [
+        -12,
+        0,
+        -13
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Caves_Goblins",
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Prefabs_Mine.Corridor.T.*"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

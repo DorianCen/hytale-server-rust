@@ -1,0 +1,176 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plains_Birch_Kweebec",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Sharp_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.43
+        },
+        {
+          "Block": "Plant_Grass_Sharp",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Ferns"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full",
+      "Density": 0.35
+    },
+    {
+      "Biome": "Custom_Plains_Birch_Trork",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Sharp_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.43
+        },
+        {
+          "Block": "Plant_Grass_Sharp",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Ferns"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full",
+      "Density": 0.35
+    },
+    {
+      "Biome": "Custom_Plains_Smooth_Kweebec",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Sharp_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.43
+        },
+        {
+          "Block": "Plant_Grass_Sharp",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Ferns"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full",
+      "Density": 0.35
+    },
+    {
+      "Biome": "Custom_Plains_Smooth_Trork",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Sharp_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.43
+        },
+        {
+          "Block": "Plant_Grass_Sharp",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Ferns"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full",
+      "Density": 0.35
+    }
+  ]
+}

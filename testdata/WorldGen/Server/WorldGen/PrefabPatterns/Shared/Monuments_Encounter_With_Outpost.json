@@ -1,0 +1,1678 @@
+{
+  "GridGenerator": {
+    "Seed": "Pattern_Monuments",
+    "Scale": 0.004,
+    "Density": [
+      0.40,
+      0.625
+    ],
+    "Jitter": 0.75
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "Mask": "Replace_All_For_Plants_And_Quartzite_Rocks",
+  "MaxSize": 100,
+  "ExclusionRadius": 100,
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Birch",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Flower",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_River_Forest_Birch",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_River_Forest_Flower",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_River_Plains_Birch",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_River_Plains_Smooth",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Aspen",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 45
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 45
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Unique.Mage_Towers.Quartzite.Tier_2.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Gully",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 45
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 45
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Unique.Mage_Towers.Quartzite.Tier_2.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier2",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 45
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 45
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Unique.Mage_Towers.Quartzite.Tier_2.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Tallgrass",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 45
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 45
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Unique.Mage_Towers.Quartzite.Tier_2.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_River_Forest_Aspen",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_River_Forest_Gully",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_River_Plains_Gorge_Tier2",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Encounter.Zone1.Tier3.Outpost_Boss.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Encounter.Zone1.Tier3.Outpost_NoBoss.*",
+          "Weight": 35
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallgrass",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallsgrass",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Autumn",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Encounter.Zone1.Tier3.Outpost_Boss.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Encounter.Zone1.Tier3.Outpost_NoBoss.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Unique.Mage_Towers.Quartzite.Tier_3.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Moss",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Encounter.Zone1.Tier3.Outpost_Boss.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Encounter.Zone1.Tier3.Outpost_NoBoss.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Unique.Mage_Towers.Quartzite.Tier_3.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Swamp_Tier3",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Encounter.Zone1.Tier3.Outpost_Boss.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Encounter.Zone1.Tier3.Outpost_NoBoss.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Unique.Mage_Towers.Quartzite.Tier_3.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier3",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Encounter.Zone1.Tier3.Outpost_Boss.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Encounter.Zone1.Tier3.Outpost_NoBoss.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Unique.Mage_Towers.Quartzite.Tier_3.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_River_Forest_Autumn",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_River_Forest_Moss",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Encounter.Zone1.Tier3.Outpost_Boss.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Encounter.Zone1.Tier3.Outpost_NoBoss.*",
+          "Weight": 35
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_River_Plains_Gorge_Tier3",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone1.Tier1.Outpost.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone1.Tier2.Outpost.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Encounter.Zone1.Tier3.Outpost_Boss.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Encounter.Zone1.Tier3.Outpost_NoBoss.*",
+          "Weight": 35
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Savannah_Boab",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier1.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Savannah_Forest",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier1.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Savannah_Plains",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier1.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Savannah_Rock",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier1.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Scrub_Bushland",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier1.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Oasis",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Outpost.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Military_Outpost.Camp.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Unique.Mage_Towers.Sandstone.Tier_2.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Red",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Outpost.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Military_Outpost.Camp.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Unique.Mage_Towers.Sandstone.Tier_2.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Rock",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Outpost.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Military_Outpost.Camp.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Unique.Mage_Towers.Sandstone.Tier_2.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Springs",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Outpost.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Military_Outpost.Camp.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Unique.Mage_Towers.Sandstone.Tier_2.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Oasis",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Outpost.*",
+          "Weight": 100
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Red",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Outpost.*",
+          "Weight": 100
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Rock",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Outpost.*",
+          "Weight": 100
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Springs",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Outpost.*",
+          "Weight": 100
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Oasis",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Outpost.*",
+          "Weight": 100
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Rock",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Outpost.*",
+          "Weight": 100
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Springs",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Outpost.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Military_Outpost.Camp.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Scrub_Tar_Pits_Tier2",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Outpost.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone2.Tier2.Military_Outpost.Camp.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Barren",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Outpost.Base.*",
+          "Weight": 33
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Outpost.Base_Boss.*",
+          "Weight": 33
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Tradingpost.Camp.*",
+          "Weight": 33
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Unique.Mage_Towers.Sandstone.Tier_3.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Mushroom",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Outpost.Base.*",
+          "Weight": 33
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Outpost.Base_Boss.*",
+          "Weight": 33
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Tradingpost.Camp.*",
+          "Weight": 33
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Unique.Mage_Towers.Sandstone.Tier_3.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Desert_Mushroom_Foot",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Tradingpost.Camp.*",
+          "Weight": 33
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Outpost.Base.*",
+          "Weight": 33
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Outpost.Base_Boss.*",
+          "Weight": 33
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Barren",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Outpost.Base.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Outpost.Base_Boss.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Mushroom",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Outpost.Base.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Outpost.Base_Boss.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Barren",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Outpost.Base.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Outpost.Base_Boss.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Scrub_Tar_Pits_Tier3",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Outpost.Base.*",
+          "Weight": 33
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Outpost.Base_Boss.*",
+          "Weight": 33
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Encounter.Zone2.Tier3.Tradingpost.Camp.*",
+          "Weight": 33
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Fir",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Outpost.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Quarry.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Redwood",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Outpost.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Quarry.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Tundra",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Outpost.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Quarry.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Hotsprings",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Outpost.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Quarry.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Shire",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Outpost.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Quarry.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Fir",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Outpost.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Quarry.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Redwood",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Outpost.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Quarry.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Tundra",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Outpost.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Quarry.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Hotsprings",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Outpost.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Quarry.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Shire",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Outpost.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Quarry.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Cedar",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Outpost.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Quarry.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Unique.Mage_Towers.Shale.Tier_2.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Cedar_Mixed",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Outpost.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Quarry.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Unique.Mage_Towers.Shale.Tier_2.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Frozen",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier2.Frozen.Outpost.*",
+          "Weight": 95
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Unique.Mage_Towers.Shale.Tier_2.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Tundra",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier2.Frozen.Outpost.*",
+          "Weight": 95
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Unique.Mage_Towers.Shale.Tier_2.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Cedar",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Outpost.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Quarry.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Cedar_Mixed",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Outpost.*",
+          "Weight": 80
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier1.Quarry.*",
+          "Weight": 20
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier2.Frozen.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Tundra",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier2.Frozen.Outpost.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Frozen",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier3.Outpost_Boss.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier3.Outpost_NoBoss.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Unique.Mage_Towers.Shale.Tier_3.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Frozen_Light",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier3.Outpost_Boss.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier3.Outpost_NoBoss.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Unique.Mage_Towers.Shale.Tier_3.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Frozen_Frost",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier3.Outpost_Boss.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier3.Outpost_NoBoss.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Unique.Mage_Towers.Shale.Tier_3.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Frozen",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier3.Outpost_Boss.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier3.Outpost_NoBoss.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Frozen_Light",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier3.Outpost_Boss.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier3.Outpost_NoBoss.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Valley_Glacier_Tier3",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier3.Outpost_Boss.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier3.Outpost_NoBoss.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen_Frost",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone3.Tier3.Outpost_Boss.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.Zone3.Tier3.Outpost_NoBoss.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone4.Tier4.Outpost.*",
+          "Weight": 95
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Unique.Mage_Towers.Volcanic.Tier_4.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Ghost",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone4.Tier4.Outpost.*",
+          "Weight": 95
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Unique.Mage_Towers.Volcanic.Tier_4.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Ghost",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone4.Tier4.Outpost.*",
+          "Weight": 1
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Wastes_Geysers",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone4.Tier4.Outpost.*",
+          "Weight": 95
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Unique.Mage_Towers.Volcanic.Tier_4.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Wastes_Grasslands",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone4.Tier4.Outpost.*",
+          "Weight": 95
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Unique.Mage_Towers.Volcanic.Tier_4.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone4.Tier6.Outpost.*",
+          "Weight": 95
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Unique.Mage_Towers.Volcanic.Tier_5.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone4.Tier6.Outpost.*",
+          "Weight": 95
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Unique.Mage_Towers.Volcanic.Tier_5.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone4.Tier6.Outpost.*",
+          "Weight": 95
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Unique.Mage_Towers.Volcanic.Tier_5.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Burned",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone4.Tier6.Outpost.*",
+          "Weight": 1
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone4.Tier6.Outpost.*",
+          "Weight": 95
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Unique.Mage_Towers.Volcanic.Tier_5.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.Zone4.Tier6.Outpost.*",
+          "Weight": 95
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Unique.Mage_Towers.Volcanic.Tier_5.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    }
+  ]
+}

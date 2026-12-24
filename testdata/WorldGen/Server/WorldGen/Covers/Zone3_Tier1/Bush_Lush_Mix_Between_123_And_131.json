@@ -1,0 +1,98 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Hotsprings",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal",
+          "SeedIndex": 0,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Bush_Lush",
+          "SeedIndex": 1,
+          "Weight": 0.7
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wasabi_River"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          123,
+          125,
+          129,
+          131
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.4
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Hotsprings",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal",
+          "SeedIndex": 0,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Bush_Lush",
+          "SeedIndex": 1,
+          "Weight": 0.7
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wasabi_River"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          123,
+          125,
+          129,
+          131
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.4
+    }
+  ]
+}

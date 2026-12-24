@@ -1,0 +1,45 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Shallow.Type_1.Straight2",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Shallow_Type_1_Straight2_Firelands_Tier5"
+      ],
+      "PitchAdd": [
+        -10,
+        -5
+      ],
+      "YawAdd": [
+        -55,
+        -5
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Shallow_Type_1_Straight2_Firelands_Tier5"
+      ],
+      "PitchAdd": [
+        5,
+        10
+      ],
+      "YawAdd": [
+        5,
+        55
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Radius": [
+    1.5,
+    3
+  ],
+  "Length": [
+    4,
+    6
+  ]
+}

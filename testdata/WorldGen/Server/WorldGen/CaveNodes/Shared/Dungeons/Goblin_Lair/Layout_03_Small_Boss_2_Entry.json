@@ -1,0 +1,46 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Nodes_Goblin.Stage_2.Layout_03_Small_BossLocation_2.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Layout_03_Small_Boss_2_Corridors_Straight14_02"
+      ],
+      "Weights": [
+        1
+      ],
+      "Offset": [
+        -4,
+        -18,
+        -1
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Layout_03_Small_Boss_2_Corridors_Straight14_01"
+      ],
+      "Offset": [
+        5,
+        -18,
+        25
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Caves_Goblins",
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Prefabs_Mine.Transition_Goblin.Lair_Entrance.*"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

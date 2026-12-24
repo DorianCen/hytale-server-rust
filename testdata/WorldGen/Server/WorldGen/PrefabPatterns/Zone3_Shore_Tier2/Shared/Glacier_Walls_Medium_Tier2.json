@@ -1,0 +1,104 @@
+{
+  "GridGenerator": {
+    "Scale": 1,
+    "Density": 1,
+    "Jitter": 0
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      141,
+      142,
+      151,
+      152
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Glacier_Base",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.0015
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED",
+          "Normalize": [
+            0,
+            0.8
+          ]
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "Snowlands-Ice",
+          "DistanceMode": "NATURAL",
+          "Jitter": 0.8,
+          "Distance2Mode": "DIV",
+          "Formula": "INVERTED_SQUARED",
+          "Scale": 0.032
+        }
+      ],
+      "Factors": [
+        0.55,
+        0.4,
+        0.05
+      ]
+    },
+    "Threshold": [
+      0.78,
+      1
+    ]
+  },
+  "OnWater": true,
+  "Biomes": [
+    {
+      "Biome": "Custom_Cliffs_Glacier",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Ice_Formations.Wall.Medium.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Glacier_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Ice_Formations.Wall.Medium.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Shore_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Ice_Formations.Wall.Medium.*"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "GridGenerator": {
+    "Seed": "Lava_Cracks",
+    "Scale": 0.05,
+    "Density": [
+      0,
+      0.2
+    ],
+    "Jitter": 1
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      169,
+      170
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        {
+          "Type": "MAX",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Calderas",
+              "CellMode": "DISTANCE",
+              "DistanceRange": [
+                1,
+                5
+              ],
+              "Density": [
+                0,
+                0.7
+              ],
+              "Scale": 0.02,
+              "Octaves": 2,
+              "Jitter": 0.7
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Calderas",
+              "CellMode": "NOISE_LOOKUP",
+              "DistanceRange": [
+                1,
+                5
+              ],
+              "NoiseLookup": {
+                "Type": "DISTANCE",
+                "Seed": "Firelands_Biomes_Pattern",
+                "DistanceMode": "NATURAL",
+                "Distance2Mode": "DIV",
+                "Scale": 0.15,
+                "Jitter": 0.711
+              },
+              "Scale": 0.02,
+              "Jitter": 0.7,
+              "Normalize": 0.65
+            }
+          ]
+        },
+        {
+          "Type": "MAX",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.01,
+              "Normalize": 0.75
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Calderas",
+              "CellMode": "NOISE_LOOKUP",
+              "DistanceRange": [
+                1,
+                5
+              ],
+              "NoiseLookup": {
+                "Type": "DISTANCE",
+                "Seed": "Firelands_Biomes_Pattern",
+                "DistanceMode": "NATURAL",
+                "Distance2Mode": "DIV",
+                "Scale": 0.15,
+                "Jitter": 0.711
+              },
+              "Scale": 0.02,
+              "Jitter": 0.7,
+              "Normalize": 0.65
+            }
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0.99,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Wastes_Geysers",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Tundra.*"
+        }
+      ]
+    }
+  ]
+}

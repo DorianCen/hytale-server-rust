@@ -1,0 +1,30 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Level_3.Corridors.Corridor_006",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Room_Large_001_Snowlands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        0,
+        0,
+        -15
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Shale.Level_3.Corridors.*"
+  ],
+  "Mask": "Replace_All",
+  "MaskCacheKey": "Zones.Zone3_Tier2.Cave.Dungeons.Mask"
+}

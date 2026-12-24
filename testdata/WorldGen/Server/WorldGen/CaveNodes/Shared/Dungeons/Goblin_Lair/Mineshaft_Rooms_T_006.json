@@ -1,0 +1,45 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Nodes_Mineshaft.Rooms.T_006",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Shift_005"
+      ],
+      "Offset": [
+        -18,
+        0,
+        -9
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Mineshaft_Corridors_Medium_003",
+        "Corridors_End_001",
+        "End_Secret_001"
+      ],
+      "Offset": [
+        1,
+        0,
+        0
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Caves_Goblins",
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Prefabs_Mine.Room.T.*"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

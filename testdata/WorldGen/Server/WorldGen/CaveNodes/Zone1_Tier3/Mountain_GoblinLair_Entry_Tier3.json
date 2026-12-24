@@ -1,0 +1,26 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Mountain_GoblinLair.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Goblin_Duke_Room_Tier3",
+        "Large_Room_Tier3"
+      ],
+      "Weights": [
+        10,
+        10
+      ],
+      "Offset": [
+        25,
+        -50,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ]
+}

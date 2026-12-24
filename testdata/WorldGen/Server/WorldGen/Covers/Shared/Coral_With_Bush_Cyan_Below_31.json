@@ -1,0 +1,214 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Forest_Ghost",
+      "Order": 18,
+      "ConvertedPin": true,
+      "SeedIndex": 18,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Model_Cyan",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Bush_Cyan",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.042
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          30,
+          31
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.62
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Swamp",
+      "Order": 17,
+      "ConvertedPin": true,
+      "SeedIndex": 17,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Model_Cyan",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Bush_Cyan",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.042
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          30,
+          31
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.62
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Geysers",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Model_Cyan",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Bush_Cyan",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.042
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          30,
+          31
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.62
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Grasslands",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Model_Cyan",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Bush_Cyan",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.042
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          30,
+          31
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.62
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Lava",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Model_Cyan",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Coral_Bush_Cyan",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.042
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          30,
+          31
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.62
+    }
+  ]
+}

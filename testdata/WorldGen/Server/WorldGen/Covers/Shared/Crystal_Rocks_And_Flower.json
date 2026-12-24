@@ -1,0 +1,88 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Desert_Dunes",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Red",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Rock_Crystal_Red_Large",
+          "SeedIndex": 1,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Rock_Crystal_Red_Medium",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Rock_Crystal_Red_Small",
+          "SeedIndex": 3,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flowers_Cave_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Sand",
+      "Density": 0.25
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Red",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Rock_Crystal_Red_Large",
+          "SeedIndex": 1,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Rock_Crystal_Red_Medium",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Rock_Crystal_Red_Small",
+          "SeedIndex": 3,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flowers_Cave_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Sand",
+      "Density": 0.25
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "Blocks": [
+    {
+      "Block": "Soil_Ash"
+    },
+    {
+      "Block": "Soil_Grass_Burnt"
+    },
+    {
+      "Block": "Soil_Dirt_Burnt"
+    },
+    {
+      "Block": "Rock_Slate"
+    },
+    {
+      "Block": "Rock_Volcanic"
+    },
+    {
+      "Block": "Soil_Sand_Ashen"
+    },
+    {
+      "Block": "Soil_Dirt_Cold"
+    },
+    {
+      "Block": "Soil_Leaves"
+    }
+  ],
+  "Type": "Blocks"
+}

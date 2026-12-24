@@ -1,0 +1,160 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Ash",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Dirt_Desert_Dunes"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Slate",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Desert_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Ash",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Dirt_Desert_Dunes"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Slate",
+      "Density": 1
+    },
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Ash",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Dirt_Desert_Dunes"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Slate",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Ash",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Dirt_Desert_Dunes"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Slate",
+      "Density": 1
+    }
+  ]
+}

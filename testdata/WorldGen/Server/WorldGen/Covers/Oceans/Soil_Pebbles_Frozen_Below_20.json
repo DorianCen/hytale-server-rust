@@ -1,0 +1,76 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Cold_Trench",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Pebbles_Frozen",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          19,
+          20
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "Biome": "Custom_Temperate_Trench",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Pebbles_Frozen",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          19,
+          20
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "Biome": "Custom_Tropical_Trench",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Pebbles_Frozen",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          19,
+          20
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      }
+    }
+  ]
+}

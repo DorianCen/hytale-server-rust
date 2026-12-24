@@ -1,0 +1,133 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Spawn",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Sharp_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.43
+        },
+        {
+          "Block": "Plant_Grass_Sharp",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Ferns"
+          ]
+        },
+        "Threshold": [
+          0.65,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Pathway_With_Full",
+      "Density": 0.45
+    },
+    {
+      "Biome": "Tile_Plains_Temple",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Sharp_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.43
+        },
+        {
+          "Block": "Plant_Grass_Sharp",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Ferns"
+          ]
+        },
+        "Threshold": [
+          0.65,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Pathway_With_Full",
+      "Density": 0.45
+    },
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Sharp_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.43
+        },
+        {
+          "Block": "Plant_Grass_Sharp",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Ferns"
+          ]
+        },
+        "Threshold": [
+          0.65,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Pathway_With_Full",
+      "Density": 0.45
+    }
+  ]
+}

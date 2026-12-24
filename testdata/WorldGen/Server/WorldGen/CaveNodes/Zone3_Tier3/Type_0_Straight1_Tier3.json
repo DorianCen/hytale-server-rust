@@ -1,0 +1,646 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Shallow.Type_0.Straight1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Type_0_Straight1_Tier3"
+      ],
+      "PitchAdd": [
+        -10,
+        -5
+      ],
+      "YawAdd": [
+        -55,
+        -5
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Type_0_Straight1_Tier3"
+      ],
+      "PitchAdd": [
+        5,
+        10
+      ],
+      "YawAdd": [
+        5,
+        55
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Covers": [
+    {
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Rock_Ice_Permafrost",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          90,
+          91
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Snowlands-Caves-Ceiling-Moss",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Density": 1,
+      "Parent": "Match_Rock_Shale_And_Dirt",
+      "AnchorType": "CEILING"
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rock_Ice_Permafrost",
+          "Weight": 100,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          90,
+          91
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Snowlands-Caves-Ceiling-Moss",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Density": 1,
+      "Parent": "Match_Rock_Shale_And_Dirt",
+      "AnchorType": "CEILING"
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Rock_Ice_Permafrost",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          90,
+          91
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Snowlands-Caves-Floor-Moss",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      },
+      "Parent": "Match_Rock_Shale_And_Dirt"
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rock_Ice_Permafrost",
+          "Weight": 100,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          90,
+          91
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Snowlands-Caves-Floor-Moss",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      },
+      "Parent": "Match_Rock_Shale_And_Dirt"
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Snowy",
+          "Weight": 50,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Grass_Snowy_Short",
+          "Weight": 50,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          90,
+          91
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Snowlands-Caves-Floor-Grass",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      },
+      "Density": 0.4
+    },
+    {
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Soil_Snow",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          90,
+          91
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Snowlands-Caves-Floor-Grass",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Parent": "Match_Rock_Shale_And_Dirt"
+    },
+    {
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Soil_Snow",
+          "Weight": 100,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          90,
+          91
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Snowlands-Caves-Floor-Grass",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Parent": "Match_Rock_Shale_And_Dirt"
+    },
+    {
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Common_Blue",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          52,
+          53,
+          90,
+          91
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Snowlands-Caves-Mushrooms",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      },
+      "Density": 0.5
+    },
+    {
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Cave_Blue|Pitch=180",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          52,
+          53,
+          90,
+          91
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Snowlands-Caves-Ceiling-Moss",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      },
+      "Density": 0.5,
+      "Parent": "Match_Rock_Shale_And_Dirt",
+      "AnchorType": "CEILING"
+    },
+    {
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Block_Blue",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          52,
+          53,
+          90,
+          91
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Snowlands-Caves-Ceiling-Moss",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Density": 1,
+      "Parent": "Match_Rock_Shale_And_Dirt",
+      "AnchorType": "CEILING"
+    },
+    {
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Block_Blue",
+          "Weight": 100,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          52,
+          53,
+          90,
+          91
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Snowlands-Caves-Ceiling-Moss",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Density": 1,
+      "Parent": "Match_Rock_Shale_And_Dirt",
+      "AnchorType": "CEILING"
+    },
+    {
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Blue",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          52,
+          53,
+          90,
+          91
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Snowlands-Caves-Floor-Moss",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      }
+    },
+    {
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Block_Blue",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          52,
+          53,
+          90,
+          91
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Snowlands-Caves-Floor-Moss",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      },
+      "Parent": "Match_Rock_Shale_And_Dirt"
+    },
+    {
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Block_Blue",
+          "Weight": 100,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          52,
+          53,
+          90,
+          91
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Snowlands-Caves-Floor-Moss",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.45
+        ]
+      },
+      "Parent": "Match_Rock_Shale_And_Dirt"
+    },
+    {
+      "SeedIndex": 14,
+      "Blocks": [
+        {
+          "Block": "Rock_Ice_Permafrost",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          49,
+          50,
+          51,
+          52
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1,
+      "Parent": "Match_Rock_Shale_And_Dirt",
+      "AnchorType": "FLOOR"
+    },
+    {
+      "SeedIndex": 15,
+      "Blocks": [
+        {
+          "Block": "Rock_Ice_Permafrost",
+          "Weight": 100,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          49,
+          50,
+          51,
+          52
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1,
+      "Parent": "Match_Rock_Shale_And_Dirt",
+      "AnchorType": "FLOOR"
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone3_Caves_Glacial",
+  "Radius": [
+    1.5,
+    3
+  ],
+  "Length": [
+    4,
+    6
+  ]
+}

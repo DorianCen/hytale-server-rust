@@ -1,0 +1,167 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Hives.Entry",
+  "Children": [
+    {
+      "$Comment": "Real Drop",
+      "SeedIndex": 0,
+      "Node": [
+        "Hives_Long_006",
+        "Short_006_Tier2",
+        "Long_Drop_008_Tier2",
+        "Short_Drop_008_Tier2",
+        "Slide_Left_006_Tier2",
+        "Slide_Left_Drop_008_Tier2",
+        "Slide_Right_006_Tier2",
+        "Slide_Right_Drop_008_Tier2",
+        "4Way_006_Tier2",
+        "3Way_Right_006_Tier2",
+        "3Way_Left_006_Tier2"
+      ],
+      "Weights": [
+        2,
+        10,
+        2,
+        10,
+        25,
+        25,
+        25,
+        25,
+        17,
+        17,
+        17
+      ],
+      "Offset": [
+        0,
+        -15,
+        12
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Back",
+      "SeedIndex": 1,
+      "Node": [
+        "Long_002",
+        "Short_002_Tier2",
+        "Long_Drop_002_Tier2",
+        "Short_Drop_002_Tier2",
+        "Hives_Slide_Left_002_Tier2",
+        "Slide_Left_Drop_002_Tier2",
+        "Hives_Slide_Right_002_Tier2",
+        "Slide_Right_Drop_002_Tier2",
+        "4Way_002_Tier2",
+        "3Way_Right_002_Tier2",
+        "3Way_Left_002_Tier2"
+      ],
+      "Weights": [
+        10,
+        10,
+        10,
+        10,
+        25,
+        25,
+        25,
+        25,
+        17,
+        17,
+        17
+      ],
+      "Offset": [
+        0,
+        -14,
+        -14
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left",
+      "SeedIndex": 2,
+      "Node": [
+        "Long_002",
+        "Short_002_Tier2",
+        "Long_Drop_002_Tier2",
+        "Short_Drop_002_Tier2",
+        "Hives_Slide_Left_002_Tier2",
+        "Slide_Left_Drop_002_Tier2",
+        "Hives_Slide_Right_002_Tier2",
+        "Slide_Right_Drop_002_Tier2",
+        "4Way_002_Tier2",
+        "3Way_Right_002_Tier2",
+        "3Way_Left_002_Tier2"
+      ],
+      "Weights": [
+        10,
+        10,
+        10,
+        10,
+        25,
+        25,
+        25,
+        25,
+        17,
+        17,
+        17
+      ],
+      "Offset": [
+        12,
+        -15,
+        0
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right",
+      "SeedIndex": 3,
+      "Node": [
+        "Long_002",
+        "Short_002_Tier2",
+        "Long_Drop_002_Tier2",
+        "Short_Drop_002_Tier2",
+        "Hives_Slide_Left_002_Tier2",
+        "Slide_Left_Drop_002_Tier2",
+        "Hives_Slide_Right_002_Tier2",
+        "Slide_Right_Drop_002_Tier2",
+        "4Way_002_Tier2",
+        "3Way_Right_002_Tier2",
+        "3Way_Left_002_Tier2"
+      ],
+      "Weights": [
+        10,
+        10,
+        10,
+        10,
+        25,
+        25,
+        25,
+        25,
+        17,
+        17,
+        17
+      ],
+      "Offset": [
+        -15,
+        -14,
+        0
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Npc.Scarak.Scarak_Hives.Tier_2.Surface.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

@@ -1,0 +1,31 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Forest_Gully",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Mossy",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Deep_And_Full_Leaves_Before_Full",
+      "Density": 1
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "GridGenerator": {
+    "Scale": 0.1,
+    "Density": 0.7,
+    "Jitter": 0.8
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Dirt_With_Cold",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      130,
+      131,
+      185,
+      186
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "Shore_Forest",
+      "Octaves": 3,
+      "Persistence": 0.4,
+      "Scale": 0.02
+    },
+    "Threshold": [
+      0.33,
+      1
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Custom_Cliffs_Rocky_Tier1",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Fir.Stage_2.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Fir.Stage_3.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_Cliffs_Tundra_Tier1",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Fir_Dead.Stage_1.*",
+          "Weight": 0.2
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Redwood.Stage_1.*",
+          "Weight": 0.8
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_Cliffs_Rocky_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Fir.Stage_2.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Fir.Stage_3.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_Cliffs_Tundra_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Fir_Dead.Stage_1.*",
+          "Weight": 0.2
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Redwood.Stage_1.*",
+          "Weight": 0.8
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

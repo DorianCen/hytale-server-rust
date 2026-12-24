@@ -1,0 +1,190 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Surface.Type_1.Line3",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Surface_Type_1_Straight1_Tier1"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Covers": [
+    {
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Dirt_Dry",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          97,
+          100
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Sandstone_Rocks_And_Dirt"
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Dirt_Dry",
+          "Weight": 100,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          97,
+          100
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Sandstone_Rocks_And_Dirt"
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Arid",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          85,
+          98,
+          104,
+          106,
+          108,
+          110
+        ],
+        "Values": [
+          0,
+          0.5,
+          1,
+          1,
+          0.5,
+          0
+        ]
+      },
+      "Density": 0.1
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_White",
+          "Weight": 20,
+          "Offset": 1
+        },
+        {
+          "Block": "Rubble_Sandstone",
+          "Weight": 80,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          85,
+          98,
+          104,
+          106,
+          108,
+          110
+        ],
+        "Values": [
+          0,
+          0.5,
+          1,
+          1,
+          0.5,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.35
+        },
+        "Threshold": [
+          0,
+          0.55
+        ]
+      },
+      "Density": 0.1
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Cave_Yellow|Pitch=180",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          95,
+          100
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.35
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Density": 0.75,
+      "Parent": "Match_Sandstone_Rocks_And_Dirt",
+      "AnchorType": "CEILING"
+    }
+  ],
+  "Radius": [
+    4
+  ],
+  "Length": [
+    9.32
+  ]
+}

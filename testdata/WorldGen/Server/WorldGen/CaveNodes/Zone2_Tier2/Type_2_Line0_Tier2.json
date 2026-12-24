@@ -1,0 +1,77 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Surface.Type_2.Line0",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Surface_Type_2_Line1_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchSet": [
+        75
+      ],
+      "YawSet": [
+        122
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Surface_Type_2_Line2_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchSet": [
+        82
+      ],
+      "YawSet": [
+        8
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Surface_Type_2_Line3_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchSet": [
+        82
+      ],
+      "YawSet": [
+        185
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 10,
+  "Radius": [
+    4
+  ],
+  "Length": [
+    25
+  ]
+}

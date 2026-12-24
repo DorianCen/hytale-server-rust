@@ -4,6 +4,7 @@
 //! `headless` and the saved-world boot both need the same generator setup; this
 //! module owns it so they cannot drift.
 
+use std::cell::RefCell;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -12,16 +13,25 @@ use std::sync::{Arc, Mutex, OnceLock};
 use hytale_assets::{AssetError, AssetPack, AssetRegistry, ConfigAssets};
 use hytale_interactions::{InteractionCatalog, InteractionError};
 use hytale_world::chunk::column::ChunkColumn;
+use hytale_world::chunk::providers::{
+    generate_legacy_column, CubicTestWorldGenProvider, DummyWorldGenProvider, FlatWorldGenProvider,
+    VoidWorldGenProvider,
+};
 use hytale_world::chunk::section::SectionError;
 use hytale_world::registry::{registries_from_assets, RegistryError};
 use thiserror::Error;
-use worldgen_hytale::assets::WorldGenAssets;
+use worldgen_hytale::assets::{
+    build_world_generator_with_options, BuiltWorldGen, RuntimeBuildOptions, WorldGenAssets,
+};
+use worldgen_hytale::chunk::chunk_generator_resource::ChunkGeneratorResource;
 use worldgen_hytale::prefab::buffer::prefab_buffer::PrefabBuffer;
 use worldgen_hytale::prefab::prefab_store::PrefabStore;
 use worldgen_hytale::prefab::prefab_store_root::PrefabStoreRoot;
-use worldgen_hytale::world_gen::{WorldGenError, WorldGenOptions};
+use worldgen_hytale::world_gen::{generate_chunk, WorldGenError, WorldGenOptions, WorldGenRequest};
 use worldgen_hytale::world_gen_config::WorldGenConfig;
-use worldgen_hytale::world_gen_provider_config::WorldGenProviderConfig;
+use worldgen_hytale::world_gen_provider_config::{
+    FlatWorldGenProviderConfig, VoidWorldGenProviderConfig, WorldGenProviderConfig,
+};
 use worldgen_model::registry::Registries;
 use worldgen_server::{ChunkProvider, ChunkProviderError, ChunkRequest, WorldGenChunkProvider};
 
@@ -160,25 +170,63 @@ fn shared_generator_assets(
     Ok(shared)
 }
 
+/// Synchronous synthetic provider backend (Flat/Void/Dummy/CubicTest).
+enum SyntheticWorldGen {
+    Flat(FlatWorldGenProvider),
+    Void(VoidWorldGenProvider),
+    Dummy(DummyWorldGenProvider),
+    CubicTest(CubicTestWorldGenProvider),
+}
+
+impl SyntheticWorldGen {
+    fn generate(&self, seed: i32, chunk_x: i32, chunk_z: i32) -> Option<ChunkColumn> {
+        match self {
+            Self::Flat(provider) => generate_legacy_column(provider, seed, chunk_x, chunk_z),
+            Self::Void(provider) => generate_legacy_column(provider, seed, chunk_x, chunk_z),
+            Self::Dummy(provider) => generate_legacy_column(provider, seed, chunk_x, chunk_z),
+            Self::CubicTest(provider) => generate_legacy_column(provider, seed, chunk_x, chunk_z),
+        }
+    }
+
+    fn default_spawn_provider(&self, seed: i32) -> hytale_world::spawn::SpawnProvider {
+        match self {
+            Self::Flat(provider) => provider.default_spawn_provider(seed),
+            Self::Void(provider) => provider.default_spawn_provider(seed),
+            Self::Dummy(provider) => provider.default_spawn_provider(seed),
+            Self::CubicTest(provider) => provider.default_spawn_provider(seed),
+        }
+    }
+}
+
+/// The active chunk-generation backend.
+enum GeneratorBackend {
+    Legacy(WorldGenChunkProvider),
+    Synthetic(SyntheticWorldGen),
+    Asset(Box<BuiltWorldGen>),
+}
+
 /// One asset registry + generator pair.
 pub struct WorldGenerator {
     assets: Arc<AssetRegistry>,
     registries: Arc<Registries>,
-    provider: WorldGenChunkProvider,
+    provider: GeneratorBackend,
     /// CoreServer asset-pack prefabs (`Server/Prefabs`), resolved with the
     /// same block/fluid registries the generator uses.
     prefabs: PrefabStore,
     /// Process-wide asset/interaction/config context when sharing is enabled.
     shared: Option<Arc<SharedGeneratorAssets>>,
+    /// Reused per-world scratch resource (keeps the generator binding and
+    /// prefab cache warm across chunks).
+    resource: RefCell<ChunkGeneratorResource>,
 }
 
 impl WorldGenerator {
     /// Load the asset pack and start the legacy folder-fixture generator
     /// workers.
     ///
-    /// This is the explicit archived `testdata/Default` fixture path kept for
-    /// existing tests until T82 migrates the worldgen runtime. New worlds
-    /// select a provider through [`Self::open_with_provider`].
+    /// This is the explicit archived legacy folder-fixture path
+    /// (`testdata/legacy/build258/Default`). New worlds select a provider
+    /// through [`Self::open_with_provider`].
     pub fn open(options: &GeneratorOptions) -> Result<Self, GenerationError> {
         require_pack(&options.assets_pack, "asset pack")?;
         require_dir(&options.assets_root, "unpacked asset tree")?;
@@ -226,20 +274,20 @@ impl WorldGenerator {
         Ok(Self {
             assets,
             registries,
-            provider,
+            provider: GeneratorBackend::Legacy(provider),
             prefabs,
             shared,
+            resource: RefCell::new(ChunkGeneratorResource::new()),
         })
     }
 
     /// Selects the world generator provider from the world config.
     ///
-    /// T81 validates the provider config and loads/validates the asset-backed
-    /// `Server/WorldGen` stores for `HytaleAssets` / legacy `Hytale`. The
-    /// asset-backed chunk-generation runtime is T82, so when no explicit legacy
-    /// `World.json` fixture folder is supplied this reports the resolved world
-    /// boundary deterministically. Existing `testdata/Default`-based tests keep
-    /// running through the explicit legacy fixture folder.
+    /// Validates the provider config and loads the asset-backed
+    /// `Server/WorldGen` stores for `HytaleAssets` / legacy `Hytale`, builds
+    /// the asset-graph runtime generator (or a synthetic provider backend) and
+    /// keeps the explicit legacy `World.json` fixture folder compatibility for
+    /// the versioned legacy tests.
     pub fn open_with_provider(
         options: &GeneratorOptions,
         provider: &WorldGenProviderConfig,
@@ -251,40 +299,170 @@ impl WorldGenerator {
             WorldGenProviderConfig::HytaleLegacy(_)
                 if options.world_dir.join("World.json").is_file() =>
             {
-                // Explicit archived folder fixture compatibility for existing
-                // testdata/Default tests until T82 replaces the runtime.
+                // Explicit archived folder fixture compatibility for the
+                // versioned legacy tests.
                 Self::open(options)
             }
             WorldGenProviderConfig::HytaleAssets(_) | WorldGenProviderConfig::HytaleLegacy(_) => {
-                let assets = WorldGenAssets::load(&options.assets_pack)
-                    .map_err(|error| GenerationError::Provider(error.to_string()))?;
-                let diagnostics = assets.validate(None);
-                if !diagnostics.is_valid() {
-                    return Err(GenerationError::Provider(
-                        diagnostics
-                            .errors()
-                            .map(ToString::to_string)
-                            .collect::<Vec<_>>()
-                            .join("; "),
-                    ));
-                }
-                let world_key = provider.world_asset_key().unwrap_or("Default");
-                let world = assets
-                    .resolve_world(world_key)
-                    .map_err(|error| GenerationError::Provider(error.to_string()))?;
-                Err(GenerationError::Provider(format!(
-                    "HytaleAssets world '{}' resolved ({} zones, {} biomes, {} layers); asset-backed chunk generation runtime is T82",
-                    world.key,
-                    world.zones.len(),
-                    world.biomes.len(),
-                    world.layers.len()
-                )))
+                Self::open_asset(options, provider)
             }
-            _ => Err(GenerationError::Provider(format!(
-                "world generator provider '{}' runtime generation is T82",
-                provider.type_id()
-            ))),
+            WorldGenProviderConfig::Flat(_)
+            | WorldGenProviderConfig::Void(_)
+            | WorldGenProviderConfig::Dummy
+            | WorldGenProviderConfig::CubicTest(_) => Self::open_synthetic(options, provider),
         }
+    }
+
+    fn open_asset(
+        options: &GeneratorOptions,
+        provider: &WorldGenProviderConfig,
+    ) -> Result<Self, GenerationError> {
+        require_pack(&options.assets_pack, "asset pack")?;
+        if options.workers == 0 {
+            return Err(GenerationError::NoWorkers);
+        }
+        let shared = if shared_assets_enabled() {
+            Some(shared_generator_assets(options)?)
+        } else {
+            None
+        };
+        let (assets, registries) = match &shared {
+            Some(shared) => (Arc::clone(&shared.assets), Arc::clone(&shared.registries)),
+            None => {
+                let pack = AssetPack::open(&options.assets_pack)?;
+                let assets = Arc::new(AssetRegistry::load_phase2(&pack)?);
+                let registries = Arc::new(registries_from_assets(&assets)?);
+                (assets, registries)
+            }
+        };
+        let world_pack = if options.world_dir.join("Server").join("WorldGen").is_dir() {
+            options.world_dir.as_path()
+        } else {
+            options.assets_pack.as_path()
+        };
+        let world_assets = WorldGenAssets::load(world_pack)
+            .map_err(|error| GenerationError::Provider(error.to_string()))?;
+        let diagnostics = world_assets.validate(Some(&registries));
+        if !diagnostics.is_valid() {
+            let external_prefabs = options.assets_root.join("Server").join("Prefabs").is_dir();
+            let errors: Vec<String> = diagnostics
+                .errors()
+                .filter(|issue| {
+                    !(external_prefabs && issue.message.contains("missing prefab selection"))
+                })
+                .map(ToString::to_string)
+                .collect();
+            if !errors.is_empty() {
+                return Err(GenerationError::Provider(errors.join("; ")));
+            }
+        }
+        let world_key = provider.world_asset_key().unwrap_or("Default");
+        let mut build_options = RuntimeBuildOptions::default();
+        if options.assets_root.join("Server").join("Prefabs").is_dir() {
+            build_options.assets_root = Some(options.assets_root.clone());
+        }
+        let built = build_world_generator_with_options(
+            &world_assets,
+            Rc::new((*registries).clone()),
+            world_key,
+            build_options,
+        )
+        .map_err(|error| GenerationError::Provider(error.to_string()))?;
+        let prefab_root = PrefabStoreRoot::resolve_prefab_store(
+            PrefabStoreRoot::Assets,
+            &options.world_dir,
+            &options.assets_root,
+        );
+        let prefabs = PrefabStore::new(prefab_root, Rc::new((*registries).clone()));
+        Ok(Self {
+            assets,
+            registries,
+            provider: GeneratorBackend::Asset(Box::new(built)),
+            prefabs,
+            shared,
+            resource: RefCell::new(ChunkGeneratorResource::new()),
+        })
+    }
+
+    fn open_synthetic(
+        options: &GeneratorOptions,
+        provider: &WorldGenProviderConfig,
+    ) -> Result<Self, GenerationError> {
+        require_pack(&options.assets_pack, "asset pack")?;
+        require_dir(&options.assets_root, "unpacked asset tree")?;
+        if options.workers == 0 {
+            return Err(GenerationError::NoWorkers);
+        }
+        let shared = if shared_assets_enabled() {
+            Some(shared_generator_assets(options)?)
+        } else {
+            None
+        };
+        let (assets, registries) = match &shared {
+            Some(shared) => (Arc::clone(&shared.assets), Arc::clone(&shared.registries)),
+            None => {
+                let pack = AssetPack::open(&options.assets_pack)?;
+                let assets = Arc::new(AssetRegistry::load_phase2(&pack)?);
+                let registries = Arc::new(registries_from_assets(&assets)?);
+                (assets, registries)
+            }
+        };
+        provider
+            .validate(Some(&registries))
+            .map_err(|error| GenerationError::Provider(error.message))?;
+        let synthetic = match provider {
+            WorldGenProviderConfig::Flat(FlatWorldGenProviderConfig { .. }) => {
+                let WorldGenProviderConfig::Flat(flat) = provider else {
+                    unreachable!()
+                };
+                SyntheticWorldGen::Flat(
+                    FlatWorldGenProvider::from_config(flat, &registries)
+                        .map_err(|error| GenerationError::Provider(error.to_string()))?,
+                )
+            }
+            WorldGenProviderConfig::Void(VoidWorldGenProviderConfig { .. }) => {
+                let WorldGenProviderConfig::Void(void) = provider else {
+                    unreachable!()
+                };
+                SyntheticWorldGen::Void(
+                    VoidWorldGenProvider::from_config(void, &registries)
+                        .map_err(|error| GenerationError::Provider(error.to_string()))?,
+                )
+            }
+            WorldGenProviderConfig::Dummy => SyntheticWorldGen::Dummy(DummyWorldGenProvider::new()),
+            WorldGenProviderConfig::CubicTest(_) => {
+                let WorldGenProviderConfig::CubicTest(cubic) = provider else {
+                    unreachable!()
+                };
+                let root = options.assets_root.join("Server").join("Prefabs");
+                let cubic_provider = if cubic.prefab_paths.is_empty() {
+                    CubicTestWorldGenProvider::from_config(cubic, &registries)
+                } else {
+                    CubicTestWorldGenProvider::from_config_with_prefab_root(
+                        cubic,
+                        &registries,
+                        &root,
+                    )
+                }
+                .map_err(|error| GenerationError::Provider(error.to_string()))?;
+                SyntheticWorldGen::CubicTest(cubic_provider)
+            }
+            _ => unreachable!(),
+        };
+        let prefab_root = PrefabStoreRoot::resolve_prefab_store(
+            PrefabStoreRoot::Assets,
+            &options.world_dir,
+            &options.assets_root,
+        );
+        let prefabs = PrefabStore::new(prefab_root, Rc::new((*registries).clone()));
+        Ok(Self {
+            assets,
+            registries,
+            provider: GeneratorBackend::Synthetic(synthetic),
+            prefabs,
+            shared,
+            resource: RefCell::new(ChunkGeneratorResource::new()),
+        })
     }
 
     /// The phase-2 asset registry used for the storage/packet codecs.
@@ -323,18 +501,77 @@ impl WorldGenerator {
         chunk_x: i32,
         chunk_z: i32,
     ) -> Result<ChunkColumn, GenerationError> {
-        let result = self
-            .provider
-            .generate(ChunkRequest::new(seed, chunk_x, chunk_z))?;
-        Ok(ChunkColumn::from_generated_chunk_with_registries(
-            &result.chunk,
-            &self.registries,
-        )?)
+        match &self.provider {
+            GeneratorBackend::Legacy(provider) => {
+                let result = provider.generate(ChunkRequest::new(seed, chunk_x, chunk_z))?;
+                Ok(ChunkColumn::from_generated_chunk_with_registries(
+                    &result.chunk,
+                    &self.registries,
+                )?)
+            }
+            GeneratorBackend::Synthetic(provider) => {
+                provider.generate(seed, chunk_x, chunk_z).ok_or_else(|| {
+                    GenerationError::Provider("the synthetic provider returned no column".into())
+                })
+            }
+            GeneratorBackend::Asset(built) => {
+                let mut resource = self.resource.borrow_mut();
+                let result = generate_chunk(
+                    &built.generator,
+                    Rc::clone(&built.registries),
+                    &mut resource,
+                    &WorldGenRequest::new(seed, chunk_x, chunk_z),
+                )?;
+                Ok(ChunkColumn::from_generated_chunk_with_registries(
+                    &result.chunk,
+                    &self.registries,
+                )?)
+            }
+        }
+    }
+
+    /// Java IWorldGen.getDefaultSpawnProvider(seed) fallback when the world
+    /// config carries no explicit SpawnProvider.
+    pub fn default_spawn_provider(&self, seed: i32) -> Option<hytale_world::spawn::SpawnProvider> {
+        match &self.provider {
+            GeneratorBackend::Legacy(_) => None,
+            GeneratorBackend::Synthetic(provider) => Some(provider.default_spawn_provider(seed)),
+            GeneratorBackend::Asset(built) => {
+                let points = built
+                    .generator
+                    .get_spawn_points(seed)
+                    .into_iter()
+                    .map(|transform| {
+                        let position = transform.get_position();
+                        let rotation = transform.get_rotation();
+                        hytale_world::player_data::PlayerTransform::new(
+                            hytale_world::player_data::Position {
+                                x: position.x,
+                                y: position.y,
+                                z: position.z,
+                            },
+                            hytale_world::player_data::Rotation {
+                                pitch: rotation.pitch(),
+                                yaw: rotation.yaw(),
+                                roll: rotation.roll(),
+                            },
+                        )
+                    })
+                    .collect();
+                Some(hytale_world::spawn::SpawnProvider::FitToHeightMap(
+                    Box::new(hytale_world::spawn::SpawnProvider::Individual(points)),
+                ))
+            }
+        }
     }
 
     /// Stop the generator workers.
     pub fn shutdown(&self) {
-        self.provider.shutdown();
+        match &self.provider {
+            GeneratorBackend::Legacy(provider) => provider.shutdown(),
+            GeneratorBackend::Synthetic(_) => {}
+            GeneratorBackend::Asset(built) => built.generator.shutdown(),
+        }
     }
 }
 

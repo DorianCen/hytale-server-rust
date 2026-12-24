@@ -1,0 +1,88 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Plains-Birch",
+    "Scale": 0.03,
+    "Density": [
+      0.06375,
+      0.75
+    ],
+    "Jitter": 0.9
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "$Comment": "Keeps trees away from ponds and monuments",
+    "Noise": {
+      "$Comment": "Keeps trees away from ponds and monuments",
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslands-Plains-Heightmap",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 2,
+          "Persistence": 0.35,
+          "Scale": 0.01,
+          "Normalize": [
+            0.59
+          ]
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Monuments_Encounter_Mask"
+          ],
+          "Density": [
+            0,
+            1
+          ],
+          "Normalize": [
+            0.6
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Birch.Stage_1.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Birch.Stage_1.*",
+          "Weight": 49.5
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Birch.Stage_2.*",
+          "Weight": 12
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 //! Golden parity test for the **world-gen loader layer** (Subtask 7a): the
-//! real `testdata/Default/Mask.json` configuration is loaded through the
+//! real `testdata/legacy/build258/Default/Mask.json` configuration is loaded through the
 //! ported `ClimateMaskJsonLoader` (and the climate loaders below it) and the
 //! procedural climate mask is sampled on the dumper's 16×16 grid.
 //!
@@ -112,11 +112,11 @@ fn manifest_dir() -> PathBuf {
 }
 
 fn default_world_folder() -> PathBuf {
-    manifest_dir().join("../../testdata/Default")
+    manifest_dir().join("../../testdata/legacy/build258/Default")
 }
 
 fn load_golden() -> Option<Value> {
-    let path = manifest_dir().join("../../testdata/golden/climate.json");
+    let path = manifest_dir().join("../../testdata/legacy/build258/golden/climate.json");
     match std::fs::read_to_string(&path) {
         Ok(text) => Some(serde_json::from_str(&text).expect("valid JSON")),
         Err(e) => {

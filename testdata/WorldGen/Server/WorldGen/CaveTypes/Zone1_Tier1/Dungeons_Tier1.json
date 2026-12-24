@@ -1,0 +1,87 @@
+{
+  "Name": "Dungeons",
+  "SeedName": "Dungeons",
+  "Entry": "Dungeons_Entry_Grasslands_Tier1",
+  "EntryPoints": {
+    "Seed": "Pattern_Monuments",
+    "Scale": 0.004,
+    "Density": [
+      0.015,
+      0.0625
+    ],
+    "Jitter": 0.75
+  },
+  "Pitch": 0,
+  "Depth": 100,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED",
+          "Octaves": 3,
+          "Persistence": 0.3,
+          "Scale": 0.004
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.002
+        }
+      ],
+      "Factors": [
+        0.85,
+        0.15
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      116,
+      139,
+      140
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 24
+  },
+  "MaximumSize": 200,
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone1_Tier1",
+      "Order": 7,
+      "ConvertedPin": true
+    }
+  ]
+}

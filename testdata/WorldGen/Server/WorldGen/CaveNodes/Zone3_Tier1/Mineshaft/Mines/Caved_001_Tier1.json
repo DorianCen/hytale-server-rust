@@ -1,0 +1,30 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Mines.Caved.Caved_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "End_001_Snowlands_Tier1"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        0,
+        0,
+        -10
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Fir.Mines_Lvl1.Caved.*"
+  ],
+  "Mask": "Replace_Rocks_And_Ores",
+  "MaskCacheKey": "Zones.Zone3_Tier2.Cave.Mineshaft.Mask"
+}

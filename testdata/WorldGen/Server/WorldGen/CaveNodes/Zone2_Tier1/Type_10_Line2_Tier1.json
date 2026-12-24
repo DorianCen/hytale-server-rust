@@ -1,0 +1,39 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Shallow.Type_10.Line2",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Type_10_Straight1_Tier1"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawSet": [
+        180
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Type_10_Straight1_Tier1"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawSet": [
+        180
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Radius": [
+    0
+  ],
+  "Length": [
+    7
+  ]
+}

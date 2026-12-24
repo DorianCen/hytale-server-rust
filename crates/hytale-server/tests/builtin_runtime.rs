@@ -44,7 +44,7 @@ fn disabled_modules_skip_simulation_npc_weather_and_encounter_work() {
         GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         save_dir.clone(),
@@ -52,6 +52,7 @@ fn disabled_modules_skip_simulation_npc_weather_and_encounter_work() {
     options.builtin = BuiltinRuntime::none();
     let (thread, _start) = WorldThread::spawn(options).expect("world thread");
     while thread.tick().expect("tick").remaining > 0 {}
+    thread.load_chunk(0, 0).expect("load the edit chunk");
 
     let dirt = thread
         .block_id_for_item("Soil_Dirt")

@@ -1,0 +1,43 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Shore",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Plant_Reeds_Marsh",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.06
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          112,
+          113
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Gravel_Soils_And_Grass_With_Gravel",
+      "Density": 0.3
+    }
+  ]
+}

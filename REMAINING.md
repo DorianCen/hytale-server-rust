@@ -166,14 +166,17 @@ folder JSON layout (`Server/World/**`) with asset-store documents under
 `Server/WorldGen/**` (6,212 files / 12 stores + 5 mask images). T81 landed the
 typed 12-store loader/validator, default world/zone/biome/layer resolution,
 PNG mask loading and provider selection (`HytaleAssets`, legacy `Hytale`,
-`Flat`, `Void`, `Dummy`, `CubicTest`) with the old `testdata/Default` folder
-kept as an explicit legacy fixture; T82 ports the asset-backed runtime and
-re-baselines worldgen goldens before extending this list.
+`Flat`, `Void`, `Dummy`, `CubicTest`) with the old
+`testdata/legacy/build258/Default` folder kept as an explicit legacy fixture.
+T82 landed the asset-backed runtime, runtime deltas (cave height tracker,
+generator work binding/prefab cache, staged candidate reload/rollback, default
+spawn-provider fallback), cubic section providers, and the build-299 worldgen
+dumpers/fixtures/goldens. Live asset-file watching remains future work.
 
 - `WorldGenerator/builtin/worldgen/modifier` (34 files) and `ModifyEvents`
   dispatch in the archived tree. Needed for custom cave/cover/fluid/layer/prefab/
   tint content and ore modifiers; re-evaluate against the build-299 asset graph
-  when T81/T82 lands.
+  (T82 covers the Default world graph; replays should exercise the asset-graph runtime).
 - Prefab entities and block components are landed by T56 as runtime stores
   with JSON sidecars. The full Java `EntityStore`/`ChunkStore` ECS BSON codec
   (and therefore Java-readable runtime entity saves) remains deferred; the

@@ -1,0 +1,33 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Labyrinth.Stage2.Mini_001.Stairs_Bottom_Single_001",
+  "Children": [
+    {
+      "$Comment": "backward main",
+      "SeedIndex": 0,
+      "Node": [
+        "Boss_Prep_001",
+        "Labyrinth_Boss_001"
+      ],
+      "Weights": [
+        0.8,
+        0.2
+      ],
+      "Offset": [
+        0,
+        0,
+        -1
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Labyrinth.Stairs.001.Bottom_Single.*"
+  ],
+  "Mask": "Replace_All_Empty_Specific",
+  "MaskCacheKey": "Zones.Masks.Zone2.Dungeon_Labyrinth"
+}

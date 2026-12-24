@@ -1,0 +1,324 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Oasis",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 0,
+          "Weight": 90
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "SeedIndex": 1,
+          "Weight": 10
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Tile_Desert_Rock",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 0,
+          "Weight": 90
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "SeedIndex": 1,
+          "Weight": 10
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Oasis",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 0,
+          "Weight": 90
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "SeedIndex": 1,
+          "Weight": 10
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Rock",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 0,
+          "Weight": 90
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "SeedIndex": 1,
+          "Weight": 10
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Springs",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 0,
+          "Weight": 90
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "SeedIndex": 1,
+          "Weight": 10
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Oasis",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 0,
+          "Weight": 90
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "SeedIndex": 1,
+          "Weight": 10
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Springs",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 0,
+          "Weight": 90
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "SeedIndex": 1,
+          "Weight": 10
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Tile_Desert_Barren",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 0,
+          "Weight": 90
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "SeedIndex": 1,
+          "Weight": 10
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Tile_Desert_Mushroom",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 0,
+          "Weight": 90
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "SeedIndex": 1,
+          "Weight": 10
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Mushroom",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 0,
+          "Weight": 90
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "SeedIndex": 1,
+          "Weight": 10
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.6
+    }
+  ]
+}

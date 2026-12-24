@@ -1,0 +1,41 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    },
+    {
+      "Block": "Rock_Shale",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Basalt",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Slate",
+      "Replace": false
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Wood_Fir_Branch_Long"
+        },
+        {
+          "Block": "Survival_Trap_Spike_Wood_Large"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Replace": false,
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

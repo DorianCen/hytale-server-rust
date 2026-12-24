@@ -1,0 +1,31 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Forest_Ghost",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Gnarled_Short",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lush_Moss"
+          ]
+        },
+        "Threshold": [
+          0.64,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Burnt",
+      "Density": 0.8
+    }
+  ]
+}

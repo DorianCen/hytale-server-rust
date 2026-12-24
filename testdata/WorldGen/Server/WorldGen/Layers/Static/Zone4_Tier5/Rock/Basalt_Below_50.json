@@ -1,0 +1,38 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Basalt"
+          }
+        ]
+      },
+      "Min": 0,
+      "Max": [
+        40,
+        50
+      ],
+      "MaxNoise": {
+        "Type": "SIMPLEX",
+        "Seed": "Volcanic_Layers",
+        "Octaves": 3,
+        "Persistence": 0.4,
+        "Scale": 0.065
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Volcano_Wastes_Lava",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    }
+  ]
+}

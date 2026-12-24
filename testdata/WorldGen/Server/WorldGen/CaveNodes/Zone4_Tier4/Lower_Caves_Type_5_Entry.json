@@ -1,0 +1,55 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Test2.Type_5.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Lower_Caves_Type_5_Line1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        8,
+        12
+      ],
+      "PitchAdd": [
+        94
+      ],
+      "YawAdd": [
+        272
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Lower_Caves_Type_5_Line2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        8,
+        12
+      ],
+      "PitchAdd": [
+        83
+      ],
+      "YawAdd": [
+        96
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 0,
+  "Prefab": [
+    "Cave.Nodes.Rock_Basalt.Mines_Straight.*"
+  ],
+  "Mask": "Protect_Wood_And_Rocks"
+}

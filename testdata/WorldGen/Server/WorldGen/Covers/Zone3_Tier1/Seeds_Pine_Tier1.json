@@ -1,0 +1,58 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Redwood",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Seeds_Pine",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.32
+        ]
+      },
+      "Parent": "Match_Soils_With_Gravel_And_Dirt_Cold",
+      "Density": 0.175
+    },
+    {
+      "Biome": "Custom_Forest_Redwood_Kweebec",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Seeds_Pine",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.32
+        ]
+      },
+      "Parent": "Match_Soils_With_Gravel_And_Dirt_Cold",
+      "Density": 0.175
+    }
+  ]
+}

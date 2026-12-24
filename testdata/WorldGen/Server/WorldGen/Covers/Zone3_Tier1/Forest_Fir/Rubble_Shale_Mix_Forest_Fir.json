@@ -1,0 +1,37 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Fir",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Rubble_Shale",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Shale_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Snowlands-Pebbles",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.03
+        },
+        "Threshold": [
+          0.94,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_And_Rocks_With_Basalt_And_Pebbles_Frozen",
+      "Density": 0.2
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Deep.Type_4.Line3",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Temple_Deep_Type_4_Straight1",
+        "Temple_Type_4_Straight2"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Temple_Deep_Type_4_Straight1",
+        "Temple_Type_4_Straight2"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Radius": [
+    0
+  ],
+  "Length": [
+    12
+  ]
+}

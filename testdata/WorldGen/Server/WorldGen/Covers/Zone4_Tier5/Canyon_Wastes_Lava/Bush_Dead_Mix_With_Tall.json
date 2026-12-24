@@ -1,0 +1,24 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Wastes_Lava",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Plant_Bush_Dead",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "Parent": "Match_Soil_Ash_And_Dirt",
+      "Density": 0.001
+    }
+  ]
+}

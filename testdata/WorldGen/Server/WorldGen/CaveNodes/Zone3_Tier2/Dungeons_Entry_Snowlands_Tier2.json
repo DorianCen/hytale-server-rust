@@ -1,0 +1,29 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Stair_Down_001_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        0,
+        -10,
+        -14
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Shale.Entrance.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

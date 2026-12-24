@@ -1,0 +1,74 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Magic_Ruins.Stage_3.Rooms.Hallway_002",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Stage_3_Rooms_Boss_001"
+      ],
+      "Offset": [
+        0,
+        -1,
+        -35
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Stage_3_Corridors_Long_003"
+      ],
+      "Offset": [
+        12,
+        -1,
+        -22
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 0.9
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Stage_3_Corridors_Medium_004"
+      ],
+      "Offset": [
+        12,
+        -1,
+        -9
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 0.7
+    },
+    {
+      "SeedIndex": 3,
+      "Node": [
+        "Stage_3_Corridors_Long_002",
+        "Stage_3_Corridors_Medium_005"
+      ],
+      "Offset": [
+        -12,
+        -1,
+        -22
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Magic_Ruins.Structured_Cave.Hallway.*"
+  ],
+  "Mask": "Replace_Empty_With_Anything_Anything_Before_Empty",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Magic_Ruins_Cave"
+}

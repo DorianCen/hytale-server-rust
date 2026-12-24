@@ -1,0 +1,26 @@
+{
+  "Type": "SUM",
+  "Noise": [
+    {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Grasslands-River-Noise",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "RIDGED",
+      "Octaves": 4,
+      "Persistence": 0.4,
+      "Scale": 0.004
+    },
+    {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Forest_Patches",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 2,
+      "Persistence": 0.3,
+      "Scale": 0.05
+    }
+  ],
+  "Factors": [
+    0.4,
+    0.6
+  ]
+}

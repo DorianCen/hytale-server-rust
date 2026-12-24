@@ -1,0 +1,187 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Elevator.Right.Elevator_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Right_Pit_001_Tier1",
+        "Right_Pit_002_Tier1"
+      ],
+      "Weights": [
+        20,
+        20
+      ],
+      "Offset": [
+        0,
+        -7,
+        -1
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Elevator Cage",
+      "SeedIndex": 1,
+      "Node": [
+        "Right_Elevator_Cage_003_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -4,
+        7,
+        -5
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 2,
+      "Node": [
+        "Mines_End_001_Tier1",
+        "Branch_Left_001_Drylands_Tier1",
+        "Branch_Right_001_Drylands_Tier1",
+        "Caved_Middle_001_Tier1",
+        "Normal_001_Drylands_Tier1",
+        "Prison_001_Tier1",
+        "Slide_Left_001_Drylands_Tier1",
+        "Slide_Right_001_Drylands_Tier1",
+        "Above_001_Drylands_Tier1",
+        "Below_001_Drylands_Tier1",
+        "Sides_001_Drylands_Tier1"
+      ],
+      "Weights": [
+        20,
+        30,
+        30,
+        20,
+        10,
+        20,
+        25,
+        25,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        0,
+        0,
+        -11
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 0.45
+    },
+    {
+      "$Comment": "Back",
+      "SeedIndex": 3,
+      "Node": [
+        "Mines_End_001_Tier1",
+        "Branch_Left_001_Drylands_Tier1",
+        "Branch_Right_001_Drylands_Tier1",
+        "Caved_Middle_001_Tier1",
+        "Normal_001_Drylands_Tier1",
+        "Prison_001_Tier1",
+        "Slide_Left_001_Drylands_Tier1",
+        "Slide_Right_001_Drylands_Tier1",
+        "Above_001_Drylands_Tier1",
+        "Below_001_Drylands_Tier1",
+        "Sides_001_Drylands_Tier1"
+      ],
+      "Weights": [
+        20,
+        30,
+        30,
+        20,
+        10,
+        20,
+        25,
+        25,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -8,
+        0,
+        -1
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 0.45
+    },
+    {
+      "$Comment": "Right",
+      "SeedIndex": 4,
+      "Node": [
+        "Mines_End_001_Tier1",
+        "Branch_Left_001_Drylands_Tier1",
+        "Branch_Right_001_Drylands_Tier1",
+        "Caved_Middle_001_Tier1",
+        "Normal_001_Drylands_Tier1",
+        "Prison_001_Tier1",
+        "Slide_Left_001_Drylands_Tier1",
+        "Slide_Right_001_Drylands_Tier1",
+        "Above_001_Drylands_Tier1",
+        "Below_001_Drylands_Tier1",
+        "Sides_001_Drylands_Tier1"
+      ],
+      "Weights": [
+        20,
+        30,
+        30,
+        20,
+        10,
+        20,
+        25,
+        25,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        1,
+        0,
+        -2
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 0.45
+    },
+    {
+      "$Comment": "Left",
+      "SeedIndex": 5,
+      "Node": [
+        "Middle_001_Tier1"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -8,
+        0,
+        -10
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 0.45
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Dry.Elevator.Air.*"
+  ],
+  "Mask": "Replace_Ores_And_Rocks",
+  "MaskCacheKey": "Zones.Zone2_Tier1.Cave.Mineshaft.Mask"
+}

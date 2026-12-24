@@ -1,0 +1,9 @@
+{
+  "Type": "OLD_SIMPLEX",
+  "Seed": "lake_noise",
+  "FractalMode": "OLDSCHOOL",
+  "Formula": "NORMAL",
+  "Octaves": 4,
+  "Persistence": 0.4,
+  "Scale": 0.05
+}

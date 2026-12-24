@@ -1,0 +1,12 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Cursed_Crypt.Nodes_Tomb.Offshoots.End_001",
+  "Children": [],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Cursed_Crypt.Tomb.End.*"
+  ],
+  "Mask": "Replace_Empty_With_Anything_Anything_Before_Empty",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Cursed_Crypt_Cave"
+}

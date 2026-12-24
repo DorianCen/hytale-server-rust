@@ -1,0 +1,91 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Pattern-Monuments-Tier-2",
+    "Scale": 0.005,
+    "Density": [
+      0.625,
+      0.8125
+    ],
+    "Jitter": 0.6
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      116,
+      159,
+      160
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_All",
+  "FitHeightmap": true,
+  "MaxSize": 100,
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Red",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Scarak.Scarak_Hives.Hive_Base.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Oasis",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Scarak.Scarak_Hives.Hive_Base.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Red",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Scarak.Scarak_Hives.Hive_Base.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Rock",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Scarak.Scarak_Hives.Hive_Base.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Springs",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Scarak.Scarak_Hives.Hive_Base.*"
+        }
+      ]
+    }
+  ]
+}

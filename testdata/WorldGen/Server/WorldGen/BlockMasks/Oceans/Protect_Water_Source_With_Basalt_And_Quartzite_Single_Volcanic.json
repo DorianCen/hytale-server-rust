@@ -1,0 +1,33 @@
+{
+  "Default": [
+    {
+      "Block": "Rock_Stone"
+    },
+    {
+      "Block": "Rock_Basalt"
+    },
+    {
+      "Block": "Rock_Marble"
+    },
+    {
+      "Block": "Rock_Quartzite"
+    },
+    {
+      "Block": "Rock_Sandstone"
+    },
+    {
+      "Block": "Rock_Sandstone_White"
+    },
+    {
+      "Block": "Rock_Sandstone_Red"
+    },
+    {
+      "Block": "Rock_Volcanic"
+    },
+    {
+      "Fluid": "Water_Source",
+      "Replace": false
+    }
+  ],
+  "Type": "Replacement"
+}

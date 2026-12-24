@@ -1,0 +1,49 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Autumn",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "*Plant_Crop_Pumpkin_Block_State_Definitions_StageFinal",
+          "SeedIndex": 0,
+          "Weight": 20
+        },
+        {
+          "Block": "*Plant_Crop_Pumpkin_Block_State_Definitions_Stage3",
+          "SeedIndex": 1,
+          "Weight": 2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0.78,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Deep",
+      "Density": 0.2
+    }
+  ]
+}

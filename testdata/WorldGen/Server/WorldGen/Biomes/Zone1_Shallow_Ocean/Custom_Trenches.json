@@ -1,0 +1,221 @@
+{
+  "Type": "Custom",
+  "SeedName": "Trenches",
+  "Zones": [
+    {
+      "Zone": "Zone1_Shallow_Ocean",
+      "Order": 2,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.004
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 5,
+          "Persistence": 0.6,
+          "Scale": 0.002
+        }
+      ],
+      "Factors": [
+        0.3,
+        0.7
+      ]
+    },
+    "Keys": [
+      0.6,
+      0.65,
+      0.7
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            98,
+            99,
+            102,
+            104,
+            108,
+            110,
+            112
+          ],
+          "Values": [
+            1,
+            0.952,
+            0.95,
+            0.966,
+            1,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            97,
+            98,
+            100,
+            104,
+            106,
+            108
+          ],
+          "Values": [
+            1,
+            0.952,
+            0.95,
+            0.966,
+            0.966,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 2,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            96,
+            97,
+            98
+          ],
+          "Values": [
+            1,
+            0.952,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0x79af2d",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "0x6e9e34",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Base-Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Shores"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-River-Noise",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED_RIDGED",
+        "Octaves": 4,
+        "Persistence": 0.5,
+        "Scale": 0.004
+      },
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Shore_Trenches",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED_RIDGED",
+        "Octaves": 3,
+        "Persistence": 0.4,
+        "Scale": 0.01
+      }
+    ],
+    "Factors": [
+      0.2,
+      0.8
+    ]
+  },
+  "MapColor": "#1c86ed",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED",
+          "Octaves": 4,
+          "Persistence": 0.5,
+          "Scale": 0.004
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Shore_Trenches",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.01
+        }
+      ],
+      "Factors": [
+        0.2,
+        0.8
+      ]
+    },
+    "Threshold": [
+      0.96,
+      1
+    ],
+    "BiomeMask": [
+      "Shore"
+    ]
+  }
+}

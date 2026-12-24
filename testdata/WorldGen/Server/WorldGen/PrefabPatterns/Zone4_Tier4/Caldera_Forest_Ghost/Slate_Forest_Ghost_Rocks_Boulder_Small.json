@@ -1,0 +1,34 @@
+{
+  "GridGenerator": {
+    "Seed": "Firelands-Boulders-Caldera-Small",
+    "Scale": 0.1,
+    "Density": 0.4,
+    "Jitter": 0.7
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      169,
+      170
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Mask": "Protect_Rocks_And_Soils_For_Slate_Rubble_And_Crop_And_Moss",
+  "Biomes": [
+    {
+      "Biome": "Custom_Caldera_Forest_Ghost",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Slate_Forest_Ghost.Boulder_Small.*"
+        }
+      ]
+    }
+  ]
+}

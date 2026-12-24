@@ -1,0 +1,12 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Magic_Ruins.Stage_2.Rooms.End_Small_001",
+  "Children": [],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Magic_Ruins.Rooms.End_Small.*"
+  ],
+  "Mask": "Protect_Empty_For_Rock_Quartzite",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Magic_Ruins"
+}

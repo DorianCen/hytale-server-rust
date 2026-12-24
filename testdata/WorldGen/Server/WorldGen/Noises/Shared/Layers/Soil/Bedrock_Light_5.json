@@ -1,0 +1,25 @@
+{
+  "Type": "SUM",
+  "Noise": [
+    {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Shore",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 2,
+      "Persistence": 0.6,
+      "Scale": 0.09
+    },
+    {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Shorelayer",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 1,
+      "Persistence": 0.5,
+      "Scale": 0.006
+    }
+  ],
+  "Factors": [
+    0.5,
+    0.5
+  ]
+}

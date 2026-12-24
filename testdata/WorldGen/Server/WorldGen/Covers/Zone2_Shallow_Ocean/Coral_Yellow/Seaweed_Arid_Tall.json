@@ -1,0 +1,43 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Coral_Yellow",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Arid_Tall",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Tube"
+          ]
+        },
+        "Threshold": [
+          0.72,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          112,
+          113
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Rock_Quartzite_And_Gravel_And_Sand",
+      "Density": 0.25
+    }
+  ]
+}

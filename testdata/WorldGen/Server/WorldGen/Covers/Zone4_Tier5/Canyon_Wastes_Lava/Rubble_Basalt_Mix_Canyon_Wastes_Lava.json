@@ -1,0 +1,47 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Wastes_Lava",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Rubble_Basalt",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Basalt_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Shore_Boulders",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.03
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          40,
+          41
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.1
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Plains_Birch",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Green",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Bushy"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Deep",
+      "Density": 0.1
+    }
+  ]
+}

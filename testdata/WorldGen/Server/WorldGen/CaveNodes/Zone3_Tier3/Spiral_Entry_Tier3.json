@@ -1,0 +1,103 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Shallow.Spiral.Entry",
+  "Children": [
+    {
+      "$Comment": "West",
+      "SeedIndex": 0,
+      "Node": [
+        "Spiral_Line1_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        5,
+        10
+      ],
+      "PitchAdd": [
+        -20,
+        -5
+      ],
+      "YawSet": [
+        10,
+        80
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "North",
+      "SeedIndex": 1,
+      "Node": [
+        "Spiral_Line1_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        5,
+        10
+      ],
+      "PitchAdd": [
+        -20,
+        -5
+      ],
+      "YawSet": [
+        100,
+        170
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "West",
+      "SeedIndex": 2,
+      "Node": [
+        "Spiral_Line1_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        5,
+        10
+      ],
+      "PitchAdd": [
+        -20,
+        -5
+      ],
+      "YawSet": [
+        190,
+        260
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "North",
+      "SeedIndex": 3,
+      "Node": [
+        "Spiral_Line1_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        5,
+        10
+      ],
+      "PitchAdd": [
+        -20,
+        -5
+      ],
+      "YawSet": [
+        280,
+        350
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone3_Caves_Glacial",
+  "Prefab": [
+    "Cave.Nodes.Tree_Spiral.Main.*"
+  ]
+}

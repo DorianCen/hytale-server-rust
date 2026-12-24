@@ -1,0 +1,513 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Volcanic.Type_1.Straight1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Temple_Volcanic_Type_1_Straight1"
+      ],
+      "PitchAdd": [
+        -10,
+        -5
+      ],
+      "YawAdd": [
+        -45,
+        -5
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Temple_Volcanic_Type_1_Straight1"
+      ],
+      "PitchAdd": [
+        5,
+        10
+      ],
+      "YawAdd": [
+        5,
+        45
+      ],
+      "Chance": 1
+    }
+  ],
+  "Prefabs": {
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Prefab": [
+          "Cave.Formations.Rock_Volcanic.Floor.*",
+          "Cave.Stalagmites.Rock_Volcanic_Large.Floor.*"
+        ],
+        "Weight": [
+          10,
+          90
+        ],
+        "Config": {
+          "Rotations": [
+            "ROTATION_0",
+            "ROTATION_90",
+            "ROTATION_180",
+            "ROTATION_270"
+          ],
+          "Placement": "FLOOR",
+          "Mask": "Protect_Rocks_And_Soils_For_Volcanic_Rocks",
+          "Iterations": 1,
+          "HeightThreshold": {
+            "Type": "Basic",
+            "Positions": [
+              24,
+              25,
+              39,
+              40
+            ],
+            "Values": [
+              0,
+              1,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Prefab": [
+          "Cave.Formations.Rock_Volcanic.Ceiling.*",
+          "Cave.Stalagmites.Rock_Volcanic_Large.Ceiling.*"
+        ],
+        "Weight": [
+          10,
+          90
+        ],
+        "Config": {
+          "Rotations": [
+            "ROTATION_0",
+            "ROTATION_90",
+            "ROTATION_180",
+            "ROTATION_270"
+          ],
+          "Placement": "CEILING",
+          "Mask": "Protect_Rocks_And_Soils_For_Volcanic_Rocks",
+          "Iterations": 2,
+          "HeightThreshold": {
+            "Type": "Basic",
+            "Positions": [
+              24,
+              25,
+              39,
+              40
+            ],
+            "Values": [
+              0,
+              1,
+              1,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "ChildCountBounds": 1,
+  "Covers": [
+    {
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Common_Brown",
+          "Weight": 30,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "Weight": 70,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          55,
+          56,
+          70,
+          75
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Caves-Mushrooms-Brambles",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      },
+      "Density": 0.5
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Roots_Cave_Small",
+          "Weight": 30,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Flower_Orchid_Blue",
+          "Weight": 70,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          55,
+          56,
+          70,
+          75
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Caves-Roots-Orchid",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      },
+      "Density": 0.25
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dead_Twisted",
+          "Weight": 30,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Bramble_Dead_Lavathorn",
+          "Weight": 70,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          24,
+          25,
+          55,
+          56
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Caves-Roots-Orchid",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "Density": 0.5
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Roots_Cave_Small|Pitch=180",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          55,
+          56,
+          70,
+          75
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Density": 0.75,
+      "Parent": "Match_Rock_Stone",
+      "AnchorType": "CEILING"
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Soil_Mud_Dry",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          55,
+          56,
+          70,
+          75
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Caves-Mushrooms-Brambles",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      },
+      "Density": 1,
+      "Parent": "Match_Rock_Stone"
+    },
+    {
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Soil_Mud_Dry",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          55,
+          56,
+          70,
+          75
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Caves-Roots-Orchid",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      },
+      "Density": 1,
+      "Parent": "Match_Rock_Stone"
+    },
+    {
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Soil_Mud_Dry",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          24,
+          25,
+          55,
+          56
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Caves-Roots-Orchid",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "Density": 1,
+      "Parent": "Match_Rock_Stone"
+    },
+    {
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Rock_Volcanic_Cracked_Lava",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          24,
+          25,
+          35,
+          40
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Cave-Volcanic-Cracked",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "RIDGED_FIX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.18
+        ]
+      },
+      "Parent": "Match_Rock_Volcanic"
+    },
+    {
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Fluid": "Lava_Source",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          24,
+          25,
+          49,
+          50
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Grasslands-Caves-Lava",
+          "Formula": "SQRT",
+          "Scale": 0.1,
+          "CellMode": "DISTANCE",
+          "Jitter": 1,
+          "Density": [
+            0,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "Parent": "Match_Rock_Volcanic",
+      "AnchorType": "CEILING"
+    }
+  ],
+  "Priority": 2,
+  "Radius": [
+    5,
+    6
+  ],
+  "Length": [
+    5,
+    8
+  ]
+}

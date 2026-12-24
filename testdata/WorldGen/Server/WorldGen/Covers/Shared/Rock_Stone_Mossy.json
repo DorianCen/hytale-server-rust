@@ -1,0 +1,144 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Rocks_Shallow_Ocean",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rock_Stone_Mossy",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Moss_Green_Dense"
+          ]
+        },
+        "Threshold": [
+          0.65,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Stone",
+      "Density": 1
+    },
+    {
+      "Biome": "Tile_Shore",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rock_Stone_Mossy",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Moss_Green_Dense"
+          ]
+        },
+        "Threshold": [
+          0.65,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Stone",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Trenches",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rock_Stone_Mossy",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Moss_Green_Dense"
+          ]
+        },
+        "Threshold": [
+          0.65,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Stone",
+      "Density": 1
+    },
+    {
+      "Biome": "Tile_Beach",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Rock_Stone_Mossy",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Moss_Green_Dense"
+          ]
+        },
+        "Threshold": [
+          0.65,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Stone",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Cliffs",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rock_Stone_Mossy",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Moss_Green_Dense"
+          ]
+        },
+        "Threshold": [
+          0.65,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Stone",
+      "Density": 1
+    }
+  ]
+}

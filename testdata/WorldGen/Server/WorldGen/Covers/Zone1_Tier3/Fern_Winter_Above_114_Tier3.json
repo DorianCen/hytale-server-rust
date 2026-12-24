@@ -1,0 +1,80 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Swamp_Tier3",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Winter"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.5
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_And_Leaves_And_Pathway",
+      "Density": 0.05
+    },
+    {
+      "Biome": "Custom_Lake_Swamp",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Winter"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.5
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_And_Leaves_And_Pathway",
+      "Density": 0.05
+    }
+  ]
+}

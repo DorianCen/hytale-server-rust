@@ -1,0 +1,88 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 20,
+      "ConvertedPin": true,
+      "SeedIndex": 20,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Orange",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flowers_River"
+          ]
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          56,
+          57
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_Grass_Before_Deep",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 21,
+      "ConvertedPin": true,
+      "SeedIndex": 21,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Orange",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flowers_River"
+          ]
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          56,
+          57
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_Grass_Before_Deep",
+      "Density": 0.1
+    }
+  ]
+}

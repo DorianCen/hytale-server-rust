@@ -1,0 +1,80 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Forest-Bushes",
+    "Scale": 0.09,
+    "Density": [
+      0,
+      0.75
+    ],
+    "Jitter": 0.6
+  },
+  "ParentBlocks": "Match_Soil_Grass_Deep",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      116
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Grasslands-Forest-Bushes-Mask",
+      "Formula": "INVERTED_SQRT",
+      "Scale": 0.015,
+      "CellMode": "DISTANCE",
+      "Jitter": 0.75
+    },
+    "Threshold": [
+      0,
+      0.5
+    ]
+  },
+  "Mask": "Protect_Soils_For_Plant_Bush_Jungle_And_Jungle",
+  "FitHeightmap": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Gully",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Lush.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Bushes"
+    },
+    {
+      "Biome": "Tile_Forest_Autumn",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Arid_Red.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Bushes"
+    },
+    {
+      "Biome": "Custom_River_Forest_Autumn",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Arid_Red.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Bushes"
+    }
+  ]
+}

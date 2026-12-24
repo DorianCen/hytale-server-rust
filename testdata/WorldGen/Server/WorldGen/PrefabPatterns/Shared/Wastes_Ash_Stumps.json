@@ -1,0 +1,171 @@
+{
+  "GridGenerator": {
+    "Seed": "Lava_Fields_Stumps",
+    "Scale": 0.056,
+    "Density": 0.94,
+    "Jitter": 0.8
+  },
+  "ParentBlocks": "Match_Soils_And_Rocks_With_Grass_Burnt_And_Slate",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      120,
+      121,
+      169,
+      170
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Grasslands-Cover-Forest-Light",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 3,
+      "Persistence": 0.5,
+      "Scale": 0.02
+    },
+    "Threshold": [
+      0,
+      0.48
+    ]
+  },
+  "Mask": "Replace_Plants_And_Rubble_For_Leaves_And_Fire_And_Empty",
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Burnt_dead.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Custom_Mountain_Desert_Dunes",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Burnt_dead.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Custom_Canyon_Desert_Ash",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Burnt_dead.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Burnt_dead.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Burnt_dead.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Custom_Mountain_Desert_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Burnt_dead.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Custom_Mountain_Wastes_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Burnt_dead.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Burnt_dead.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Custom_Town_Wastes_Ash",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Burnt_dead.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Burnt_dead.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    }
+  ]
+}

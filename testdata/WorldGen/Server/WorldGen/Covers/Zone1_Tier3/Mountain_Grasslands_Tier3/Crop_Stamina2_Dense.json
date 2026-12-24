@@ -1,0 +1,41 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier3",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Stamina2",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wheat_Small"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          140,
+          160
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_And_Pebbles",
+      "Density": 0.04
+    }
+  ]
+}

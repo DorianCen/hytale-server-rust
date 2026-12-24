@@ -1,0 +1,47 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Autumn",
+      "Order": 19,
+      "ConvertedPin": true,
+      "SeedIndex": 19,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 60
+        },
+        {
+          "Block": "Plant_Fern_Forest",
+          "SeedIndex": 1,
+          "Weight": 40
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mixed_Autumn"
+          ]
+        },
+        "Threshold": [
+          0.58,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Deep",
+      "Density": 1
+    }
+  ]
+}

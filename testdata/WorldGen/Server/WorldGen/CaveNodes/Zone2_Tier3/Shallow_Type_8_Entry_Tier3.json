@@ -1,0 +1,56 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Shallow.Type_8.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Type_8_Line1_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        68
+      ],
+      "YawSet": [
+        90
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Shallow_Type_8_Line2_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        90
+      ],
+      "YawSet": [
+        180
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone2_Caves_Deserts",
+  "Prefab": [
+    "Cave.Nodes.Rock_Sandstone.Surface_Corner.*"
+  ],
+  "Mask": "Protect_Soils_And_Rocks_For_Sandstone_Rocks_And_Gravel_And_Sand"
+}

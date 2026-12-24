@@ -1,0 +1,49 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Sewer.Rooms.A.A_001",
+  "Children": [
+    {
+      "$Comment": "Above",
+      "SeedIndex": 0,
+      "Node": [
+        "Long_Empty_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -2,
+        6,
+        8
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Bellow",
+      "SeedIndex": 1,
+      "Node": [
+        "Long_Full_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -3,
+        -5,
+        7
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Sewer.Tier_1.Rooms.A.*"
+  ],
+  "Mask": "Protect_Empty_And_Source_And_Source_For_Empty"
+}

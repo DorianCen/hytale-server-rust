@@ -1,0 +1,68 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Beach_Wastes",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rubble_Volcanic",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Volcanic_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "Parent": "Match_Soils_And_Rocks_With_Grass_Burnt_And_Sand_Ashen_And_Pebbles_Frozen",
+      "Density": 0.4
+    },
+    {
+      "Biome": "Custom_Canyon_Beach_Lava",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rubble_Volcanic",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Volcanic_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "Parent": "Match_Soils_And_Rocks_With_Grass_Burnt_And_Sand_Ashen_And_Pebbles_Frozen",
+      "Density": 0.4
+    }
+  ]
+}

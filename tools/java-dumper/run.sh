@@ -26,7 +26,13 @@ LIB_DIR="$SCRIPT_DIR/lib"
 # The world directory and the repository root are passed explicitly so an
 # arbitrary output directory (e.g. a determinism-check temp dir) works.
 OUT_DIR="${1:-$ROOT/testdata/golden}"
-WORLD_DIR="$ROOT/testdata/Default"
+# Build-299 uses the Server/WorldGen fixture; the archived folder-worldgen
+# dumpers (pre-build-299 checkout) use the versioned old fixture.
+if [ -d "$SERVER_ROOT/builtin/WorldGenerator" ] && [ ! -d "$SERVER_ROOT/WorldGenerator" ]; then
+    WORLD_DIR="$ROOT/testdata/WorldGen"
+else
+    WORLD_DIR="$ROOT/testdata/legacy/build258/Default"
+fi
 # The asset pipeline's common fork-join parallelism. The default of 1 is the
 # canonical golden-dump setting; override it (e.g. DUMPER_PARALLELISM=16) to
 # verify that the dumped ids do not depend on the decode scheduling.
@@ -90,7 +96,7 @@ if [ -f "$SERVER_ROOT/WorldGenerator/pom.xml" ]; then
     WORLDGEN_PROFILE_ARGS=(-Pworldgen)
 else
     WORLDGEN_MODULE="builtin/WorldGenerator"
-    # Build-299 storage fixture dumper (hand-built holders/components).
+    # Build-299 asset-graph worldgen dumpers and storage/chunk-packet fixtures.
     WORLDGEN_PROFILE_ARGS=(-Pbuild299)
 fi
 build_module_jar "$WORLDGEN_MODULE" WorldGenerator

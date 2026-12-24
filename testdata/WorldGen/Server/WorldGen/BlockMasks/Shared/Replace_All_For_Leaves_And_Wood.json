@@ -1,0 +1,681 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Plant_Leaves_Amber"
+        },
+        {
+          "Block": "Plant_Leaves_Ash"
+        },
+        {
+          "Block": "Plant_Leaves_Aspen"
+        },
+        {
+          "Block": "Plant_Leaves_Autumn"
+        },
+        {
+          "Block": "Plant_Leaves_Azure"
+        },
+        {
+          "Block": "Plant_Leaves_Bamboo"
+        },
+        {
+          "Block": "Plant_Leaves_Banyan"
+        },
+        {
+          "Block": "Plant_Leaves_Beech"
+        },
+        {
+          "Block": "Plant_Leaves_Birch"
+        },
+        {
+          "Block": "Plant_Leaves_Bottle"
+        },
+        {
+          "Block": "Plant_Leaves_Bramble"
+        },
+        {
+          "Block": "Plant_Leaves_Burnt"
+        },
+        {
+          "Block": "Plant_Leaves_Camphor"
+        },
+        {
+          "Block": "Plant_Leaves_Cedar"
+        },
+        {
+          "Block": "Plant_Leaves_Crystal"
+        },
+        {
+          "Block": "Plant_Leaves_Dead"
+        },
+        {
+          "Block": "Plant_Leaves_Dry"
+        },
+        {
+          "Block": "Plant_Leaves_Fig_Blue"
+        },
+        {
+          "Block": "Plant_Leaves_Fir"
+        },
+        {
+          "Block": "Plant_Leaves_Fir_Red"
+        },
+        {
+          "Block": "Plant_Leaves_Fir_Snow"
+        },
+        {
+          "Block": "Plant_Leaves_Fir_Tip"
+        },
+        {
+          "Block": "Plant_Leaves_Fir_Tip_Snow"
+        },
+        {
+          "Block": "Plant_Leaves_Fire"
+        },
+        {
+          "Block": "Plant_Leaves_Goldentree"
+        },
+        {
+          "Block": "Plant_Leaves_Gumboab"
+        },
+        {
+          "Block": "Plant_Leaves_Jungle"
+        },
+        {
+          "Block": "Plant_Leaves_Maple"
+        },
+        {
+          "Block": "Plant_Leaves_Oak"
+        },
+        {
+          "Block": "Plant_Leaves_Palm"
+        },
+        {
+          "Block": "Plant_Leaves_Palm_Arid"
+        },
+        {
+          "Block": "Plant_Leaves_Palm_Oasis"
+        },
+        {
+          "Block": "Plant_Leaves_Palo"
+        },
+        {
+          "Block": "Plant_Leaves_Petrified"
+        },
+        {
+          "Block": "Plant_Leaves_Poisoned"
+        },
+        {
+          "Block": "Plant_Leaves_Redwood"
+        },
+        {
+          "Block": "Plant_Leaves_Sallow"
+        },
+        {
+          "Block": "Plant_Leaves_Snow"
+        },
+        {
+          "Block": "Plant_Leaves_Spiral"
+        },
+        {
+          "Block": "Plant_Leaves_Stormbark"
+        },
+        {
+          "Block": "Plant_Leaves_Windwillow"
+        },
+        {
+          "Block": "Plant_Leaves_Wisteria_Wild"
+        },
+        {
+          "Block": "Wood_Amber_Roots"
+        },
+        {
+          "Block": "Wood_Ash_Roots"
+        },
+        {
+          "Block": "Wood_Aspen_Roots"
+        },
+        {
+          "Block": "Wood_Azure_Roots"
+        },
+        {
+          "Block": "Wood_Banyan_Roots"
+        },
+        {
+          "Block": "Wood_Beech_Roots"
+        },
+        {
+          "Block": "Wood_Birch_Roots"
+        },
+        {
+          "Block": "Wood_Bottletree_Roots"
+        },
+        {
+          "Block": "Wood_Burnt_Roots"
+        },
+        {
+          "Block": "Wood_Camphor_Roots"
+        },
+        {
+          "Block": "Wood_Cedar_Roots"
+        },
+        {
+          "Block": "Wood_Crystal_Roots"
+        },
+        {
+          "Block": "Wood_Dry_Roots"
+        },
+        {
+          "Block": "Wood_Fig_Blue_Roots"
+        },
+        {
+          "Block": "Wood_Fir_Roots"
+        },
+        {
+          "Block": "Wood_Gnarled_Roots"
+        },
+        {
+          "Block": "Wood_Gumboab_Roots"
+        },
+        {
+          "Block": "Wood_Jungle_Roots"
+        },
+        {
+          "Block": "Wood_Maple_Roots"
+        },
+        {
+          "Block": "Wood_Oak_Roots"
+        },
+        {
+          "Block": "Wood_Palm_Roots"
+        },
+        {
+          "Block": "Wood_Palo_Roots"
+        },
+        {
+          "Block": "Wood_Petrified_Roots"
+        },
+        {
+          "Block": "Wood_Poisoned_Roots"
+        },
+        {
+          "Block": "Wood_Redwood_Roots"
+        },
+        {
+          "Block": "Wood_Sallow_Roots"
+        },
+        {
+          "Block": "Wood_Spiral_Roots"
+        },
+        {
+          "Block": "Wood_Stormbark_Roots"
+        },
+        {
+          "Block": "Wood_Windwillow_Roots"
+        },
+        {
+          "Block": "Wood_Wisteria_Wild_Roots"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Wood_Bottletree_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Bottletree_Branch_Long"
+        },
+        {
+          "Block": "Wood_Bottletree_Branch_Short"
+        },
+        {
+          "Block": "Wood_Aspen_Branch_Long"
+        },
+        {
+          "Block": "Wood_Aspen_Branch_Short"
+        },
+        {
+          "Block": "Wood_Aspen_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Oak_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Oak_Branch_Short"
+        },
+        {
+          "Block": "Wood_Oak_Branch_Long"
+        },
+        {
+          "Block": "Wood_Ash_Branch_Long"
+        },
+        {
+          "Block": "Wood_Ash_Branch_Short"
+        },
+        {
+          "Block": "Wood_Ash_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Azure_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Azure_Branch_Short"
+        },
+        {
+          "Block": "Wood_Azure_Branch_Long"
+        },
+        {
+          "Block": "Wood_Beech_Branch_Long"
+        },
+        {
+          "Block": "Wood_Beech_Branch_Short"
+        },
+        {
+          "Block": "Wood_Beech_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Birch_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Birch_Branch_Short"
+        },
+        {
+          "Block": "Wood_Birch_Branch_Long"
+        },
+        {
+          "Block": "Wood_Burnt_Branch_Long"
+        },
+        {
+          "Block": "Wood_Burnt_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Burnt_Branch_Short"
+        },
+        {
+          "Block": "Wood_Cedar_Branch_Short"
+        },
+        {
+          "Block": "Wood_Cedar_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Cedar_Branch_Long"
+        },
+        {
+          "Block": "Wood_Maple_Branch_Long"
+        },
+        {
+          "Block": "Wood_Maple_Branch_Short"
+        },
+        {
+          "Block": "Wood_Maple_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Crystal_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Crystal_Branch_Long"
+        },
+        {
+          "Block": "Wood_Crystal_Branch_Short"
+        },
+        {
+          "Block": "Wood_Dry_Branch_Short"
+        },
+        {
+          "Block": "Wood_Dry_Branch_Long"
+        },
+        {
+          "Block": "Wood_Dry_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Gumboab_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Gumboab_Branch_Long"
+        },
+        {
+          "Block": "Wood_Gumboab_Branch_Short"
+        },
+        {
+          "Block": "Wood_Palm_Branch_Short"
+        },
+        {
+          "Block": "Wood_Palm_Branch_Long"
+        },
+        {
+          "Block": "Wood_Palm_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Redwood_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Redwood_Branch_Long"
+        },
+        {
+          "Block": "Wood_Redwood_Branch_Short"
+        },
+        {
+          "Block": "Wood_Windwillow_Branch_Short"
+        },
+        {
+          "Block": "Wood_Windwillow_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Windwillow_Branch_Long"
+        },
+        {
+          "Block": "Wood_Fir_Branch_Long"
+        },
+        {
+          "Block": "Wood_Fir_Branch_Short"
+        },
+        {
+          "Block": "Wood_Fir_Branch_Corner"
+        }
+      ],
+      "Rule": [
+        {
+          "Wildcard": true
+        },
+        {
+          "Block": "Soil_Ash",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay_Black",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay_Blue",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay_Cyan",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay_Green",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay_Grey",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay_Lime",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay_Ocean",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay_Orange",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay_Pink",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay_Purple",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay_Red",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay_White",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay_Yellow",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Dirt",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Dirt_Burnt",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Dirt_Cold",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Dirt_Dry",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Dirt_Poisoned",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Grass",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Grass_Burnt",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Grass_Cold",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Grass_Deep",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Grass_Dry",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Grass_Full",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Grass_Sunny",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Grass_Wet",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Gravel",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Gravel_Mossy",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Gravel_Sand",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Gravel_Sand_Red",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Hive",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Hive_Corrupted",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Leaves",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Mud",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Mud_Dry",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Needles",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Pebbles",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Pebbles_Frozen",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Roots_Poisoned",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Sand",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Sand_Ashen",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Sand_Red",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Sand_White",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Snow",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Aqua",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Basalt",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Bedrock",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Calcite",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Chalk",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Gem_Diamond",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Gem_Emerald",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Gem_Ruby",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Gem_Sapphire",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Gem_Topaz",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Gem_Voidstone",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Gem_Zephyr",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Ice",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Marble",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Quartzite",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Salt",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Sandstone",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Sandstone_Red",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Sandstone_White",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Shale",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Slate",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Stone",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Stone_Aqua",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Volcanic",
+          "Replace": false
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

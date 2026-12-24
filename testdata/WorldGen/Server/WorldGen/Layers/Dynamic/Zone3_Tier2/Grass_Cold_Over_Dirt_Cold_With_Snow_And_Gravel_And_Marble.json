@@ -1,0 +1,104 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Snow"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Gravel",
+            "Repeat": 2
+          },
+          {
+            "SeedIndex": 2,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Cold",
+            "Repeat": 3
+          },
+          {
+            "SeedIndex": 3,
+            "Primitive": true,
+            "Block": "Rock_Marble"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "RIDGED",
+              "Octaves": 4,
+              "Persistence": 0.4,
+              "Scale": 0.004
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "LightForest_Patches",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.048
+            }
+          ],
+          "Factors": [
+            0.4,
+            0.6
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Cold"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Cold",
+            "Repeat": 5
+          },
+          {
+            "SeedIndex": 2,
+            "Primitive": true,
+            "Block": "Rock_Marble",
+            "Repeat": 6
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Frozen",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

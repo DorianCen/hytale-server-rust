@@ -1,0 +1,118 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Quartzite_Brick_Stairs"
+        },
+        {
+          "Block": "Rock_Quartzite_Cobble_Half"
+        },
+        {
+          "Block": "Rock_Quartzite_Cobble_Stairs"
+        },
+        {
+          "Block": "Rock_Quartzite_Brick_Half"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Grass_Sharp"
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Lush_Short"
+        },
+        {
+          "Block": "Plant_Grass_Lush"
+        },
+        {
+          "Block": "Plant_Bush"
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "Plant_Fern_Winter"
+        },
+        {
+          "Block": "Plant_Fern_Forest"
+        },
+        {
+          "Block": "Plant_Bush_Green"
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Wood_Oak_Branch_Long"
+        },
+        {
+          "Block": "Plant_Leaves_Oak"
+        },
+        {
+          "Block": "Plant_Leaves_Birch"
+        },
+        {
+          "Block": "Wood_Oak_Branch_Short"
+        },
+        {
+          "Block": "Wood_Oak_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Birch_Branch_Short"
+        },
+        {
+          "Block": "Wood_Birch_Branch_Long"
+        },
+        {
+          "Block": "Wood_Birch_Branch_Corner"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Grass_Sharp"
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Lush_Short"
+        },
+        {
+          "Block": "Plant_Grass_Lush"
+        },
+        {
+          "Block": "Plant_Bush"
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "Plant_Fern_Winter"
+        },
+        {
+          "Block": "Plant_Fern_Forest"
+        },
+        {
+          "Block": "Plant_Bush_Green"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

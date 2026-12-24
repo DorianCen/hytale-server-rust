@@ -1,0 +1,39 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Cave_001_Grasslands_Tier1",
+        "Cave_002_Grasslands_Tier1",
+        "Cave_003_Grasslands_Tier1",
+        "Cave_004_Grasslands_Tier1",
+        "Cave_005_Grasslands_Tier1",
+        "Cave_006_Grasslands_Tier1"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        0,
+        0,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Oak.Start.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

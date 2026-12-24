@@ -1,0 +1,90 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier1",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rubble_Shale",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Shale_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Forest"
+          ]
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          175,
+          177
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Rocks_And_Soil_Dirt_Cold",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rubble_Shale",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Shale_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Forest"
+          ]
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          175,
+          177
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Rocks_And_Soil_Dirt_Cold",
+      "Density": 0.2
+    }
+  ]
+}

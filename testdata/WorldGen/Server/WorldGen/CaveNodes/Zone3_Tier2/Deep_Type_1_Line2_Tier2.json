@@ -1,0 +1,49 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Deep.Type_1.Line2",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Deep_Type_1_Straight1_Snowlands_Tier2",
+        "Deep_Type_1_Straight2_Snowlands_Tier2"
+      ],
+      "Weights": [
+        50,
+        50
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Deep_Type_1_Straight1_Snowlands_Tier2",
+        "Deep_Type_1_Straight2_Snowlands_Tier2"
+      ],
+      "Weights": [
+        50,
+        50
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Radius": [
+    0
+  ],
+  "Length": [
+    10.5
+  ]
+}

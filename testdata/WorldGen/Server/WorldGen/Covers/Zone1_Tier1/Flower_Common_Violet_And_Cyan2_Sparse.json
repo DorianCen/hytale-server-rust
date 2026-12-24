@@ -1,0 +1,133 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Violet",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Flower_Common_Cyan2",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full_And_Sunny",
+      "Density": 0.006
+    },
+    {
+      "Biome": "Custom_Plains_Birch_Kweebec",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Violet",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Flower_Common_Cyan2",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full_And_Sunny",
+      "Density": 0.006
+    },
+    {
+      "Biome": "Custom_Plains_Birch_Trork",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Violet",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Flower_Common_Cyan2",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full_And_Sunny",
+      "Density": 0.006
+    }
+  ]
+}

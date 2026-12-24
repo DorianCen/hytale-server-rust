@@ -1,0 +1,76 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Boulders",
+    "Scale": 0.175,
+    "Density": [
+      0.25,
+      0.45
+    ],
+    "Jitter": 0.4
+  },
+  "ParentBlocks": "Match_Soils_With_Dirt_And_Gravel_And_Full",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Grasslands-Pattern-Boulders-Mask",
+      "CellMode": "DISTANCE",
+      "Formula": "INVERTED",
+      "DistanceRange": [
+        11,
+        13
+      ],
+      "Density": 0.54,
+      "Jitter": 0.55,
+      "Scale": 0.0045
+    },
+    "Threshold": [
+      0,
+      0.7
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Plains_Birch_Trork",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Small.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Stone.Large.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plains_Smooth_Trork",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Small.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Stone.Large.*"
+        }
+      ]
+    }
+  ]
+}

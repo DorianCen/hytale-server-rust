@@ -1,0 +1,89 @@
+{
+  "Type": "Custom",
+  "SeedName": "Forest_Birch_Trork",
+  "Zones": [
+    {
+      "Zone": "Zone1_Tier1",
+      "Order": 4,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      125
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "7f9b1f",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "69970f",
+          "Weight": 60
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Tint-Forest",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.07
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Trork"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": "Faction",
+  "MapColor": "#9ec752",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Faction_Trorks"
+      ],
+      "Normalize": 0.3
+    },
+    "Threshold": [
+      0,
+      0.9
+    ],
+    "BiomeMask": [
+      "Forest_Birch",
+      "Plains_Birch"
+    ],
+    "Priority": 3
+  }
+}

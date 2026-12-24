@@ -1,0 +1,49 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Entry",
+  "Children": [
+    {
+      "$Comment": "Elevator Left",
+      "SeedIndex": 0,
+      "Node": [
+        "Left_Elevator_001_Tier3"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -4,
+        -8,
+        7
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Elevator Right",
+      "SeedIndex": 1,
+      "Node": [
+        "Right_Elevator_001_Tier3"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        12,
+        -8,
+        7
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Dry.Surface.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

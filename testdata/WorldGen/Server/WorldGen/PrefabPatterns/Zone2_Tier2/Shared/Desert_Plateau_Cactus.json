@@ -1,0 +1,86 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Pattern-Desert-Plateau-Cactus",
+    "Scale": 0.02,
+    "Density": [
+      0,
+      0.3
+    ],
+    "Jitter": 0.5
+  },
+  "ParentBlocks": "Match_Soils_With_Sand_White",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Base"
+          ]
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base-2",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.02
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED_SQRT",
+          "Octaves": 4,
+          "Persistence": 0.5,
+          "Scale": 0.004
+        }
+      ],
+      "Factors": [
+        0.75,
+        0.1,
+        0.15
+      ]
+    },
+    "Threshold": [
+      0.27,
+      1
+    ]
+  },
+  "Mask": "Replace_Plants_And_Empty_With_Bramble_Dry_Twisted",
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Desert_Oasis",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Cacti.Full.Stage_0.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Cacti.Full.Stage_1.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Rock",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Cacti.Full.Stage_0.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Cacti.Full.Stage_1.*"
+        }
+      ]
+    }
+  ]
+}

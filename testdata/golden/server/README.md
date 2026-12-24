@@ -5,10 +5,11 @@ read-only inputs to Rust tests; regenerate with the tool named in each
 subdirectory, never by hand. Protocol (T79) and non-worldgen asset/gameplay
 fixtures (T80) are build 299 (`57ef9e20b`, CRC `2063586476`) against the
 installed `Assets/` build-299 pack. The build-299 packet fixture (`chunks-pkts/`)
-was regenerated in T85; the remaining folder-worldgen fixtures and
-`testdata/Default`-dependent tests remain archived `387dc7e0a`/build-258 until
-T82. `world-config/` stays v4 until T83; `storage/` has the T84 build-299
-component/migration fixture.
+was regenerated in T85, and T82 regenerated the top-level worldgen goldens
+from the build-299 `Server/WorldGen` asset graph; the archived folder fixture
+and its old goldens are explicitly versioned under `testdata/legacy/build258/`
+for the legacy tests. `world-config/` stays v4 until T83; `storage/` has the
+T84 build-299 component/migration fixture.
 
 | Directory | Producer | Status |
 |---|---|---|

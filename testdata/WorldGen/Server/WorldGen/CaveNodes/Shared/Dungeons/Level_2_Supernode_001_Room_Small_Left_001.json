@@ -1,0 +1,11 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon.Level_2.Supernode_001.Room_Small_Left_001",
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Stone.Level_2.Room_Small_Left.*"
+  ],
+  "Mask": "Protect_Empty_With_Anything",
+  "MaskCacheKey": "Zones.Zone1_Tier1.Cave.Dungeons.Dungeon.Mask"
+}

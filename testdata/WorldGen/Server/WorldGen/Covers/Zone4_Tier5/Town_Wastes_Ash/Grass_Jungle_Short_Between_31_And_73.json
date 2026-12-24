@@ -1,0 +1,33 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Town_Wastes_Ash",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Jungle_Short",
+          "SeedIndex": 0
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          72,
+          73
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_Grass_Before_Deep",
+      "Density": 0.05
+    }
+  ]
+}

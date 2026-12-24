@@ -1,0 +1,114 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Swamp_Tier3",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Green",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MAX",
+          "Noise": [
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "CELL",
+                "Seed": "Grasslands-Rivers-Ponds",
+                "Formula": "INVERTED",
+                "CellMode": "DISTANCE",
+                "Scale": 0.02,
+                "Normalize": [
+                  0,
+                  1.2
+                ]
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 15,
+                    "Noise": {
+                      "Type": "SIMPLEX",
+                      "Seed": "Grasslands-River-Noise",
+                      "Octaves": 3,
+                      "Persistence": 0.6,
+                      "Scale": 0.006
+                    }
+                  }
+                ]
+              },
+              "Formula": "INVERTED",
+              "Normalize": [
+                0.399,
+                0.4
+              ]
+            },
+            {
+              "Type": "MIN",
+              "Noise": [
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "River"
+                  ],
+                  "Formula": "INVERTED_RIDGED_SQRT",
+                  "Normalize": [
+                    0.5876,
+                    0.9999
+                  ]
+                },
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "Base"
+                  ],
+                  "Normalize": [
+                    0.42,
+                    0.55
+                  ]
+                }
+              ],
+              "Normalize": [
+                0.499,
+                0.5
+              ]
+            },
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "Density": [
+                0.5,
+                1
+              ],
+              "Normalize": [
+                0.499,
+                0.5
+              ]
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.1
+            }
+          ]
+        },
+        "Threshold": [
+          0.5,
+          0.999
+        ]
+      },
+      "Density": 1,
+      "OnWater": true
+    }
+  ]
+}

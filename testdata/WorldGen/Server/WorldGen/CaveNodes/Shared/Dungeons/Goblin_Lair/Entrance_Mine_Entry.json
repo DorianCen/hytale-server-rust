@@ -1,0 +1,34 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Entrance_Mine.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Entrance_Mine_Stairs_001",
+        "Entrance_Mine_Stairs_002",
+        "Entrance_Mine_Stairs_003",
+        "Stairs_004",
+        "Stairs_005",
+        "Stairs_006",
+        "Stairs_007"
+      ],
+      "Offset": [
+        0,
+        -6,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Mineshafts",
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Entrance_Mine.Abandoned_Village.Layout.*"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

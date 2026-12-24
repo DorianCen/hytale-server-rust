@@ -1,0 +1,28 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Magic_Ruins.Stage_2.Stairs.Stairs_003",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Stage_2_Corridors_L_Corner_005"
+      ],
+      "Offset": [
+        0,
+        -20,
+        -9
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Magic_Ruins.Stairs_Normal.*"
+  ],
+  "Mask": "Protect_Empty_For_Rock_Quartzite",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Magic_Ruins"
+}

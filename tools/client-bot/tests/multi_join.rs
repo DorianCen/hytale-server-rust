@@ -59,7 +59,7 @@ async fn two_clients_join_disconnect_and_rejoin_without_restart() {
         GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         SocketAddr::from((Ipv4Addr::LOCALHOST, 0)),
@@ -454,7 +454,7 @@ async fn an_idle_session_is_torn_down_and_the_listener_keeps_accepting() {
         GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         SocketAddr::from((Ipv4Addr::LOCALHOST, 0)),

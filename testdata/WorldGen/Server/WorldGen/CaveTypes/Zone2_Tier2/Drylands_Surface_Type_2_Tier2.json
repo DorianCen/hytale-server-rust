@@ -1,0 +1,134 @@
+{
+  "Name": "Drylands_Surface_Type_2",
+  "SeedName": "Drylands_Surface_Type_2",
+  "Entry": "Surface_Type_2_Entry_Tier2",
+  "EntryPoints": {
+    "Seed": "Drylands-Caves-Density-Surface",
+    "Scale": 0.01501,
+    "Density": [
+      0.875,
+      0.9999
+    ],
+    "Jitter": 0.4001
+  },
+  "Yaw": [
+    0,
+    360
+  ],
+  "Pitch": 90,
+  "Depth": 200,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      75,
+      77,
+      255
+    ],
+    "Values": [
+      0,
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Soils_And_Rocks_With_Empty",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Grasslands-River-Noise",
+                "FractalMode": "OLDSCHOOL",
+                "Formula": "INVERTED_RIDGED_SQRT",
+                "Octaves": 1,
+                "Persistence": 0.1,
+                "Scale": 0.004,
+                "Normalize": [
+                  0.5876,
+                  0.9999
+                ]
+              },
+              {
+                "Type": "SIMPLEX",
+                "Seed": "Drylands-Canyon-Rougher",
+                "FractalMode": "OLDSCHOOL",
+                "Formula": "INVERTED",
+                "Octaves": 3,
+                "Persistence": 0.8,
+                "Scale": 0.02
+              }
+            ],
+            "Factors": [
+              0.85,
+              0.15
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 70,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "Drylands-Randomizer",
+                  "Octaves": 3,
+                  "Persistence": 0.8,
+                  "Scale": 0.0014
+                }
+              }
+            ]
+          },
+          "Normalize": 0.45
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Pattern-Monuments-Tier-2",
+          "Formula": "INVERTED_SQRT",
+          "Scale": 0.005,
+          "CellMode": "DISTANCE",
+          "Jitter": 0.6,
+          "Density": [
+            0,
+            1
+          ],
+          "Normalize": 0.6
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.99
+    ]
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      116,
+      129,
+      130
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 24
+  },
+  "Environment": "Env_Zone2_Caves_Savanna",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone2_Tier2",
+      "Order": 2,
+      "ConvertedPin": true
+    }
+  ]
+}

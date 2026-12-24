@@ -41,11 +41,13 @@ release checkout: `~/Projects/hytale-shared-source`, commit `57ef9e20b`).
 - Non-worldgen entry points: `run-assets.sh`, `run-entity-gameplay.sh`,
   `run-fluid.sh`, `run-block-health.sh`, `run-block-components.sh`,
   `run-world-config.sh`, `run-player-data.sh`, `run-npc.sh`.
-- T78 quarantines the old folder-worldgen dumpers under
-  `java-dumper/src/worldgen/java/` until T82 ports them to the asset-backed
-  worldgen format. T80 refreshed the non-worldgen asset/gameplay fixtures;
-  T82 owns the worldgen fixtures (`zoom/climate/loader/chunks` and
-  `chunks-pkts`).
+- T78 moved the archived folder-worldgen dumpers to
+  `java-dumper/src/worldgen/java/` (legacy `-Pworldgen` profile); T82 added the
+  build-299 asset-graph dumpers under `java-dumper/src/build299/java/`
+  (`Phase2Dumper`, `LoaderDumper`, `ChunkDumper`, `WorldGenSupport`), and
+  regenerated `zoom/climate/loader/chunks` deterministically with `check.sh`.
+  T80/T84/T85 refreshed the non-worldgen asset/gameplay/storage/chunk-packet
+  fixtures.
 
 ## Deterministic asset-pack builder
 

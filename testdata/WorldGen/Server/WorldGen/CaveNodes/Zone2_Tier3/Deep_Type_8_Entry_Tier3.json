@@ -1,0 +1,51 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Deep.Type_8.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Deep_Type_8_Line2_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        92
+      ],
+      "YawAdd": [
+        3
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Type_8_Line3_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        105
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone2_Caves_Deserts",
+  "Prefab": [
+    "Cave.Nodes.Rock_Sandstone.Scorpion.*"
+  ]
+}

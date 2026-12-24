@@ -1,0 +1,68 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Wastes_Lava",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Plant_Bramble_Dead_Lavathorn",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Dense"
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_And_Ash",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Volcano_Wastes_Lava",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Plant_Bramble_Dead_Lavathorn",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Dense"
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_And_Ash",
+      "Density": 0.6
+    }
+  ]
+}

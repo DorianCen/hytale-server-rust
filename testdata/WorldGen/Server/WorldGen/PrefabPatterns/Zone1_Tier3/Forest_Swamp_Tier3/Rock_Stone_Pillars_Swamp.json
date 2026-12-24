@@ -1,0 +1,87 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Forest-Swamp-Mixed",
+    "Scale": 0.055,
+    "Density": [
+      0.7,
+      1
+    ],
+    "Jitter": 0.65
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      111,
+      112,
+      130,
+      145
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Monuments_Encounter_Mask"
+          ],
+          "Density": [
+            0,
+            1
+          ],
+          "Normalize": 0.57
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise-2",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED_SQRT",
+          "Octaves": 3,
+          "Persistence": 0.3,
+          "Scale": 0.01,
+          "Normalize": 0.92
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Grasslands-Pattern-Forest-Moss-Oak",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Density": [
+            0,
+            1
+          ],
+          "Scale": 0.04,
+          "Jitter": 0.65,
+          "Normalize": 0.45
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Swamp_Tier3",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Pillars.Rock_Stone.Swamp.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

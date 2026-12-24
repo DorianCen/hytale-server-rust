@@ -1,0 +1,43 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Hives.Drop.Long.Long_001",
+  "Children": [
+    {
+      "$Comment": "Down",
+      "SeedIndex": 0,
+      "Node": [
+        "Rooms_4Way_001",
+        "Back_Forward_001",
+        "Back_Forward_Left_001",
+        "Back_Forward_Right_001",
+        "Rooms_Back_Left_001",
+        "Rooms_Back_Left_Right_001",
+        "Rooms_Back_Right_001"
+      ],
+      "Weights": [
+        30,
+        20,
+        20,
+        20,
+        10,
+        10,
+        10
+      ],
+      "Offset": [
+        0,
+        -12,
+        0
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Npc.Scarak.Scarak_Hives.Tier_3.Drop.Long_02.*"
+  ],
+  "Mask": "Protect_Empty_For_Soil_Mud_Dry",
+  "MaskCacheKey": "Zones.Zone2_Tier2.Cave.Hives.Mask"
+}

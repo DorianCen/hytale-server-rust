@@ -1,0 +1,31 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Tundra",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Winterberry"
+          ]
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      },
+      "Parent": "Match_Gravel_Soils_And_Pathway",
+      "Density": 0.05
+    }
+  ]
+}

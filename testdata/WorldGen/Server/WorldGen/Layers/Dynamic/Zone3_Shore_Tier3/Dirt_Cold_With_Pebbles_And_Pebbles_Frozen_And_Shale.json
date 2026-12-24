@@ -1,0 +1,701 @@
+{
+  "$Comment": "Mountain Foot layers",
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "$Comment": "River layer",
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Pebbles",
+            "Repeat": 2
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Cold",
+            "Repeat": 3
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            {
+              "Type": "MAX",
+              "Noise": [
+                {
+                  "Type": "DISTORTED",
+                  "Noise": {
+                    "Type": "SUM",
+                    "Noise": [
+                      {
+                        "Type": "MIN",
+                        "Noise": [
+                          "River"
+                        ],
+                        "Formula": "RIDGED_SQUARED_FIX",
+                        "Normalize": [
+                          -0.2,
+                          0.35
+                        ]
+                      },
+                      {
+                        "Type": "MIN",
+                        "Noise": [
+                          "Base"
+                        ],
+                        "Formula": "INVERTED",
+                        "Normalize": [
+                          0.35,
+                          0.55
+                        ]
+                      }
+                    ],
+                    "Factors": [
+                      0.6,
+                      0.4
+                    ]
+                  },
+                  "Randomizer": {
+                    "Generators": [
+                      {
+                        "Amplitude": 15,
+                        "Noise": {
+                          "Type": "SIMPLEX",
+                          "Seed": "Grasslands-River-Noise",
+                          "Octaves": 3,
+                          "Persistence": 0.6,
+                          "Scale": 0.006
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Type": "DISTORTED",
+                  "Noise": {
+                    "Type": "CELL",
+                    "Seed": "Snowlands-Pattern-Monuments-Tier-3",
+                    "CellMode": "DISTANCE",
+                    "Density": [
+                      0.65,
+                      0.75
+                    ],
+                    "DistanceRange": [
+                      1.5
+                    ],
+                    "Scale": 0.005,
+                    "Jitter": 0.6
+                  },
+                  "Randomizer": {
+                    "Generators": [
+                      {
+                        "Amplitude": 15,
+                        "Noise": {
+                          "Type": "SIMPLEX",
+                          "Seed": "Grasslands-River-Noise",
+                          "Octaves": 3,
+                          "Persistence": 0.6,
+                          "Scale": 0.006
+                        }
+                      }
+                    ]
+                  },
+                  "Normalize": [
+                    0.25,
+                    0.45
+                  ]
+                }
+              ]
+            },
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "SUM",
+                "Noise": [
+                  {
+                    "Type": "MIN",
+                    "Noise": [
+                      "River"
+                    ],
+                    "Formula": "INVERTED_RIDGED_SQRT"
+                  },
+                  {
+                    "Type": "MIN",
+                    "Noise": [
+                      "Base"
+                    ],
+                    "Formula": "INVERTED",
+                    "Normalize": [
+                      0.35,
+                      0.55
+                    ]
+                  }
+                ],
+                "Factors": [
+                  0.6,
+                  0.4
+                ]
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 15,
+                    "Noise": {
+                      "Type": "SIMPLEX",
+                      "Seed": "Grasslands-River-Noise",
+                      "Octaves": 3,
+                      "Persistence": 0.6,
+                      "Scale": 0.006
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Threshold": [
+          0.92,
+          1
+        ]
+      }
+    },
+    {
+      "$Comment": "Paths around small houses outside fence",
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Pebbles_Frozen",
+            "Repeat": 3
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Outlander_Houses",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.015,
+              "Normalize": [
+                0,
+                0.5
+              ]
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Outlander_Houses",
+              "DistanceMode": "NATURAL",
+              "Jitter": 0.6,
+              "Distance2Mode": "DIV",
+              "FractalMode": "MAX",
+              "Scale": 0.05
+            }
+          ],
+          "Factors": [
+            0.55,
+            0.45
+          ]
+        },
+        "Threshold": [
+          0.96,
+          1
+        ]
+      }
+    },
+    {
+      "$Comment": "Layering rock up the steep mountain cliffsides",
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Shale",
+            "Repeat": 5
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "MAX",
+                "Noise": [
+                  {
+                    "Type": "CELL",
+                    "Seed": "Snowlands-Pattern-Monuments-Tier-3",
+                    "CellMode": "NOISE_LOOKUP",
+                    "NoiseLookup": {
+                      "Type": "SUM",
+                      "Noise": [
+                        {
+                          "Type": "OLD_SIMPLEX",
+                          "Seed": "Grasslands-River-Noise",
+                          "FractalMode": "OLDSCHOOL",
+                          "Formula": "INVERTED_RIDGED",
+                          "Octaves": 1,
+                          "Persistence": 0.1,
+                          "Scale": 0.8,
+                          "Normalize": [
+                            0,
+                            1.25
+                          ]
+                        },
+                        {
+                          "Type": "OLD_SIMPLEX",
+                          "Seed": "Grasslands-Base",
+                          "FractalMode": "OLDSCHOOL",
+                          "Formula": "INVERTED",
+                          "Octaves": 3,
+                          "Persistence": 0.4,
+                          "Scale": 0.4,
+                          "Normalize": [
+                            0,
+                            0.7
+                          ]
+                        }
+                      ],
+                      "Factors": [
+                        0.7,
+                        0.3
+                      ]
+                    },
+                    "Scale": 0.005,
+                    "Jitter": 0.6
+                  },
+                  {
+                    "Type": "CELL",
+                    "Seed": "Snowlands-Pattern-Monuments-Tier-3",
+                    "CellMode": "DISTANCE",
+                    "Density": [
+                      0.65,
+                      0.75
+                    ],
+                    "Scale": 0.005,
+                    "Jitter": 0.6,
+                    "Normalize": [
+                      0,
+                      0.4
+                    ]
+                  }
+                ]
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 15,
+                    "Noise": {
+                      "Type": "SIMPLEX",
+                      "Seed": "Grasslands-River-Noise",
+                      "Octaves": 3,
+                      "Persistence": 0.6,
+                      "Scale": 0.006
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "SUM",
+                "Noise": [
+                  {
+                    "Type": "MIN",
+                    "Noise": [
+                      "River"
+                    ],
+                    "Formula": "INVERTED_RIDGED"
+                  },
+                  {
+                    "Type": "MIN",
+                    "Noise": [
+                      "Base"
+                    ],
+                    "Formula": "INVERTED",
+                    "Normalize": [
+                      0.45,
+                      0.6
+                    ]
+                  },
+                  {
+                    "Type": "CELL",
+                    "Seed": "Grasslands-Base",
+                    "Formula": "INVERTED_SQRT",
+                    "Scale": 0.025,
+                    "CellMode": "DISTANCE",
+                    "Jitter": 0.6
+                  },
+                  {
+                    "Type": "CELL",
+                    "Seed": "Grasslands-Base",
+                    "Formula": "INVERTED_SQRT",
+                    "Scale": 0.011,
+                    "CellMode": "DISTANCE",
+                    "Jitter": 0.6
+                  },
+                  {
+                    "Type": "CELL",
+                    "Seed": "Snowlands-Pattern-Monuments-Tier-3",
+                    "CellMode": "DISTANCE",
+                    "Density": [
+                      0.65,
+                      0.75
+                    ],
+                    "Formula": "INVERTED_SQRT",
+                    "Scale": 0.005,
+                    "Jitter": 0.6,
+                    "Normalize": [
+                      0.6,
+                      0.8
+                    ]
+                  }
+                ],
+                "Factors": [
+                  0.6,
+                  0.125,
+                  0.1,
+                  0.075,
+                  0.1
+                ],
+                "Normalize": [
+                  0.34,
+                  0.67
+                ]
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 15,
+                    "Noise": {
+                      "Type": "SIMPLEX",
+                      "Seed": "Grasslands-River-Noise",
+                      "Octaves": 3,
+                      "Persistence": 0.6,
+                      "Scale": 0.006
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "SUM",
+                "Noise": [
+                  {
+                    "Type": "MIN",
+                    "Noise": [
+                      "River"
+                    ],
+                    "Formula": "INVERTED_RIDGED_SQRT"
+                  },
+                  {
+                    "Type": "MIN",
+                    "Noise": [
+                      "Base"
+                    ],
+                    "Formula": "INVERTED",
+                    "Normalize": [
+                      0,
+                      0.55
+                    ]
+                  }
+                ],
+                "Factors": [
+                  0.6,
+                  0.4
+                ]
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 15,
+                    "Noise": {
+                      "Type": "SIMPLEX",
+                      "Seed": "Grasslands-River-Noise",
+                      "Octaves": 3,
+                      "Persistence": 0.6,
+                      "Scale": 0.006
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Threshold": [
+          [
+            0.47,
+            0.48
+          ],
+          [
+            0.511,
+            0.52
+          ],
+          [
+            0.545,
+            0.558
+          ]
+        ]
+      }
+    },
+    {
+      "$Comment": "Layer of dirt/rock at base of mountains",
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Cold",
+            "Repeat": 3
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "River"
+              ],
+              "Formula": "INVERTED_RIDGED"
+            },
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Base"
+              ],
+              "Formula": "INVERTED",
+              "Normalize": [
+                0.45,
+                0.6
+              ]
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Grasslands-Base",
+              "Formula": "INVERTED_SQRT",
+              "Scale": 0.025,
+              "CellMode": "DISTANCE",
+              "Jitter": 0.6
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "RIDGED",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.03
+            }
+          ],
+          "Factors": [
+            0.65,
+            0.2,
+            0.1,
+            0.05
+          ]
+        },
+        "Threshold": [
+          0,
+          0.56
+        ]
+      }
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Snow",
+            "Repeat": 3
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "CELL",
+                "Seed": "Snowlands-Pattern-Monuments-Tier-3",
+                "CellMode": "DISTANCE",
+                "Density": [
+                  0.65,
+                  0.75
+                ],
+                "Scale": 0.005,
+                "Jitter": 0.6
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 15,
+                    "Noise": {
+                      "Type": "SIMPLEX",
+                      "Seed": "Grasslands-River-Noise",
+                      "Octaves": 3,
+                      "Persistence": 0.6,
+                      "Scale": 0.006
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Snow_Noise",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.08
+            }
+          ],
+          "Factors": [
+            0.9,
+            0.1
+          ]
+        },
+        "Threshold": [
+          0.25,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 5,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Dirt_Poisoned",
+            "Repeat": [
+              2,
+              5
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "groundlayer",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.08
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.04
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      }
+    },
+    {
+      "SeedIndex": 6,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Cold",
+            "Repeat": 4
+          }
+        ]
+      }
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "MIN",
+            "Noise": [
+              "River"
+            ],
+            "Formula": "INVERTED_RIDGED"
+          },
+          {
+            "Type": "MIN",
+            "Noise": [
+              "Base"
+            ],
+            "Formula": "INVERTED",
+            "Normalize": [
+              0.45,
+              0.6
+            ]
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Formula": "INVERTED_SQRT",
+            "Scale": 0.025,
+            "CellMode": "DISTANCE",
+            "Jitter": 0.6
+          }
+        ],
+        "Factors": [
+          0.65,
+          0.2,
+          0.15
+        ]
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 15,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Octaves": 3,
+              "Persistence": 0.6,
+              "Scale": 0.006
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0.53,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Village_Outlander_Shore_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    }
+  ]
+}

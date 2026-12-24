@@ -1,0 +1,99 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Snow",
+            "Repeat": 2
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Rock_Ice",
+            "Repeat": 2
+          },
+          {
+            "SeedIndex": 2,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Cold",
+            "Repeat": 3
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Forest_Frozen",
+              "CellMode": "DISTANCE",
+              "Formula": "INVERTED",
+              "Density": 0.8,
+              "Scale": 0.13,
+              "Jitter": 0.8
+            },
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ]
+            },
+            {
+              "Type": "SIMPLEX",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.03
+            }
+          ],
+          "Factors": [
+            0.22,
+            0.28,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0,
+          0.7
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Cold"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Cold",
+            "Repeat": 5
+          },
+          {
+            "SeedIndex": 2,
+            "Primitive": true,
+            "Block": "Rock_Marble",
+            "Repeat": 6
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Frozen",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

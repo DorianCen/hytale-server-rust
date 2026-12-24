@@ -1,0 +1,28 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Cursed_Crypt.Nodes_Cursed.Corridors_Cave.S_Straight_Medium_008",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Corridors_Cave_S_Straight_Short_010"
+      ],
+      "Offset": [
+        0,
+        0,
+        -8
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Cursed_Crypt.Cursed.C_Small_Cave.Medium.*"
+  ],
+  "Mask": "Protect_Empty_For_Rock_Quartzite",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Cursed_Crypt"
+}

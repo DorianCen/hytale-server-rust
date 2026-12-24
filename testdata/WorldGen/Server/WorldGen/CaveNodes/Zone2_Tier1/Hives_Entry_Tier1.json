@@ -1,0 +1,94 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Hives.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Egg_001_Tier1",
+        "Holes_001_Tier1"
+      ],
+      "Weights": [
+        85,
+        15
+      ],
+      "Offset": [
+        0,
+        -14,
+        6
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Back",
+      "SeedIndex": 1,
+      "Node": [
+        "Egg_001_Tier1",
+        "Holes_001_Tier1"
+      ],
+      "Weights": [
+        85,
+        15
+      ],
+      "Offset": [
+        0,
+        -14,
+        -6
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left",
+      "SeedIndex": 2,
+      "Node": [
+        "Egg_001_Tier1",
+        "Holes_001_Tier1"
+      ],
+      "Weights": [
+        85,
+        15
+      ],
+      "Offset": [
+        6,
+        -14,
+        0
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right",
+      "SeedIndex": 3,
+      "Node": [
+        "Egg_001_Tier1",
+        "Holes_001_Tier1"
+      ],
+      "Weights": [
+        85,
+        15
+      ],
+      "Offset": [
+        -6,
+        -14,
+        0
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Npc.Scarak.Scarak_Hives.Tier_1.Surface.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

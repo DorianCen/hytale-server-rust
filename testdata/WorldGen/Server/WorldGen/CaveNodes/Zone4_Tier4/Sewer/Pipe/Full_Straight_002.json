@@ -1,0 +1,9 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Sewer.Pipe.Small.Full.Straight.Straight_002",
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Sewer.Tier_1.Pipe.Small.Full.Straight.*"
+  ],
+  "Mask": "Protect_Empty_And_Source_And_Source_For_Empty"
+}

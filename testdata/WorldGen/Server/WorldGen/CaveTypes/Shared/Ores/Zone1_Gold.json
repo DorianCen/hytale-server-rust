@@ -1,0 +1,69 @@
+{
+  "Name": "Gold",
+  "SeedName": "Gold",
+  "Entry": "GoldPlacement",
+  "EntryPoints": {
+    "$Comment": "Horizontal Density",
+    "Seed": "Caves-Ore-Gold",
+    "Scale": 0.03,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.5
+  },
+  "Pitch": 0,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      102,
+      102,
+      110,
+      110
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "BlockMask": "Protect_Rock_Calcite_And_Gold_And_Source",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone1_Shallow_Ocean",
+      "Order": 2,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone1_Shore",
+      "Order": 2,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone1_Spawn",
+      "Order": 5,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone1_Temple",
+      "Order": 5,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone1_Tier1",
+      "Order": 12,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone1_Tier2",
+      "Order": 12,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone1_Tier3",
+      "Order": 12,
+      "ConvertedPin": true
+    }
+  ]
+}

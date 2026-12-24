@@ -1,0 +1,80 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Hives.Corridors.Slide_Left_Drop.Slide_Left_Drop_002",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Corridors_Short_001_Tier3",
+        "Short_Drop_001_Tier3",
+        "Hives_Slide_Left_001_Tier3",
+        "Slide_Left_Drop_001_Tier3",
+        "Hives_Slide_Right_001_Tier3",
+        "Slide_Right_Drop_001_Tier3",
+        "Defender_001",
+        "Hives_Left_001",
+        "Hives_Right_001",
+        "Hives_4Way_001_Tier3",
+        "3Way_Right_001_Tier3",
+        "3Way_Left_001_Tier3",
+        "End_001_Drylands_Tier3",
+        "Egg_001_Tier3",
+        "Holes_001_Tier3",
+        "Drop_End_Drop_001_Tier3"
+      ],
+      "Weights": [
+        10,
+        10,
+        9,
+        9,
+        25,
+        25,
+        26,
+        27,
+        27,
+        17,
+        17,
+        17,
+        10,
+        10,
+        10,
+        10
+      ],
+      "Offset": [
+        5,
+        -2,
+        16
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Drop",
+      "SeedIndex": 1,
+      "Node": [
+        "Drop_Short_001_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -3,
+        0,
+        7
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Npc.Scarak.Scarak_Hives.Tier_3.Corridors.Slide_Left_Drop.*"
+  ],
+  "Mask": "Protect_Empty_For_Soil_Mud_Dry",
+  "MaskCacheKey": "Zones.Zone2_Tier3.Cave.Hives.Mask"
+}

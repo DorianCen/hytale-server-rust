@@ -1,0 +1,42 @@
+{
+  "Type": "SUM",
+  "Noise": [
+    {
+      "Type": "SIMPLEX",
+      "Seed": "Glacier_Base",
+      "Octaves": 4,
+      "Persistence": 0.5,
+      "Scale": 0.0015
+    },
+    {
+      "Type": "MIN",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED"
+        }
+      ],
+      "Normalize": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "Type": "DISTANCE",
+      "Seed": "Snowlands-Ice",
+      "DistanceMode": "NATURAL",
+      "Jitter": 0.8,
+      "Distance2Mode": "DIV",
+      "Formula": "INVERTED_SQUARED",
+      "Scale": 0.032
+    }
+  ],
+  "Factors": [
+    0.475,
+    0.4,
+    0.125
+  ]
+}

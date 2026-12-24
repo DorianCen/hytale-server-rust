@@ -1,0 +1,29 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Cave.Cave_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Entrance_001_Snowlands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        9,
+        -19,
+        5
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Basalt.Cave.Cave_001.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

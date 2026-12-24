@@ -1,0 +1,55 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Pattern-Desert-Arches",
+    "Scale": 0.02,
+    "Density": [
+      0,
+      0.07
+    ],
+    "Jitter": 0.3
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Oasis",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Desert.*",
+          "Weight": 100
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Tile_Desert_Red",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Desert_Red.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Tile_Desert_Springs",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Arches.Desert.*",
+          "Weight": 100
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

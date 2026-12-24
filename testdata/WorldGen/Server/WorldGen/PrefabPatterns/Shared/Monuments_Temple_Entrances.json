@@ -1,0 +1,650 @@
+{
+  "GridGenerator": {
+    "Seed": "Monuments_Temple_Entrances",
+    "Scale": 0.0015,
+    "Density": 1,
+    "Jitter": 0.75
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Monuments_Encounter"
+      ]
+    },
+    "Threshold": [
+      0,
+      0.3
+    ]
+  },
+  "Mask": "Replace_All",
+  "Rotations": [
+    "ROTATION_90"
+  ],
+  "MaxSize": 100,
+  "ExclusionRadius": 500,
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Birch",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Grasslands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Flower",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Grasslands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Grasslands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Grasslands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Aspen",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Grasslands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Gully",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Grasslands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier2",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Grasslands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Tallgrass",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Grasslands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Autumn",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Grasslands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Moss",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Grasslands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Swamp_Tier3",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Grasslands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier3",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Grasslands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Savannah_Boab",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Drylands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Savannah_Forest",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Drylands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Savannah_Plains",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Drylands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Savannah_Rock",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Drylands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Scrub_Bushland",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Drylands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Oasis",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Drylands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Red",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Drylands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Rock",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Drylands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Springs",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Drylands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Scrub_Tar_Pits_Tier2",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Drylands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Barren",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Drylands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Mushroom",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Drylands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Custom_Scrub_Tar_Pits_Tier3",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Drylands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Fir",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Snowlands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Redwood",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Snowlands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Tundra",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Snowlands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Hotsprings",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Snowlands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Shire",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Snowlands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Cedar",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Snowlands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Cedar_Mixed",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Snowlands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Frozen",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Snowlands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Tundra",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Snowlands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Frozen",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Snowlands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Frozen_Light",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Snowlands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Plains_Frozen_Frost",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Snowlands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Firelands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Ghost",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Firelands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Swamp_Tier4",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Firelands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Wastes_Geysers",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Firelands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Wastes_Grasslands",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Firelands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Firelands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Firelands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Firelands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Firelands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    },
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Unique.Temple.Portal.Firelands.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Monuments_Encounter"
+    }
+  ]
+}

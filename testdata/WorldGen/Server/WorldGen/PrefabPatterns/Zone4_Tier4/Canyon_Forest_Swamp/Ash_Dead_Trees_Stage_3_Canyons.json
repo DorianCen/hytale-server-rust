@@ -1,0 +1,88 @@
+{
+  "GridGenerator": {
+    "Seed": "Forest_Swamp_Trees",
+    "Scale": 0.09,
+    "Density": [
+      0,
+      0.7
+    ],
+    "Jitter": 0.7
+  },
+  "ParentBlocks": "Match_Soil_Grass_Burnt_And_Dirt",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      116,
+      155,
+      160
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "Firelands-Canyons",
+      "Formula": "INVERTED_RIDGED_FIX",
+      "Octaves": 2,
+      "Persistence": 0.3,
+      "Scale": 0.006
+    },
+    "Threshold": [
+      0,
+      0.815
+    ]
+  },
+  "Mask": "Replace_Plants_And_Rubble_For_Leaves_And_Empty_With_Water_Source",
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Forest_Swamp",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Mushroom_Large.Yellow.Stage_1.*",
+          "Weight": 0.025
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Mushroom_Large.Yellow.Stage_3.*",
+          "Weight": 0.025
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Mushroom_Large.Green.Stage_1.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Mushroom_Large.Green.Stage_3.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Trees.Ash_Dead.Stage_3.*",
+          "Weight": 0.82
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Rock_Formations.Arches.Swamp_Poisoned.Large.*",
+          "Weight": 0.01
+        },
+        {
+          "SeedIndex": 6,
+          "Prefab": "Rock_Formations.Arches.Swamp_Poisoned.Small.*",
+          "Weight": 0.02
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier4.Masks.Trees"
+    }
+  ]
+}

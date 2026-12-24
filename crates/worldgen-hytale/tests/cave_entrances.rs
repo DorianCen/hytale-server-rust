@@ -39,7 +39,8 @@ fn assets_available() -> bool {
 }
 
 fn default_world() -> Rc<ChunkGenerator> {
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../testdata/Default");
+    let root =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../testdata/legacy/build258/Default");
     let config = worldgen_hytale::world_gen_config::WorldGenConfig::new(
         root,
         "Default".to_string(),

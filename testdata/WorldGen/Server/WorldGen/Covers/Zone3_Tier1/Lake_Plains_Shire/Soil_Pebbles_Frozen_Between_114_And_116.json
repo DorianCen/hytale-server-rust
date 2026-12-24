@@ -1,0 +1,32 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Plains_Shire",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Pebbles_Frozen",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    }
+  ]
+}

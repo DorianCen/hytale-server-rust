@@ -1,0 +1,84 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Main.Main_003",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Bedroom_Down_001_Grasslands_Tier1",
+        "Bedroom_Down_002_Grasslands_Tier1",
+        "Bedroom_Down_003_Grasslands_Tier1",
+        "Bedroom_Down_004_Grasslands_Tier1",
+        "Bedroom_Down_005_Grasslands_Tier1",
+        "Bedroom_Down_006_Grasslands_Tier1"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        3,
+        1,
+        -5
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Bathroom_Down_001_Grasslands_Tier1",
+        "Bathroom_Down_002_Grasslands_Tier1",
+        "Bathroom_Down_003_Grasslands_Tier1",
+        "Bathroom_Down_004_Grasslands_Tier1",
+        "Bathroom_Down_005_Grasslands_Tier1",
+        "Bathroom_Down_006_Grasslands_Tier1"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -11,
+        1,
+        -8
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Cellar_001_Grasslands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -6,
+        -1,
+        -16
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Oak.Main_3.*"
+  ]
+}

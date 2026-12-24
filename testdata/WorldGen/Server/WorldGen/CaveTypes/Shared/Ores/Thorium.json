@@ -1,0 +1,56 @@
+{
+  "Name": "Thorium",
+  "SeedName": "Thorium",
+  "Entry": "ThoriumPlacement",
+  "EntryPoints": {
+    "$Comment": "Horizontal Density",
+    "Seed": "Caves-Ore-Thorium",
+    "Scale": 0.125,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.5
+  },
+  "Pitch": 0,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Water_Source_With_Ore_Thorium_Mud_Cracked",
+  "FixedEntryHeight": 0,
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone2_Shallow_Ocean",
+      "Order": 4,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone2_Shore",
+      "Order": 4,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone2_Tier1",
+      "Order": 14,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone2_Tier2",
+      "Order": 14,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone2_Tier3",
+      "Order": 14,
+      "ConvertedPin": true
+    }
+  ]
+}

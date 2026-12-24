@@ -1,0 +1,368 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Glacier_Tier2",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Winter_Blue",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Seaweed_Winter_Short",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Coral_Model_Blue",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Plant_Coral_Model_Cyan",
+          "SeedIndex": 3,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Cliffs"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Valley_Glacier_Tier2",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Winter_Blue",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Seaweed_Winter_Short",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Coral_Model_Blue",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Plant_Coral_Model_Cyan",
+          "SeedIndex": 3,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Cliffs"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Frozen",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Winter_Blue",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Seaweed_Winter_Short",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Coral_Model_Blue",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Plant_Coral_Model_Cyan",
+          "SeedIndex": 3,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Cliffs"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Frozen_Light",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Winter_Blue",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Seaweed_Winter_Short",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Coral_Model_Blue",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Plant_Coral_Model_Cyan",
+          "SeedIndex": 3,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Cliffs"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Lake_Glacier_Tier3",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Winter_Blue",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Seaweed_Winter_Short",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Coral_Model_Blue",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Plant_Coral_Model_Cyan",
+          "SeedIndex": 3,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Cliffs"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Frozen_Frost",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Winter_Blue",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Seaweed_Winter_Short",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Coral_Model_Blue",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Plant_Coral_Model_Cyan",
+          "SeedIndex": 3,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Cliffs"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Valley_Glacier_Tier3",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Winter_Blue",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Seaweed_Winter_Short",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Coral_Model_Blue",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Plant_Coral_Model_Cyan",
+          "SeedIndex": 3,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wildflowers_Cliffs"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.6
+    }
+  ]
+}

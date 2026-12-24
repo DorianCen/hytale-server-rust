@@ -1,0 +1,197 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Elevator.Right.Pit_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Right_Elevator_004"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -7,
+        -10,
+        1
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Elevator Cage",
+      "SeedIndex": 1,
+      "Node": [
+        "Right_Elevator_Cage_003_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -11,
+        3,
+        -4
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 2,
+      "Node": [
+        "Branch_Left_004_Tier2",
+        "Branch_Right_004_Tier2",
+        "Caved_Middle_006_Tier2",
+        "Normal_006_Tier2",
+        "Prison_006_Tier2",
+        "Mines_Slide_Left_004_Tier2",
+        "Mines_Slide_Right_004_Tier2",
+        "Above_006_Tier2",
+        "Below_006_Tier2",
+        "Sides_006_Tier2"
+      ],
+      "Weights": [
+        30,
+        30,
+        20,
+        10,
+        20,
+        25,
+        25,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -9,
+        -1,
+        -16
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Back",
+      "SeedIndex": 3,
+      "Node": [
+        "Branch_Left_004_Tier2",
+        "Branch_Right_004_Tier2",
+        "Caved_Middle_006_Tier2",
+        "Normal_006_Tier2",
+        "Prison_006_Tier2",
+        "Mines_Slide_Left_004_Tier2",
+        "Mines_Slide_Right_004_Tier2",
+        "Above_006_Tier2",
+        "Below_006_Tier2",
+        "Sides_006_Tier2"
+      ],
+      "Weights": [
+        30,
+        30,
+        20,
+        10,
+        20,
+        25,
+        25,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -11,
+        -1,
+        3
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right",
+      "SeedIndex": 4,
+      "Node": [
+        "Branch_Left_004_Tier2",
+        "Branch_Right_004_Tier2",
+        "Caved_Middle_006_Tier2",
+        "Normal_006_Tier2",
+        "Prison_006_Tier2",
+        "Mines_Slide_Left_004_Tier2",
+        "Mines_Slide_Right_004_Tier2",
+        "Above_006_Tier2",
+        "Below_006_Tier2",
+        "Sides_006_Tier2"
+      ],
+      "Weights": [
+        30,
+        30,
+        20,
+        10,
+        20,
+        25,
+        25,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        3,
+        -2,
+        -4
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left",
+      "SeedIndex": 5,
+      "Node": [
+        "Branch_Left_004_Tier2",
+        "Branch_Right_004_Tier2",
+        "Caved_Middle_006_Tier2",
+        "Normal_006_Tier2",
+        "Prison_006_Tier2",
+        "Mines_Slide_Left_004_Tier2",
+        "Mines_Slide_Right_004_Tier2",
+        "Above_006_Tier2",
+        "Below_006_Tier2",
+        "Sides_006_Tier2"
+      ],
+      "Weights": [
+        30,
+        30,
+        20,
+        10,
+        20,
+        25,
+        25,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -26,
+        -1,
+        -13
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Dry.Elevator.Pit_A.Pit_Drop.*"
+  ],
+  "Mask": "Replace_Ores_And_Rocks",
+  "MaskCacheKey": "Zones.Zone2_Tier1.Cave.Mineshaft.Mask"
+}

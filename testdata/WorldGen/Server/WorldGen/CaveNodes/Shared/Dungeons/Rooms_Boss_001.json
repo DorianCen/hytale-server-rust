@@ -1,0 +1,9 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon.Rooms.Boss.Boss_001",
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Sandstone.System_0.Rooms.Boss.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

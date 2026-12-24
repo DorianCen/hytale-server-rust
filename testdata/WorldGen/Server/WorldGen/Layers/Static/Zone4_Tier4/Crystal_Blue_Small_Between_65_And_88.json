@@ -1,0 +1,233 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Crystal_Blue_Small"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "DISTANCE",
+                "Seed": "Firelands_Biomes_Pattern",
+                "DistanceMode": "NATURAL",
+                "Distance2Mode": "DIV",
+                "Scale": 0.003,
+                "Jitter": 0.711
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 30,
+                    "Noise": {
+                      "Type": "SIMPLEX",
+                      "Seed": "Firelands-Hills",
+                      "Octaves": 4,
+                      "Persistence": 0.3,
+                      "Scale": 0.008
+                    }
+                  }
+                ]
+              },
+              "Normalize": [
+                0.75,
+                1
+              ]
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Firelands-Hills",
+              "Octaves": 4,
+              "Persistence": 0.3,
+              "Scale": 0.008,
+              "Normalize": [
+                0.35,
+                0.55
+              ]
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Lava_Cracks",
+              "DistanceMode": "NATURAL",
+              "DistanceRange": [
+                1,
+                3
+              ],
+              "Distance2Mode": "DIV",
+              "Scale": 0.05,
+              "Jitter": 0.75
+            }
+          ],
+          "Factors": [
+            0.25,
+            0.25,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0.92,
+          1
+        ]
+      },
+      "Min": 65,
+      "Max": [
+        76,
+        88
+      ],
+      "MaxNoise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "DISTORTED",
+            "Noise": {
+              "Type": "DISTANCE",
+              "Seed": "Firelands_Biomes_Pattern",
+              "DistanceMode": "NATURAL",
+              "Distance2Mode": "DIV",
+              "Scale": 0.003,
+              "Jitter": 0.711
+            },
+            "Randomizer": {
+              "Generators": [
+                {
+                  "Amplitude": 30,
+                  "Noise": {
+                    "Type": "SIMPLEX",
+                    "Seed": "Firelands-Hills",
+                    "Octaves": 4,
+                    "Persistence": 0.3,
+                    "Scale": 0.008
+                  }
+                }
+              ]
+            },
+            "Normalize": [
+              0.75,
+              1
+            ]
+          },
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Firelands-Hills",
+            "Octaves": 4,
+            "Persistence": 0.3,
+            "Scale": 0.008,
+            "Normalize": [
+              0.35,
+              0.55
+            ]
+          },
+          {
+            "Type": "DISTANCE",
+            "Seed": "Lava_Cracks",
+            "DistanceMode": "NATURAL",
+            "DistanceRange": [
+              1,
+              3
+            ],
+            "Distance2Mode": "DIV",
+            "Scale": 0.05,
+            "Jitter": 0.75
+          }
+        ],
+        "Factors": [
+          0.25,
+          0.25,
+          0.5
+        ],
+        "Normalize": [
+          0.78,
+          1
+        ]
+      }
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "DISTANCE",
+            "Seed": "Firelands_Biomes_Pattern",
+            "DistanceMode": "NATURAL",
+            "Distance2Mode": "DIV",
+            "Scale": 0.003,
+            "Jitter": 0.711
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 30,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "Firelands-Hills",
+                  "Octaves": 4,
+                  "Persistence": 0.3,
+                  "Scale": 0.008
+                }
+              }
+            ]
+          },
+          "Normalize": [
+            0.75,
+            1
+          ]
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008,
+          "Normalize": [
+            0.35,
+            0.55
+          ]
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "Lava_Cracks",
+          "DistanceMode": "NATURAL",
+          "DistanceRange": [
+            1,
+            3
+          ],
+          "Distance2Mode": "DIV",
+          "Scale": 0.05,
+          "Jitter": 0.75
+        }
+      ],
+      "Factors": [
+        0.25,
+        0.25,
+        0.5
+      ]
+    },
+    "Threshold": [
+      0.92,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    }
+  ]
+}

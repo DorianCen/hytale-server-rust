@@ -1,0 +1,34 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Mountain.Straight1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Mountain_Straight1",
+        "Split1"
+      ],
+      "Weights": [
+        95,
+        5
+      ],
+      "PitchAdd": [
+        -8,
+        3
+      ],
+      "YawAdd": [
+        -20,
+        20
+      ],
+      "Chance": 1
+    }
+  ],
+  "Radius": [
+    2.5,
+    4
+  ],
+  "Length": [
+    5,
+    7
+  ]
+}

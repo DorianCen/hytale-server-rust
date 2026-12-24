@@ -1,0 +1,46 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Forest_Hedera",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Forest"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Needles_And_Dirt"
+    }
+  ]
+}

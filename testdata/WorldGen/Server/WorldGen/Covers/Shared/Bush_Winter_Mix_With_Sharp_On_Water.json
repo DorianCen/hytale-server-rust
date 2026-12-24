@@ -1,0 +1,200 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Glacier_Tier2",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Winter_Snow",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Bush_Winter_Sharp",
+          "SeedIndex": 1,
+          "Weight": 0.35
+        },
+        {
+          "Block": "Plant_Bush_Winter",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Snow",
+      "Density": 0.3,
+      "OnWater": true
+    },
+    {
+      "Biome": "Custom_Valley_Glacier_Tier2",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Winter_Snow",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Bush_Winter_Sharp",
+          "SeedIndex": 1,
+          "Weight": 0.35
+        },
+        {
+          "Block": "Plant_Bush_Winter",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Snow",
+      "Density": 0.3,
+      "OnWater": true
+    },
+    {
+      "Biome": "Custom_Lake_Glacier_Tier3",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Winter_Snow",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Bush_Winter_Sharp",
+          "SeedIndex": 1,
+          "Weight": 0.35
+        },
+        {
+          "Block": "Plant_Bush_Winter",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Snow",
+      "Density": 0.3,
+      "OnWater": true
+    },
+    {
+      "Biome": "Custom_Valley_Glacier_Tier3",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Winter_Snow",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Plant_Bush_Winter_Sharp",
+          "SeedIndex": 1,
+          "Weight": 0.35
+        },
+        {
+          "Block": "Plant_Bush_Winter",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Snow",
+      "Density": 0.3,
+      "OnWater": true
+    }
+  ]
+}

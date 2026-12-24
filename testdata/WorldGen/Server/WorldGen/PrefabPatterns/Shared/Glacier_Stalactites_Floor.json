@@ -1,0 +1,141 @@
+{
+  "GridGenerator": {
+    "Seed": "Glacier_Stalactites",
+    "Scale": 0.11,
+    "Density": [
+      0,
+      0.7
+    ],
+    "Jitter": 1
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114,
+      118,
+      119
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "River"
+            ],
+            "Formula": "RIDGED_SQRT"
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 15,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "Grasslands-River-Noise",
+                  "Octaves": 3,
+                  "Persistence": 0.6,
+                  "Scale": 0.006
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Glacier_Base",
+              "Formula": "INVERTED",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.0015
+            },
+            {
+              "Type": "MIN",
+              "Noise": [
+                "River"
+              ],
+              "Formula": "RIDGED",
+              "Normalize": [
+                0.2,
+                1
+              ]
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Snowlands-Ice",
+              "DistanceMode": "NATURAL",
+              "Jitter": 0.8,
+              "Distance2Mode": "DIV",
+              "Formula": "SQUARED",
+              "Scale": 0.032
+            }
+          ],
+          "Factors": [
+            0.55,
+            0.4,
+            0.05
+          ],
+          "Normalize": [
+            0.26
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0.075,
+      0.18
+    ]
+  },
+  "Mask": "Protect_Ice_Rocks_For_Ice_Rocks",
+  "Biomes": [
+    {
+      "Biome": "Custom_Cliffs_Frozen",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Ice_Formations.Stalactites.Floor.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Glacier_Tier3",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Ice_Formations.Stalactites.Floor.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Glacier_Tier3",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Ice_Formations.Stalactites.Floor.*"
+        }
+      ]
+    }
+  ]
+}

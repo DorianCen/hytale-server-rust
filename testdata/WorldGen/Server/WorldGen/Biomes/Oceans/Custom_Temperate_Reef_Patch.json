@@ -1,0 +1,154 @@
+{
+  "Type": "Custom",
+  "SeedName": "Temperate_Reef",
+  "Zones": [
+    {
+      "Zone": "Oceans",
+      "Order": 25,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      30,
+      60,
+      70,
+      75,
+      90
+    ],
+    "Values": [
+      1,
+      0.4,
+      0.37,
+      0.34,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "#a32929",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "#cc3333",
+          "Weight": 0.5
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Biome1_Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone0_Temperate",
+          "Weight": 1
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "3.14159",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 2,
+        "Persistence": 0.5,
+        "Scale": 0.008
+      },
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Grasslayer3",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.7,
+        "Scale": 0.004
+      },
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Grasslayer3",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 2,
+        "Persistence": 0.7,
+        "Scale": 0.02
+      }
+    ],
+    "Factors": [
+      0.6,
+      0.3,
+      0.1
+    ]
+  },
+  "MapColor": "#1e3e80",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "3.14159",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.5,
+          "Scale": 0.008
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslayer3",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.7,
+          "Scale": 0.004
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslayer3",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.7,
+          "Scale": 0.02
+        }
+      ],
+      "Factors": [
+        0.6,
+        0.3,
+        0.1
+      ]
+    },
+    "Threshold": [
+      0,
+      0.38
+    ],
+    "BiomeMask": [
+      "Temperate_Reef"
+    ],
+    "Priority": 5
+  }
+}

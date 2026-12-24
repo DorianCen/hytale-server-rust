@@ -1,0 +1,140 @@
+{
+  "Default": [
+    {
+      "Block": "Soil_Grass_Cold"
+    },
+    {
+      "Block": "Soil_Dirt_Cold"
+    },
+    {
+      "Block": "Soil_Pathway"
+    },
+    {
+      "Block": "Soil_Dirt"
+    },
+    {
+      "Block": "Rock_Stone"
+    },
+    {
+      "Block": "Rock_Basalt"
+    },
+    {
+      "Block": "Rock_Marble"
+    },
+    {
+      "Block": "Rock_Chalk"
+    },
+    {
+      "Block": "Rock_Shale"
+    },
+    {
+      "Block": "Rock_Shale_Cobble"
+    },
+    {
+      "Block": "Rock_Slate"
+    },
+    {
+      "Block": "Rock_Volcanic"
+    },
+    {
+      "Block": "Rock_Volcanic_Cracked_Lava"
+    },
+    {
+      "Block": "Rock_Ice"
+    },
+    {
+      "Block": "Rock_Ice_Permafrost"
+    },
+    {
+      "Block": "Soil_Mud"
+    },
+    {
+      "Block": "Soil_Needles"
+    },
+    {
+      "Block": "Soil_Pathway"
+    },
+    {
+      "Block": "Soil_Snow"
+    },
+    {
+      "Block": "Ore_Copper_Shale"
+    },
+    {
+      "Block": "Ore_Copper_Stone"
+    },
+    {
+      "Block": "Ore_Iron_Shale"
+    },
+    {
+      "Block": "Ore_Iron_Stone"
+    },
+    {
+      "Block": "Ore_Silver_Shale"
+    },
+    {
+      "Block": "Ore_Silver_Stone"
+    },
+    {
+      "Block": "Ore_Gold_Shale"
+    },
+    {
+      "Block": "Ore_Gold_Stone"
+    },
+    {
+      "Block": "Ore_Cobalt_Shale"
+    },
+    {
+      "Block": "Ore_Cobalt_Shale"
+    },
+    {
+      "Block": "Ore_Gold_Volcanic"
+    },
+    {
+      "Block": "Ore_Silver_Volcanic"
+    },
+    {
+      "Block": "Ore_Iron_Volcanic"
+    },
+    {
+      "Block": "Ore_Copper_Stone"
+    },
+    {
+      "Block": "Ore_Cobalt_Shale"
+    },
+    {
+      "Block": "Soil_Gravel"
+    },
+    {
+      "Block": "Soil_Pebbles"
+    },
+    {
+      "Block": "Soil_Grass"
+    },
+    {
+      "Block": "Plant_Grass_Sharp_Tall"
+    },
+    {
+      "Block": "Plant_Grass_Sharp"
+    },
+    {
+      "Block": "Plant_Bush_Winter"
+    },
+    {
+      "Block": "Plant_Bush_Dead_Twisted"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Flatcap_Blue"
+    },
+    {
+      "Block": "Plant_Flower_Orchid_Blue"
+    },
+    {
+      "Block": "Rock_Crystal_Cyan_Medium"
+    },
+    {
+      "Block": "Rock_Crystal_Cyan_Small"
+    }
+  ],
+  "Type": "Replacement"
+}

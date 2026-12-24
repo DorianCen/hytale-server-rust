@@ -48,7 +48,7 @@ fn an_extracted_asset_pack_can_boot_a_world() {
             hytale_server::GeneratorOptions {
                 assets_pack: pack.clone(),
                 assets_root: pack,
-                world_dir: repo_root().join("testdata/Default"),
+                world_dir: repo_root().join("testdata/legacy/build258/Default"),
                 workers: 1,
             },
             save_dir.clone(),
@@ -71,7 +71,7 @@ fn config_assets_are_cached_per_world() {
         hytale_server::GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         save_dir.clone(),
@@ -110,7 +110,7 @@ fn revealed_map_markers_persist_with_the_player() {
         hytale_server::GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         save_dir.clone(),
@@ -134,7 +134,7 @@ fn revealed_map_markers_persist_with_the_player() {
         hytale_server::GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         save_dir.clone(),
@@ -162,7 +162,7 @@ fn block_health_load_and_delta_packets_use_absolute_health() {
         hytale_server::GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         save_dir.clone(),
@@ -229,7 +229,7 @@ fn ticks_the_view_and_unloads_chunks_that_leave_it() {
         hytale_server::GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         save_dir.clone(),
@@ -335,7 +335,7 @@ fn saved_equipment_loads_and_unknown_items_fall_back() {
         hytale_server::GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         save_dir.clone(),
@@ -383,7 +383,7 @@ fn block_edits_resolve_items_and_survive_save_reload() {
             hytale_server::GeneratorOptions {
                 assets_pack: repo_root().join("Assets/Assets.zip"),
                 assets_root: repo_root().join("Assets/extracted"),
-                world_dir: repo_root().join("testdata/Default"),
+                world_dir: repo_root().join("testdata/legacy/build258/Default"),
                 workers: 1,
             },
             save_dir.clone(),
@@ -448,7 +448,7 @@ fn registered_views_share_chunks_and_release_them_on_teardown() {
         hytale_server::GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         save_dir.clone(),
@@ -502,7 +502,7 @@ fn player_snapshot_round_trips_a_session_transform() {
             hytale_server::GeneratorOptions {
                 assets_pack: repo_root().join("Assets/Assets.zip"),
                 assets_root: repo_root().join("Assets/extracted"),
-                world_dir: repo_root().join("testdata/Default"),
+                world_dir: repo_root().join("testdata/legacy/build258/Default"),
                 workers: 1,
             },
             save_dir.clone(),
@@ -610,7 +610,7 @@ fn creative_world_config_reaches_the_join_report_and_flight() {
         hytale_server::GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         save_dir.clone(),
@@ -652,7 +652,7 @@ fn world_clock_progresses_pauses_and_survives_save_reload() {
             hytale_server::GeneratorOptions {
                 assets_pack: repo_root().join("Assets/Assets.zip"),
                 assets_root: repo_root().join("Assets/extracted"),
-                world_dir: repo_root().join("testdata/Default"),
+                world_dir: repo_root().join("testdata/legacy/build258/Default"),
                 workers: 1,
             },
             save_dir.clone(),
@@ -734,7 +734,7 @@ fn map_chunk_images_follow_loaded_chunks() {
         hytale_server::GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         save_dir.clone(),
@@ -785,7 +785,7 @@ fn block_containers_open_with_their_block_capacity() {
         hytale_server::GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         save_dir.clone(),
@@ -878,7 +878,7 @@ fn server_placements_apply_yaw_offset_and_keep_client_rotation() {
             hytale_server::GeneratorOptions {
                 assets_pack: repo_root().join("Assets/Assets.zip"),
                 assets_root: repo_root().join("Assets/extracted"),
-                world_dir: repo_root().join("testdata/Default"),
+                world_dir: repo_root().join("testdata/legacy/build258/Default"),
                 workers: 1,
             },
             save_dir.clone(),
@@ -967,7 +967,7 @@ fn placement_flags_preserve_shape_and_block_components() {
             hytale_server::GeneratorOptions {
                 assets_pack: repo_root().join("Assets/Assets.zip"),
                 assets_root: repo_root().join("Assets/extracted"),
-                world_dir: repo_root().join("testdata/Default"),
+                world_dir: repo_root().join("testdata/legacy/build258/Default"),
                 workers: 1,
             },
             save_dir.clone(),

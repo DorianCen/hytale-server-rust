@@ -1,0 +1,41 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Rocks_Shallow_Ocean",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Green",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Rug_Green"
+          ]
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 1
+    }
+  ]
+}

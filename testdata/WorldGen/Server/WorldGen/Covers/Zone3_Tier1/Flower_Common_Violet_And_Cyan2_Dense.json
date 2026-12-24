@@ -1,0 +1,70 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Hotsprings",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Violet",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Flower_Common_Cyan2",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.04
+        },
+        "Threshold": [
+          0.665,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.08
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Hotsprings",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Violet",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Flower_Common_Cyan2",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.04
+        },
+        "Threshold": [
+          0.665,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.08
+    }
+  ]
+}

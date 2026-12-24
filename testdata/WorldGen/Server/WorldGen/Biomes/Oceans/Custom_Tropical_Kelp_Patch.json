@@ -1,0 +1,131 @@
+{
+  "Type": "Custom",
+  "SeedName": "Tropical_Kelp",
+  "Zones": [
+    {
+      "Zone": "Oceans",
+      "Order": 29,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      38,
+      58,
+      88,
+      128
+    ],
+    "Values": [
+      1,
+      0.4,
+      0.2,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0x3cb878",
+          "Weight": 1
+        }
+      ]
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone0_Warm",
+          "Weight": 1
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "233333",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 2,
+        "Persistence": 0.3,
+        "Scale": 0.08
+      },
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "3.14159",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 2,
+        "Persistence": 0.3,
+        "Scale": 0.006
+      },
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Grasslayer3",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "RIDGED",
+        "Octaves": 2,
+        "Persistence": 0.3,
+        "Scale": 0.0075
+      }
+    ],
+    "Factors": [
+      0.1,
+      0.5,
+      0.4
+    ]
+  },
+  "MapColor": "#1e3e80",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "233333",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.02
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "3.14159",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.006
+        }
+      ],
+      "Factors": [
+        0.25,
+        0.75
+      ]
+    },
+    "Threshold": [
+      0,
+      0.35
+    ],
+    "BiomeMask": [
+      "Tropical_Kelp"
+    ],
+    "Priority": 5
+  }
+}

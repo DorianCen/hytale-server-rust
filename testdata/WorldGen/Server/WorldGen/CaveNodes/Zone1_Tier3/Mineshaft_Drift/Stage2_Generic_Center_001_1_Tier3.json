@@ -1,0 +1,87 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft_Drift.Stage2_Generic.Center_001_1",
+  "Children": [
+    {
+      "$Comment": "up",
+      "SeedIndex": 0,
+      "Node": [
+        "Layout_1_C_Corner_001"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        6,
+        0,
+        17
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "left",
+      "SeedIndex": 1,
+      "Node": [
+        "Layout_1_C_7_U_001_1_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        11,
+        0,
+        0
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "down",
+      "SeedIndex": 2,
+      "Node": [
+        "Layout_1_C_5_001"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        0,
+        0,
+        -11
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "right",
+      "SeedIndex": 3,
+      "Node": [
+        "Layout_1_C_3_001_1"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -11,
+        0,
+        0
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft_Drift.Stage2_Generic.Center.*"
+  ],
+  "Mask": "Replace_All_For_Rock_Stone"
+}

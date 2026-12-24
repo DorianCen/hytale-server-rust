@@ -1,0 +1,40 @@
+{
+  "GridGenerator": {
+    "Seed": "4554845555",
+    "Scale": 0.008,
+    "Density": [
+      0,
+      0.1
+    ]
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      18,
+      19,
+      60,
+      61
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "DeepSearch": true,
+  "Biomes": [
+    {
+      "Biome": "Custom_Volcano_Wastes_Lava",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Testing.Npc.Dragon_Fire_Lair.*"
+        }
+      ]
+    }
+  ]
+}

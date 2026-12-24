@@ -1,0 +1,99 @@
+{
+  "GridGenerator": {
+    "Scale": 0.045,
+    "Density": [
+      0,
+      0.4
+    ],
+    "Jitter": 0.65
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      31,
+      32,
+      38,
+      39
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "Firelands-Hills",
+      "Octaves": 4,
+      "Persistence": 0.3,
+      "Scale": 0.008
+    },
+    "Threshold": [
+      0.35,
+      1
+    ]
+  },
+  "DeepSearch": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Jungle.*",
+          "Weight": 99
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Yellow.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Red.*",
+          "Weight": 0.05
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Jungle.*",
+          "Weight": 99
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Yellow.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Red.*",
+          "Weight": 0.05
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 16,
+      "ConvertedPin": true,
+      "SeedIndex": 16,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Jungle.*"
+        }
+      ]
+    }
+  ]
+}

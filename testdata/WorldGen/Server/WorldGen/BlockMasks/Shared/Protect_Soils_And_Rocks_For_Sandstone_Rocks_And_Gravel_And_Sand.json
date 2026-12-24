@@ -1,0 +1,139 @@
+{
+  "Default": [
+    {
+      "Block": "Empty",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Bedrock",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Stone",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Dirt",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Dirt_Poisoned",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Basalt",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Mud",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White"
+        },
+        {
+          "Block": "Soil_Sand_White"
+        },
+        {
+          "Block": "Rock_Sandstone_Stalactite_Large"
+        },
+        {
+          "Block": "Rock_Sandstone_Stalactite_Small"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Bedrock",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Stone",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Dirt",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Grass",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Dirt_Poisoned",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Basalt",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Mud",
+          "Replace": false
+        },
+        {
+          "Block": "Rubble_Sandstone",
+          "Replace": false
+        },
+        {
+          "Block": "Rubble_Sandstone_Medium",
+          "Replace": false
+        },
+        {
+          "Block": "Plant_Moss_Cave_Yellow",
+          "Replace": false
+        },
+        {
+          "Block": "Plant_Fern_Arid",
+          "Replace": false
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_White",
+          "Replace": false
+        },
+        {
+          "Wildcard": true
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Wood_Drywood_Planks"
+        },
+        {
+          "Block": "Wood_Dry_Trunk"
+        },
+        {
+          "Block": "Wood_Dry_Trunk_Full"
+        },
+        {
+          "Block": "Deco_Iron_Bars"
+        },
+        {
+          "Block": "Furniture_Temple_Dark_Window"
+        }
+      ],
+      "Rule": [
+        {
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

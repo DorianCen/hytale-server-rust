@@ -1,0 +1,397 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Quartzite",
+            "Repeat": 5
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "lake_noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.36
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Seaweed_Block",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Lakes-Seaweed",
+                "FractalMode": "OLDSCHOOL",
+                "Formula": "NORMAL",
+                "Octaves": 3,
+                "Persistence": 0.5,
+                "Scale": 0.06,
+                "Normalize": 0.6
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Grasslands-Base",
+                "FractalMode": "OLDSCHOOL",
+                "Formula": "INVERTED",
+                "Octaves": 4,
+                "Persistence": 0.45,
+                "Scale": 0.002,
+                "Normalize": [
+                  0.55,
+                  0.85
+                ]
+              }
+            ],
+            "Factors": [
+              0.2,
+              0.8
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 15,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "Grasslands-River-Noise",
+                  "Octaves": 3,
+                  "Persistence": 0.6,
+                  "Scale": 0.006
+                }
+              }
+            ]
+          },
+          "Normalize": 0.59
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Clay"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Grasslands-Rivers-Ponds-Clay",
+                "Formula": "INVERTED",
+                "CellMode": "DISTANCE",
+                "Density": 0.75,
+                "Scale": 0.03
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Grasslands-Base",
+                "FractalMode": "OLDSCHOOL",
+                "Formula": "INVERTED",
+                "Octaves": 4,
+                "Persistence": 0.45,
+                "Scale": 0.002,
+                "Normalize": [
+                  0.55,
+                  0.85
+                ]
+              }
+            ],
+            "Factors": [
+              0.2,
+              0.8
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 15,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "Grasslands-River-Noise",
+                  "Octaves": 3,
+                  "Persistence": 0.6,
+                  "Scale": 0.006
+                }
+              }
+            ]
+          },
+          "Normalize": 0.59
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Mud"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Grasslands-Rivers-Ponds-Mud",
+                "Formula": "INVERTED",
+                "CellMode": "DISTANCE",
+                "Scale": 0.03
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Grasslands-Base",
+                "FractalMode": "OLDSCHOOL",
+                "Formula": "INVERTED",
+                "Octaves": 4,
+                "Persistence": 0.45,
+                "Scale": 0.002,
+                "Normalize": [
+                  0.55,
+                  0.85
+                ]
+              }
+            ],
+            "Factors": [
+              0.2,
+              0.8
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 15,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "Grasslands-River-Noise",
+                  "Octaves": 3,
+                  "Persistence": 0.6,
+                  "Scale": 0.006
+                }
+              }
+            ]
+          },
+          "Normalize": 0.59
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Pathway"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Grasslands-Rivers-Ponds-Dirt",
+                "Formula": "INVERTED",
+                "CellMode": "DISTANCE",
+                "Scale": 0.03
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Grasslands-Base",
+                "FractalMode": "OLDSCHOOL",
+                "Formula": "INVERTED",
+                "Octaves": 4,
+                "Persistence": 0.45,
+                "Scale": 0.002,
+                "Normalize": [
+                  0.55,
+                  0.85
+                ]
+              }
+            ],
+            "Factors": [
+              0.2,
+              0.8
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 15,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "Grasslands-River-Noise",
+                  "Octaves": 3,
+                  "Persistence": 0.6,
+                  "Scale": 0.006
+                }
+              }
+            ]
+          },
+          "Normalize": 0.59
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 5,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Mud",
+            "Repeat": [
+              4,
+              6
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "NORMAL",
+              "Octaves": 2,
+              "Persistence": 0.7,
+              "Scale": 0.05
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "River"
+              ],
+              "Formula": "INVERTED_RIDGED_SQRT"
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Base",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED",
+              "Octaves": 5,
+              "Persistence": 0.6,
+              "Scale": 0.002
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Base-2",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.04
+            }
+          ],
+          "Factors": [
+            0.27,
+            0.8,
+            0.03
+          ]
+        },
+        "Threshold": [
+          0.765,
+          0.8
+        ]
+      }
+    },
+    {
+      "SeedIndex": 6,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Grass"
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Soil_Dirt",
+            "Repeat": [
+              2,
+              3
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "NORMAL",
+              "Octaves": 2,
+              "Persistence": 0.7,
+              "Scale": 0.05
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Moss",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

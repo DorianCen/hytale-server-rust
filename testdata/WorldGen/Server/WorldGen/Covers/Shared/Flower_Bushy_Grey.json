@@ -1,0 +1,82 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Grey",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Sand_Ashen",
+      "Density": 0.001
+    },
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Grey",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Sand_Ashen",
+      "Density": 0.001
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Grey",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Sand_Ashen",
+      "Density": 0.001
+    }
+  ]
+}

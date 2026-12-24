@@ -1,0 +1,32 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Level_2.Corridors.Corridor_002",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Dungeons_Turn_T_002_Tier1",
+        "Dungeons_Turn_T_007_Tier1"
+      ],
+      "Weights": [
+        50,
+        50
+      ],
+      "Offset": [
+        -10,
+        0,
+        -25
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Shale.Level_2.Corridors.*"
+  ],
+  "Mask": "Replace_All",
+  "MaskCacheKey": "Zones.Zone3_Tier1.Cave.Dungeons.Mask"
+}

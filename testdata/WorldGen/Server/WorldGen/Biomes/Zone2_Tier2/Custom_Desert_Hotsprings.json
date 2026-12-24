@@ -1,0 +1,169 @@
+{
+  "Type": "Custom",
+  "SeedName": "Desert_Hotsprings",
+  "Zones": [
+    {
+      "Zone": "Zone2_Tier2",
+      "Order": 4,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118
+    ],
+    "Values": [
+      1,
+      0.85,
+      0.75,
+      0.71,
+      0.6,
+      0.55,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0xc6a13c",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "0xc79739",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Shrubbery",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.4,
+        "Scale": 0.1
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Deserts"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "CELL",
+        "Seed": "Grasslands-Base",
+        "Formula": "INVERTED_SQUARED",
+        "Scale": 0.01,
+        "Density": [
+          0,
+          0.2
+        ],
+        "CellMode": "DISTANCE",
+        "Jitter": 0.6
+      },
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-River-Noise",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED_RIDGED",
+        "Octaves": 4,
+        "Persistence": 0.478,
+        "Scale": 0.004
+      },
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "HotSprings_Heightmap",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "RIDGED_SQRT",
+        "Octaves": 2,
+        "Persistence": 0.3,
+        "Scale": 0.06
+      }
+    ],
+    "Factors": [
+      0.3,
+      0.4,
+      0.3
+    ]
+  },
+  "MapColor": "#d5ba6e",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "CELL",
+          "Seed": "Grasslands-Base",
+          "Formula": "INVERTED_SQUARED",
+          "Scale": 0.01,
+          "Density": [
+            0,
+            0.2
+          ],
+          "CellMode": "DISTANCE",
+          "Jitter": 0.6
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED",
+          "Octaves": 4,
+          "Persistence": 0.478,
+          "Scale": 0.004
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "HotSprings_Heightmap",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "RIDGED_SQRT",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.06
+        }
+      ],
+      "Factors": [
+        0.45,
+        0.45,
+        0.1
+      ]
+    },
+    "Threshold": [
+      0.76,
+      1
+    ],
+    "BiomeMask": [
+      "Desert_Springs"
+    ],
+    "Priority": 1
+  }
+}

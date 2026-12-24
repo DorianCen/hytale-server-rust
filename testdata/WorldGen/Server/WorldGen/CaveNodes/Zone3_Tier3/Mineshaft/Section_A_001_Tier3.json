@@ -1,0 +1,106 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Elevator.Section_A.Section_A_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Section_B_001_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        0,
+        -21,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Back",
+      "SeedIndex": 1,
+      "Node": [
+        "End_001_Snowlands_Tier3"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -2,
+        -17,
+        -8
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 2,
+      "Node": [
+        "End_001_Snowlands_Tier3"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -2,
+        -17,
+        10
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right",
+      "SeedIndex": 3,
+      "Node": [
+        "End_001_Snowlands_Tier3"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -10,
+        -17,
+        -2
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left",
+      "SeedIndex": 4,
+      "Node": [
+        "End_001_Snowlands_Tier3"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        10,
+        -16,
+        4
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Fir.Elevator.Mines_Lvl3.Section_A.*"
+  ],
+  "Mask": "Replace_Rocks_And_Ores",
+  "MaskCacheKey": "Zones.Zone3_Tier1.Cave.Mineshaft.Mask"
+}

@@ -1,0 +1,58 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Shore_Cold_Tier1",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Rock_Ice_Permafrost",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "DISTANCE",
+              "Seed": "Snowlands-Ice",
+              "DistanceMode": "NATURAL",
+              "Jitter": 0.8,
+              "Distance2Mode": "DIV",
+              "FractalMode": "MAX",
+              "Octaves": 3,
+              "Formula": "SQUARED",
+              "Scale": 0.012
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Shore_Ice",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.008,
+              "Normalize": [
+                0.3,
+                0.45
+              ]
+            }
+          ],
+          "Factors": [
+            0.6,
+            0.4
+          ]
+        },
+        "Threshold": [
+          0,
+          0.575
+        ]
+      },
+      "Density": 1,
+      "OnWater": true
+    }
+  ]
+}

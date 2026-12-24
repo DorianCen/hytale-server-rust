@@ -1,0 +1,30 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Red",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry_And_Grass",
+      "Density": 0.08
+    }
+  ]
+}

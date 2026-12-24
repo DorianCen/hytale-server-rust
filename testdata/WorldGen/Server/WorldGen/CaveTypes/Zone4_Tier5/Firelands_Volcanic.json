@@ -1,0 +1,45 @@
+{
+  "Name": "Firelands_Volcanic",
+  "SeedName": "Firelands_Volcanic",
+  "Entry": "Volcanic_Entry_Firelands_Tier5",
+  "EntryPoints": {
+    "Seed": "Grasslands-Caves-Density-2",
+    "Scale": 0.02,
+    "Density": 1,
+    "Jitter": 0.5
+  },
+  "Yaw": [
+    0,
+    360
+  ],
+  "Pitch": 90,
+  "Depth": 200,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Rocks_And_Soils",
+  "FixedEntryHeight": [
+    15,
+    25
+  ],
+  "FluidLevel": {
+    "Fluid": "Water_Source",
+    "Height": 31
+  },
+  "Environment": "Env_Zone4_Caves_Volcanic",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone4_Tier5",
+      "Order": 3,
+      "ConvertedPin": true
+    }
+  ]
+}

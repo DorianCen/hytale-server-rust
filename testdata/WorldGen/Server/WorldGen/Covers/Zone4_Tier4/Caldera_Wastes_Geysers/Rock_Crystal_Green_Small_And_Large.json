@@ -1,0 +1,43 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Caldera_Wastes_Geysers",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Rock_Crystal_Green_Small",
+          "SeedIndex": 0,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Rock_Crystal_Green_Large",
+          "SeedIndex": 1,
+          "Weight": 0.7
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTANCE",
+          "Seed": "Calderas",
+          "Distance2Mode": "DIV",
+          "FractalMode": "MIN",
+          "Formula": "INVERTED_SQRT",
+          "Scale": 0.02,
+          "Jitter": 0.7,
+          "Octaves": 1,
+          "Normalize": [
+            0.7,
+            0.75
+          ]
+        },
+        "Threshold": [
+          0.01,
+          0.99
+        ]
+      },
+      "Density": 0.5
+    }
+  ]
+}

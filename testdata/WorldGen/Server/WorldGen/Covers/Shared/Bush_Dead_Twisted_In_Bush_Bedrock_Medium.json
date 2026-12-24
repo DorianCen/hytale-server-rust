@@ -1,0 +1,193 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Medium"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Dirt",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Mountain_Desert_Dunes",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Medium"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Dirt",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Canyon_Desert_Ash",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Medium"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Dirt",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Ash",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Medium"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Dirt",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Medium"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Dirt",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Mountain_Desert_Ash",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Medium"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Dirt",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Medium"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Dirt",
+      "Density": 0.2
+    }
+  ]
+}

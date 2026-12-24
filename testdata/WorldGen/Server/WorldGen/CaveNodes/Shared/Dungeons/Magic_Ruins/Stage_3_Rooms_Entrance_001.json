@@ -1,0 +1,39 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Magic_Ruins.Stage_3.Rooms.Entrance_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Stage_3_Rooms_Hallway_001",
+        "Stage_3_Rooms_Hallway_002",
+        "Stage_3_Rooms_Hallway_003",
+        "Stage_3_Rooms_Hallway_004",
+        "Stage_3_Rooms_Boss_001"
+      ],
+      "Weights": [
+        20,
+        25,
+        25,
+        20,
+        10
+      ],
+      "Offset": [
+        -16,
+        -7,
+        -21
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Magic_Ruins.Structured_Cave.Entrance.*"
+  ],
+  "Mask": "Replace_Empty_With_Anything_Anything_Before_Empty",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Magic_Ruins_Cave"
+}

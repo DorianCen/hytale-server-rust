@@ -1,0 +1,135 @@
+{
+  "Type": "Custom",
+  "SeedName": "Plains_Smooth_Kweebec",
+  "Zones": [
+    {
+      "Zone": "Zone1_Tier1",
+      "Order": 9,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      125
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "5b9e28",
+          "Weight": 60
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "3b8e32",
+          "Weight": 40
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Tint-Plains",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Color": "0x358026"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "DISTORTED",
+            "Noise": {
+              "Type": "CELL",
+              "Seed": "Pattern_Monuments",
+              "CellMode": "DISTANCE",
+              "Formula": "INVERTED",
+              "Density": [
+                0,
+                0.5
+              ],
+              "Scale": 0.005,
+              "Jitter": 0.75,
+              "Normalize": 0.94
+            },
+            "Randomizer": {
+              "Generators": [
+                {
+                  "Amplitude": 11,
+                  "Noise": {
+                    "Type": "OLD_SIMPLEX",
+                    "Seed": "Grasslands-Tint-Forest",
+                    "FractalMode": "OLDSCHOOL",
+                    "Octaves": 1,
+                    "Persistence": 0.1,
+                    "Scale": 0.08
+                  }
+                }
+              ]
+            }
+          },
+          "Threshold": [
+            0.5,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Kweebec"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": "Faction",
+  "MapColor": "#709d3a",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Faction_Kweebecs"
+      ],
+      "Normalize": 0.45
+    },
+    "Threshold": [
+      0,
+      0.9
+    ],
+    "BiomeMask": [
+      "Plains_Smooth"
+    ],
+    "Priority": 3
+  }
+}

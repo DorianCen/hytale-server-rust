@@ -1,0 +1,51 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier2",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "*Plant_Crop_Chilli_Block_State_Definitions_Stage4",
+          "SeedIndex": 0,
+          "Weight": 0.9
+        },
+        {
+          "Block": "*Plant_Crop_Chilli_Block_State_Definitions_Stage3",
+          "SeedIndex": 1,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Sandstone_Beach"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          101,
+          101,
+          110,
+          130
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Dirt_And_Full",
+      "Density": 0.7
+    }
+  ]
+}

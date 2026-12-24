@@ -50,7 +50,7 @@ fn report_memory(label: &str) {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let assets_pack = env_path("HYTALE_PERF_ASSETS_PACK", "Assets/Assets.zip");
     let assets_root = env_path("HYTALE_PERF_ASSETS_ROOT", "Assets/extracted");
-    let world_data = env_path("HYTALE_PERF_WORLD_DATA", "testdata/Default");
+    let world_data = env_path("HYTALE_PERF_WORLD_DATA", "testdata/legacy/build258/Default");
     let save_dir = env_path("HYTALE_PERF_SAVE", "target/perf-world");
     let ticks = std::env::var("HYTALE_PERF_TICKS")
         .ok()

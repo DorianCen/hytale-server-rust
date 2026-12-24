@@ -5789,7 +5789,10 @@ fn start(options: &WorldThreadOptions) -> Result<Started, WorldThreadError> {
         }
         None => (None, false),
     };
-    let spawn_provider = save.config().spawn_provider();
+    let spawn_provider = save
+        .config()
+        .spawn_provider()
+        .or_else(|| generator.default_spawn_provider(save.config().seed as i32));
     let mut player_transform = player.as_ref().and_then(|player| player.transform());
     let mut player_appearance = player
         .as_ref()
@@ -6188,12 +6191,8 @@ fn flat_spawn_height(world: &hytale_world::world::World, x: i32, z: i32) -> Opti
     Some(top)
 }
 
-/// Resolve a safe surface spawn near `hint`.
-///
-/// A column's top block can be a one-block ledge at a cliff edge (seed 0 at the
-/// origin is exactly that), which leaves the client unable to move. Load a 3x3
-/// chunk area, then pick the nearest column with a two-block air gap and
-/// flat-enough neighbours.
+/// Resolve a configured spawn provider and fit `FitToHeightMap` points to the
+/// surface without retaining a temporary generated chunk.
 fn resolve_provider_spawn(
     save: &mut WorldSave,
     generator: &WorldGenerator,
@@ -6214,17 +6213,29 @@ fn resolve_provider_spawn(
             block_to_chunk(point.position.x),
             block_to_chunk(point.position.z),
         );
-        if save.world().chunk(chunk_x, chunk_z).is_none() {
+        let generated = save.world().chunk(chunk_x, chunk_z).is_none();
+        if generated {
             let column = generator
                 .generate(save.config().seed as i32, chunk_x, chunk_z)
                 .map_err(|error| error.to_string())?;
             save.world_mut().insert_chunk(column);
         }
-        point.position.y = f64::from(highest_non_air(save.world(), x, z).max(0) + 1);
+        let height = highest_non_air(save.world(), x, z).max(0);
+        if generated {
+            save.world_mut().discard_chunk(chunk_x, chunk_z);
+        }
+        point.position.y = f64::from(height + 1);
     }
     Ok(Some(point))
 }
 
+/// Resolve a safe surface spawn near `hint`.
+///
+/// A column's top block can be a one-block ledge at a cliff edge (seed 0 at the
+/// origin is exactly that), which leaves the client unable to move. Generate a
+/// temporary 3x3 chunk area, pick the nearest column with a two-block air gap
+/// and flat-enough neighbours, then discard the temporary chunks so the view
+/// plan loads the final spawn chunk once.
 fn resolve_spawn(
     save: &mut WorldSave,
     generator: &WorldGenerator,
@@ -6237,39 +6248,47 @@ fn resolve_spawn(
         block_to_chunk(hint.position.x),
         block_to_chunk(hint.position.z),
     );
-    for dx in -1..=1 {
-        for dz in -1..=1 {
-            let cx = base_chunk.0 + dx;
-            let cz = base_chunk.1 + dz;
-            if save.world().chunk(cx, cz).is_none() {
-                let column = generator
-                    .generate(seed, cx, cz)
-                    .map_err(|error| error.to_string())?;
-                save.world_mut().insert_chunk(column);
+    let mut generated = Vec::new();
+    let chosen = (|| -> Result<(i32, i32, i32), String> {
+        for dx in -1..=1 {
+            for dz in -1..=1 {
+                let cx = base_chunk.0 + dx;
+                let cz = base_chunk.1 + dz;
+                if save.world().chunk(cx, cz).is_none() {
+                    let column = generator
+                        .generate(seed, cx, cz)
+                        .map_err(|error| error.to_string())?;
+                    save.world_mut().insert_chunk(column);
+                    generated.push((cx, cz));
+                }
             }
         }
-    }
 
-    let mut chosen = None;
-    'search: for radius in 0..=16i32 {
-        for dz in -radius..=radius {
-            for dx in -radius..=radius {
-                if dx.abs().max(dz.abs()) != radius {
-                    continue;
-                }
-                let x = base_x + dx;
-                let z = base_z + dz;
-                if let Some(top) = flat_spawn_height(save.world(), x, z) {
-                    chosen = Some((x, top, z));
-                    break 'search;
+        let mut chosen = None;
+        'search: for radius in 0..=16i32 {
+            for dz in -radius..=radius {
+                for dx in -radius..=radius {
+                    if dx.abs().max(dz.abs()) != radius {
+                        continue;
+                    }
+                    let x = base_x + dx;
+                    let z = base_z + dz;
+                    if let Some(top) = flat_spawn_height(save.world(), x, z) {
+                        chosen = Some((x, top, z));
+                        break 'search;
+                    }
                 }
             }
         }
+        Ok(chosen.unwrap_or_else(|| {
+            let fallback = highest_non_air(save.world(), base_x, base_z).max(0);
+            (base_x, fallback, base_z)
+        }))
+    })();
+    for (cx, cz) in generated {
+        save.world_mut().discard_chunk(cx, cz);
     }
-    let (x, top, z) = chosen.unwrap_or_else(|| {
-        let top = highest_non_air(save.world(), base_x, base_z).max(0);
-        (base_x, top, base_z)
-    });
+    let (x, top, z) = chosen?;
     eprintln!(
         "[spawn] resolved ({x}, {}, {z}) near ({base_x}, {base_z})",
         top + 1

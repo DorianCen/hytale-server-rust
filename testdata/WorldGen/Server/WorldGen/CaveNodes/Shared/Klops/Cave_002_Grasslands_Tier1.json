@@ -1,0 +1,29 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Cave.Cave_002",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Entrance_001_Grasslands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        4,
+        -10,
+        -16
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Oak.Cave.Cave_002.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

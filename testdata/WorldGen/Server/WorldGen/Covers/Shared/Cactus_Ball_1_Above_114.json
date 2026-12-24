@@ -1,0 +1,56 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Beach",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Cactus_Ball_1",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.05
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Barren",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Cactus_Ball_1",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.05
+    }
+  ]
+}

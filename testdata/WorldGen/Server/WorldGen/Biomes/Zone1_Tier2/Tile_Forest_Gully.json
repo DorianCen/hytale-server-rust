@@ -1,0 +1,290 @@
+{
+  "Type": "Tile",
+  "SeedName": "Forest_Gully",
+  "Zones": [
+    {
+      "Zone": "Zone1_Tier2",
+      "Order": 1,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      140
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "578a24",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "3b8e32",
+          "Weight": 60
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Tint-Forest",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.07
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Forests"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone1_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "MIN",
+    "Noise": [
+      {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "MIN",
+            "Noise": [
+              "River"
+            ],
+            "Formula": "INVERTED_RIDGED_SQRT"
+          },
+          {
+            "Type": "SIMPLEX",
+            "Seed": "GrasslandsGully",
+            "Formula": "NORMAL",
+            "Octaves": 3,
+            "Persistence": 0.5,
+            "Scale": 0.004
+          }
+        ],
+        "Factors": [
+          0.7,
+          0.3
+        ],
+        "Normalize": [
+          -0.5,
+          1
+        ]
+      },
+      {
+        "Type": "MAX",
+        "Noise": [
+          {
+            "Type": "DISTORTED",
+            "Noise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED_RIDGED_SQRT",
+              "Octaves": 3,
+              "Persistence": 0.1,
+              "Scale": 0.004,
+              "Normalize": [
+                0.4,
+                0.9
+              ]
+            },
+            "Randomizer": {
+              "Generators": [
+                {
+                  "Amplitude": 40,
+                  "Noise": {
+                    "Type": "SIMPLEX",
+                    "Seed": "GrasslandsGully",
+                    "Formula": "NORMAL",
+                    "Octaves": 4,
+                    "Persistence": 0.5,
+                    "Scale": 0.004
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "Type": "DISTORTED",
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Formula": "INVERTED_RIDGED",
+              "Octaves": 1,
+              "Persistence": 0.1,
+              "Scale": 0.008,
+              "Normalize": [
+                0.85,
+                0.875
+              ]
+            },
+            "Randomizer": {
+              "Generators": [
+                {
+                  "Amplitude": 20,
+                  "Noise": {
+                    "Type": "CELL",
+                    "CellType": "HEX",
+                    "CellMode": "DISTANCE",
+                    "Octaves": 1,
+                    "Scale": 0.01
+                  }
+                },
+                {
+                  "Amplitude": 10,
+                  "Noise": {
+                    "Type": "SIMPLEX",
+                    "Seed": "GrasslandsGullyErosion",
+                    "Formula": "NORMAL",
+                    "Octaves": 2,
+                    "Persistence": 0.5,
+                    "Scale": 0.035
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "Type": "DISTORTED",
+            "Noise": {
+              "Type": "MIN",
+              "Noise": [
+                {
+                  "Type": "SIMPLEX",
+                  "Seed": "Grasslands-River-Noise",
+                  "Formula": "INVERTED_RIDGED",
+                  "Octaves": 1,
+                  "Persistence": 0.1,
+                  "Scale": 0.008,
+                  "Normalize": [
+                    0.8,
+                    0.85
+                  ]
+                },
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    {
+                      "Type": "SIMPLEX",
+                      "Seed": "Grasslands-River-Noise",
+                      "Formula": "INVERTED_RIDGED",
+                      "Octaves": 1,
+                      "Persistence": 0.1,
+                      "Scale": 0.008,
+                      "Normalize": [
+                        0.875,
+                        0.95
+                      ]
+                    }
+                  ],
+                  "Normalize": [
+                    -0.5,
+                    1.2
+                  ]
+                },
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    {
+                      "Type": "SIMPLEX",
+                      "Seed": "Grasslands-River-Noise",
+                      "Formula": "INVERTED_RIDGED",
+                      "Octaves": 1,
+                      "Persistence": 0.1,
+                      "Scale": 0.008,
+                      "Normalize": [
+                        0.95,
+                        1.7
+                      ]
+                    }
+                  ],
+                  "Normalize": [
+                    -1,
+                    1
+                  ]
+                }
+              ]
+            },
+            "Randomizer": {
+              "Generators": [
+                {
+                  "Amplitude": 20,
+                  "Noise": {
+                    "Type": "CELL",
+                    "CellType": "HEX",
+                    "CellMode": "DISTANCE",
+                    "Octaves": 1,
+                    "Scale": 0.01
+                  }
+                },
+                {
+                  "Amplitude": 10,
+                  "Noise": {
+                    "Type": "SIMPLEX",
+                    "Seed": "GrasslandsGullyErosion",
+                    "Formula": "NORMAL",
+                    "Octaves": 2,
+                    "Persistence": 0.5,
+                    "Scale": 0.035
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "MapColor": "#598b27",
+  "Weight": 12.5,
+  "SizeModifier": 1
+}

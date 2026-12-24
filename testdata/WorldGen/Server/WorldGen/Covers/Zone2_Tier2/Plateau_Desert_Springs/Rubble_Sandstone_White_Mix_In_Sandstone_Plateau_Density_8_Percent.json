@@ -1,0 +1,35 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Desert_Springs",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Rubble_Sandstone_White",
+          "SeedIndex": 0,
+          "Weight": 0.7
+        },
+        {
+          "Block": "Rubble_Sandstone_White_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Sandstone_Plateau"
+          ]
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      },
+      "Density": 0.08
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Savannah_Boab",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Rubble_Sandstone",
+          "SeedIndex": 0,
+          "Weight": 0.7
+        },
+        {
+          "Block": "Rubble_Sandstone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Sandstone_Plateau"
+          ]
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      },
+      "Density": 0.05
+    },
+    {
+      "Biome": "Custom_Plateau_Savannah_Rock",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Rubble_Sandstone",
+          "SeedIndex": 0,
+          "Weight": 0.7
+        },
+        {
+          "Block": "Rubble_Sandstone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Sandstone_Plateau"
+          ]
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      },
+      "Density": 0.05
+    }
+  ]
+}

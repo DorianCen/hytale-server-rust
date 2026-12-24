@@ -1,0 +1,69 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Labyrinth.Stage1.Medium_001.Start_T_001",
+  "Children": [
+    {
+      "$Comment": "left main",
+      "SeedIndex": 0,
+      "Node": [
+        "Single_EL_001"
+      ],
+      "Weights": [
+        1
+      ],
+      "Offset": [
+        14,
+        0,
+        13
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "forward",
+      "SeedIndex": 1,
+      "Node": [
+        "001_Straight"
+      ],
+      "Weights": [
+        1
+      ],
+      "Offset": [
+        0,
+        0,
+        27
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "right",
+      "SeedIndex": 2,
+      "Node": [
+        "002_Buffer"
+      ],
+      "Weights": [
+        1
+      ],
+      "Offset": [
+        -14,
+        0,
+        13
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Labyrinth.Room.Start_T.*"
+  ],
+  "Mask": "Replace_All_Empty_Specific",
+  "MaskCacheKey": "Zones.Masks.Zone2.Dungeon_Labyrinth"
+}

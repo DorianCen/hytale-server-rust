@@ -1,0 +1,104 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Shire",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Winter_Red",
+          "SeedIndex": 0,
+          "Weight": 0.55
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 0.415
+        },
+        {
+          "Block": "Plant_Crop_Health1",
+          "SeedIndex": 2,
+          "Weight": 0.035
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Flowers",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Cold_Grass_Before_Cold",
+      "Density": 0.35
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Shire",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Winter_Red",
+          "SeedIndex": 0,
+          "Weight": 0.55
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 0.415
+        },
+        {
+          "Block": "Plant_Crop_Health1",
+          "SeedIndex": 2,
+          "Weight": 0.035
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Flowers",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Cold_Grass_Before_Cold",
+      "Density": 0.35
+    }
+  ]
+}

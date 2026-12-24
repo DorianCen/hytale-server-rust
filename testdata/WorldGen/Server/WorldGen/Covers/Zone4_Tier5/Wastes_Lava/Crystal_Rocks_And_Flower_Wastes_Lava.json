@@ -1,0 +1,70 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Red",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Rock_Crystal_Red_Large",
+          "SeedIndex": 1,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Rock_Crystal_Red_Medium",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Rock_Crystal_Red_Small",
+          "SeedIndex": 3,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Lava_Fields_Stumps",
+              "CellMode": "DISTANCE",
+              "Formula": "SQRT",
+              "Density": 0.75,
+              "Scale": 0.056,
+              "Jitter": 0.8
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Cover-Forest-Light",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.02,
+              "Normalize": [
+                0.35,
+                0.5
+              ]
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Sand",
+      "Density": 0.25
+    }
+  ]
+}

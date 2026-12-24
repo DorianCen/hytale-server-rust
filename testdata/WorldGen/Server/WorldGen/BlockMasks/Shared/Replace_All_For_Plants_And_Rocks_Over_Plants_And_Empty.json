@@ -1,0 +1,148 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Cloth_Roof_Hide"
+        },
+        {
+          "Block": "*Cloth_Roof_Hide_State_Definitions_Corner_Right"
+        },
+        {
+          "Block": "*Cloth_Roof_Hide_State_Definitions_Corner_Left"
+        },
+        {
+          "Block": "Cloth_Roof_Hide_Flat"
+        },
+        {
+          "Block": "Cloth_Roof_Hide_Vertical"
+        },
+        {
+          "Block": "Cloth_Roof_Hide_Flap"
+        },
+        {
+          "Block": "Deco_Rope_Diagonal"
+        },
+        {
+          "Block": "Wood_Softwood_Planks_Half"
+        },
+        {
+          "Block": "Rock_Stone_Cobble_Roof"
+        },
+        {
+          "Block": "*Rock_Stone_Cobble_Roof_State_Definitions_Corner_Right"
+        },
+        {
+          "Block": "*Rock_Stone_Cobble_Roof_State_Definitions_Corner_Left"
+        },
+        {
+          "Block": "*Rock_Stone_Cobble_Roof_State_Definitions_Inverted_Corner_Right"
+        },
+        {
+          "Block": "*Rock_Stone_Cobble_Roof_State_Definitions_Inverted_Corner_Left"
+        },
+        {
+          "Block": "Rock_Stone_Cobble_Roof_Flat"
+        },
+        {
+          "Block": "Rock_Stone_Cobble_Roof_Hollow"
+        },
+        {
+          "Block": "Rock_Quartzite_Brick_Half"
+        },
+        {
+          "Block": "Rock_Quartzite_Brick_Stairs"
+        },
+        {
+          "Block": "Rock_Quartzite_Cobble_Half"
+        },
+        {
+          "Block": "Rock_Quartzite_Cobble_Stairs"
+        },
+        {
+          "Block": "Rock_Quartzite_Cobble_Beam"
+        },
+        {
+          "Block": "Rock_Quartzite_Cobble_Wall"
+        },
+        {
+          "Block": "*Rock_Quartzite_Cobble_Wall_State_Definitions_Corner"
+        },
+        {
+          "Block": "Plant_Roots_Cave_Small"
+        },
+        {
+          "Block": "Plant_Roots_Cave"
+        },
+        {
+          "Block": "Plant_Vine"
+        },
+        {
+          "Block": "Plant_Vine_Wall"
+        },
+        {
+          "Block": "Soil_Grass"
+        },
+        {
+          "Block": "Plant_Grass_Sharp"
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Lush_Short"
+        },
+        {
+          "Block": "Plant_Grass_Lush"
+        },
+        {
+          "Block": "Plant_Bush"
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "Plant_Fern_Winter"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Grass_Sharp"
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Lush_Short"
+        },
+        {
+          "Block": "Plant_Grass_Lush"
+        },
+        {
+          "Block": "Plant_Bush"
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "Plant_Fern_Winter"
+        },
+        {
+          "Block": "Plant_Fern_Forest"
+        },
+        {
+          "Block": "Plant_Bush_Green"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

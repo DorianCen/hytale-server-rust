@@ -1,0 +1,32 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Forest_Flower",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full_And_Deep",
+      "Density": 0.23
+    }
+  ]
+}

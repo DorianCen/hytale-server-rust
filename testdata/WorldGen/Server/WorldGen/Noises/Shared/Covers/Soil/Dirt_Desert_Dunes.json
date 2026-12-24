@@ -1,0 +1,6 @@
+{
+  "Type": "DISTANCE",
+  "Seed": "Cell_Noise",
+  "Distance2Mode": "DIV",
+  "Scale": 0.25
+}

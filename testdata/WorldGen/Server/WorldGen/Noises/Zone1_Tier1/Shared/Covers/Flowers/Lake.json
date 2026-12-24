@@ -1,0 +1,10 @@
+{
+  "Type": "CELL",
+  "CellMode": "DISTANCE",
+  "Jitter": 0.5,
+  "Density": [
+    0,
+    0.065
+  ],
+  "Scale": 0.18
+}

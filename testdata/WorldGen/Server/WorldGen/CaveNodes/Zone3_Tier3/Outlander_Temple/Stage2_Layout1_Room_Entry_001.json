@@ -1,0 +1,100 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Outlander_Temple.Stage2.Layout1.Room_Entry_001",
+  "Children": [
+    {
+      "$Comment": [
+        "   Left  Up  Forward",
+        "  Right Down Back"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Layout1_Room_17x35_N-W_001"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -17,
+        -40,
+        -17
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": [
+        "   Left  Up  Forward",
+        "  Right Down Back"
+      ],
+      "SeedIndex": 1,
+      "Node": [
+        "Stage2_Layout1_Corridor_Straight_9x_001"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        8,
+        -40,
+        0
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": [
+        "   Left  Up  Forward",
+        "  Right Down Back"
+      ],
+      "SeedIndex": 2,
+      "Node": [
+        "Stage2_Layout1_Door_Green"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        0,
+        -40,
+        -8
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": [
+        "   Left  Up  Forward",
+        "  Right Down Back"
+      ],
+      "SeedIndex": 3,
+      "Node": [
+        "Stage2_Layout1_Door_Green"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        8,
+        -40,
+        0
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone3_Dungeons",
+  "Prefab": [
+    "Dungeon.Outlander_Temple.Stage2.Room.Entry.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

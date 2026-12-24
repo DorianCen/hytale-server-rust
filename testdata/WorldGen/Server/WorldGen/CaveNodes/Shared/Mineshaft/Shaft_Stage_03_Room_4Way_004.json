@@ -1,0 +1,69 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Shaft.Mines.Stage_03.Room_4Way.Room_4Way_004",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Shaft_Stage_03_End_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        0,
+        0,
+        21
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left",
+      "SeedIndex": 1,
+      "Node": [
+        "Shaft_Stage_03_End_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        11,
+        0,
+        10
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right",
+      "SeedIndex": 2,
+      "Node": [
+        "Shaft_Stage_03_End_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -11,
+        0,
+        10
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Shaft.Mines.Stage_03.Room_4Way.*"
+  ],
+  "Mask": "Replace_Plants_And_Soils",
+  "MaskCacheKey": "Zones.Zone1_Tier1.Cave.Mineshaft.Mask"
+}

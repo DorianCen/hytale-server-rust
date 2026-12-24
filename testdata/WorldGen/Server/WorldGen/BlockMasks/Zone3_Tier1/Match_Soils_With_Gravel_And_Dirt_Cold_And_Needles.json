@@ -1,0 +1,23 @@
+{
+  "Blocks": [
+    {
+      "Block": "Soil_Needles"
+    },
+    {
+      "Block": "Soil_Grass"
+    },
+    {
+      "Block": "Soil_Pathway"
+    },
+    {
+      "Block": "Soil_Gravel"
+    },
+    {
+      "Block": "Soil_Dirt_Cold"
+    },
+    {
+      "Block": "Soil_Grass_Cold"
+    }
+  ],
+  "Type": "Blocks"
+}

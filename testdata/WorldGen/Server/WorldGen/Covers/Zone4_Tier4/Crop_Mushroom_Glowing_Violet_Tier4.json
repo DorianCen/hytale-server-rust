@@ -1,0 +1,85 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Ghost",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Violet",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Clover"
+          ]
+        },
+        "Threshold": [
+          0.01,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Burnt",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Forest_Ghost_Town",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Violet",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Clover"
+          ]
+        },
+        "Threshold": [
+          0.01,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Burnt",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Forest_Ghost_Village",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Violet",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Clover"
+          ]
+        },
+        "Threshold": [
+          0.01,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Burnt",
+      "Density": 0.2
+    }
+  ]
+}

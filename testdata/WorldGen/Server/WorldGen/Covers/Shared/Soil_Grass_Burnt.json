@@ -1,0 +1,112 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Forest_Swamp_Village",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass_Burnt",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Bedrock_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.75
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Burnt",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Wastes_Grasslands_Village",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass_Burnt",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Bedrock_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.75
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Burnt",
+      "Density": 1
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass_Burnt",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Bedrock_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.75
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Burnt",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Roots",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass_Burnt",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Bedrock_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.75
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Burnt",
+      "Density": 1
+    }
+  ]
+}

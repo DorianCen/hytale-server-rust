@@ -1,0 +1,20 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Sewer2.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Sewer2_Main_001"
+      ],
+      "Weights": [
+        100
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Length": [
+    0
+  ]
+}

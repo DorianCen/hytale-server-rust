@@ -1,0 +1,82 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Glacier_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "$Comment": "Snow layer on top of glaciers",
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Snow",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Dirt_Podzol"
+          ]
+        },
+        "Threshold": [
+          0.8,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          132,
+          133
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 1,
+      "OnWater": true
+    },
+    {
+      "Biome": "Custom_Lake_Glacier_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "$Comment": "Snow layer on top of glaciers",
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Snow",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Dirt_Podzol"
+          ]
+        },
+        "Threshold": [
+          0.8,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          132,
+          133
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 1,
+      "OnWater": true
+    }
+  ]
+}

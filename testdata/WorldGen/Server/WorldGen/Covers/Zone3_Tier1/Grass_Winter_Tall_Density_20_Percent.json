@@ -1,0 +1,58 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Hotsprings",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Winter_Tall",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lush_Forest"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Hotsprings",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Winter_Tall",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lush_Forest"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Cold",
+      "Density": 0.2
+    }
+  ]
+}

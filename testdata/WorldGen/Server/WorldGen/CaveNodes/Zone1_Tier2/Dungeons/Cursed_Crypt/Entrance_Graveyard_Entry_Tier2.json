@@ -1,0 +1,78 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Cursed_Crypt.Entrance_Graveyard.Entry",
+  "Children": [
+    {
+      "$Comment": "This node spawns the walls, small tombs and pathways around the entrance. It is filled with stone as well to make sure all nested child prefab chunks are loaded.",
+      "SeedIndex": 0,
+      "Node": [
+        "Graveyard_Layout"
+      ],
+      "Offset": [
+        0,
+        0,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "This node replaces air around the graveyard with air that has the graveyard environment",
+      "SeedIndex": 1,
+      "Node": [
+        "Graveyard_Environment"
+      ],
+      "Offset": [
+        0,
+        0,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "This node acts as a mask and removes unwanted covers from the pathways.",
+      "SeedIndex": 2,
+      "Node": [
+        "Entrance_Graveyard_Pathway_Mask_Tier2"
+      ],
+      "Offset": [
+        0,
+        0,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "This node spawns the stairs and continues the dungeon system.",
+      "SeedIndex": 3,
+      "Node": [
+        "Cursed_Crypt_Stairs_001",
+        "Dungeons_Stairs_002",
+        "Dungeons_Stairs_003"
+      ],
+      "Offset": [
+        0,
+        -1,
+        5
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Graveyard",
+  "Prefab": [
+    "Dungeon.Cursed_Crypt.Entrance.Crypt.*"
+  ],
+  "Mask": "Replace_All_For_Empty_And_Basalt"
+}

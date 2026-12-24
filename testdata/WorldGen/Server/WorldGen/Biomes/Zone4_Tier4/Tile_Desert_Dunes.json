@@ -1,0 +1,175 @@
+{
+  "Type": "Tile",
+  "SeedName": "Desert_Dunes",
+  "Zones": [
+    {
+      "Zone": "Zone4_Tier4",
+      "Order": 0,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      31,
+      38,
+      48,
+      62,
+      75,
+      85,
+      127,
+      134,
+      155,
+      175,
+      180
+    ],
+    "Values": [
+      1,
+      0.33,
+      0.32,
+      0.35,
+      0.55,
+      1,
+      1,
+      0.7,
+      0.32,
+      0.1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Slate"
+  },
+  "Tint": {
+    "$Comment": [
+      "\n    \"Default\": {\n      \"Colors\": [\"7ea629\", \"5b9e28\"], // Jungle Tints\n      \"Weights\": [40, 60],\n      \"Noise\": {\n        \"Seed\": \"Grasslands-Tint-Plains\",\n        \"NoiseType\": \"OLD_SIMPLEX\",\n        \"FractalMode\": \"OLDSCHOOL\",\n        \"Octaves\": 3,\n        \"Persistence\": 0.5,\n        \"Scale\": 0.08\n      }\n    }\n\t\t",
+      "\n    \"Default\": {\n      \"Colors\": [\"4E5D54\", \"5B6A65\"],\n      \"Weights\": [50, 50],\n      \"Noise\": {\n        \"Seed\": \"Grasslands-Base-Tint\",\n        \"NoiseType\": \"OLD_SIMPLEX\",\n        \"FractalMode\": \"OLDSCHOOL\",\n        \"Octaves\": 3,\n        \"Persistence\": 0.5,\n        \"Scale\": 0.08\n      }\n    }\n\t\t"
+    ],
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "a29d55",
+          "Weight": 90
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "AFAA5F",
+          "Weight": 10
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Tint-Plains",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone4_Wastes",
+          "Weight": 1
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone4_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone4_Villages"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments_Villages"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 31
+    }
+  ],
+  "HeightmapNoise": {
+    "$Comment": "\n\t\t\t\"Type\": \"MIN\",\n\t\t\t\"Noise\": [\n\t\t\t\t{\n\t\t\t\t\t\"Seed\": \"Cell_Noise\",\n\t\t\t\t\t\"NoiseType\": \"CELL\",\n\t\t\t\t\t\"CellMode\": \"NOISE_LOOKUP\",\n\t\t\t\t\t\"NoiseLookup\": {\n\t\t\t\t\t\t\"Seed\": \"Firelands-Hills\",\n\t\t\t\t\t\t\"NoiseType\": \"SIMPLEX\",\n\t\t\t\t\t\t\"FractalMode\": \"OLDSCHOOL\",\n\t\t\t\t\t\t\"Octaves\": 4,\n\t\t\t\t\t\t\"Persistence\": 0.6,\n\t\t\t\t\t\t\"Scale\": 0.032,\n\t\t\t\t\t\t\"Normalize\": [0.2, 0.625]\n\t\t\t\t\t},\n\t\t\t\t\t\"Scale\": 0.25\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\t\"Type\":\"DISTORTED\",\n\t\t\t\t\t\"Noise\":{\n\t\t\t\t\t\t\"Type\": \"SUM\",\n\t\t\t\t\t\t\"Noise\":[\n\t\t\t\t\t\t\t{\n\t\t\t\t\t\t\t\t\"Seed\": \"Firelands-Base\",\n\t\t\t\t\t\t\t\t\"NoiseType\": \"SIMPLEX\",\n\t\t\t\t\t\t\t\t\"Formula\": \"INVERTED\",\n\t\t\t\t\t\t\t\t\"Octaves\": 3,\n\t\t\t\t\t\t\t\t\"Persistence\": 0.4,\n\t\t\t\t\t\t\t\t\"Scale\": 0.001,\n\t\t\t\t\t\t\t\t\"Normalize\": [0.06, 0.7]\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t{\n\t\t\t\t\t\t\t\t\"Seed\": \"5683568\",\n\t\t\t\t\t\t\t\t\"NoiseType\": \"DISTANCE\",\n\t\t\t\t\t\t\t\t\"Distance2Mode\": \"DIV\",\n\t\t\t\t\t\t\t\t\"Formula\": \"INVERTED\",\n\t\t\t\t\t\t\t\t\"Scale\": 0.025\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t{\n\t\t\t\t\t\t\t\t\"Seed\": \"4554845555\",\n\t\t\t\t\t\t\t\t\"NoiseType\": \"DISTANCE\",\n\t\t\t\t\t\t\t\t\"Distance2Mode\": \"DIV\",\n\t\t\t\t\t\t\t\t\"Formula\": \"INVERTED\",\n\t\t\t\t\t\t\t\t\"Scale\": 0.008\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t],\n\t\t\t\t\t\t\"Factors\": [0.5, 0.1, 0.4]\n\t\t\t\t\t},\n\t\t\t\t\t\"Randomizer\": {\n\t\t\t\t\t\t\"Generators\": [\n\t\t\t\t\t\t\t{\n\t\t\t\t\t\t\t\t\"Seed\": \"Firelands-Hills\",\n\t\t\t\t\t\t\t\t\"NoiseType\": \"SIMPLEX\",\n\t\t\t\t\t\t\t\t\"Octaves\": 1,\n\t\t\t\t\t\t\t\t\"Persistence\": 0.2,\n\t\t\t\t\t\t\t\t\"Scale\": 0.032,\n\t\t\t\t\t\t\t\t\"Amplitude\": 5\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t]\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t]\n\t\t\t",
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Firelands-Base",
+        "Formula": "INVERTED",
+        "Octaves": 3,
+        "Persistence": 0.4,
+        "Scale": 0.001,
+        "Normalize": [
+          0.06,
+          0.7
+        ]
+      },
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Ash_Dunes",
+        "Formula": "RIDGED_SQRT",
+        "Octaves": 2,
+        "Persistence": 0.3,
+        "Scale": 0.006
+      },
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Ash_Dunes",
+        "Formula": "RIDGED_SQRT",
+        "Octaves": 2,
+        "Persistence": 0.3,
+        "Scale": 0.011
+      }
+    ],
+    "Factors": [
+      0.55,
+      0.3,
+      0.15
+    ]
+  },
+  "MapColor": "#998fa3",
+  "Weight": 30
+}

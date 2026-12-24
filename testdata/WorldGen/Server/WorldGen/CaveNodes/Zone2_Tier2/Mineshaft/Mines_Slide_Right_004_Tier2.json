@@ -1,0 +1,51 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Mines.Slide_Right.Right_004",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Mines_End_001_Tier2",
+        "Branch_Left_001_Drylands_Tier2",
+        "Branch_Right_001_Drylands_Tier2",
+        "Caved_Middle_001_Tier2",
+        "Normal_001_Drylands_Tier2",
+        "Prison_001_Tier2",
+        "Slide_Left_001_Drylands_Tier2",
+        "Slide_Right_001_Drylands_Tier2",
+        "Above_001_Drylands_Tier2",
+        "Below_001_Drylands_Tier2",
+        "Sides_001_Drylands_Tier2"
+      ],
+      "Weights": [
+        20,
+        30,
+        30,
+        20,
+        10,
+        20,
+        25,
+        25,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        4,
+        0,
+        -18
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Dry.Mines_Lvl2.Slide_Right.*"
+  ],
+  "Mask": "Replace_Ores_And_Rocks",
+  "MaskCacheKey": "Zones.Zone2_Tier1.Cave.Mineshaft.Mask"
+}

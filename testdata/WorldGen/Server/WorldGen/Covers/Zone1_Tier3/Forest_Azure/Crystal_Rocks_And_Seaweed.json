@@ -1,0 +1,53 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Azure",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Rock_Crystal_Cyan_Small",
+          "SeedIndex": 0,
+          "Weight": 25
+        },
+        {
+          "Block": "Rock_Crystal_Cyan_Medium",
+          "SeedIndex": 1,
+          "Weight": 25
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 2,
+          "Weight": 70
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.1,
+          "Scale": 0.3
+        },
+        "Threshold": [
+          0.1,
+          0.3
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Dirt",
+      "Density": 0.65
+    }
+  ]
+}

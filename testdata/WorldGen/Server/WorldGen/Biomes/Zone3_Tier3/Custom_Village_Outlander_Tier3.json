@@ -1,0 +1,405 @@
+{
+  "Type": "Custom",
+  "SeedName": "Village_Outlander",
+  "Zones": [
+    {
+      "Zone": "Zone3_Tier3",
+      "Order": 12,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      125,
+      150
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Shale"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "487E4D",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "36763C",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Biome1_Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone3_Outlander_Village"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Block": "Rock_Ice",
+      "Min": [
+        107,
+        165
+      ],
+      "MinNoise": {
+        "Type": "MAX",
+        "Noise": [
+          {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "DISTORTED",
+                "Noise": {
+                  "Type": "MIN",
+                  "Noise": [
+                    "River"
+                  ],
+                  "Formula": "INVERTED_RIDGED"
+                },
+                "Randomizer": {
+                  "Generators": [
+                    {
+                      "Amplitude": 15,
+                      "Noise": {
+                        "Type": "SIMPLEX",
+                        "Seed": "Grasslands-River-Noise",
+                        "Octaves": 3,
+                        "Persistence": 0.6,
+                        "Scale": 0.006
+                      }
+                    }
+                  ]
+                },
+                "Normalize": [
+                  0.95,
+                  1
+                ]
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "Snowlands-Ice",
+                "DistanceMode": "NATURAL",
+                "Jitter": 0.8,
+                "Distance2Mode": "DIV",
+                "Formula": "SQUARED",
+                "Scale": 0.032
+              }
+            ],
+            "Factors": [
+              0.7,
+              0.3
+            ],
+            "Normalize": [
+              0,
+              2.5
+            ]
+          },
+          {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "MIN",
+                "Noise": [
+                  "Faction_Outlanders"
+                ],
+                "Formula": "INVERTED"
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "Snowlands-Ice",
+                "DistanceMode": "NATURAL",
+                "Jitter": 0.8,
+                "Distance2Mode": "DIV",
+                "Formula": "SQUARED",
+                "Scale": 0.032
+              }
+            ],
+            "Factors": [
+              0.92,
+              0.08
+            ],
+            "Normalize": [
+              0.4,
+              1
+            ]
+          },
+          {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "SIMPLEX",
+                "Seed": "Glacier_Base",
+                "Formula": "INVERTED",
+                "Octaves": 3,
+                "Persistence": 0.5,
+                "Scale": 0.0015
+              },
+              {
+                "Type": "MIN",
+                "Noise": [
+                  "River"
+                ],
+                "Formula": "RIDGED",
+                "Normalize": [
+                  0.2,
+                  1
+                ]
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "Snowlands-Ice",
+                "DistanceMode": "NATURAL",
+                "Jitter": 0.8,
+                "Distance2Mode": "DIV",
+                "Formula": "SQUARED",
+                "Scale": 0.032
+              }
+            ],
+            "Factors": [
+              0.55,
+              0.4,
+              0.05
+            ],
+            "Normalize": [
+              0.27,
+              0.28
+            ]
+          }
+        ]
+      },
+      "Max": [
+        133,
+        175
+      ],
+      "MaxNoise": {
+        "Type": "MIN",
+        "Noise": [
+          {
+            "Type": "DISTORTED",
+            "Noise": {
+              "Type": "SUM",
+              "Noise": [
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "River"
+                  ],
+                  "Formula": "RIDGED"
+                },
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "Base"
+                  ],
+                  "Normalize": [
+                    0.4,
+                    0.6
+                  ]
+                }
+              ],
+              "Factors": [
+                0.6,
+                0.4
+              ]
+            },
+            "Randomizer": {
+              "Generators": [
+                {
+                  "Amplitude": 15,
+                  "Noise": {
+                    "Type": "SIMPLEX",
+                    "Seed": "Grasslands-River-Noise",
+                    "Octaves": 3,
+                    "Persistence": 0.6,
+                    "Scale": 0.006
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "MIN",
+                "Noise": [
+                  "Faction_Outlanders"
+                ]
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "Snowlands-Ice",
+                "DistanceMode": "NATURAL",
+                "Jitter": 0.8,
+                "Distance2Mode": "DIV",
+                "Formula": "SQUARED",
+                "Scale": 0.032
+              }
+            ],
+            "Factors": [
+              0.92,
+              0.08
+            ],
+            "Normalize": [
+              0,
+              0.8
+            ]
+          },
+          {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "SIMPLEX",
+                "Seed": "Glacier_Base",
+                "Octaves": 3,
+                "Persistence": 0.5,
+                "Scale": 0.0015
+              },
+              {
+                "Type": "MIN",
+                "Noise": [
+                  "River"
+                ],
+                "Formula": "INVERTED_RIDGED",
+                "Normalize": [
+                  0,
+                  0.8
+                ]
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "Snowlands-Ice",
+                "DistanceMode": "NATURAL",
+                "Jitter": 0.8,
+                "Distance2Mode": "DIV",
+                "Formula": "INVERTED_SQUARED",
+                "Scale": 0.032
+              }
+            ],
+            "Factors": [
+              0.5,
+              0.35,
+              0.15
+            ],
+            "Normalize": [
+              0.64,
+              0.77
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "Fade": {
+    "FadeStart": 0,
+    "FadeLength": 0,
+    "TerrainStart": -60,
+    "TerrainLength": 125,
+    "FadeHeightmap": 0.85
+  },
+  "HeightmapNoise": {
+    "Type": "MIN",
+    "Noise": [
+      {
+        "Type": "DISTORTED",
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Faction_Outlanders"
+          ],
+          "Normalize": [
+            0.2,
+            0.6
+          ]
+        },
+        "Randomizer": {
+          "Generators": [
+            {
+              "Amplitude": 15,
+              "Noise": {
+                "Type": "SIMPLEX",
+                "Seed": "Grasslands-River-Noise",
+                "Octaves": 3,
+                "Persistence": 0.6,
+                "Scale": 0.006
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Type": "MIN",
+        "Noise": [
+          "River"
+        ],
+        "Formula": "INVERTED_RIDGED",
+        "Normalize": [
+          0.5,
+          1
+        ]
+      }
+    ]
+  },
+  "MapColor": "#996666",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": "Faction_Outlanders",
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 15,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Octaves": 3,
+              "Persistence": 0.6,
+              "Scale": 0.006
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0,
+      0.4
+    ],
+    "BiomeMask": [
+      "Forest_Frozen",
+      "Forest_Frozen_Light",
+      "Plains_Frozen_Frost"
+    ],
+    "Priority": 100
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Scrub_Tar_Pits_Tier2",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rubble_Sandstone_Red",
+          "SeedIndex": 0,
+          "Weight": 0.7
+        },
+        {
+          "Block": "Rubble_Sandstone_Red_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Sandstone_Red_Desert"
+          ]
+        },
+        "Threshold": [
+          0.68,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_And_Rock_Sandstone_Red_With_Clay",
+      "Density": 0.2
+    },
+    {
+      "Biome": "Custom_Scrub_Tar_Pits_Tier3",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rubble_Sandstone_Red",
+          "SeedIndex": 0,
+          "Weight": 0.7
+        },
+        {
+          "Block": "Rubble_Sandstone_Red_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Sandstone_Red_Desert"
+          ]
+        },
+        "Threshold": [
+          0.68,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_And_Rock_Sandstone_Red_With_Clay",
+      "Density": 0.2
+    }
+  ]
+}

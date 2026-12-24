@@ -50,6 +50,7 @@ pub static POOL_SIZE: LazyLock<i32> = LazyLock::new(|| {
     fast_ceil_f32(processors * 0.75).max(2)
 });
 
+pub mod cave_surface_height_tracker;
 pub mod chunk_generator;
 pub mod chunk_generator_execution;
 pub mod chunk_generator_resource;
@@ -59,6 +60,7 @@ pub mod populator;
 pub mod validation_util;
 pub mod zone_biome_result;
 
+pub use cave_surface_height_tracker::CaveSurfaceHeightStatistics;
 pub use chunk_generator::{generate_interpolated_threshold, ChunkGenerator};
 pub use chunk_generator_execution::ChunkGeneratorExecution;
 pub use chunk_generator_resource::ChunkGeneratorResource;

@@ -1,0 +1,178 @@
+{
+  "Type": "Tile",
+  "SeedName": "Plains_Shire",
+  "Zones": [
+    {
+      "Zone": "Zone3_Tier1",
+      "Order": 4,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      117,
+      119,
+      123,
+      135,
+      137,
+      139,
+      140,
+      150
+    ],
+    "Values": [
+      1,
+      0.94,
+      0.92,
+      0.86,
+      0.7,
+      0.65,
+      0.6,
+      0.51,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Shale"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "948635",
+          "Weight": 30
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "9c8921",
+          "Weight": 30
+        },
+        {
+          "SeedIndex": 2,
+          "Color": "ab9e16",
+          "Weight": 40
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Biome1_Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone3_Tundra"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone3_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone3_Outlander_Village"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Outlanders_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "MIN",
+        "Noise": [
+          "River"
+        ],
+        "Formula": "INVERTED_RIDGED"
+      },
+      {
+        "Type": "MIN",
+        "Noise": [
+          "Base"
+        ],
+        "Formula": "INVERTED",
+        "Normalize": [
+          0.5,
+          0.8
+        ]
+      },
+      {
+        "Type": "CELL",
+        "Seed": "Grasslands-Base",
+        "Formula": "SQRT",
+        "Scale": 0.025,
+        "CellMode": "DISTANCE",
+        "Jitter": 0.6
+      },
+      {
+        "Type": "CELL",
+        "Seed": "Grasslands-Base",
+        "Formula": "SQRT",
+        "Scale": 0.011,
+        "CellMode": "DISTANCE",
+        "Jitter": 0.6
+      }
+    ],
+    "Factors": [
+      0.75,
+      0.08,
+      0.06,
+      0.06
+    ]
+  },
+  "MapColor": "#9c8921",
+  "Weight": 20,
+  "SizeModifier": 0.6
+}

@@ -1,0 +1,19 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 20,
+      "ConvertedPin": true,
+      "SeedIndex": 20,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Tall_Cyan2",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "Parent": "Match_Soil_Dirt_And_Grass_With_Grass_Deep",
+      "Density": 0.001
+    }
+  ]
+}

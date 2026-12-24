@@ -1,0 +1,8 @@
+{
+  "Type": "OLD_SIMPLEX",
+  "Seed": "Grasslands-River-Noise",
+  "FractalMode": "OLDSCHOOL",
+  "Octaves": 1,
+  "Persistence": 0.1,
+  "Scale": 0.004
+}

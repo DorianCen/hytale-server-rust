@@ -1,0 +1,39 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Chalk_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Water_Green",
+          "SeedIndex": 0,
+          "Weight": 0.925
+        },
+        {
+          "Block": "Plant_Flower_Water_White",
+          "SeedIndex": 1,
+          "Weight": 0.075
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslands-Plains-Heightmap",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 2,
+          "Persistence": 0.35,
+          "Scale": 0.2
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      },
+      "Density": 0.05,
+      "OnWater": true
+    }
+  ]
+}

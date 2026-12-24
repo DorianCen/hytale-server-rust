@@ -1,0 +1,48 @@
+{
+  "Type": "BLEND",
+  "Alpha": "Blend_Outer",
+  "Normalize": [
+    0.1,
+    0.9
+  ],
+  "Thresholds": [
+    0.0,
+    1.0
+  ],
+  "Noise": [
+    {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "GRID",
+        "Seed": "CENTRAL-TEMPERATURE",
+        "OffsetY": 2750.0,
+        "ThicknessX": 0.0,
+        "ThicknessY": 0.5,
+        "Scale": 0.000085
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 350,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "CENTRAL-TEMPERATURE-WARP-1",
+              "Scale": 0.0006,
+              "Octaves": 2,
+              "Persistence": 0.35,
+              "Lacunarity": 2.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Type": "SIMPLEX",
+      "Seed": "TEMPERATURE",
+      "Octaves": 2,
+      "Lacunarity": 2.5,
+      "Persistence": 0.4,
+      "Scale": 0.00015
+    }
+  ]
+}

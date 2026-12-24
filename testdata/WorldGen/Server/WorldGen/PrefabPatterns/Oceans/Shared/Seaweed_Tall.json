@@ -1,0 +1,480 @@
+{
+  "GridGenerator": {
+    "Scale": 0.25,
+    "Density": 0.6,
+    "Jitter": 1
+  },
+  "ParentBlocks": "Match_Soils_And_Plant_Moss_Block_Green",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      80,
+      81
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "Oceans_Seaweed_Patches",
+      "Octaves": 3,
+      "Persistence": 0.5,
+      "Lacunarity": 2.5,
+      "Scale": 0.004
+    },
+    "Threshold": [
+      0,
+      0.15
+    ]
+  },
+  "Mask": "Replace_Seaweed_And_Rubble_With_Shell_Urchin",
+  "Biomes": [
+    {
+      "Biome": "Tile_Cold_Barren",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_010"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_011"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_012"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_013"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_014"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Cold_Cities",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_020"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_021"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_022"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_023"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_024"
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_025"
+        },
+        {
+          "SeedIndex": 6,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_026"
+        },
+        {
+          "SeedIndex": 7,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_027"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Cold_Kelp",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_010"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_011"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_012"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_013"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_014"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Cold_Sandy",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_010"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_011"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_012"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_013"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_014"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Island_Cold",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_010"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_011"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_012"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_013"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Winter.Seaweed_Winter_014"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Island_Temperate",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_010"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_011"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_012"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_013"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_014"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Island_Tropical",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_010"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_011"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_012"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_013"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_014"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Temperate_Barren",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_010"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_011"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_012"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_013"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_014"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Temperate_Kelp",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_010"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_011"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_012"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_013"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_014"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Temperate_Sandy",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_010"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_011"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_012"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_013"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_014"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Tempreate_Cities",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_020"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_021"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_022"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_023"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_024"
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_025"
+        },
+        {
+          "SeedIndex": 6,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_026"
+        },
+        {
+          "SeedIndex": 7,
+          "Prefab": "Plants.Seaweed.Normal.Seaweed_Normal_027"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Tropical_Barren",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_010"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_011"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_012"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_013"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_014"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Tropical_Cities",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_010"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_011"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_012"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_013"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_014"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Tropical_Kelp",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_010"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_011"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_012"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_013"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_014"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Tropical_Sandy",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_010"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_011"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_012"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_013"
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Seaweed.Arid.Seaweed_Arid_014"
+        }
+      ]
+    }
+  ]
+}

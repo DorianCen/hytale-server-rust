@@ -1,0 +1,92 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Savannah_Forest",
+      "Order": 0,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Plains_Boulders",
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Rubble_Sandstone",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Drylands-Savannah-Rocks",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Scale": 0.05,
+          "Jitter": 0.5,
+          "Density": [
+            0,
+            0.08
+          ]
+        },
+        "Threshold": [
+          0,
+          0.19
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 0.05
+    },
+    {
+      "Biome": "Tile_Scrub_Bushland",
+      "Order": 3,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Plains_Boulders",
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rubble_Sandstone",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Drylands-Savannah-Rocks",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Scale": 0.05,
+          "Jitter": 0.5,
+          "Density": [
+            0,
+            0.08
+          ]
+        },
+        "Threshold": [
+          0,
+          0.19
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 0.05
+    }
+  ]
+}

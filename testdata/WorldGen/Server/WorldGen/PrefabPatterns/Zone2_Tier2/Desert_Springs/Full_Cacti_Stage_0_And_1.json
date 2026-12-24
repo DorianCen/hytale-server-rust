@@ -1,0 +1,81 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Patterns-Cactus",
+    "Scale": 0.15,
+    "Density": 0.4,
+    "Jitter": 0.6
+  },
+  "ParentBlocks": "Match_Soil_Grass_Dry",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MULTIPLY",
+      "Noise": [
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Plateau-Clusters",
+          "CellMode": "DISTANCE",
+          "Formula": "INVERTED",
+          "DistanceRange": 1.0,
+          "Density": [
+            0,
+            0.2
+          ],
+          "Scale": 0.011,
+          "Jitter": 0.9,
+          "Normalize": 0.3
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Pattern-Monuments-Tier-2",
+          "Formula": "SQRT",
+          "Scale": 0.005,
+          "CellMode": "DISTANCE",
+          "Jitter": 0.6,
+          "Density": [
+            0,
+            1
+          ],
+          "Normalize": 0.4
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Caves-Density-Surface",
+          "Scale": 0.01501,
+          "Jitter": 0.4001,
+          "DistanceRange": 6,
+          "Formula": "INVERTED",
+          "Density": [
+            0.7501,
+            0.9999
+          ],
+          "Normalize": 0.5499
+        }
+      ]
+    },
+    "Threshold": [
+      0.5,
+      1
+    ]
+  },
+  "Mask": "Replace_Plants_And_Empty_With_Bramble_Dry_Twisted",
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Springs",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Cacti.Full.Stage_0.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Cacti.Full.Stage_1.*",
+          "Weight": 50
+        }
+      ]
+    }
+  ]
+}

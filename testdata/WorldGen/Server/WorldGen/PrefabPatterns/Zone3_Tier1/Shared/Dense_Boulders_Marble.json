@@ -1,0 +1,45 @@
+{
+  "GridGenerator": {
+    "Scale": 0.1,
+    "Density": 0.7,
+    "Jitter": 0.8
+  },
+  "ParentBlocks": "Match_Soil_Pebbles",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Tundra",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Marble.Large.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Tundra",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Marble.Large.*"
+        }
+      ]
+    }
+  ]
+}

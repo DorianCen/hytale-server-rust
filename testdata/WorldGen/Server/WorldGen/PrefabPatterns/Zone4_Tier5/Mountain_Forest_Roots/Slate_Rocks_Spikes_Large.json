@@ -1,0 +1,87 @@
+{
+  "GridGenerator": {
+    "Seed": "Forest_Burned_Trees",
+    "Scale": 0.055,
+    "Density": [
+      0.2,
+      0.32
+    ],
+    "Jitter": 0.5
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      134,
+      136,
+      165,
+      170
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Base",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.001
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "4554845555",
+          "Distance2Mode": "DIV",
+          "Formula": "INVERTED_SQUARED",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        }
+      ],
+      "Factors": [
+        0.75,
+        0.15,
+        0.1
+      ]
+    },
+    "Threshold": [
+      0.23,
+      0.4
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Forest_Roots",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Slate.Spikes.Large.*",
+          "Weight": 0.9
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Slate.Spikes.Small.*",
+          "Weight": 0.1
+        }
+      ]
+    }
+  ]
+}

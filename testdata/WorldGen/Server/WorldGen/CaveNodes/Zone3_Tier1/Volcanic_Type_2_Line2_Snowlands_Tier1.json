@@ -1,0 +1,49 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Volcanic.Type_2.Line2",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Volcanic_Type_2_Straight1_Snowlands_Tier1",
+        "Volcanic_Type_2_Straight2_Tier1"
+      ],
+      "Weights": [
+        50,
+        50
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Volcanic_Type_2_Straight1_Snowlands_Tier1",
+        "Volcanic_Type_2_Straight2_Tier1"
+      ],
+      "Weights": [
+        50,
+        50
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Radius": [
+    0
+  ],
+  "Length": [
+    10.5
+  ]
+}

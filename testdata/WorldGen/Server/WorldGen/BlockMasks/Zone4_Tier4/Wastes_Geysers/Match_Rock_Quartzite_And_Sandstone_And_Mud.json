@@ -1,0 +1,14 @@
+{
+  "Blocks": [
+    {
+      "Block": "Rock_Quartzite"
+    },
+    {
+      "Block": "Rock_Sandstone_Red"
+    },
+    {
+      "Block": "Soil_Mud_Dry"
+    }
+  ],
+  "Type": "Blocks"
+}

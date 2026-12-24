@@ -1,0 +1,35 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Caldera_Wastes_Grasslands",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rubble_Basalt",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Basalt_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Density": 0.2
+    }
+  ]
+}

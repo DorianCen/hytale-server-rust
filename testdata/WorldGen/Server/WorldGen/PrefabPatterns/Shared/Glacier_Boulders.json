@@ -1,0 +1,136 @@
+{
+  "GridGenerator": {
+    "Scale": 0.1,
+    "Density": 0.5,
+    "Jitter": 0.8
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      110,
+      111,
+      120,
+      121
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_All_For_Plant_Crop_Health3",
+  "Biomes": [
+    {
+      "Biome": "Custom_Cliffs_Glacier",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Frozenstone.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Glacier_Tier2",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Frozenstone.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Shore_Tier2",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Frozenstone.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Cliffs_Frozen",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Frozenstone.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Glacier_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Frozenstone.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Glacier_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Frozenstone.Small.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Shale.Ore.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Glacier_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Frozenstone.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Glacier_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Frozenstone.Small.*",
+          "Weight": 0.7
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Shale.Ore.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Shale.Ore_Health.*",
+          "Weight": 0.15
+        }
+      ]
+    }
+  ]
+}

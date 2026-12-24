@@ -1,0 +1,41 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Savannah_Boab",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Cactus_Ball_1",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Ball_Patches"
+          ]
+        },
+        "Threshold": [
+          0.775,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          120,
+          123
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 0.05
+    }
+  ]
+}

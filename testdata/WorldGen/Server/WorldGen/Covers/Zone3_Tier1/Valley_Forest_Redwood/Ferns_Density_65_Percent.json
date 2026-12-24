@@ -1,0 +1,47 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Forest_Redwood",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 50
+        },
+        {
+          "Block": "Plant_Fern_Forest",
+          "SeedIndex": 1,
+          "Weight": 50
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Cave"
+          ]
+        },
+        "Threshold": [
+          0.35,
+          0.55
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Needles_And_Grass",
+      "Density": 0.65
+    }
+  ]
+}

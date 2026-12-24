@@ -1,0 +1,9 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Deep.Type_6.Lava",
+  "Priority": 3,
+  "Environment": "Env_Zone2_Caves_Scrub",
+  "Prefab": [
+    "Cave.Nodes.Rock_Sandstone.Lava.*"
+  ]
+}

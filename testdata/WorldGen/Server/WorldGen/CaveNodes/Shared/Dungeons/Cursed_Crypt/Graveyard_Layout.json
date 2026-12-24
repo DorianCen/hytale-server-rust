@@ -1,0 +1,11 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Cursed_Crypt.Entrance_Graveyard.Graveyard_Layout",
+  "Children": [],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Graveyard",
+  "Prefab": [
+    "Dungeon.Cursed_Crypt.Entrance.Parts.Crypt_Entrance_Parts_Pathway_Spawner"
+  ],
+  "Mask": "Replace_All_For_Rock_Stone_With_Empty"
+}

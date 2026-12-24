@@ -1,0 +1,13 @@
+{
+  "Type": "CELL",
+  "Seed": "Pattern_Monuments",
+  "Formula": "SQRT",
+  "CellMode": "DISTANCE",
+  "DistanceRange": 0.2,
+  "Scale": 0.004,
+  "Jitter": 0.75,
+  "Density": [
+    0.015,
+    0.0625
+  ]
+}

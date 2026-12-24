@@ -1,0 +1,12 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    },
+    {
+      "Block": "Empty",
+      "Replace": false
+    }
+  ],
+  "Type": "Replacement"
+}

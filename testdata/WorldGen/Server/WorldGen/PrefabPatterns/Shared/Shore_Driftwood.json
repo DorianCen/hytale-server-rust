@@ -1,0 +1,97 @@
+{
+  "GridGenerator": {
+    "Scale": 0.067,
+    "Density": 0.25,
+    "Jitter": 1
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      119
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 5,
+      "Persistence": 0.5,
+      "Scale": 0.3
+    },
+    "Threshold": [
+      0.6,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Beach_Rocky_Tier1",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Driftwood.Cedar.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Driftwood.Redwood.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Beach_Tundra_Tier1",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Driftwood.Cedar.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Driftwood.Redwood.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Beach_Rocky_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Driftwood.Cedar.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Driftwood.Redwood.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Beach_Tundra_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Driftwood.Cedar.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Driftwood.Redwood.*"
+        }
+      ]
+    }
+  ]
+}

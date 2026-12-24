@@ -36,17 +36,27 @@ the built-in plugins that register the block tick / farming codec variants
 `builtin/adventure/Farming`, `builtin/adventure/WorldLocationCondition`) are packaged
 into jars as well.
 
+The build-299 worldgen dumpers (`Phase2Dumper`, `LoaderDumper`, `ChunkDumper`,
+`WorldGenSupport`, plus the T84/T85 `ChunkPacketDumper` and `StorageDumper`) live
+in `src/build299/java/` and are compiled with `-Pbuild299` (auto-selected by
+`run.sh` for `builtin/WorldGenerator`). `Phase2Dumper`, `LoaderDumper` and
+`ChunkDumper` implement the asset-graph `zoom.json`, `climate.json`,
+`loader.json` and `chunks.json` dumps through
+`HytaleAssetsWorldGenProvider("Default")`; `WorldGenStoresBootstrap` registers
+all twelve `Server/WorldGen` stores during the shared `RegistryDumper.boot`.
+`run.sh` defaults the build-299 world directory to `testdata/WorldGen` (the
+6,199-JSON + 5-PNG Default-closure fixture) while the Java oracle itself always reads
+the full `Assets/Assets.zip` + `Assets/extracted` pack. See
+`testdata/golden/README.md` for exact provenance (source commit
+`57ef9e20b47be7c890c0044e8c8b646c3873c9f1`), output sizes and schemas.
+
 The old folder-worldgen dumpers (`ChunkDumper`, `ChunkPacketDumper`, `ChunkProbe`,
-`LoaderDumper`, `Phase2Dumper`, legacy `StorageDumper`) live in the separate source
-set `src/worldgen/java/` because they depend on the archived JSON-loader APIs. They
-are compiled with `-Pworldgen` (auto-selected by `run.sh` when pointing at the
-archived checkout) and fall back to reflective invocation in `GoldenDumper`; on the
-build-299 source the default build writes the five non-worldgen JSONs and skips
-`zoom/climate/loader/chunks` until T82 ports the worldgen dumpers to the asset graph.
-The build-299 storage fixture uses the separate `src/build299/java/` source set
-(`-Pbuild299`, auto-selected by `run.sh` for `builtin/WorldGenerator`) and does not
-depend on the old generator API. Override with `DUMPER_WITH_WORLDGEN=1` or
-`DUMPER_WITH_WORLDGEN=0` if needed.
+`LoaderDumper`, `Phase2Dumper`, legacy `StorageDumper`) remain in the separate
+source set `src/worldgen/java/` because they depend on the archived JSON-loader
+APIs. They are compiled with `-Pworldgen` (auto-selected by `run.sh` when pointing
+at the archived checkout) and consume the versioned
+`testdata/legacy/build258/Default` fixture. Override the enabled worldgen dumps
+with `DUMPER_WITH_WORLDGEN=1` or `DUMPER_WITH_WORLDGEN=0` if needed.
 
 ## Run
 
@@ -288,12 +298,14 @@ stale or hand-edited golden file is caught. This is the gate referenced in
 `NEXT_STEPS.md` and `ARCHITECTURE.md` §6.
 
 The canonical dump runs the asset pipeline with `common.parallelism=1`
-(`DUMPER_PARALLELISM=1`, the default). The chunk dump uses the vanilla
-provider label `SeedString("ChunkGenerator")`; `DUMPER_LOADER_SEED=<label>`
-overrides it (e.g. to reproduce the earlier per-seed convention). `run.sh` accepts
-`DUMPER_PARALLELISM=<n>` for the registry-order investigation: with parallel
-decode, a few sibling block ids (and `Lava`/`Tar`) swap between runs — see
-the `meta` block of `registries.json` and `REMAINING.md` §6.
+(`DUMPER_PARALLELISM=1`, the default). The build-299 chunk dump uses the
+vanilla provider seed label `SeedString("ChunkGenerator")`; the archived
+folder-worldgen chunk dumper additionally accepts
+`DUMPER_LOADER_SEED=<label>` (e.g. to reproduce the earlier per-seed
+convention). `run.sh` accepts `DUMPER_PARALLELISM=<n>` for the
+registry-order investigation: with parallel decode, a few sibling block ids
+(and `Lava`/`Tar`) swap between runs — see the `meta` block of
+`registries.json` and `REMAINING.md` §6.
 
 ## Layout
 
@@ -325,9 +337,28 @@ the `meta` block of `registries.json` and `REMAINING.md` §6.
   player and chunk probes against one save (no fixture is written).
 - `src/main/java/com/hypixel/hytale/tools/golden/GoldenDumper.java` – the dumper
   (math/noise dumps).
-- `src/main/java/com/hypixel/hytale/tools/golden/Phase2Dumper.java` – the Phase-2
-  dumps (`zoom.json`, `climate.json`): the Default world mask and the procedural
-  climate mask, loaded through the real Java loaders.
+- `src/build299/java/com/hypixel/hytale/tools/golden/Phase2Dumper.java` – the
+  build-299 Phase-2 dumps (`zoom.json`, `climate.json`): the Default world
+  climate mask and climate graph/noise from `Server/WorldGen/Worlds/Default.json`
+  + `ClimateMasks/Continents.json`.
+- `src/build299/java/com/hypixel/hytale/tools/golden/WorldGenStoresBootstrap.java`
+  – registers the twelve `Server/WorldGen` asset stores for the shared
+  `RegistryDumper.boot` (including the minimal `TaskRegistry` stub).
+- `src/build299/java/com/hypixel/hytale/tools/golden/WorldGenSupport.java` – shared
+  build-299 worldgen boot (`RegistryDumper.boot`, `AssetModule`/chunk component
+  stubs), `HytaleAssetsWorldGenProvider` construction and `WorkItem` runner.
+- `src/build299/java/com/hypixel/hytale/tools/golden/LoaderDumper.java` – the
+  build-299 `loader.json`: `WorldGenMembershipSnapshot` asset inventory,
+  statistics and memberships, provider metadata, built generator graph and
+  per-seed unique-zone/spawn/unique-prefab/zone-biome-height-tint-environment
+  samples.
+- `src/build299/java/com/hypixel/hytale/tools/golden/ChunkDumper.java` – the
+  build-299 `chunks.json`: seeds `0/1/42` × chunks `(0,0),(4,-5),(-27,8)`
+  through the real `ChunkGeneratorExecution`, column run-length encoded with
+  tint/biome/zone/environment/block/fluid/priority and debug references.
+- `src/worldgen/java/com/hypixel/hytale/tools/golden/Phase2Dumper.java`,
+  `LoaderDumper.java`, `ChunkDumper.java` – the archived build-258 folder
+  dumpers, used only with `-Pworldgen` and `testdata/legacy/build258/Default`.
 - `src/main/java/com/hypixel/hytale/tools/golden/RegistryDumper.java` – the registry
   dump (`registries.json`): the real block / fluid / environment registries of the
   base-game asset pack, produced by running the vanilla CoreServer asset pipeline
@@ -365,14 +396,6 @@ the `meta` block of `registries.json` and `REMAINING.md` §6.
 - `src/main/java/com/hypixel/hytale/tools/golden/ChunkStoreBootstrap.java` –
   shared minimal `AssetModule`/`LegacyModule` boot and `ChunkStore` component
   registration used by `StorageDumper` and `WorldStorageProbe`.
-- `src/main/java/com/hypixel/hytale/tools/golden/LoaderDumper.java` – the loader-chain
-  dump (`loader.json`): the real Default-world `ChunkGeneratorJsonLoader` walk
-  (zone requirements, seed chains, caves, biome containers) for the fixed seeds.
-- `src/main/java/com/hypixel/hytale/tools/golden/ChunkDumper.java` – the full chunk
-  dump (`chunks.json`): the real `ChunkGeneratorExecution.execute` for the fixed
-  seed/chunk grid, run-length encoded per column. `ChunkProbe.java` runs only this
-  dump for fast iteration
-  (`java -cp <cp> com.hypixel.hytale.tools.golden.ChunkProbe <outDir> <worldDir> <repoRoot>`).
 - `src/main/java/com/hypixel/hytale/tools/golden/NpcDumper.java` – the NPC
   navigation/steering/expression/damage fixture
   (`testdata/golden/server/npc/npc.json`): the real `SearchDirections` tables

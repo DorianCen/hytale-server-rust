@@ -1,0 +1,23 @@
+{
+  "Type": "MULTIPLY",
+  "Noise": [
+    {
+      "Type": "SIMPLEX",
+      "Octaves": 2,
+      "Persistence": 0.3,
+      "Scale": 0.09
+    },
+    {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Grasslands-Height-Threshold",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "INVERTED",
+      "Octaves": 4,
+      "Persistence": 0.3,
+      "Scale": 0.02,
+      "Normalize": [
+        0.55
+      ]
+    }
+  ]
+}

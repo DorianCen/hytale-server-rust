@@ -1,0 +1,46 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Block_Green"
+        },
+        {
+          "Block": "Plant_Moss_Rug_Green"
+        },
+        {
+          "Block": "Plant_Moss_Cave_Green"
+        },
+        {
+          "Block": "Plant_Moss_Wall_Green"
+        },
+        {
+          "Block": "Rock_Stone_Stalactite_Large"
+        },
+        {
+          "Block": "Rock_Stone_Stalactite_Small"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Orange"
+        },
+        {
+          "Block": "Rock_Crystal_Blue_Medium"
+        },
+        {
+          "Block": "Rock_Crystal_Blue_Small"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

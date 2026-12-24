@@ -1,0 +1,48 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Level_2.Turn_T.Turn_T_007",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Turn_T_008_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -11,
+        0,
+        -10
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Spacer_002_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        0,
+        0,
+        1
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Shale.Level_2.Turn_T.*"
+  ],
+  "Mask": "Replace_All",
+  "MaskCacheKey": "Zones.Zone3_Tier2.Cave.Dungeons.Mask"
+}

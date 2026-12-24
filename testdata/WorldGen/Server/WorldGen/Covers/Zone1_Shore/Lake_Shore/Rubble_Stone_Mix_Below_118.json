@@ -1,0 +1,48 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Shore",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Stone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 5,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          117,
+          118
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Gravel_Soils_And_Stone_With_Mossy",
+      "Density": 0.2
+    }
+  ]
+}

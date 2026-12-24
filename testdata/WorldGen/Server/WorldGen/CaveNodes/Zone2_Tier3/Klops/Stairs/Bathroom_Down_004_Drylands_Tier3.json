@@ -1,0 +1,31 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Stairs.Bathroom.Down_004",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Bathroom_001_Drylands_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        2,
+        -6,
+        -4
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Dry.Stairs.004.*"
+  ],
+  "Mask": "Replace_Ores_And_Soils",
+  "MaskCacheKey": "Zones.Zone2_Tier3.Cave.Klops.Mask"
+}

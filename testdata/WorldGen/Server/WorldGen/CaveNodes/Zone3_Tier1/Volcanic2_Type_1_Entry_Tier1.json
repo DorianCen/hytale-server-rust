@@ -1,0 +1,58 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Volcanic2.Type_1.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Volcanic2_Type_1_Line1_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        74
+      ],
+      "YawAdd": [
+        269
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 1,
+      "Node": [
+        "Volcanic2_Type_1_Line1_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        65
+      ],
+      "YawAdd": [
+        93
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Nodes.Rock_Shale.Volcanic2_Over.*"
+  ]
+}

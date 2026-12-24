@@ -1,0 +1,329 @@
+{
+  "GridGenerator": {
+    "Seed": "Pattern_Monuments",
+    "Scale": 0.005,
+    "Density": [
+      0.1875,
+      0.25
+    ],
+    "Jitter": 0.75
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      112,
+      113,
+      124,
+      125
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_All_For_Rock_Stone_Brick_Smooth_Half",
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Birch",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Flower",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Aspen",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Gully",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier2",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Tallgrass",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallsgrass",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Autumn",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Azure",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Moss",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Swamp_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier3",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_River_Forest_Autumn",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Frozen",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass_Cold.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Tundra",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass_Cold.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass_Cold.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Tundra",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass_Cold.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Frozen",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Snow.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Frozen_Light",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Snow.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Frozen_Frost",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Snow.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Frozen",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Snow.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Frozen_Light",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Snow.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen_Frost",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Snow.*"
+        }
+      ]
+    }
+  ]
+}

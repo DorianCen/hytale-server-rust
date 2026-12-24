@@ -1,0 +1,49 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Autumn",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.7
+        },
+        {
+          "Block": "Rubble_Stone_Medium",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_River"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Dirt",
+      "Density": 0.15
+    }
+  ]
+}

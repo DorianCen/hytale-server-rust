@@ -1,0 +1,31 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Plains_Shire",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Winter_Tall",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.5
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Cold",
+      "Density": 0.1
+    }
+  ]
+}

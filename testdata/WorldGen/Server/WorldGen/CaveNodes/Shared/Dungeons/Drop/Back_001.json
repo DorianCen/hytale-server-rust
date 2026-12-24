@@ -1,0 +1,39 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon.Drop.Ends.Back.Back_001",
+  "Children": [
+    {
+      "$Comment": "Back",
+      "SeedIndex": 0,
+      "Node": [
+        "JunctionRoom_B_001",
+        "JunctionRoom_B_002",
+        "JunctionRoom_B_003",
+        "JunctionRoom_B_004",
+        "JunctionRoom_B_005"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -4,
+        -10,
+        -8
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Sandstone.System_0.Drop.Ends.Back.*"
+  ],
+  "Mask": "Replace_Soils_And_Ores",
+  "MaskCacheKey": "Zones.Zone2_Tier1.Cave.Dungeons.Dungeon.Mask"
+}

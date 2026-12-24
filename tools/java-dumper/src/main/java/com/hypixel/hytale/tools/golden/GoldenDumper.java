@@ -104,6 +104,9 @@ public final class GoldenDumper {
         final Path repoRoot = args.length > 2
             ? Path.of(args[2]).toAbsolutePath().normalize()
             : output.toAbsolutePath().getParent().getParent();
+        // Build-299 worldgen dumpers derive the pack root when invoked with
+        // their retained single/dual-path signatures.
+        System.setProperty("hytale.dumper.repoRoot", repoRoot.toString());
 
         try {
             write(output.resolve("fastrandom.json"), dumpFastRandom());
@@ -119,32 +122,30 @@ public final class GoldenDumper {
             // committed registries (and every chunk golden) were generated with.
             writeText(output.resolve("registries.json"), RegistryDumper.dumpRegistries(repoRoot));
 
-            // Phase 2 / 7d / 8 depend on the old WorldGenerator source tree,
-            // which no longer exists in build 299. Those dumpers live in the
-            // optional src/worldgen/java source set; when they were not
-            // compiled (the default) they are invoked reflectively and skipped.
+            // Worldgen dumpers come from one of the optional source sets:
+            // build-299 src/build299/java (asset graph) or the archived
+            // src/worldgen/java (folder worldgen). Invoke reflectively so the
+            // main source set compiles without either profile.
             if (worldGenDumpsEnabled()) {
-                // Phase 2: world mask (zoom) + procedural climate mask.
+                // Phase 2: world mask (zoom) + climate graph/noise samples.
                 writeText(output.resolve("zoom.json"),
                     invokeWorldGenDump("Phase2Dumper", "dumpZoom", new Class<?>[]{Path.class}, worldDir));
                 writeText(output.resolve("climate.json"),
                     invokeWorldGenDump("Phase2Dumper", "dumpClimate", new Class<?>[]{Path.class}, worldDir));
 
-                // Phase 7d: the real world-loader chain over the world folder
-                // (mask pick, file contexts, zone summary, caves, biome containers).
+                // Phase 7d: world graph / loader summary (asset-backed in build 299).
                 writeText(output.resolve("loader.json"),
                     invokeWorldGenDump("LoaderDumper", "dumpLoader",
                         new Class<?>[]{Path.class, Path.class}, worldDir, repoRoot));
 
-                // Phase 8: the real per-chunk world generation (the vanilla
-                // ChunkGenerator over the real Default world).
+                // Phase 8: real per-chunk world generation (HytaleAssets Default).
                 writeText(output.resolve("chunks.json"),
                     invokeWorldGenDump("ChunkDumper", "dumpChunks",
                         new Class<?>[]{Path.class, Path.class}, worldDir, repoRoot));
             } else {
                 REAL_ERR.println("GoldenDumper: skipping worldgen golden dumps "
                     + "(zoom.json, climate.json, loader.json, chunks.json); "
-                    + "compile the optional src/worldgen/java source set to enable them");
+                    + "compile -Pbuild299 or -Pworldgen to enable them");
             }
         } catch (Throwable t) {
             // The CoreServer boot replaces System.err with a logger stream, so

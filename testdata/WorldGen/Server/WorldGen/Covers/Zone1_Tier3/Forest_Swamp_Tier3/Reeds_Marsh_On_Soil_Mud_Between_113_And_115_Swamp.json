@@ -1,0 +1,47 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Swamp_Tier3",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Reeds_Marsh",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Swamp-Reeds",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 5,
+          "Persistence": 0.6,
+          "Scale": 0.07
+        },
+        "Threshold": [
+          0.54,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Mud",
+      "Density": 0.3
+    }
+  ]
+}

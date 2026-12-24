@@ -1,0 +1,115 @@
+{
+  "Name": "Snowlands_Klops",
+  "SeedName": "Snowlands_Klops",
+  "Entry": "Klops_Entry_Snowlands_Tier2",
+  "EntryPoints": {
+    "Seed": "Caves-Klops",
+    "Scale": 0.0027,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.4
+  },
+  "Pitch": 0,
+  "Depth": 60,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "OLD_SIMPLEX",
+            "Seed": "Grasslands-River-Noise",
+            "FractalMode": "OLDSCHOOL",
+            "Formula": "INVERTED_RIDGED",
+            "Octaves": 1,
+            "Persistence": 0.1,
+            "Scale": 0.004
+          },
+          {
+            "Type": "OLD_SIMPLEX",
+            "Seed": "Grasslands-Base",
+            "FractalMode": "OLDSCHOOL",
+            "Formula": "INVERTED",
+            "Octaves": 3,
+            "Persistence": 0.4,
+            "Scale": 0.002,
+            "Normalize": [
+              0.45,
+              0.6
+            ]
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Formula": "INVERTED_SQRT",
+            "Scale": 0.025,
+            "CellMode": "DISTANCE",
+            "Jitter": 0.6
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Formula": "INVERTED_SQRT",
+            "Scale": 0.011,
+            "CellMode": "DISTANCE",
+            "Jitter": 0.6
+          }
+        ],
+        "Factors": [
+          0.65,
+          0.2,
+          0.075,
+          0.075
+        ],
+        "Normalize": [
+          0.38,
+          0.7
+        ]
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 15,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Octaves": 3,
+              "Persistence": 0.6,
+              "Scale": 0.006
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0.79,
+      1
+    ]
+  },
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 10
+  },
+  "Environment": "Env_Zone3_Caves",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone3_Tier2",
+      "Order": 6,
+      "ConvertedPin": true
+    }
+  ]
+}

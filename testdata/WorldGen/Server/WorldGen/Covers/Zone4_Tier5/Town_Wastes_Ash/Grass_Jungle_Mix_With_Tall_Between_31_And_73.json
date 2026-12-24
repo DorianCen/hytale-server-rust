@@ -1,0 +1,53 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Town_Wastes_Ash",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Jungle_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Grass_Jungle",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base-Tint",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          72,
+          73
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_Grass_Before_Deep",
+      "Density": 0.5
+    }
+  ]
+}

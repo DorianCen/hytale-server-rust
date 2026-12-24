@@ -1,0 +1,51 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Swamp_Tier4",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Reeds_Water",
+          "SeedIndex": 0,
+          "Weight": 0.65
+        },
+        {
+          "Block": "Plant_Reeds_Poison",
+          "SeedIndex": 1,
+          "Weight": 0.35
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Moss_Noise",
+          "CellMode": "DISTANCE",
+          "Density": [
+            0,
+            0.4
+          ],
+          "Scale": 0.12
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          129,
+          130
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Burnt",
+      "Density": 0.65
+    }
+  ]
+}

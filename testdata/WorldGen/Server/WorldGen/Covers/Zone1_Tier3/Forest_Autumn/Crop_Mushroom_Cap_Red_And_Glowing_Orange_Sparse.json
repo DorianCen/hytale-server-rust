@@ -1,0 +1,47 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Autumn",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Red",
+          "SeedIndex": 0,
+          "Weight": 70
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Orange",
+          "SeedIndex": 1,
+          "Weight": 30
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Autumn"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Leaves_And_Grass",
+      "Density": 0.3
+    }
+  ]
+}

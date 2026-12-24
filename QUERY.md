@@ -190,7 +190,7 @@ For search use cases (the explorer's ring search, T24) this is the sizing rule:
 cargo run --release -p worldgen-cli --bin feature_query_bench -- [world-dir] [seed]
 ```
 
-Defaults: `testdata/Default`, seed 0. Release only — the probe prints a warning
+Defaults: `testdata/legacy/build258/Default`, seed 0. Release only — the probe prints a warning
 when built in debug. It loads the generator once, warms it on a disjoint 64×64
 rect near (4096, 4096), then measures one `features_in` call per square rect
 (256, 512, 1024, 2048, 5000, 10,000 blocks), printing

@@ -1,0 +1,26 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    },
+    {
+      "Block": "Empty",
+      "Replace": false
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Quartzite"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Rock_Stone"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

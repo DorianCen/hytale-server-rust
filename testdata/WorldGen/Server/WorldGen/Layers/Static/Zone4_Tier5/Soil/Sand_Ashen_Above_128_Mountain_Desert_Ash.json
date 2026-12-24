@@ -1,0 +1,181 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "DirectEntry": true,
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Sand_Ashen"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Cell_Noise",
+          "CellMode": "NOISE_LOOKUP",
+          "Scale": 0.25,
+          "NoiseLookup": {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "SIMPLEX",
+                "Seed": "Firelands-Base",
+                "Formula": "INVERTED",
+                "Octaves": 3,
+                "Persistence": 0.4,
+                "Scale": 0.004,
+                "Normalize": [
+                  0.06,
+                  0.7
+                ]
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "4554845555",
+                "Distance2Mode": "DIV",
+                "Formula": "INVERTED_SQUARED",
+                "Octaves": 2,
+                "Persistence": 0.3,
+                "Scale": 0.032
+              },
+              {
+                "Type": "DISTORTED",
+                "Noise": {
+                  "Type": "DISTANCE",
+                  "Seed": "Firelands_Biomes_Pattern",
+                  "DistanceMode": "NATURAL",
+                  "Distance2Mode": "DIV",
+                  "Scale": 0.012,
+                  "Jitter": 0.711
+                },
+                "Randomizer": {
+                  "Generators": [
+                    {
+                      "Amplitude": 10,
+                      "Noise": {
+                        "Type": "SIMPLEX",
+                        "Seed": "Firelands-Hills",
+                        "Octaves": 4,
+                        "Persistence": 0.3,
+                        "Scale": 0.032
+                      }
+                    }
+                  ]
+                },
+                "Normalize": [
+                  0.75,
+                  1
+                ]
+              }
+            ],
+            "Factors": [
+              0.76,
+              0.14,
+              0.1
+            ]
+          },
+          "Normalize": [
+            0.1,
+            0.82
+          ]
+        },
+        "Threshold": [
+          0.55,
+          1
+        ]
+      },
+      "Min": 128,
+      "Max": 255
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Cell_Noise",
+      "CellMode": "NOISE_LOOKUP",
+      "Scale": 0.25,
+      "NoiseLookup": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Firelands-Base",
+            "Formula": "INVERTED",
+            "Octaves": 3,
+            "Persistence": 0.4,
+            "Scale": 0.004,
+            "Normalize": [
+              0.06,
+              0.7
+            ]
+          },
+          {
+            "Type": "DISTANCE",
+            "Seed": "4554845555",
+            "Distance2Mode": "DIV",
+            "Formula": "INVERTED_SQUARED",
+            "Octaves": 2,
+            "Persistence": 0.3,
+            "Scale": 0.032
+          },
+          {
+            "Type": "DISTORTED",
+            "Noise": {
+              "Type": "DISTANCE",
+              "Seed": "Firelands_Biomes_Pattern",
+              "DistanceMode": "NATURAL",
+              "Distance2Mode": "DIV",
+              "Scale": 0.012,
+              "Jitter": 0.711
+            },
+            "Randomizer": {
+              "Generators": [
+                {
+                  "Amplitude": 10,
+                  "Noise": {
+                    "Type": "SIMPLEX",
+                    "Seed": "Firelands-Hills",
+                    "Octaves": 4,
+                    "Persistence": 0.3,
+                    "Scale": 0.032
+                  }
+                }
+              ]
+            },
+            "Normalize": [
+              0.75,
+              1
+            ]
+          }
+        ],
+        "Factors": [
+          0.76,
+          0.14,
+          0.1
+        ]
+      },
+      "Normalize": [
+        0.1,
+        0.82
+      ]
+    },
+    "Threshold": [
+      0.55,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Desert_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

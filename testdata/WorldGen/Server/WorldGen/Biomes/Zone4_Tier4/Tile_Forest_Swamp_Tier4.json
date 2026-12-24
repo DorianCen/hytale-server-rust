@@ -1,0 +1,215 @@
+{
+  "Type": "Tile",
+  "SeedName": "Forest_Swamp",
+  "Zones": [
+    {
+      "Zone": "Zone4_Tier4",
+      "Order": 2,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      123,
+      130,
+      138,
+      170
+    ],
+    "Values": [
+      1,
+      0.82,
+      0.4,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Basalt"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "687043",
+          "Weight": 0.72
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "836e30",
+          "Weight": 0.28
+        }
+      ],
+      "Noise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Firelands-Canyons",
+            "Formula": "INVERTED_RIDGED_FIX",
+            "Octaves": 2,
+            "Persistence": 0.3,
+            "Scale": 0.006
+          },
+          {
+            "Type": "DISTANCE",
+            "Seed": "Lava_Cracks",
+            "DistanceMode": "NATURAL",
+            "DistanceRange": [
+              1,
+              3
+            ],
+            "Distance2Mode": "DIV",
+            "Scale": 0.05
+          }
+        ],
+        "Factors": [
+          0.85,
+          0.15
+        ]
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone4_Crucible",
+          "Weight": 1
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone4_Villages_Swamp"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments_Villages"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 100,
+      "Max": [
+        114,
+        129
+      ],
+      "MaxNoise": {
+        "Type": "DISTORTED",
+        "Noise": {
+          "Type": "DISTANCE",
+          "Seed": "Firelands_Biomes_Pattern",
+          "DistanceMode": "NATURAL",
+          "Distance2Mode": "DIV",
+          "Formula": "INVERTED",
+          "Scale": 0.003,
+          "Jitter": 0.711
+        },
+        "Randomizer": {
+          "Generators": [
+            {
+              "Amplitude": 30,
+              "Noise": {
+                "Type": "SIMPLEX",
+                "Seed": "Firelands-Hills",
+                "Octaves": 4,
+                "Persistence": 0.3,
+                "Scale": 0.008
+              }
+            }
+          ]
+        },
+        "Normalize": [
+          0.1,
+          0.18
+        ]
+      }
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "MAX",
+    "Noise": [
+      {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Firelands-Base",
+            "Formula": "INVERTED",
+            "Octaves": 3,
+            "Persistence": 0.4,
+            "Scale": 0.001
+          },
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Firelands-Hills",
+            "Octaves": 4,
+            "Persistence": 0.3,
+            "Scale": 0.008
+          }
+        ],
+        "Factors": [
+          0.6,
+          0.4
+        ],
+        "Normalize": [
+          0,
+          1.12
+        ]
+      },
+      {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Firelands-Canyons",
+            "Formula": "INVERTED_RIDGED_FIX",
+            "Octaves": 2,
+            "Persistence": 0.3,
+            "Scale": 0.006
+          },
+          {
+            "Type": "DISTANCE",
+            "Seed": "Lava_Cracks",
+            "DistanceMode": "NATURAL",
+            "DistanceRange": [
+              1,
+              3
+            ],
+            "Distance2Mode": "DIV",
+            "Scale": 0.05
+          }
+        ],
+        "Factors": [
+          0.8,
+          0.2
+        ],
+        "Normalize": [
+          0.5,
+          1
+        ]
+      }
+    ]
+  },
+  "MapColor": "#503e30",
+  "Weight": 30
+}

@@ -1,0 +1,244 @@
+{
+  "Type": "Custom",
+  "SeedName": "Mountain_Forest_Ghost",
+  "Zones": [
+    {
+      "Zone": "Zone4_Tier4",
+      "Order": 17,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      141,
+      143,
+      154,
+      184,
+      230,
+      250,
+      255
+    ],
+    "Values": [
+      1,
+      0.6,
+      0.4,
+      0.28,
+      0.2,
+      0.1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Volcanic"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "62626C",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "595F6D",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Base-Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone4_Forests"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone4_Encounters_Forest"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone4_Villages_Forests"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments_Villages"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "Fade": {
+    "FadeStart": 5,
+    "FadeLength": 100,
+    "TerrainStart": -80,
+    "TerrainLength": 200,
+    "FadeHeightmap": 1
+  },
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Firelands-Base",
+        "Formula": "INVERTED",
+        "Octaves": 3,
+        "Persistence": 0.4,
+        "Scale": 0.001,
+        "Normalize": [
+          0.06,
+          0.7
+        ]
+      },
+      {
+        "Type": "DISTANCE",
+        "Seed": "5683568",
+        "Distance2Mode": "DIV",
+        "Formula": "INVERTED_SQUARED",
+        "Octaves": 2,
+        "Persistence": 0.3,
+        "Scale": 0.025
+      },
+      {
+        "Type": "DISTANCE",
+        "Seed": "4554845555",
+        "Distance2Mode": "DIV",
+        "Formula": "INVERTED_SQUARED",
+        "Octaves": 2,
+        "Persistence": 0.3,
+        "Scale": 0.008
+      },
+      {
+        "Type": "DISTORTED",
+        "Noise": {
+          "Type": "DISTANCE",
+          "Seed": "Firelands_Biomes_Pattern",
+          "DistanceMode": "NATURAL",
+          "Distance2Mode": "DIV",
+          "Scale": 0.003,
+          "Jitter": 0.711
+        },
+        "Randomizer": {
+          "Generators": [
+            {
+              "Amplitude": 30,
+              "Noise": {
+                "Type": "SIMPLEX",
+                "Seed": "Firelands-Hills",
+                "Octaves": 4,
+                "Persistence": 0.3,
+                "Scale": 0.008
+              }
+            }
+          ]
+        },
+        "Normalize": [
+          0.75,
+          1
+        ]
+      }
+    ],
+    "Factors": [
+      0.76,
+      0.02,
+      0.12,
+      0.1
+    ]
+  },
+  "MapColor": "#67787e",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Base",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.001
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "4554845555",
+          "Distance2Mode": "DIV",
+          "Formula": "INVERTED_SQUARED",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        }
+      ],
+      "Factors": [
+        0.75,
+        0.15,
+        0.1
+      ]
+    },
+    "Threshold": [
+      0,
+      0.43
+    ],
+    "BiomeMask": [
+      "Forest_Ghost"
+    ],
+    "Priority": 50
+  }
+}

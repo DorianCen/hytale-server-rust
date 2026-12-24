@@ -1,0 +1,37 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Shire",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Short_Yellow",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Moss_Rug_Yellow",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.67,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pathway_And_Grass",
+      "Density": 0.35
+    }
+  ]
+}

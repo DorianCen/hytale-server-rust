@@ -42,6 +42,7 @@
 //!   timings live in `StageTimings` / `WorldGenStats` instead.
 //! * **`new Random()` is `FastRandom::new(0)`** — every node is reseeded
 //!   before the shape is populated, so the initial state is unobservable.
+use std::cell::RefCell;
 use std::rc::Rc;
 
 use hytale_math::chunk_util;
@@ -58,6 +59,7 @@ use crate::cave::element::cave_element::CaveElement;
 use crate::cave::element::cave_node::CaveNode;
 use crate::cave::element::cave_prefab::CavePrefab;
 use crate::cave::prefab::cave_prefab_supplier::CavePrefabSupplier;
+use crate::chunk::cave_surface_height_tracker::CaveSurfaceHeightStatistics;
 use crate::chunk::chunk_generator_execution::ChunkGeneratorExecution;
 use crate::prefab::prefab_paste_util::PrefabPasteBuffer;
 use crate::prefab::prefab_rotation::PrefabRotation;
@@ -65,13 +67,44 @@ use crate::util::bounds::IChunkBounds;
 use crate::util::condition::BlockMaskCondition;
 use crate::zone::zone::Zone;
 
+thread_local! {
+    /// Java `CavePopulator.LAST_SURFACE_HEIGHT_STATISTICS`.
+    static LAST_SURFACE_HEIGHT_STATISTICS: RefCell<Option<CaveSurfaceHeightStatistics>> =
+        const { RefCell::new(None) };
+}
+
 /// Java `public class CavePopulator`.
 pub struct CavePopulator;
 
 impl CavePopulator {
+    /// Java `CavePopulator.LIVE_SURFACE_HEIGHT_PROPERTY`.
+    pub const LIVE_SURFACE_HEIGHT_PROPERTY: &'static str =
+        "hytale.worldgen.cave.live-surface-height";
+    /// Java `CavePopulator.SURFACE_HEIGHT_STATISTICS_PROPERTY`.
+    pub const SURFACE_HEIGHT_STATISTICS_PROPERTY: &'static str =
+        "hytale.worldgen.cave.surface-height-statistics";
+
     /// Java `public static void populate(int seed, @Nonnull
     /// ChunkGeneratorExecution execution)`.
     pub fn populate(seed: i32, execution: &mut ChunkGeneratorExecution) {
+        let tracker_enabled = property_bool(Self::LIVE_SURFACE_HEIGHT_PROPERTY, true);
+        let collect_statistics = property_bool(Self::SURFACE_HEIGHT_STATISTICS_PROPERTY, false);
+        Self::populate_with_tracking(seed, execution, tracker_enabled, collect_statistics);
+    }
+
+    /// [`populate`](Self::populate) with explicit tracking flags (the Java
+    /// system properties are read by `populate`).
+    pub fn populate_with_tracking(
+        seed: i32,
+        execution: &mut ChunkGeneratorExecution,
+        tracker_enabled: bool,
+        collect_statistics: bool,
+    ) {
+        if collect_statistics {
+            LAST_SURFACE_HEIGHT_STATISTICS.with(|slot| *slot.borrow_mut() = None);
+        }
+        execution.begin_cave_surface_height_tracking(tracker_enabled, collect_statistics);
+
         // Java iterates the live zone list of the chunk generator. The list is
         // cloned up front because the closure below mutates the execution.
         let zones: Vec<Rc<Zone>> = execution
@@ -104,6 +137,22 @@ impl CavePopulator {
                 );
             }
         }
+
+        let statistics = execution.end_cave_surface_height_tracking();
+        if collect_statistics {
+            LAST_SURFACE_HEIGHT_STATISTICS.with(|slot| *slot.borrow_mut() = Some(statistics));
+        }
+    }
+
+    /// Java `static CaveSurfaceHeightStatistics takeSurfaceHeightStatistics()`.
+    pub fn take_surface_height_statistics() -> CaveSurfaceHeightStatistics {
+        Self::try_take_surface_height_statistics()
+            .expect("No cave surface height statistics are available")
+    }
+
+    /// The non-panicking variant of [`take_surface_height_statistics`](Self::take_surface_height_statistics).
+    pub fn try_take_surface_height_statistics() -> Option<CaveSurfaceHeightStatistics> {
+        LAST_SURFACE_HEIGHT_STATISTICS.with(|slot| slot.borrow_mut().take())
     }
 
     /// Java `private static void run(int seed, double dx, double dz, @Nonnull
@@ -165,6 +214,8 @@ impl CavePopulator {
             for prefab in node.get_cave_prefabs() {
                 if prefab.get_bounds().intersects_chunk(chunk_x, chunk_z) {
                     Self::populate_prefab(seed, environment, execution, cave, node, &prefab);
+                    // A later cave entry can carve after this second-pass paste completes.
+                    execution.invalidate_cave_surface_heights();
                 }
             }
         }
@@ -182,9 +233,12 @@ impl CavePopulator {
     ) {
         random.set_seed(seed.wrapping_add(cave_node.get_seed_offset()) as i64);
         // Check if this node is inside this chunk
-        cave_node
-            .get_shape()
-            .populate_chunk(seed, execution, cave, cave_node, random);
+        let shape = cave_node.get_shape();
+        shape.populate_chunk(seed, execution, cave, cave_node, random);
+        // Prefab-shaped nodes paste in the carving loop and can precede later height queries.
+        if shape.is_prefab_shape() {
+            execution.invalidate_cave_surface_heights();
+        }
 
         // Java: the benchmark block (`getBenchmark().registerCaveNode`) is
         // Phase-6 timing collection and is not ported.
@@ -339,4 +393,11 @@ fn generate_prefab_at(
     });
 
     crate::prefab::prefab_paste_util::generate(&buffer, rotation, paste_supplier, x, y, z, cx, cz);
+}
+
+fn property_bool(name: &str, default: bool) -> bool {
+    match std::env::var(name) {
+        Ok(value) => value.eq_ignore_ascii_case("true"),
+        Err(_) => default,
+    }
 }

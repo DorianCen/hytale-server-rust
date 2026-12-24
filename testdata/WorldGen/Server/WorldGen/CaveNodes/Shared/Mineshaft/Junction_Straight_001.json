@@ -1,0 +1,159 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Slope.Elevator.Junction_Straight.Straight_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Slope_Right_001",
+        "Slope_Left_001",
+        "Slope_Both_001",
+        "Slope_Normal_001"
+      ],
+      "Weights": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "Offset": [
+        0,
+        -13,
+        45
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left Front",
+      "SeedIndex": 1,
+      "Node": [
+        "Slope_Stage_02_Straight_009",
+        "Slope_Stage_02_Straight_Up_009",
+        "Slope_Stage_02_Stope_Above_009",
+        "Slope_Stage_02_Stope_Below_009",
+        "Slope_Stage_02_Room_009",
+        "Slope_Stage_02_Branch_Left_006",
+        "Slope_Stage_02_Slide_Left_006"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        17,
+        -4,
+        8
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left Back",
+      "SeedIndex": 2,
+      "Node": [
+        "Slope_Stage_02_Straight_012",
+        "Slope_Stage_02_Straight_Up_012",
+        "Slope_Stage_02_Stope_Above_012",
+        "Slope_Stage_02_Stope_Below_012",
+        "Slope_Stage_02_Room_012",
+        "Slope_Stage_02_Branch_Right_006",
+        "Slope_Stage_02_Slide_Right_006"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        17,
+        -4,
+        35
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right Front",
+      "SeedIndex": 3,
+      "Node": [
+        "Slope_Stage_02_Straight_012",
+        "Slope_Stage_02_Straight_Up_012",
+        "Slope_Stage_02_Stope_Above_012",
+        "Slope_Stage_02_Stope_Below_012",
+        "Slope_Stage_02_Room_012",
+        "Slope_Stage_02_Branch_Right_006",
+        "Slope_Stage_02_Slide_Right_006"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -17,
+        -4,
+        8
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right Back",
+      "SeedIndex": 4,
+      "Node": [
+        "Slope_Stage_02_Straight_009",
+        "Slope_Stage_02_Straight_Up_009",
+        "Slope_Stage_02_Stope_Above_009",
+        "Slope_Stage_02_Stope_Below_009",
+        "Slope_Stage_02_Room_009",
+        "Slope_Stage_02_Branch_Left_006",
+        "Slope_Stage_02_Slide_Left_006"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -17,
+        -4,
+        35
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Slope.Elevator.Junction_Straight.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

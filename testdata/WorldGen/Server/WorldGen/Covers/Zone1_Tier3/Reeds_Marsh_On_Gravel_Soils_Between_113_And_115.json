@@ -1,0 +1,86 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Moss",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Reeds_Marsh",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Short_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Gravel_Soils_And_Grass_With_Gravel",
+      "Density": 0.3
+    },
+    {
+      "Biome": "Custom_Lake_Swamp",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Reeds_Marsh",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Short_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Gravel_Soils_And_Grass_With_Gravel",
+      "Density": 0.3
+    }
+  ]
+}

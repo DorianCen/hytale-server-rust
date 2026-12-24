@@ -1,0 +1,140 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Rock_Shale",
+            "Repeat": [
+              51,
+              65
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "1",
+              "Octaves": 4,
+              "Persistence": 0.5,
+              "Scale": 0.025
+            }
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Rock_Basalt",
+            "Repeat": [
+              4,
+              12
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "1",
+              "Formula": "INVERTED",
+              "Octaves": 4,
+              "Persistence": 0.4,
+              "Scale": 0.025
+            }
+          },
+          {
+            "SeedIndex": 2,
+            "Block": "Rock_Stone",
+            "Repeat": [
+              0,
+              8
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.02,
+              "Normalize": [
+                0,
+                0.7
+              ]
+            }
+          },
+          {
+            "SeedIndex": 3,
+            "Block": "Rock_Basalt",
+            "Repeat": [
+              0,
+              6
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "2",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.02,
+              "Normalize": [
+                0,
+                0.5
+              ]
+            }
+          },
+          {
+            "SeedIndex": 4,
+            "Block": "Rock_Stone",
+            "Repeat": [
+              0,
+              4
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "2",
+              "Formula": "INVERTED",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.02,
+              "Normalize": [
+                0,
+                0.5
+              ]
+            }
+          },
+          {
+            "SeedIndex": 5,
+            "Block": "Rock_Basalt",
+            "Repeat": 25
+          }
+        ]
+      },
+      "Min": 0,
+      "Max": 255
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier1",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Village_Outlander_Shore_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Village_Outlander_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Wastes_Lava",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Red",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Rock_Crystal_Red_Large",
+          "SeedIndex": 1,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Rock_Crystal_Red_Medium",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Rock_Crystal_Red_Small",
+          "SeedIndex": 3,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flowers_Wastes"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Sand",
+      "Density": 0.25
+    },
+    {
+      "Biome": "Custom_Volcano_Wastes_Lava",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Red",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Rock_Crystal_Red_Large",
+          "SeedIndex": 1,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Rock_Crystal_Red_Medium",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Rock_Crystal_Red_Small",
+          "SeedIndex": 3,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flowers_Wastes"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Sand",
+      "Density": 0.25
+    }
+  ]
+}

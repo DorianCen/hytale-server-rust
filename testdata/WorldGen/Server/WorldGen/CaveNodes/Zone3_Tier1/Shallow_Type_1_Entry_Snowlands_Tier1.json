@@ -1,0 +1,98 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Shallow.Type_1.Entry",
+  "Children": [
+    {
+      "$Comment": "This is the Right arm that goes up",
+      "SeedIndex": 0,
+      "Node": [
+        "Shallow_Type_1_Straight1_Snowlands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        18,
+        21
+      ],
+      "PitchSet": [
+        110
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "This is the Left arm that goes up",
+      "SeedIndex": 1,
+      "Node": [
+        "Shallow_Type_1_Straight1_Snowlands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        18,
+        21
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        90
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "This is the tail node that goes down",
+      "SeedIndex": 2,
+      "Node": [
+        "Shallow_Type_1_Straight2_Snowlands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "This is the tail node that goes down",
+      "SeedIndex": 3,
+      "Node": [
+        "Shallow_Type_1_Straight2_Snowlands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        270
+      ],
+      "Chance": 1
+    }
+  ],
+  "Environment": "Env_Zone3_Caves_Tundra",
+  "Radius": [
+    2,
+    3
+  ],
+  "Length": [
+    0
+  ]
+}

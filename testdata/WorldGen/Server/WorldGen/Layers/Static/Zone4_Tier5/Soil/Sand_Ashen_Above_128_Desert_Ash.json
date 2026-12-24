@@ -1,0 +1,73 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "DirectEntry": true,
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Sand_Ashen"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Cell_Noise",
+          "CellMode": "NOISE_LOOKUP",
+          "NoiseLookup": {
+            "Type": "SIMPLEX",
+            "Seed": "Firelands-Hills",
+            "Octaves": 5,
+            "Persistence": 0.7,
+            "Scale": 0.032
+          },
+          "Scale": 0.25
+        },
+        "Threshold": [
+          0.34,
+          1
+        ]
+      },
+      "Min": 128,
+      "Max": 255
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Cell_Noise",
+      "CellMode": "NOISE_LOOKUP",
+      "NoiseLookup": {
+        "Type": "SIMPLEX",
+        "Seed": "Firelands-Hills",
+        "Octaves": 5,
+        "Persistence": 0.7,
+        "Scale": 0.032
+      },
+      "Scale": 0.25
+    },
+    "Threshold": [
+      0.34,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

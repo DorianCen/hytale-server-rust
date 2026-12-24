@@ -1,0 +1,39 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Savannah_Boab",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rubble_Sandstone",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Sandstone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Mudflats_noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.6,
+          "Scale": 0.004
+        },
+        "Threshold": [
+          0,
+          0.71
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.005
+    }
+  ]
+}

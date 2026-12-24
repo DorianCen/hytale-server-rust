@@ -1,0 +1,100 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "DirectEntry": true,
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Ash"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Monuments-Firelands",
+              "CellMode": "DISTANCE",
+              "Scale": 0.005,
+              "Jitter": 0.7
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Forest_Roots_Trees",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 4,
+              "Persistence": 0.6,
+              "Scale": 0.01
+            }
+          ],
+          "Factors": [
+            0.6,
+            0.4
+          ]
+        },
+        "Threshold": [
+          0,
+          0.325
+        ]
+      },
+      "Min": [
+        123,
+        129
+      ],
+      "Max": 160,
+      "MinNoise": {
+        "Type": "SIMPLEX",
+        "Seed": "Firelands-Hills",
+        "Formula": "INVERTED",
+        "Octaves": 4,
+        "Persistence": 0.3,
+        "Scale": 0.008
+      }
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "CELL",
+          "Seed": "Monuments-Firelands",
+          "CellMode": "DISTANCE",
+          "Scale": 0.005,
+          "Jitter": 0.7
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Forest_Roots_Trees",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 4,
+          "Persistence": 0.6,
+          "Scale": 0.01
+        }
+      ],
+      "Factors": [
+        0.6,
+        0.4
+      ]
+    },
+    "Threshold": [
+      0,
+      0.325
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    }
+  ]
+}

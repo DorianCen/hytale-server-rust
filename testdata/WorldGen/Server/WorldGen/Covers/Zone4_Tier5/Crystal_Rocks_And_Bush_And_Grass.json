@@ -1,0 +1,130 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Wastes_Ash",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Crystal",
+          "SeedIndex": 0,
+          "Weight": 0.65
+        },
+        {
+          "Block": "Plant_Grass_Cave_Short",
+          "SeedIndex": 1,
+          "Weight": 0.25
+        },
+        {
+          "Block": "Rock_Crystal_Red_Medium",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        },
+        {
+          "Block": "Rock_Crystal_Red_Small",
+          "SeedIndex": 3,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light_Tier5"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          0.85
+        ]
+      },
+      "Parent": "Match_Soil_Sand_Ashen",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Town_Wastes_Ash",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Crystal",
+          "SeedIndex": 0,
+          "Weight": 0.65
+        },
+        {
+          "Block": "Plant_Grass_Cave_Short",
+          "SeedIndex": 1,
+          "Weight": 0.25
+        },
+        {
+          "Block": "Rock_Crystal_Red_Medium",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        },
+        {
+          "Block": "Rock_Crystal_Red_Small",
+          "SeedIndex": 3,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light_Tier5"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          0.85
+        ]
+      },
+      "Parent": "Match_Soil_Sand_Ashen",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Crystal",
+          "SeedIndex": 0,
+          "Weight": 0.65
+        },
+        {
+          "Block": "Plant_Grass_Cave_Short",
+          "SeedIndex": 1,
+          "Weight": 0.25
+        },
+        {
+          "Block": "Rock_Crystal_Red_Medium",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        },
+        {
+          "Block": "Rock_Crystal_Red_Small",
+          "SeedIndex": 3,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light_Tier5"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          0.85
+        ]
+      },
+      "Parent": "Match_Soil_Sand_Ashen",
+      "Density": 0.6
+    }
+  ]
+}

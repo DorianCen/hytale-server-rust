@@ -1,5 +1,5 @@
 //! Golden parity test for the **loader layer itself**: the real
-//! `testdata/Default/Mask.json` configuration is loaded through the ported
+//! `testdata/legacy/build258/Default/Mask.json` configuration is loaded through the ported
 //! `procedural::json` loaders (`SeedString` derivation, `"File"` reference
 //! resolution, `NoisePropertyJsonLoader` composition) and the continent noise
 //! is sampled on the dumper's 16×16 grid.
@@ -82,7 +82,7 @@ fn manifest_dir() -> String {
 }
 
 fn load_mask_json() -> (String, Value) {
-    let root = format!("{}/../../testdata/Default", manifest_dir());
+    let root = format!("{}/../../testdata/legacy/build258/Default", manifest_dir());
     let text = std::fs::read_to_string(format!("{root}/Mask.json"))
         .unwrap_or_else(|e| panic!("cannot read Mask.json: {e} — is testdata/ present?"));
     (root, serde_json::from_str(&text).unwrap())
@@ -113,7 +113,10 @@ fn continent_noise_loader_matches_java_bit_exact() {
     for seed in WORLD_SEEDS {
         let continent = load_continent_noise(data_folder, &mask_json, seed);
 
-        let golden_path = format!("{}/../../testdata/golden/climate.json", manifest_dir());
+        let golden_path = format!(
+            "{}/../../testdata/legacy/build258/golden/climate.json",
+            manifest_dir()
+        );
         let golden: Value = serde_json::from_str(
             &std::fs::read_to_string(&golden_path)
                 .unwrap_or_else(|e| panic!("cannot read {golden_path}: {e}")),

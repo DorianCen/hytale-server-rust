@@ -1,0 +1,48 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Nodes_Goblin.Stage_2.Layout_02_Small_BossLocation_2.Rooms.Room_Large2_01",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Small_Offshoots",
+        "Large_Offshoots"
+      ],
+      "Weights": [
+        5,
+        2
+      ],
+      "Offset": [
+        0,
+        0,
+        0
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Layout_02_Small_Boss_2_Corridors_Straight11_Stairs_02"
+      ],
+      "Offset": [
+        -18,
+        0,
+        40
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Caves_Goblins",
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Prefabs_Goblin.Room.Large2.*"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

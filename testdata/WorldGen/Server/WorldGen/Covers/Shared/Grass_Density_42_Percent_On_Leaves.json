@@ -1,0 +1,196 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Plains_Spawn",
+      "Order": 16,
+      "ConvertedPin": true,
+      "SeedIndex": 16,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Short",
+          "SeedIndex": 1,
+          "Weight": 0.25
+        },
+        {
+          "Block": "Plant_Grass_Sharp",
+          "SeedIndex": 2,
+          "Weight": 0.25
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway",
+      "Density": 0.42
+    },
+    {
+      "Biome": "Custom_River_Plains_Temple",
+      "Order": 16,
+      "ConvertedPin": true,
+      "SeedIndex": 16,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Short",
+          "SeedIndex": 1,
+          "Weight": 0.25
+        },
+        {
+          "Block": "Plant_Grass_Sharp",
+          "SeedIndex": 2,
+          "Weight": 0.25
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway",
+      "Density": 0.42
+    },
+    {
+      "Biome": "Custom_River_Plains_Smooth",
+      "Order": 16,
+      "ConvertedPin": true,
+      "SeedIndex": 16,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Short",
+          "SeedIndex": 1,
+          "Weight": 0.25
+        },
+        {
+          "Block": "Plant_Grass_Sharp",
+          "SeedIndex": 2,
+          "Weight": 0.25
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway",
+      "Density": 0.42
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallgrass",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Short",
+          "SeedIndex": 1,
+          "Weight": 0.25
+        },
+        {
+          "Block": "Plant_Grass_Sharp",
+          "SeedIndex": 2,
+          "Weight": 0.25
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway",
+      "Density": 0.42
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-River-Tallgrass-Trees",
+    "Scale": 0.05,
+    "Density": [
+      0.7125,
+      0.75
+    ],
+    "Jitter": 0.9
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Monuments_Encounter_Mask"
+      ],
+      "Density": [
+        0,
+        1
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Plains_Tallgrass",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Logs.Beech.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

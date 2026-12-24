@@ -1,0 +1,43 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Deep.Type_2.Straight2",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Deep_Type_2_Straight1_Drylands_Tier1",
+        "Type_2_Straight2_Tier1"
+      ],
+      "PitchAdd": [
+        -5,
+        5
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Type_2_Cavern1_Tier1"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "Environment": "Env_Zone2_Caves_Savanna",
+  "Radius": [
+    1.5,
+    3
+  ],
+  "Length": [
+    5
+  ]
+}

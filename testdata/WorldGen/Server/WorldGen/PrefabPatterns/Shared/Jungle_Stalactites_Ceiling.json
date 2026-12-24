@@ -1,0 +1,298 @@
+{
+  "GridGenerator": {
+    "Seed": "Lava_Cracks",
+    "Scale": 0.05,
+    "Density": [
+      0.7,
+      1
+    ],
+    "Jitter": 0.75
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      70,
+      71,
+      114,
+      115
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Mask": "Protect_Volcanic_Rocks_And_Basalt_And_Slate",
+  "Displacement": [
+    -24,
+    -37
+  ],
+  "OnWater": true,
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.Ceiling.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Stalactites.Basalt_Crystal_Blue.Ceiling.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Ghost",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.Ceiling.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Stalactites.Basalt_Crystal_Red.Ceiling.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Swamp",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.Ceiling.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Stalactites.Basalt_Crystal_Red.Ceiling.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Geysers",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.Ceiling.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Stalactites.Basalt_Crystal_Red.Ceiling.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Grasslands",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.Ceiling.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Stalactites.Basalt_Crystal_Red.Ceiling.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Desert_Ash",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.Ceiling.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Stalactites.Basalt_Crystal_Blue.Ceiling.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Burned",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.Ceiling.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Stalactites.Basalt_Crystal_Red.Ceiling.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Roots",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.Ceiling.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Stalactites.Basalt_Crystal_Purple.Ceiling.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Ash",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.Ceiling.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Stalactites.Basalt_Crystal_Blue.Ceiling.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Lava",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.Ceiling.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Stalactites.Basalt_Crystal_Blue.Ceiling.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.*"
+        }
+      ]
+    }
+  ]
+}

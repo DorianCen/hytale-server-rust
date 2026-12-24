@@ -1,0 +1,34 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Forest_Ghost",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass_Burnt",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "Parent": "Match_Soil_Dirt_Burnt",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Ghost",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass_Burnt",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "Parent": "Match_Soil_Dirt_Burnt",
+      "Density": 1
+    }
+  ]
+}

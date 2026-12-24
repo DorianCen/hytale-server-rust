@@ -1,0 +1,66 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Beach",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 0,
+          "Weight": 90
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "SeedIndex": 1,
+          "Weight": 10
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Barren",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 0,
+          "Weight": 90
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "SeedIndex": 1,
+          "Weight": 10
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry",
+      "Density": 0.1
+    }
+  ]
+}

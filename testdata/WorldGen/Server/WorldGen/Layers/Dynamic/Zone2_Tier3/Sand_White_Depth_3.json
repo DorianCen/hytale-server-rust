@@ -1,0 +1,43 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Sand_White",
+            "Repeat": 3
+          }
+        ]
+      }
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Plateau_Heightmap"
+      ],
+      "Gradient": {
+        "Mode": "MAGNITUDE",
+        "Distance": 2.0,
+        "Normalize": 0.1
+      }
+    },
+    "Threshold": [
+      0,
+      0.1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Desert_Barren",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

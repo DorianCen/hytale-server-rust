@@ -1,0 +1,9 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Sewer2.Rooms.Ends.Right.Right_001",
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Sewer.Tier_2.Rooms.Ends.Right.*"
+  ],
+  "Mask": "Protect_Empty_And_Source_And_Source_For_Empty"
+}

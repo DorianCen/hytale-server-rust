@@ -1,0 +1,75 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Shallow.Type_4.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Type_4_Line1_Snowlands_Tier3"
+      ],
+      "Weights": [
+        1
+      ],
+      "ChildrenLimit": [
+        11,
+        15
+      ],
+      "PitchAdd": [
+        80
+      ],
+      "YawAdd": [
+        59
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Type_4_Line2_Snowlands_Tier3"
+      ],
+      "Weights": [
+        1
+      ],
+      "ChildrenLimit": [
+        11,
+        15
+      ],
+      "PitchAdd": [
+        90
+      ],
+      "YawAdd": [
+        312
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Type_4_Line3_Snowlands_Tier3"
+      ],
+      "Weights": [
+        1
+      ],
+      "ChildrenLimit": [
+        15,
+        19
+      ],
+      "PitchAdd": [
+        84
+      ],
+      "YawAdd": [
+        108
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone3_Caves_Glacial",
+  "Prefab": [
+    "Cave.Nodes.Rock_Shale.Shallow_Mine.*"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier1",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Sharp_Short",
+          "SeedIndex": 0,
+          "Weight": 0.2
+        },
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 1,
+          "Weight": 0.37
+        },
+        {
+          "Block": "Plant_Grass_Lush",
+          "SeedIndex": 2,
+          "Weight": 0.236
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall",
+          "SeedIndex": 3,
+          "Weight": 0.07
+        },
+        {
+          "Block": "Plant_Bush_Lush",
+          "SeedIndex": 4,
+          "Weight": 0.01
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lush_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.56
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass_Grass_Before_Full",
+      "Density": 0.75
+    },
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier2",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Sharp_Short",
+          "SeedIndex": 0,
+          "Weight": 0.2
+        },
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 1,
+          "Weight": 0.37
+        },
+        {
+          "Block": "Plant_Grass_Lush",
+          "SeedIndex": 2,
+          "Weight": 0.236
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall",
+          "SeedIndex": 3,
+          "Weight": 0.07
+        },
+        {
+          "Block": "Plant_Bush_Lush",
+          "SeedIndex": 4,
+          "Weight": 0.01
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lush_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.56
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass_Grass_Before_Full",
+      "Density": 0.75
+    },
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier3",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Sharp_Short",
+          "SeedIndex": 0,
+          "Weight": 0.2
+        },
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 1,
+          "Weight": 0.37
+        },
+        {
+          "Block": "Plant_Grass_Lush",
+          "SeedIndex": 2,
+          "Weight": 0.236
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall",
+          "SeedIndex": 3,
+          "Weight": 0.07
+        },
+        {
+          "Block": "Plant_Bush_Lush",
+          "SeedIndex": 4,
+          "Weight": 0.01
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Lush_Sparse"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.56
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass_Grass_Before_Full",
+      "Density": 0.75
+    }
+  ]
+}

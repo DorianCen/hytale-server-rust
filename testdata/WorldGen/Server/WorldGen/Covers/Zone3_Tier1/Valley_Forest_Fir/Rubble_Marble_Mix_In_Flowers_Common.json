@@ -1,0 +1,36 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Forest_Fir",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rubble_Marble_Medium",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Rubble_Marble",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Common"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pebbles",
+      "Density": 0.1
+    }
+  ]
+}

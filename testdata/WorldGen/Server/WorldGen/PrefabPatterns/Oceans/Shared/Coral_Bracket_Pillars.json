@@ -1,0 +1,272 @@
+{
+  "GridGenerator": {
+    "Scale": 0.33,
+    "Density": 0.4,
+    "Jitter": 0.6
+  },
+  "ParentBlocks": "Match_Rocks",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      40,
+      41,
+      107,
+      110
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "oceans-coral-bracket-patches",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 3,
+      "Persistence": 0.8,
+      "Scale": 0.02
+    },
+    "Threshold": [
+      0,
+      0.4
+    ]
+  },
+  "Mask": "Replace_Empty",
+  "Displacement": [
+    -1,
+    -3
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Cold_Trench",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Coral.Bracket.Small.Blue.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Coral.Bracket.Medium.Blue.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Coral.Bracket.Large.Blue.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Coral.Bracket.Small.Cyan.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Coral.Bracket.Medium.Cyan.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Plants.Coral.Bracket.Large.Cyan.*",
+          "Weight": 5
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Pillars_Cold_Sandy",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Coral.Bracket.Small.Blue.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Coral.Bracket.Medium.Blue.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Coral.Bracket.Large.Blue.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Coral.Bracket.Small.Cyan.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Coral.Bracket.Medium.Cyan.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Plants.Coral.Bracket.Large.Cyan.*",
+          "Weight": 5
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Pillars_Temperate_Sandy",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Coral.Bracket.Small.Green.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Coral.Bracket.Medium.Green.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Coral.Bracket.Large.Green.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Coral.Bracket.Small.Blue.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Coral.Bracket.Medium.Blue.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Plants.Coral.Bracket.Large.Blue.*",
+          "Weight": 5
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Pillars_Tropical_Sandy",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Coral.Bracket.Small.Red.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Coral.Bracket.Medium.Red.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Coral.Bracket.Large.Red.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Coral.Bracket.Small.Yellow.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Coral.Bracket.Medium.Yellow.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Plants.Coral.Bracket.Large.Yellow.*",
+          "Weight": 5
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Temperate_Trench",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Coral.Bracket.Small.Green.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Coral.Bracket.Medium.Green.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Coral.Bracket.Large.Green.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Coral.Bracket.Small.Blue.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Coral.Bracket.Medium.Blue.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Plants.Coral.Bracket.Large.Blue.*",
+          "Weight": 5
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Tropical_Trench",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Coral.Bracket.Small.Red.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Coral.Bracket.Medium.Red.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Coral.Bracket.Large.Red.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Coral.Bracket.Small.Yellow.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Coral.Bracket.Medium.Yellow.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Plants.Coral.Bracket.Large.Yellow.*",
+          "Weight": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "GridGenerator": {
+    "Seed": "Lava_Cracks",
+    "Scale": 0.05,
+    "Density": 0.2,
+    "Jitter": 1
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      109,
+      110,
+      125,
+      126
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Displacement": [
+    0,
+    -3
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Beach_Lava",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Volcanic.*"
+        }
+      ]
+    }
+  ]
+}

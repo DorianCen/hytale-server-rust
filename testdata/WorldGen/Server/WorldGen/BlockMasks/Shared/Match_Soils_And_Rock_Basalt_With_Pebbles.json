@@ -1,0 +1,17 @@
+{
+  "Blocks": [
+    {
+      "Block": "Soil_Pebbles"
+    },
+    {
+      "Block": "Rock_Basalt"
+    },
+    {
+      "Block": "Soil_Gravel"
+    },
+    {
+      "Block": "Soil_Grass_Cold"
+    }
+  ],
+  "Type": "Blocks"
+}

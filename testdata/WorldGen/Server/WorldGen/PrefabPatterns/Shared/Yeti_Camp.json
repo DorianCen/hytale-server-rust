@@ -1,0 +1,59 @@
+{
+  "GridGenerator": {
+    "Scale": 0.02,
+    "Density": 0.2,
+    "Jitter": 0.3
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      150,
+      160
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier1",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Yeti.Camps.*",
+          "Weight": 1
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Yeti.Camps.*",
+          "Weight": 1
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Yeti.Camps.*",
+          "Weight": 1
+        }
+      ]
+    }
+  ]
+}

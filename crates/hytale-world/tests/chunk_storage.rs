@@ -89,7 +89,7 @@ fn load_registry() -> AssetRegistry {
 }
 
 fn default_world() -> Rc<ChunkGenerator> {
-    let root = manifest_root().join("../../testdata/Default");
+    let root = manifest_root().join("../../testdata/legacy/build258/Default");
     let config = worldgen_hytale::world_gen_config::WorldGenConfig::new(
         root,
         "Default".to_string(),

@@ -1,0 +1,10 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Mines.Middle.Middle_001",
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Dry.Mines_Lvl2.Middle.*"
+  ],
+  "Mask": "Replace_Ores_And_Rocks",
+  "MaskCacheKey": "Zones.Zone2_Tier1.Cave.Mineshaft.Mask"
+}

@@ -1,0 +1,62 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Soil_Sand_White"
+        },
+        {
+          "Block": "Soil_Sand_Red"
+        },
+        {
+          "Block": "Soil_Grass_Dry"
+        },
+        {
+          "Block": "Soil_Dirt_Dry"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty",
+          "Replace": false
+        },
+        {
+          "Wildcard": true
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Sandstone_White_Stalactite_Large"
+        },
+        {
+          "Block": "Rock_Sandstone_White_Stalactite_Small"
+        },
+        {
+          "Block": "Rock_Sandstone_Red_Stalactite_Large"
+        },
+        {
+          "Block": "Rock_Sandstone_Red_Stalactite_Small"
+        },
+        {
+          "Block": "Rock_Sandstone_Stalactite_Large"
+        },
+        {
+          "Block": "Rock_Sandstone_Stalactite_Small"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

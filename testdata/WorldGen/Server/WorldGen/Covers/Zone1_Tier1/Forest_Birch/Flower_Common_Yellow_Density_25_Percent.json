@@ -1,0 +1,45 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Birch",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Yellow",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "CellMode": "DISTANCE",
+          "Jitter": 0.5,
+          "Density": [
+            0,
+            0.015
+          ],
+          "Scale": 0.165
+        },
+        "Threshold": [
+          0,
+          0.36
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass",
+      "Density": 0.25
+    }
+  ]
+}

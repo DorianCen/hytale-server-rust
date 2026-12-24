@@ -1,0 +1,37 @@
+{
+  "GridGenerator": {
+    "Scale": 0.05,
+    "Density": 0.4,
+    "Jitter": 1
+  },
+  "ParentBlocks": "Match_Soil_Ash_And_Slate_And_Volcanic",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      110,
+      111,
+      160,
+      170
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Wastes_Ash",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Slate.Hexagon.*"
+        }
+      ]
+    }
+  ]
+}

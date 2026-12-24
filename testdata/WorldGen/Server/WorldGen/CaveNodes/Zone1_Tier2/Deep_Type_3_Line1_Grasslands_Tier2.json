@@ -1,0 +1,41 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Deep.Type_3.Line1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Deep_Type_3_Straight1_Grasslands_Tier2",
+        "Type_3_Straight2_Tier2"
+      ],
+      "PitchSet": [
+        100
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Deep_Type_3_Straight1_Grasslands_Tier2",
+        "Type_3_Straight2_Tier2"
+      ],
+      "PitchSet": [
+        100
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Radius": [
+    0
+  ],
+  "Length": [
+    14
+  ]
+}

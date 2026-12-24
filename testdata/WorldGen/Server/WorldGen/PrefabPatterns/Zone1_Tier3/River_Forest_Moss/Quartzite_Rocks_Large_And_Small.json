@@ -1,0 +1,45 @@
+{
+  "GridGenerator": {
+    "Scale": 0.08,
+    "Density": 0.7,
+    "Jitter": 0.9
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114,
+      115,
+      116
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_All_For_Stone_Rocks_And_Chalk_And_Marble",
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Forest_Moss",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Quartzite.Large.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Quartzite.Small.*"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Quartzite.Moss_Small.*"
+        }
+      ]
+    }
+  ]
+}

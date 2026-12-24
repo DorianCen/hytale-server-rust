@@ -1,0 +1,63 @@
+{
+  "$Comment": "Entrance:W Exit:S",
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Cursed_Crypt.Nodes_Tomb.Rooms.Hallway_004",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "003_Medium_001",
+        "004_Long_001",
+        "008_Long_001"
+      ],
+      "Offset": [
+        12,
+        -1,
+        -22
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "001_Long_001",
+        "002_Medium_001",
+        "006_Medium_001"
+      ],
+      "Offset": [
+        0,
+        -1,
+        -35
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Boss_Entrance_001"
+      ],
+      "Offset": [
+        0,
+        0,
+        1
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Cursed_Crypt.Tomb.Hallway.*"
+  ],
+  "Mask": "Replace_Empty_With_Anything_Anything_Before_Empty",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Cursed_Crypt_Cave"
+}

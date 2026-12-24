@@ -1,0 +1,33 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Island_Temperate",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Deco_Coral_Shell",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.09
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand_White",
+      "Density": 0.02
+    }
+  ]
+}

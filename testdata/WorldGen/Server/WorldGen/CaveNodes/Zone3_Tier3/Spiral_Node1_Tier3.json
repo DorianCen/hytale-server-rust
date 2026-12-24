@@ -1,0 +1,31 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Shallow.Spiral.Node1",
+  "Children": [
+    {
+      "$Comment": "Top",
+      "SeedIndex": 0,
+      "Node": [
+        "Spiral_Line3_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchAdd": [
+        20
+      ],
+      "YawAdd": [
+        -55,
+        -5
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Priority": 1,
+  "Environment": "Env_Zone3_Caves_Glacial",
+  "Prefab": [
+    "Cave.Nodes.Tree_Spiral.Side.Tree_Spiral_Side_001"
+  ],
+  "Mask": "Protect_Empty_With_Anything_Empty_Before_Anything"
+}

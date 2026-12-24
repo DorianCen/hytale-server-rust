@@ -1,0 +1,64 @@
+{
+  "Name": "Grasslands_Deep",
+  "SeedName": "Grasslands_Deep",
+  "Entry": "Deep_Entry_Grasslands_Tier3",
+  "EntryPoints": {
+    "$Comment": "0.02",
+    "Seed": "Grasslands-Caves-Density-1",
+    "Scale": 0.015,
+    "Density": 1,
+    "Jitter": 0.5
+  },
+  "Yaw": [
+    0,
+    360
+  ],
+  "Pitch": 90,
+  "Depth": 200,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Rocks_And_Soils_With_Sand_And_Water_Source",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Pattern_Monuments",
+      "Formula": "INVERTED_SQRT",
+      "CellMode": "DISTANCE",
+      "Scale": 0.004,
+      "Jitter": 0.75,
+      "Density": [
+        0,
+        1
+      ]
+    },
+    "Threshold": [
+      0,
+      0.7
+    ]
+  },
+  "FixedEntryHeight": [
+    63,
+    73
+  ],
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 24
+  },
+  "Environment": "Env_Zone1_Caves_Swamps",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone1_Tier3",
+      "Order": 3,
+      "ConvertedPin": true
+    }
+  ]
+}

@@ -48,14 +48,14 @@ fn assets_available() -> bool {
 
 fn manifest_root() -> PathBuf {
     PathBuf::from(format!(
-        "{}/../../testdata/Default",
+        "{}/../../testdata/legacy/build258/Default",
         std::env::var("CARGO_MANIFEST_DIR").unwrap()
     ))
 }
 
 fn golden_dump() -> Value {
     let path = PathBuf::from(format!(
-        "{}/../../testdata/golden/loader.json",
+        "{}/../../testdata/legacy/build258/golden/loader.json",
         std::env::var("CARGO_MANIFEST_DIR").unwrap()
     ));
     let text = std::fs::read_to_string(&path)

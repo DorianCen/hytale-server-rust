@@ -1,0 +1,60 @@
+{
+  "Name": "Silver",
+  "SeedName": "Silver",
+  "Entry": "Zone4_SilverPlacement",
+  "EntryPoints": {
+    "$Comment": "Horizontal Density",
+    "Seed": "Caves-Ore-Silver",
+    "Scale": 0.0125,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.5
+  },
+  "Pitch": 0,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      150,
+      160
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Water_Source_With_Anything_Anything_Before_Source",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone4_Shallow_Ocean_Tier4",
+      "Order": 1,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Shallow_Ocean_Tier5",
+      "Order": 1,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Shore_Tier4",
+      "Order": 1,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Shore_Tier5",
+      "Order": 1,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Tier4",
+      "Order": 9,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone4_Tier5",
+      "Order": 6,
+      "ConvertedPin": true
+    }
+  ]
+}

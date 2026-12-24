@@ -1,0 +1,61 @@
+{
+  "GridGenerator": {
+    "Seed": "Lava_Cracks",
+    "Scale": 0.05,
+    "Density": 0.5,
+    "Jitter": 0.75
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      90,
+      91
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "4554845555",
+      "CellMode": "DISTANCE",
+      "Scale": 0.008,
+      "Density": [
+        0,
+        0.3
+      ]
+    },
+    "Threshold": [
+      0.2,
+      0.35
+    ]
+  },
+  "Mask": "Protect_Volcanic_Rocks_And_Basalt_And_Slate",
+  "Displacement": [
+    -55,
+    -60
+  ],
+  "OnWater": true,
+  "Biomes": [
+    {
+      "Biome": "Custom_Volcano_Wastes_Lava",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Stalactites.Basalt.Ceiling.*",
+          "Weight": 0.4
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Stalactites.Basalt_Crystal_Red.Ceiling.*",
+          "Weight": 0.6
+        }
+      ]
+    }
+  ]
+}

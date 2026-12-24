@@ -1,0 +1,83 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Wastes_Ash",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Sand_Ashen",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Firelands-Canyons",
+              "Formula": "INVERTED_RIDGED_FIX",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.004
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Firelands-Base",
+              "Formula": "INVERTED",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.001,
+              "Normalize": [
+                0.15,
+                0.4
+              ]
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Lava_Cracks",
+              "DistanceMode": "NATURAL",
+              "Formula": "SQUARED",
+              "DistanceRange": [
+                1,
+                3
+              ],
+              "Distance2Mode": "DIV",
+              "Scale": 0.05
+            }
+          ],
+          "Factors": [
+            0.63,
+            0.25,
+            0.12
+          ]
+        },
+        "Threshold": [
+          0.79,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          122,
+          123,
+          132,
+          133
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Slate",
+      "Density": 1
+    }
+  ]
+}

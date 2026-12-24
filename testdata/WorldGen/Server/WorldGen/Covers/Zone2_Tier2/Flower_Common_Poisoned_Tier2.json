@@ -1,0 +1,115 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Oasis",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Poisoned",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Poisoned_Tar"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.15
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Hive_And_Mud_And_Sand",
+      "Density": 0.0025
+    },
+    {
+      "Biome": "Tile_Desert_Rock",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Poisoned",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Poisoned_Tar"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.15
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Hive_And_Mud_And_Sand",
+      "Density": 0.0025
+    },
+    {
+      "Biome": "Tile_Desert_Springs",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Poisoned",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Poisoned_Tar"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.15
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Hive_And_Mud_And_Sand",
+      "Density": 0.0025
+    }
+  ]
+}

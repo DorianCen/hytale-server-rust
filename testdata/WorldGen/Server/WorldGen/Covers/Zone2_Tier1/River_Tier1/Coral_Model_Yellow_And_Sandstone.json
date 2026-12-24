@@ -1,0 +1,47 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Tier1",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Model_Yellow",
+          "SeedIndex": 0
+        },
+        {
+          "Block": "Rubble_Sandstone_White",
+          "SeedIndex": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.8,
+          "Scale": 0.09
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          111,
+          113,
+          114
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Density": 0.6
+    }
+  ]
+}

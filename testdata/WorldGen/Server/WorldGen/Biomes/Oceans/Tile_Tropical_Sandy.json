@@ -1,0 +1,84 @@
+{
+  "Type": "Tile",
+  "SeedName": "Tropical_Sandy",
+  "Zones": [
+    {
+      "Zone": "Oceans",
+      "Order": 11,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      40,
+      70
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0x3cb878",
+          "Weight": 1
+        }
+      ]
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone0_Warm",
+          "Weight": 1
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "3.14159",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 2,
+        "Persistence": 0.3,
+        "Scale": 0.006
+      },
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Grasslayer3",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "RIDGED",
+        "Octaves": 2,
+        "Persistence": 0.3,
+        "Scale": 0.0075
+      }
+    ],
+    "Factors": [
+      0.65,
+      0.35
+    ]
+  },
+  "MapColor": "#1e3e80",
+  "Weight": 10
+}

@@ -1,0 +1,44 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft_Drift.Stage1_Generic.Branch.C_5_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Stage1_Generic_Branch_C_3_001",
+        "Stage1_Generic_Branch_C_7_004",
+        "Stage1_Generic_Branch_C_7_001",
+        "Stage1_Generic_Branch_C_5_004",
+        "Stage1_Generic_Branch_C_3_003",
+        "Stage1_Generic_Branch_C_5_005",
+        "Stage1_Generic_Branch_C_7_003",
+        "Stage1_Generic_Branch_C_End_001"
+      ],
+      "Weights": [
+        25,
+        25,
+        25,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "Offset": [
+        0,
+        0,
+        5
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft_Drift.Stage1_Generic.C_5.*"
+  ],
+  "Mask": "Protect_Empty_For_Rock_Stone",
+  "MaskCacheKey": "Zones.Masks.Zone1.Mineshaft_Drift"
+}

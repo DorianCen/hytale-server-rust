@@ -1,0 +1,45 @@
+{
+  "Name": "Drylands_Volcanic",
+  "SeedName": "Drylands_Volcanic",
+  "Entry": "Volcanic_Entry_Drylands_Tier1",
+  "EntryPoints": {
+    "Seed": "Drylands-Caves-Density-2",
+    "Scale": 0.02,
+    "Density": 1,
+    "Jitter": 0.5
+  },
+  "Yaw": [
+    0,
+    360
+  ],
+  "Pitch": 90,
+  "Depth": 200,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Water_Source_And_Bedrock",
+  "FixedEntryHeight": [
+    33,
+    43
+  ],
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 24
+  },
+  "Environment": "Env_Zone2_Caves_Volcanic_T1",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone2_Tier1",
+      "Order": 5,
+      "ConvertedPin": true
+    }
+  ]
+}

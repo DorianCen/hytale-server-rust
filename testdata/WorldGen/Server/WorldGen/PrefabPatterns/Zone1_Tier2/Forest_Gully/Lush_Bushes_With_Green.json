@@ -1,0 +1,60 @@
+{
+  "GridGenerator": {
+    "Seed": "GrasslandsGullyBushes",
+    "Scale": 0.05,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 1
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Leaves_With_Deep_And_Full",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      100,
+      145
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "GrasslandsGullyBushes",
+      "Formula": "NORMAL",
+      "Octaves": 3,
+      "Persistence": 0.6,
+      "Scale": 0.07
+    },
+    "Threshold": [
+      0,
+      0.6
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "FitHeightmap": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Gully",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Lush.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Bush.Green.*",
+          "Weight": 10
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

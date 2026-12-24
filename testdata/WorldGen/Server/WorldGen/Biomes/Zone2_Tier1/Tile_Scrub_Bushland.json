@@ -1,0 +1,194 @@
+{
+  "Type": "Tile",
+  "SeedName": "Scrub_Bushland",
+  "Zones": [
+    {
+      "Zone": "Zone2_Tier1",
+      "Order": 4,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "Sav",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 3,
+      "Persistence": 0.2,
+      "Scale": 0.01
+    },
+    "Keys": [
+      0.3,
+      0.7
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            115,
+            117,
+            119,
+            123,
+            123,
+            128,
+            134,
+            137,
+            139
+          ],
+          "Values": [
+            1,
+            0.54,
+            0.44,
+            0.37,
+            0.37,
+            0.16,
+            0.12,
+            0.05,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            115,
+            117,
+            119,
+            125,
+            129,
+            135,
+            135,
+            138
+          ],
+          "Values": [
+            1,
+            0.53,
+            0.44,
+            0.35,
+            0.18,
+            0.11,
+            0.05,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "da9137",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "d49837",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Plant_Grass_Sharp",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 5,
+        "Persistence": 0.6,
+        "Scale": 0.015
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Scrub"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone2_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone2_Feran"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Feran_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Drylands-Savannah-Heightmap",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED_RIDGED_SQRT",
+        "Octaves": 6,
+        "Persistence": 0.46,
+        "Scale": 0.0043
+      },
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Drylands-Canyon-Noise",
+        "Formula": "INVERTED",
+        "Octaves": 1,
+        "Persistence": 0.8,
+        "Scale": 0.0012
+      }
+    ],
+    "Factors": [
+      0.4,
+      0.6
+    ]
+  },
+  "MapColor": "#c89b6b",
+  "Weight": 14,
+  "SizeModifier": 1
+}

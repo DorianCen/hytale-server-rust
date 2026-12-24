@@ -1,0 +1,14 @@
+{
+  "Blocks": [
+    {
+      "Block": "Soil_Snow"
+    },
+    {
+      "Block": "Rock_Ice"
+    },
+    {
+      "Block": "Rock_Ice_Permafrost"
+    }
+  ],
+  "Type": "Blocks"
+}

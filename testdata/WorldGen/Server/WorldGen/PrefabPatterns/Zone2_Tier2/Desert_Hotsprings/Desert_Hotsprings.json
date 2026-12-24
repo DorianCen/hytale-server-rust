@@ -1,0 +1,44 @@
+{
+  "GridGenerator": {
+    "Scale": 0.083,
+    "Density": 0.6,
+    "Jitter": 0.2
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Grasslands-Base",
+      "Formula": "INVERTED_SQUARED",
+      "Scale": 0.01,
+      "Density": [
+        0,
+        0.13
+      ],
+      "CellMode": "DISTANCE",
+      "Jitter": 0.6
+    },
+    "Threshold": [
+      0,
+      0.8
+    ]
+  },
+  "Mask": "Replace_All_For_Water_Source_With_Water_Green",
+  "Displacement": [
+    0,
+    -1
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Hotsprings",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Hotsprings.Desert.*"
+        }
+      ]
+    }
+  ]
+}

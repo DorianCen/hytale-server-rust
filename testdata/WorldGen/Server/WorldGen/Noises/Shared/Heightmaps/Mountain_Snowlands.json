@@ -1,0 +1,152 @@
+{
+  "Type": "MIN",
+  "Noise": [
+    {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Base"
+          ],
+          "Formula": "INVERTED",
+          "Normalize": [
+            0.25,
+            0.55
+          ]
+        },
+        {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              {
+                "Type": "DISTANCE",
+                "Seed": "SnowlandsMountains1",
+                "Measurement": "BORDER_DISTANCE",
+                "Distance2Mode": "MIN",
+                "CellType": "HEX",
+                "Formula": "INVERTED",
+                "Jitter": 0.25,
+                "Scale": 0.005
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "SnowlandsMountains2",
+                "Measurement": "BORDER_DISTANCE",
+                "Distance2Mode": "MIN",
+                "CellType": "HEX",
+                "Formula": "INVERTED",
+                "Jitter": 0.25,
+                "Scale": 0.006,
+                "Normalize": [
+                  -0.1,
+                  1.1
+                ],
+                "Yaw": 30
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "SnowlandsMountains3",
+                "Measurement": "BORDER_DISTANCE",
+                "Distance2Mode": "MIN",
+                "CellType": "HEX",
+                "Formula": "INVERTED",
+                "Jitter": 0.25,
+                "Scale": 0.007,
+                "Normalize": [
+                  -0.2,
+                  1.2
+                ],
+                "Yaw": 80
+              }
+            ],
+            "Curve": {
+              "A": 1.15,
+              "B": 1
+            },
+            "Normalize": [
+              0.1,
+              1.25
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 20,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "SnowlandsMountainsErosion",
+                  "Octaves": 4,
+                  "Scale": 0.01
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "Factors": [
+        1,
+        1
+      ]
+    },
+    {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Base"
+          ],
+          "Formula": "INVERTED",
+          "Normalize": [
+            0.25,
+            0.6
+          ]
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED_SQRT"
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "SnowlandsMountains",
+          "Measurement": "BORDER_DISTANCE",
+          "Distance2Mode": "MIN",
+          "CellType": "HEX",
+          "Formula": "INVERTED",
+          "Jitter": 0.5,
+          "Scale": 0.005,
+          "Normalize": [
+            0,
+            5
+          ],
+          "Curve": {
+            "A": 2.0,
+            "B": -0.4
+          }
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "SnowlandsMountainsErosion",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Scale": 0.01
+        }
+      ],
+      "Factors": [
+        1,
+        0.2,
+        1,
+        0.25
+      ],
+      "Normalize": [
+        -1.75,
+        1
+      ]
+    }
+  ]
+}

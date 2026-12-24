@@ -1,0 +1,239 @@
+{
+  "Type": "Custom",
+  "SeedName": "River_Forest_Autumn",
+  "Zones": [
+    {
+      "Zone": "Zone1_Tier3",
+      "Order": 13,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      106,
+      109,
+      111,
+      114,
+      115,
+      116,
+      118
+    ],
+    "Values": [
+      1,
+      0.95,
+      0.82,
+      0.675,
+      0.6,
+      0.5,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "A66033",
+          "Weight": 55
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "C07321",
+          "Weight": 45
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Tint-Forest",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.07
+      }
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Color": "#a07d2b"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "DISTORTED",
+            "Noise": {
+              "Type": "DISTANCE",
+              "Seed": "Grasslands-Biomes-Distrobution",
+              "Distance2Mode": "DIV",
+              "Formula": "SQRT",
+              "Scale": 0.004
+            },
+            "Randomizer": {
+              "Generators": [
+                {
+                  "Amplitude": 75,
+                  "Noise": {
+                    "Type": "OLD_SIMPLEX",
+                    "Seed": "Grasslands-Base-Randomizer-1",
+                    "Octaves": 3,
+                    "Persistence": 0.5,
+                    "Scale": 0.005
+                  }
+                },
+                {
+                  "Amplitude": 30,
+                  "Noise": {
+                    "Type": "OLD_SIMPLEX",
+                    "Seed": "Grasslands-Base-Randomizer-2",
+                    "Octaves": 4,
+                    "Persistence": 0.5,
+                    "Scale": 0.01
+                  }
+                }
+              ]
+            },
+            "Normalize": [
+              0,
+              1.2
+            ]
+          },
+          "Threshold": [
+            0.75,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Autumn"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone1_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "DISTORTED",
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED_SQRT",
+          "Normalize": [
+            0.5876,
+            0.9999
+          ]
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Base"
+          ],
+          "Normalize": [
+            0.32,
+            0.55
+          ]
+        }
+      ],
+      "Factors": [
+        0.85,
+        0.15
+      ]
+    },
+    "Randomizer": {
+      "Generators": [
+        {
+          "Amplitude": 15,
+          "Noise": {
+            "Type": "SIMPLEX",
+            "Seed": "Grasslands-River-Noise",
+            "Octaves": 3,
+            "Persistence": 0.6,
+            "Scale": 0.006
+          }
+        }
+      ]
+    }
+  },
+  "MapColor": "#9E4D2F",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED"
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Base"
+          ],
+          "Normalize": [
+            0.32,
+            0.55
+          ]
+        }
+      ],
+      "Factors": [
+        0.85,
+        0.15
+      ]
+    },
+    "Threshold": [
+      0.92,
+      1
+    ],
+    "BiomeMask": [
+      "Forest_Autumn"
+    ],
+    "Priority": 2
+  }
+}

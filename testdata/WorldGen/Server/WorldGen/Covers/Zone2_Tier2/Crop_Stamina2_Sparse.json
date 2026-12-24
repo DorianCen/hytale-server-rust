@@ -1,0 +1,148 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Desert_Oasis",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Stamina2",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wheat_Small"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          145,
+          155
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 0.01
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Red",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Stamina2",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wheat_Small"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          145,
+          155
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 0.01
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Rock",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Stamina2",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wheat_Small"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          145,
+          155
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 0.01
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Springs",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Stamina2",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Wheat_Small"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          145,
+          155
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Density": 0.01
+    }
+  ]
+}

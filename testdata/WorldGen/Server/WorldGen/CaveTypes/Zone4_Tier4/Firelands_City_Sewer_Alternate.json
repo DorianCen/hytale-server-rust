@@ -1,0 +1,103 @@
+{
+  "$Comment": "Sewer variant 2 (20% of cities) for Monuments_Cities biomes - threshold [0.01, 0.42]",
+  "Name": "Firelands_Sewer",
+  "SeedName": "Firelands_Sewer",
+  "Entry": "Sewer2_Entry",
+  "EntryPoints": {
+    "Seed": "Monuments-Firelands",
+    "Scale": 0.003,
+    "Density": 1,
+    "Jitter": 0.75
+  },
+  "Pitch": 0,
+  "Depth": 60,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BiomeMask": {
+    "Generate": [
+      "Forest_Ghost_Village",
+      "Forest_Ghost_Town",
+      "Mountain_Forest_Ghost",
+      "Wastes_Grasslands_Village",
+      "Wastes_Geysers_Village",
+      "Forest_Swamp_Village",
+      "Mountain_Forest_Swamp"
+    ],
+    "Populate": [
+      "*"
+    ],
+    "Terminate": true
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        {
+          "Type": "DISTANCE",
+          "Seed": "Monuments-Firelands",
+          "DistanceMode": "NATURAL",
+          "Distance2Mode": "DIV",
+          "Density": [
+            0.8,
+            1
+          ],
+          "Scale": 0.003,
+          "Jitter": 0.75
+        },
+        {
+          "$Comment": "Lava crack culling - matches city NoiseMask",
+          "Type": "DISTANCE",
+          "DistanceMode": "NATURAL",
+          "Distance2Mode": "DIV",
+          "Seed": "Monuments-Firelands",
+          "Density": [
+            0.1,
+            0.5
+          ],
+          "Scale": 0.005,
+          "Jitter": 0.7,
+          "Normalize": [
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0.01,
+      0.42
+    ]
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115,
+      150,
+      151
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Environment": "Env_Zone4_Sewers",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone4_Tier4",
+      "Order": 1,
+      "ConvertedPin": true
+    }
+  ]
+}

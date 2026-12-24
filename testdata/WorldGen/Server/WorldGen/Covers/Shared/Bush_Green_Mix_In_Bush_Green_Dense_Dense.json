@@ -1,0 +1,268 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Plains_Spawn",
+      "Order": 8,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 92
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 8
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Dense"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.75
+    },
+    {
+      "Biome": "Custom_River_Plains_Temple",
+      "Order": 8,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 92
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 8
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Dense"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.75
+    },
+    {
+      "Biome": "Custom_River_Forest_Birch",
+      "Order": 8,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 92
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 8
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Dense"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.75
+    },
+    {
+      "Biome": "Custom_River_Forest_Flower",
+      "Order": 7,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 92
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 8
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Dense"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.75
+    },
+    {
+      "Biome": "Custom_River_Plains_Birch",
+      "Order": 7,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 92
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 8
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Dense"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.75
+    },
+    {
+      "Biome": "Custom_River_Plains_Smooth",
+      "Order": 8,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 92
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 8
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Dense"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.75
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "GridGenerator": {
+    "Scale": 0.05,
+    "Density": 0.9,
+    "Jitter": 0.6
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Ash_And_Gravel",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      119,
+      120,
+      135,
+      140
+    ],
+    "Values": [
+      0,
+      1,
+      0.8,
+      0
+    ]
+  },
+  "Mask": "Replace_Plants_And_Rubble_For_Leaves_And_Empty",
+  "Biomes": [
+    {
+      "Biome": "Custom_Island_Cold",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 18
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 2
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Banyan.Stage_1.*",
+          "Weight": 23
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Trees.Banyan.Stage_3.*",
+          "Weight": 6
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Trees.Banyan.Stage_3.*",
+          "Weight": 1
+        }
+      ],
+      "MaskCacheKey": "Zones.Oceans.Masks.Trees"
+    },
+    {
+      "Biome": "Custom_Island_Temperate",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 18
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 2
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Banyan.Stage_1.*",
+          "Weight": 23
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Trees.Banyan.Stage_3.*",
+          "Weight": 6
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Trees.Banyan.Stage_3.*",
+          "Weight": 1
+        }
+      ],
+      "MaskCacheKey": "Zones.Oceans.Masks.Trees"
+    },
+    {
+      "Biome": "Custom_Island_Tropical",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 18
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 2
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Banyan.Stage_1.*",
+          "Weight": 23
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Trees.Banyan.Stage_3.*",
+          "Weight": 6
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Trees.Banyan.Stage_3.*",
+          "Weight": 1
+        }
+      ],
+      "MaskCacheKey": "Zones.Oceans.Masks.Trees"
+    }
+  ]
+}

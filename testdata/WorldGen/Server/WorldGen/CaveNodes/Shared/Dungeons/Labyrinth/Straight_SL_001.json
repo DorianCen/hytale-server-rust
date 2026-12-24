@@ -1,0 +1,31 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Labyrinth.Stage1.Large_001.Straight_SL_001",
+  "Children": [
+    {
+      "$Comment": "backward main",
+      "SeedIndex": 0,
+      "Node": [
+        "T_WR_001"
+      ],
+      "Weights": [
+        1
+      ],
+      "Offset": [
+        13,
+        0,
+        -14
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Labyrinth.Room.Straight_SL.*"
+  ],
+  "Mask": "Replace_All_Empty_Specific",
+  "MaskCacheKey": "Zones.Masks.Zone2.Dungeon_Labyrinth"
+}

@@ -1,0 +1,41 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Entrance.Entrance_001",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Main_Down_001_Snowlands_Tier2",
+        "Main_Down_002_Snowlands_Tier2",
+        "Main_Down_003_Snowlands_Tier2",
+        "Main_Down_004_Snowlands_Tier2",
+        "Main_Down_005_Snowlands_Tier2",
+        "Main_Down_006_Snowlands_Tier2"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -4,
+        3,
+        -8
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Basalt.Entrance.*"
+  ],
+  "Mask": "Replace_Rocks_And_Soils",
+  "MaskCacheKey": "Zones.Zone3_Tier2.Cave.Klops.Mask"
+}

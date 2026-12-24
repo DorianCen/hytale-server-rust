@@ -1,0 +1,111 @@
+{
+  "GridGenerator": {
+    "Scale": 0.025,
+    "Density": 0.8,
+    "Jitter": 0.7
+  },
+  "ParentBlocks": "Match_Soils_And_Rocks_With_Grass_Burnt_And_Slate_And_Basalt",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      160,
+      170
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Volcanic.Spiked.Large.*",
+          "Weight": 0.9
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Volcanic.Spiked.Small.*",
+          "Weight": 0.1
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Burned",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Volcanic.Spiked.Large.*",
+          "Weight": 0.7
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Volcanic.Spiked.Small.*",
+          "Weight": 0.3
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Mountain_Wastes_Lava",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Volcanic.Spiked.Large.*",
+          "Weight": 0.7
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Volcanic.Spiked.Small.*",
+          "Weight": 0.3
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Volcano_Wastes_Lava",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Volcanic.Spiked.Large.*",
+          "Weight": 0.7
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Volcanic.Spiked.Small.*",
+          "Weight": 0.3
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Volcanic.Spiked.Large.*",
+          "Weight": 0.7
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Volcanic.Spiked.Small.*",
+          "Weight": 0.3
+        }
+      ]
+    }
+  ]
+}

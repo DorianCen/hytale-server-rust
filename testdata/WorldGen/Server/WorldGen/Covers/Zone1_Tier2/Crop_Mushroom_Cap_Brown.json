@@ -1,0 +1,121 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Tallgrass",
+      "Order": 2,
+      "ConvertedPin": true,
+      "$Comment": "This cover places mushrooms at the base of Plains Ash",
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Pumpkin_Medium"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Leaves_And_Pathway",
+      "Density": 0.065
+    },
+    {
+      "Biome": "Custom_Plains_Tallgrass_Trork",
+      "Order": 2,
+      "ConvertedPin": true,
+      "$Comment": "This cover places mushrooms at the base of Plains Ash",
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Pumpkin_Medium"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Leaves_And_Pathway",
+      "Density": 0.065
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallsgrass",
+      "Order": 2,
+      "ConvertedPin": true,
+      "$Comment": "This cover places mushrooms at the base of Plains Ash",
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Pumpkin_Medium"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Leaves_And_Pathway",
+      "Density": 0.065
+    }
+  ]
+}

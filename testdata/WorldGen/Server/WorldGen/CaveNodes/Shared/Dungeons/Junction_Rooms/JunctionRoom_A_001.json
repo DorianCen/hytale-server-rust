@@ -1,0 +1,130 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon.Junction_Rooms.A.JunctionRoom_A_001",
+  "Children": [
+    {
+      "$Comment": "Left Front",
+      "SeedIndex": 0,
+      "Node": [
+        "Drop_Rooms_Straight_004",
+        "Drop_Rooms_Straight_005",
+        "Dungeons_Long_004",
+        "Dungeons_Long_005",
+        "Dungeons_Straight_008",
+        "Rooms_Straight_005",
+        "Dungeons_Straight_009"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        17,
+        -4,
+        9
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left Back",
+      "SeedIndex": 1,
+      "Node": [
+        "Drop_Rooms_Straight_002",
+        "Rooms_Straight_002",
+        "Dungeons_Corridors_Long_001",
+        "Dungeons_Long_002",
+        "Drop_Rooms_Straight_003",
+        "Rooms_Straight_003"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        13,
+        -4,
+        28
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right Front",
+      "SeedIndex": 2,
+      "Node": [
+        "Drop_Rooms_Straight_002",
+        "Rooms_Straight_002",
+        "Dungeons_Corridors_Long_001",
+        "Dungeons_Long_002",
+        "Drop_Rooms_Straight_003",
+        "Rooms_Straight_003"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -16,
+        -4,
+        8
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right Back",
+      "SeedIndex": 3,
+      "Node": [
+        "Drop_Rooms_Straight_002",
+        "Rooms_Straight_002",
+        "Dungeons_Corridors_Long_001",
+        "Dungeons_Long_002",
+        "Drop_Rooms_Straight_003",
+        "Rooms_Straight_003"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -10,
+        -1,
+        26
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Sandstone.System_0.Junction_Room.A.*"
+  ],
+  "Mask": "Replace_Soils_And_Ores",
+  "MaskCacheKey": "Zones.Zone2_Tier1.Cave.Dungeons.Dungeon.Mask"
+}

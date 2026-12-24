@@ -1,0 +1,218 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Temple",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 0.28
+        },
+        {
+          "Block": "Plant_Bush",
+          "SeedIndex": 1,
+          "Weight": 0.63
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal",
+          "SeedIndex": 2,
+          "Weight": 0.08
+        },
+        {
+          "Block": "Plant_Crop_Health1",
+          "SeedIndex": 3,
+          "Weight": 0.01
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MAX",
+              "Noise": [
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "Monuments_Encounter"
+                  ],
+                  "Density": [
+                    0,
+                    1
+                  ],
+                  "Normalize": 0.6
+                },
+                {
+                  "Type": "CELL",
+                  "Seed": "Grasslands-Pattern-Plains-Smooth-Grove",
+                  "Formula": "INVERTED_SQRT",
+                  "CellMode": "DISTANCE",
+                  "Scale": 0.1,
+                  "Jitter": 0.75,
+                  "Density": [
+                    0,
+                    1
+                  ],
+                  "Normalize": 0.31
+                },
+                {
+                  "Type": "CELL",
+                  "Seed": "Grasslands-Pattern-Plains-Smooth-Grove",
+                  "Density": [
+                    0,
+                    0.15
+                  ],
+                  "CellMode": "DISTANCE",
+                  "Scale": 0.02
+                }
+              ],
+              "Normalize": [
+                0,
+                0.8
+              ]
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Pattern-Plains-Smooth-Grove",
+              "Formula": "INVERTED",
+              "Octaves": 1,
+              "Persistence": 0.1,
+              "Scale": 0.15
+            }
+          ],
+          "Factors": [
+            0.9,
+            0.1
+          ]
+        },
+        "Threshold": [
+          0.28,
+          0.38
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Order": 16,
+      "ConvertedPin": true,
+      "SeedIndex": 16,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 0.28
+        },
+        {
+          "Block": "Plant_Bush",
+          "SeedIndex": 1,
+          "Weight": 0.63
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal",
+          "SeedIndex": 2,
+          "Weight": 0.08
+        },
+        {
+          "Block": "Plant_Crop_Health1",
+          "SeedIndex": 3,
+          "Weight": 0.01
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MAX",
+              "Noise": [
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "Monuments_Encounter"
+                  ],
+                  "Density": [
+                    0,
+                    1
+                  ],
+                  "Normalize": 0.6
+                },
+                {
+                  "Type": "CELL",
+                  "Seed": "Grasslands-Pattern-Plains-Smooth-Grove",
+                  "Formula": "INVERTED_SQRT",
+                  "CellMode": "DISTANCE",
+                  "Scale": 0.1,
+                  "Jitter": 0.75,
+                  "Density": [
+                    0,
+                    1
+                  ],
+                  "Normalize": 0.31
+                },
+                {
+                  "Type": "CELL",
+                  "Seed": "Grasslands-Pattern-Plains-Smooth-Grove",
+                  "Density": [
+                    0,
+                    0.15
+                  ],
+                  "CellMode": "DISTANCE",
+                  "Scale": 0.02
+                }
+              ],
+              "Normalize": [
+                0,
+                0.8
+              ]
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Pattern-Plains-Smooth-Grove",
+              "Formula": "INVERTED",
+              "Octaves": 1,
+              "Persistence": 0.1,
+              "Scale": 0.15
+            }
+          ],
+          "Factors": [
+            0.9,
+            0.1
+          ]
+        },
+        "Threshold": [
+          0.28,
+          0.38
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.8
+    }
+  ]
+}

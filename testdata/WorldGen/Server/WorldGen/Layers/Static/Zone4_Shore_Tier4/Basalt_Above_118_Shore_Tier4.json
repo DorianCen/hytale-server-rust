@@ -1,0 +1,50 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Basalt"
+          }
+        ]
+      },
+      "Min": [
+        118,
+        126
+      ],
+      "Max": 255,
+      "MinNoise": {
+        "Type": "DISTANCE",
+        "Seed": "Lava_Cracks",
+        "DistanceMode": "NATURAL",
+        "DistanceRange": [
+          1,
+          3
+        ],
+        "Distance2Mode": "DIV",
+        "Formula": "SQUARED",
+        "Scale": 0.05,
+        "Jitter": 0.75
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Beach_Wastes",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Cliff_Beach_Wastes",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

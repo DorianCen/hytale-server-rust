@@ -1,0 +1,88 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Forest-Moss-Pond-Boulders",
+    "Scale": 0.085,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.65
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      116,
+      117,
+      120,
+      121
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MULTIPLY",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise-2",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED_FIX",
+          "Octaves": 3,
+          "Persistence": 0.3,
+          "Scale": 0.01,
+          "Normalize": [
+            0,
+            0.98
+          ]
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Grasslands-Moss-Ponds",
+          "CellMode": "DISTANCE",
+          "Density": 0.25,
+          "Jitter": 0.6,
+          "Formula": "INVERTED_SQUARED",
+          "Scale": 0.025
+        }
+      ],
+      "Normalize": [
+        0.7,
+        0.8
+      ]
+    },
+    "Threshold": [
+      0.9,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Moss",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Quartzite.Large.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Quartzite.Moss_Large.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Pillars.Rock_Quartzite.Moss_Yellow.*",
+          "Weight": 50
+        }
+      ]
+    }
+  ]
+}

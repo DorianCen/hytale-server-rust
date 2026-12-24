@@ -1,0 +1,232 @@
+{
+  "Type": "Custom",
+  "SeedName": "Island_Tropical",
+  "Zones": [
+    {
+      "Zone": "Oceans",
+      "Order": 19,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      10,
+      28,
+      36,
+      58,
+      107,
+      127,
+      220
+    ],
+    "Values": [
+      1,
+      0.9,
+      0.87,
+      0.67,
+      0.531,
+      0.39,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0x669415",
+          "Weight": 100
+        }
+      ]
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone0_Warm",
+          "Weight": 1
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "Fade": {
+    "FadeStart": 0,
+    "FadeLength": 80,
+    "TerrainStart": 0,
+    "TerrainLength": 200,
+    "FadeHeightmap": 0.67
+  },
+  "HeightmapNoise": {
+    "Type": "DISTORTED",
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslands-Base",
+          "Octaves": 3,
+          "Scale": 0.002
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Grasslands-Base",
+          "Density": [
+            0,
+            0.075
+          ],
+          "DistanceRange": [
+            10.0,
+            30.0
+          ],
+          "CellMode": "DISTANCE",
+          "Formula": "RIDGED",
+          "Scale": 0.003
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Grasslands-Base",
+          "Density": [
+            0,
+            0.1
+          ],
+          "CellMode": "DISTANCE",
+          "Formula": "NORMAL",
+          "Scale": 0.003
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Grasslands-Base",
+          "Density": [
+            0.05,
+            0.15
+          ],
+          "Jitter": 0.2,
+          "CellMode": "DISTANCE",
+          "Formula": "NORMAL",
+          "Scale": 0.003
+        }
+      ],
+      "Factors": [
+        0.25,
+        0.26,
+        0.245,
+        0.245
+      ]
+    },
+    "Randomizer": {
+      "Generators": [
+        {
+          "Amplitude": 15,
+          "Noise": {
+            "Type": "SIMPLEX",
+            "Seed": "Grasslands-River-Noise",
+            "Octaves": 3,
+            "Persistence": 0.9,
+            "Scale": 0.006
+          }
+        }
+      ]
+    }
+  },
+  "MapColor": "#1e3e80",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Grasslands-Base",
+            "Octaves": 3,
+            "Scale": 0.002
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Density": [
+              0,
+              0.075
+            ],
+            "DistanceRange": [
+              10.0,
+              30.0
+            ],
+            "CellMode": "DISTANCE",
+            "Formula": "RIDGED",
+            "Scale": 0.003
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Density": [
+              0,
+              0.1
+            ],
+            "CellMode": "DISTANCE",
+            "Formula": "NORMAL",
+            "Scale": 0.003
+          },
+          {
+            "Type": "CELL",
+            "Seed": "Grasslands-Base",
+            "Density": [
+              0.05,
+              0.15
+            ],
+            "Jitter": 0.2,
+            "CellMode": "DISTANCE",
+            "Formula": "NORMAL",
+            "Scale": 0.003
+          }
+        ],
+        "Factors": [
+          0.25,
+          0.26,
+          0.245,
+          0.245
+        ]
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 15,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "Octaves": 3,
+              "Persistence": 0.9,
+              "Scale": 0.006
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0,
+      0.67
+    ],
+    "BiomeMask": [
+      "Tropical_Reef",
+      "Tropical_Barren",
+      "Tropical_Tubes",
+      "Tropical_Sandy",
+      "Tropical_Kelp"
+    ],
+    "Priority": 100
+  }
+}

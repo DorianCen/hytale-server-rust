@@ -1,0 +1,66 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Ingredient_Charcoal",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Sand_And_Dirt",
+      "Density": 0.004
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Ingredient_Charcoal",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Sand_And_Dirt",
+      "Density": 0.004
+    }
+  ]
+}

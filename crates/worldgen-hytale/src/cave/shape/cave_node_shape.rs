@@ -66,6 +66,12 @@ pub trait CaveNodeShape {
     }
 
     /// The Rust analogue of the Java `shape instanceof PrefabCaveNodeShape`
+    /// checks in `CavePopulator`.
+    fn is_prefab_shape(&self) -> bool {
+        false
+    }
+
+    /// The Rust analogue of the Java `shape instanceof PrefabCaveNodeShape`
     /// check `CaveGenerator.getRotation` performs: the prefab rotation of a
     /// prefab cave node, or `None` for every other shape.
     ///

@@ -1,0 +1,130 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Stone_Cobble_Half"
+        },
+        {
+          "Block": "Wood_Deadwood_Planks_Half"
+        },
+        {
+          "Block": "Wood_Deadwood_Stairs"
+        },
+        {
+          "Block": "Wood_Deadwood_Beam"
+        },
+        {
+          "Block": "Wood_Softwood_Stairs"
+        },
+        {
+          "Block": "Furniture_Ancient_Ladder"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled_Short"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled_Tall"
+        },
+        {
+          "Block": "Plant_Crop_Wheat_Stage_4_Burnt"
+        },
+        {
+          "Block": "Plant_Reeds_Water"
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Crystal"
+        },
+        {
+          "Block": "Plant_Grass_Cave_Short"
+        },
+        {
+          "Block": "Rock_Crystal_Red_Small"
+        },
+        {
+          "Block": "Plant_Bush_Dead_Tall"
+        },
+        {
+          "Block": "Plant_Bush_Dead"
+        },
+        {
+          "Block": "Rubble_Slate_Medium"
+        },
+        {
+          "Block": "Rubble_Slate"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Empty"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Plant_Grass_Gnarled_Short"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled_Tall"
+        },
+        {
+          "Block": "Plant_Crop_Wheat_Stage_4_Burnt"
+        },
+        {
+          "Block": "Plant_Reeds_Water"
+        },
+        {
+          "Block": "Soil_Dirt_Burnt"
+        },
+        {
+          "Block": "Soil_Dirt_Cold"
+        },
+        {
+          "Block": "Soil_Grass_Burnt"
+        },
+        {
+          "Block": "Soil_Dirt_Poisoned"
+        },
+        {
+          "Block": "Rock_Basalt"
+        },
+        {
+          "Block": "Soil_Sand_Ashen"
+        },
+        {
+          "Block": "Soil_Ash"
+        },
+        {
+          "Block": "Rock_Slate"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

@@ -1,0 +1,61 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Rock_Basalt_Cobble"
+        }
+      ],
+      "Rule": [
+        {
+          "Wildcard": true
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Plant_Bush"
+        },
+        {
+          "Block": "Plant_Vine_Wall"
+        },
+        {
+          "Block": "Plant_Vine"
+        },
+        {
+          "Block": "Plant_Moss_Wall_Green_Dark"
+        },
+        {
+          "Block": "Plant_Moss_Rug_Green_Dark"
+        },
+        {
+          "Block": "Furniture_Village_Tombstone"
+        },
+        {
+          "Block": "Rubble_Stone"
+        },
+        {
+          "Block": "Rubble_Stone_Medium"
+        },
+        {
+          "Block": "Rock_Basalt_Cobble_Stairs"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

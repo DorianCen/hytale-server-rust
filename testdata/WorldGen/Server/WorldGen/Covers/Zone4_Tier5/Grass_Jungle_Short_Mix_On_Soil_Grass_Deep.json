@@ -1,0 +1,98 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Jungle_Short",
+          "SeedIndex": 0,
+          "Weight": 0.75
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall",
+          "SeedIndex": 1,
+          "Weight": 0.25
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          56,
+          57
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Deep",
+      "Density": 0.42
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Jungle_Short",
+          "SeedIndex": 0,
+          "Weight": 0.75
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall",
+          "SeedIndex": 1,
+          "Weight": 0.25
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Grass_Lush"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          56,
+          57
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Deep",
+      "Density": 0.42
+    }
+  ]
+}

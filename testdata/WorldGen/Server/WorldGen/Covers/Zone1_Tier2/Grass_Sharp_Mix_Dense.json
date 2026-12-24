@@ -1,0 +1,90 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Tallgrass",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Sharp",
+          "SeedIndex": 0,
+          "Weight": 85
+        },
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 1,
+          "Weight": 15
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Ferns"
+          ]
+        },
+        "Threshold": [
+          0.44,
+          0.55
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full_And_Sunny",
+      "Density": 0.5
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallsgrass",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Sharp",
+          "SeedIndex": 0,
+          "Weight": 85
+        },
+        {
+          "Block": "Plant_Grass_Lush_Short",
+          "SeedIndex": 1,
+          "Weight": 15
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Ferns"
+          ]
+        },
+        "Threshold": [
+          0.44,
+          0.55
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full_And_Sunny",
+      "Density": 0.5
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Shaft.Elevator.Elevator_0.Elevator_003",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Elevator_0_004",
+        "Elevator_1_004",
+        "Elevator_2_004",
+        "Elevator_3_004",
+        "Elevator_4_004"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        0,
+        -11,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Shaft.Elevator.Elevator_0.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

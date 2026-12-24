@@ -1,0 +1,11 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft_Drift.Stage3_Generic.Cavern_001",
+  "Children": [],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft_Drift.Stage3_Generic.Cavern.*"
+  ],
+  "Mask": "Replace_Empty_With_Anything_Anything_Before_Empty",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Magic_Ruins_Cave"
+}

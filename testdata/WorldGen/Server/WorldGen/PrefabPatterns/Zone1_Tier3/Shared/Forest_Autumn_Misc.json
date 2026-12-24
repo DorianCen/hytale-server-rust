@@ -1,0 +1,120 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Autumn-Trees",
+    "Scale": 0.070,
+    "Density": [
+      0.648,
+      0.8
+    ],
+    "Jitter": 0.7
+  },
+  "ParentBlocks": "Match_Soils_With_Dry_And_Grass_And_Full",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Monuments_Encounter_Mask"
+      ],
+      "Density": [
+        0,
+        1
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Autumn",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt_Mushroom.Brown.*",
+          "Weight": 8
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt_Mushroom.Yellow.*",
+          "Weight": 4
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Basalt_Mushroom.Red.*",
+          "Weight": 3
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Maple_Stumps.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Trees.Autumn_Stumps.*",
+          "Weight": 3
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Rock_Formations.Pillars.Rock_Stone.Autumn.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_River_Forest_Autumn",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt_Mushroom.Brown.*",
+          "Weight": 8
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt_Mushroom.Yellow.*",
+          "Weight": 4
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Basalt_Mushroom.Red.*",
+          "Weight": 3
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Maple_Stumps.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Trees.Autumn_Stumps.*",
+          "Weight": 3
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Rock_Formations.Pillars.Rock_Stone.Autumn.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

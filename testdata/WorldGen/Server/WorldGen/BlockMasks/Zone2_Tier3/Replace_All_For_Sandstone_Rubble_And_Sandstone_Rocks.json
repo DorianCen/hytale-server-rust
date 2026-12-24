@@ -1,0 +1,43 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Sandstone_Stalactite_Large"
+        },
+        {
+          "Block": "Rock_Sandstone_Stalactite_Small"
+        },
+        {
+          "Block": "Rubble_Sandstone"
+        },
+        {
+          "Block": "Rubble_Sandstone_Medium"
+        },
+        {
+          "Block": "Rubble_Sandstone_White"
+        },
+        {
+          "Block": "Rubble_Sandstone_White_Medium"
+        },
+        {
+          "Block": "Plant_Bramble_Dry_Magic"
+        },
+        {
+          "Block": "Plant_Bush_Bramble"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

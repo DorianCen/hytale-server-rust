@@ -1,0 +1,91 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Lush_Short"
+        },
+        {
+          "Block": "Plant_Grass_Lush"
+        },
+        {
+          "Block": "Plant_Fern_Tall"
+        },
+        {
+          "Block": "Plant_Flower_Common_White"
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Sharp"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Soil_Grass"
+        },
+        {
+          "Block": "Soil_Grass_Full"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Grass_Lush_Short"
+        },
+        {
+          "Block": "Plant_Grass_Lush"
+        },
+        {
+          "Block": "Plant_Fern_Tall"
+        },
+        {
+          "Block": "Plant_Flower_Common_White"
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Sharp"
+        },
+        {
+          "Block": "Plant_Flower_Common_Violet"
+        },
+        {
+          "Block": "Plant_Flower_Common_Yellow2"
+        },
+        {
+          "Block": "Plant_Flower_Common_Red2"
+        },
+        {
+          "Block": "Plant_Flower_Tall_Yellow"
+        },
+        {
+          "Block": "Plant_Flower_Common_White2"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

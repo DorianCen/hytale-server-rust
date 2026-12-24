@@ -1,0 +1,10 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Level_3.Room_Large.Room_Large_001",
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Shale.Room_Large.*"
+  ],
+  "Mask": "Replace_All",
+  "MaskCacheKey": "Zones.Zone3_Tier1.Cave.Dungeons.Mask"
+}

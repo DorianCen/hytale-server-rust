@@ -1,0 +1,63 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Plains_Tallsgrass",
+      "Order": 3,
+      "ConvertedPin": true,
+      "$Comment": "This cover places rubble around Monuments/Ruins",
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "DistanceRange": 40.0,
+              "Density": [
+                0,
+                0.5
+              ],
+              "Jitter": 0.6
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.02,
+              "Normalize": 0.85
+            }
+          ],
+          "Normalize": 0.2
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.2
+    }
+  ]
+}

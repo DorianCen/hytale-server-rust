@@ -1,0 +1,90 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Tallgrass",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "*Plant_Crop_Wheat_Block_State_Definitions_StageFinal",
+          "SeedIndex": 0,
+          "Weight": 0.9
+        },
+        {
+          "Block": "*Plant_Crop_Wheat_Block_State_Definitions_Stage3",
+          "SeedIndex": 1,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Ferns"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass_Grass_Before_Full",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallsgrass",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "*Plant_Crop_Wheat_Block_State_Definitions_StageFinal",
+          "SeedIndex": 0,
+          "Weight": 0.9
+        },
+        {
+          "Block": "*Plant_Crop_Wheat_Block_State_Definitions_Stage3",
+          "SeedIndex": 1,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Island_Ferns"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass_Grass_Before_Full",
+      "Density": 0.8
+    }
+  ]
+}

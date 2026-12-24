@@ -1,0 +1,36 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "JunctionRoom_A_001",
+        "JunctionRoom_A_002",
+        "JunctionRoom_A_003",
+        "JunctionRoom_A_004"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        0,
+        -11,
+        15
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone2_Dungeons",
+  "Prefab": [
+    "Dungeon.Sandstone.System_0.Surface.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

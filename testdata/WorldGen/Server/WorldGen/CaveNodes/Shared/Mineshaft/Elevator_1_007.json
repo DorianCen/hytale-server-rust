@@ -1,0 +1,76 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Shaft.Elevator.Elevator_1.Elevator_007",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Elevator_0_008",
+        "Elevator_1_008",
+        "Elevator_2_008",
+        "Elevator_3_008",
+        "Elevator_4_008"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        0,
+        -11,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left",
+      "SeedIndex": 1,
+      "Node": [
+        "Shaft_Stage_03_Straight_006",
+        "Shaft_Stage_03_Straight_Up_006",
+        "Shaft_Stage_03_Stope_Above_006",
+        "Shaft_Stage_03_Stope_Below_006",
+        "Shaft_Stage_03_Room_006",
+        "Shaft_Stage_03_Room_4Way_006",
+        "Shaft_Stage_03_Branch_Left_003",
+        "Shaft_Stage_03_Branch_Right_003",
+        "Shaft_Stage_03_Slide_Left_003",
+        "Shaft_Stage_03_Slide_Right_003",
+        "Shaft_Stage_03_End_001"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        90
+      ],
+      "Offset": [
+        0,
+        -10,
+        12
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Shaft.Elevator.Elevator_1.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

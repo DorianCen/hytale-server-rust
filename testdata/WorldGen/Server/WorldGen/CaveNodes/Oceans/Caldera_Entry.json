@@ -1,0 +1,23 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Caldera.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Caldera_Type_0_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        180
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

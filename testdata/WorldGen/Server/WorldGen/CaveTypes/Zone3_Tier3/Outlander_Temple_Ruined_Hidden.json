@@ -1,0 +1,88 @@
+{
+  "Name": "Outlander_Temple_Ruined&Hidden",
+  "SeedName": "Outlander_Temple_Ruined&Hidden",
+  "Entry": "Dungeons_Entry_Snowlands_Tier3",
+  "EntryPoints": {
+    "Seed": "Pattern_Monuments",
+    "Scale": 0.004,
+    "Density": [
+      0.55,
+      0.64
+    ],
+    "Jitter": 0.75
+  },
+  "Pitch": 0,
+  "Depth": 80,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      145,
+      150
+    ],
+    "Values": [
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 1,
+              "Persistence": 0.1,
+              "Scale": 0.004
+            }
+          ],
+          "Formula": "RIDGED",
+          "Normalize": [
+            0.09,
+            0.1
+          ]
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Base",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.002
+            }
+          ],
+          "Formula": "INVERTED",
+          "Normalize": [
+            0.399,
+            0.4
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0.9,
+      1
+    ]
+  },
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 10
+  },
+  "Environment": "Env_Zone3_Dungeons",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone3_Tier3",
+      "Order": 5,
+      "ConvertedPin": true
+    }
+  ]
+}

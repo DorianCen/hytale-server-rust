@@ -1,0 +1,76 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Main.Main_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Bedroom_Down_001_Snowlands_Tier2",
+        "Bedroom_Down_002_Snowlands_Tier2",
+        "Bedroom_Down_003_Snowlands_Tier2",
+        "Bedroom_Down_004_Snowlands_Tier2",
+        "Bedroom_Down_005_Snowlands_Tier2",
+        "Bedroom_Down_006_Snowlands_Tier2"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        3,
+        2,
+        -19
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Bathroom_Up_001_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -5,
+        0,
+        -12
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Cellar_001_Snowlands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -6,
+        0,
+        -14
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Basalt.Main.*"
+  ],
+  "Mask": "Replace_Rocks_And_Soils",
+  "MaskCacheKey": "Zones.Zone3_Tier2.Cave.Klops.Mask"
+}

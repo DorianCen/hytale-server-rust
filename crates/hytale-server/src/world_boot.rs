@@ -20,7 +20,7 @@ pub struct WorldBootOptions {
     pub assets_pack: PathBuf,
     /// Unpacked asset tree for prefabs, environments and tint gradients.
     pub assets_root: PathBuf,
-    /// World-gen data folder (normally `testdata/Default`).
+    /// World-gen data folder (normally `testdata/legacy/build258/Default`).
     pub world_dir: PathBuf,
     /// World save root (`config.json`, `chunks/`, `players/`).
     pub save_dir: PathBuf,

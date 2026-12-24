@@ -1,0 +1,19 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Deep.Type_6.Line1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Spawn_Type_6_Lava"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Radius": [
+    0
+  ],
+  "Length": [
+    1
+  ]
+}

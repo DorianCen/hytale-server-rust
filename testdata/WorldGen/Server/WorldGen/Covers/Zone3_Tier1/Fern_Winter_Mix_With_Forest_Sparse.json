@@ -1,0 +1,132 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Redwood",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 0.7
+        },
+        {
+          "Block": "Plant_Fern_Forest",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Sandstone_Beach"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pathway_And_Grass",
+      "Density": 0.15
+    },
+    {
+      "Biome": "Custom_Forest_Redwood_Kweebec",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 0.7
+        },
+        {
+          "Block": "Plant_Fern_Forest",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Sandstone_Beach"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pathway_And_Grass",
+      "Density": 0.15
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Redwood",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 0.7
+        },
+        {
+          "Block": "Plant_Fern_Forest",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Sandstone_Beach"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pathway_And_Grass",
+      "Density": 0.15
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Shire",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Winter",
+          "SeedIndex": 0,
+          "Weight": 0.7
+        },
+        {
+          "Block": "Plant_Fern_Forest",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Sandstone_Beach"
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pathway_And_Grass",
+      "Density": 0.15
+    }
+  ]
+}

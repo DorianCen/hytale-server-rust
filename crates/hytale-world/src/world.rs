@@ -312,6 +312,17 @@ impl World {
         self.dirty.insert(index);
     }
 
+    /// Drop a chunk from memory without saving it.
+    ///
+    /// Used for temporary terrain search chunks (for example spawn search)
+    /// that were generated but never became part of the loaded world.
+    /// Returns false when the chunk was not loaded.
+    pub fn discard_chunk(&mut self, x: i32, z: i32) -> bool {
+        let index = index_chunk(x, z);
+        self.dirty.remove(&index);
+        self.chunks.remove(&index).is_some()
+    }
+
     /// A loaded chunk.
     pub fn chunk(&self, x: i32, z: i32) -> Option<&ChunkColumn> {
         self.chunks.get(&index_chunk(x, z))
@@ -1158,5 +1169,25 @@ impl WorldSave {
                 roll: 0.0,
             },
         )
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::{World, WorldStorage};
+    use crate::chunk::column::ChunkColumn;
+
+    #[test]
+    fn discard_chunk_drops_memory_and_dirty_state() {
+        let mut world = World::new(WorldStorage::new(
+            std::env::temp_dir().join("unused-discard-test"),
+        ));
+        world.insert_chunk(ChunkColumn::new(2, -3));
+        assert!(world.chunk(2, -3).is_some());
+        assert!(!world.dirty_chunks().is_empty());
+
+        assert!(world.discard_chunk(2, -3));
+        assert!(world.chunk(2, -3).is_none());
+        assert!(world.dirty_chunks().is_empty());
+        assert!(!world.discard_chunk(2, -3));
     }
 }

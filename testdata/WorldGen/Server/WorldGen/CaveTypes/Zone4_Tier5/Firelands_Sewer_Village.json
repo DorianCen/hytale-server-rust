@@ -1,0 +1,89 @@
+{
+  "$Comment": "Sewer for Town biomes (Town_Desert_Ash, Town_Wastes_Ash) - matches Monuments_Cities_Town",
+  "Name": "Firelands_Sewer_Village",
+  "SeedName": "Firelands_Sewer_Village",
+  "Entry": "Sewer2_Entry",
+  "EntryPoints": {
+    "Seed": "Monuments-Firelands",
+    "Scale": 0.003,
+    "Density": 1,
+    "Jitter": 0.75
+  },
+  "Pitch": 0,
+  "Depth": 60,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BiomeMask": {
+    "Generate": [
+      "Town_Desert_Ash",
+      "Town_Wastes_Ash"
+    ],
+    "Populate": [
+      "*"
+    ],
+    "Terminate": true
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "DISTANCE",
+        "Seed": "Monuments-Firelands",
+        "DistanceMode": "NATURAL",
+        "Distance2Mode": "DIV",
+        "Scale": 0.003,
+        "Jitter": 0.75
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 30,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Firelands-Hills",
+              "Octaves": 4,
+              "Persistence": 0.3,
+              "Scale": 0.008
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0.01,
+      0.42
+    ]
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115,
+      150,
+      151
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Environment": "Env_Zone4_Sewers",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone4_Tier5",
+      "Order": 1,
+      "ConvertedPin": true
+    }
+  ]
+}

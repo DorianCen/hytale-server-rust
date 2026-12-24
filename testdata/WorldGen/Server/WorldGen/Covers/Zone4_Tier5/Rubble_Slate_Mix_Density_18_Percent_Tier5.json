@@ -1,0 +1,68 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Rubble_Slate",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Slate_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Parent": "Match_Dirt_Soils_And_Basalt_And_Grass",
+      "Density": 0.18
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Roots",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Rubble_Slate",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Slate_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Light"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Parent": "Match_Dirt_Soils_And_Basalt_And_Grass",
+      "Density": 0.18
+    }
+  ]
+}

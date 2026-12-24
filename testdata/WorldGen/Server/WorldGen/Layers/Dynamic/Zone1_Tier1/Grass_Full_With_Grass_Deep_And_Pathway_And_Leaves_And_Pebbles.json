@@ -1,0 +1,329 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "$Comment": "This layer places Gravel around Monuments/Ruins",
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Deep"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "CELL",
+            "Seed": "Pattern_Monuments",
+            "CellMode": "DISTANCE",
+            "Formula": "INVERTED",
+            "Density": [
+              0,
+              0.5
+            ],
+            "Scale": 0.005,
+            "Jitter": 0.75,
+            "Normalize": 0.94
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 11,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Grasslands-Tint-Forest",
+                  "FractalMode": "OLDSCHOOL",
+                  "Octaves": 1,
+                  "Persistence": 0.1,
+                  "Scale": 0.08
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Pathway"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Tint-Forest",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 5,
+              "Persistence": 0.6,
+              "Scale": 0.07
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Layer-Forest-Patches",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.05
+            }
+          ],
+          "Factors": [
+            1,
+            0.2
+          ]
+        },
+        "Threshold": [
+          0,
+          0.5
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Leaves"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MULTIPLY",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Grasslands-Pattern-Plains-Birch",
+                "Formula": "INVERTED_SQRT",
+                "CellMode": "DISTANCE",
+                "Jitter": 0.9,
+                "Density": [
+                  0.3,
+                  0.65
+                ],
+                "Scale": 0.03,
+                "Normalize": 0.7
+              },
+              {
+                "Type": "CELL",
+                "Seed": "Pattern_Monuments",
+                "CellMode": "DISTANCE",
+                "Density": [
+                  0,
+                  0.5
+                ],
+                "Scale": 0.005,
+                "Jitter": 0.75,
+                "Normalize": 0.55
+              }
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 3,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Grasslands-Tint-Forest",
+                  "FractalMode": "OLDSCHOOL",
+                  "Octaves": 1,
+                  "Persistence": 0.1,
+                  "Scale": 0.2
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Pathway"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MULTIPLY",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Grasslands-Pattern-Plains-Birch",
+                "Formula": "INVERTED_SQRT",
+                "CellMode": "DISTANCE",
+                "Jitter": 0.9,
+                "Density": [
+                  0,
+                  0.3
+                ],
+                "Scale": 0.03,
+                "Normalize": 0.7
+              },
+              {
+                "Type": "CELL",
+                "Seed": "Pattern_Monuments",
+                "CellMode": "DISTANCE",
+                "Density": [
+                  0,
+                  0.5
+                ],
+                "Scale": 0.005,
+                "Jitter": 0.75,
+                "Normalize": 0.55
+              }
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 3,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Grasslands-Tint-Forest",
+                  "FractalMode": "OLDSCHOOL",
+                  "Octaves": 1,
+                  "Persistence": 0.1,
+                  "Scale": 0.2
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "$Comment": "This layer places Soil_Gravel around Plains_Boulders",
+      "SeedIndex": 4,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Gravel"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Grasslands-Pattern-Boulders",
+              "CellMode": "DISTANCE",
+              "DistanceRange": 40.0,
+              "Formula": "INVERTED",
+              "Scale": 0.025,
+              "Jitter": 0.4,
+              "Density": [
+                0,
+                0.16
+              ]
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 2,
+              "Persistence": 0.6,
+              "Scale": 0.05,
+              "Normalize": 0.75
+            }
+          ],
+          "Normalize": 0.2
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 5,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Pebbles"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslands-Plains-Heightmap",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 2,
+          "Persistence": 0.4,
+          "Scale": 0.01
+        },
+        "Threshold": [
+          0.71,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 6,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Full"
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Plains_Birch_Kweebec",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Plains_Birch_Trork",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

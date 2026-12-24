@@ -1,0 +1,26 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Dungeons.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Dungeon_Entry_Grasslands_Tier1",
+        "Goblin_Lair_Entry",
+        "Magic_Ruins_Entry",
+        "Cursed_Crypt_Entry_Tier3"
+      ],
+      "Weights": [
+        0.2,
+        1,
+        1,
+        1
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Length": [
+    0
+  ]
+}

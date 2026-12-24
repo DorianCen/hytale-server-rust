@@ -1,0 +1,55 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Shallow.Type_5.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Type_5_Line1_Snowlands_Tier2"
+      ],
+      "Weights": [
+        1
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        72
+      ],
+      "YawAdd": [
+        120
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Type_5_Line2_Snowlands_Tier2"
+      ],
+      "Weights": [
+        1
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        92
+      ],
+      "YawAdd": [
+        340
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone3_Caves_Forests",
+  "Prefab": [
+    "Cave.Nodes.Rock_Shale.Shallow_Crypt.*"
+  ]
+}

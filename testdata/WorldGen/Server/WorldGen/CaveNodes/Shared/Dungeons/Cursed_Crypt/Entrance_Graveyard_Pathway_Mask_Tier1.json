@@ -1,0 +1,11 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Cursed_Crypt.Entrance_Graveyard.Graveyard_Pathway_Mask",
+  "Children": [],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Graveyard",
+  "Prefab": [
+    "Dungeon.Cursed_Crypt.Entrance.Parts.Crypt_Entrance_Parts_Pathway_Mask_Spawner"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Plants"
+}

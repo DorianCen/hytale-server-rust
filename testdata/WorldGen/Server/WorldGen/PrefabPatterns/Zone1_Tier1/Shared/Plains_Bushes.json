@@ -1,0 +1,65 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Bushes",
+    "Scale": 0.025,
+    "Density": [
+      0,
+      0.4
+    ],
+    "Jitter": 0.4
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      116,
+      117
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "Mask": "Protect_Soils_For_Plant_Bush_Jungle_And_Jungle",
+  "FitHeightmap": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Green.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Bushes"
+    },
+    {
+      "Biome": "Custom_Plains_Birch_Kweebec",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Green.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Bushes"
+    },
+    {
+      "Biome": "Custom_Plains_Birch_Trork",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Green.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Bushes"
+    }
+  ]
+}

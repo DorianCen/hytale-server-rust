@@ -1,0 +1,27 @@
+{
+  "Default": [
+    {
+      "Block": "Rock_Sandstone"
+    },
+    {
+      "Block": "Rock_Sandstone_White"
+    },
+    {
+      "Block": "Rock_Sandstone_Red"
+    },
+    {
+      "Block": "Rock_Volcanic"
+    },
+    {
+      "Block": "Soil_Dirt_Dry"
+    },
+    {
+      "Block": "Soil_Mud_Dry"
+    },
+    {
+      "Fluid": "Water_Source",
+      "Replace": false
+    }
+  ],
+  "Type": "Replacement"
+}

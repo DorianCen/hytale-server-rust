@@ -1,0 +1,49 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Wastes_Geysers",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "Parent": "Match_Soil_Ash_And_Dirt",
+      "Density": 0.001
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Burned",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "Parent": "Match_Soil_Ash_And_Dirt",
+      "Density": 0.001
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Ash",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "Parent": "Match_Soil_Ash_And_Dirt",
+      "Density": 0.001
+    }
+  ]
+}

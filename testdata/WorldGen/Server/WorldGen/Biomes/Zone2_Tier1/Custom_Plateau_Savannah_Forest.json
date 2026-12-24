@@ -1,0 +1,83 @@
+{
+  "Type": "Custom",
+  "SeedName": "Plateau_Savannah_Forest",
+  "Zones": [
+    {
+      "Zone": "Zone2_Tier1",
+      "Order": 6,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      210
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "bfac29",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "b7b82e",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "SIMPLEX",
+        "Seed": "Plant_Grass_Sharp",
+        "Octaves": 5,
+        "Persistence": 0.6,
+        "Scale": 0.015
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Plateaus"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [],
+  "HeightmapNoise": {
+    "Type": "MIN",
+    "Noise": [
+      "Plateau_Heightmap"
+    ]
+  },
+  "MapColor": "#d4da93",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Plateau_Heightmap"
+      ]
+    },
+    "Threshold": [
+      0,
+      0.99
+    ],
+    "BiomeMask": [
+      "Savannah_Forest"
+    ],
+    "Priority": 3
+  }
+}

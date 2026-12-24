@@ -1,0 +1,24 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Rock",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Arid",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Bramble_Dry_Twisted",
+          "SeedIndex": 1,
+          "Weight": 0.6
+        }
+      ],
+      "Parent": "Match_Soil_Grass_Dry",
+      "Density": 0.4
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Swamp_Tier4",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Poisoned",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Dense"
+          ]
+        },
+        "Threshold": [
+          0.8,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Poisoned",
+      "Density": 0.35
+    },
+    {
+      "Biome": "Custom_Forest_Swamp_Village",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Poisoned",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Dense"
+          ]
+        },
+        "Threshold": [
+          0.8,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Poisoned",
+      "Density": 0.35
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Swamp",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Poisoned",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Dense"
+          ]
+        },
+        "Threshold": [
+          0.8,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Poisoned",
+      "Density": 0.35
+    }
+  ]
+}

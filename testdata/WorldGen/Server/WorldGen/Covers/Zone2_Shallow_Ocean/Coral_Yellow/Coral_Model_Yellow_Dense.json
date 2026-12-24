@@ -1,0 +1,45 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Coral_Yellow",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Model_Yellow",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "coral_seed",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          112,
+          113
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Rock_Quartzite_And_Gravel_And_Sand",
+      "Density": 0.8
+    }
+  ]
+}

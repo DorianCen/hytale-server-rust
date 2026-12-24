@@ -1,0 +1,48 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 18,
+      "ConvertedPin": true,
+      "SeedIndex": 18,
+      "Blocks": [
+        {
+          "Block": "Rock_Crystal_Yellow_Small",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Rock_Crystal_Yellow_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Rock_Crystal_Red_Small",
+          "SeedIndex": 2,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Rock_Crystal_Red_Medium",
+          "SeedIndex": 3,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Formula": "INVERTED",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.07
+        },
+        "Threshold": [
+          0.72,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_And_Grass_With_Grass_Deep",
+      "Density": 0.2
+    }
+  ]
+}

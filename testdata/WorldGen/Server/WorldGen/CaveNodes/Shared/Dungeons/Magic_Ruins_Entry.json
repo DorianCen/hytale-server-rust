@@ -1,0 +1,28 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Magic_Ruins.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Stage_2_Stairs_001",
+        "Stage_2_Stairs_002",
+        "Stage_2_Stairs_003"
+      ],
+      "Offset": [
+        0,
+        -11,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Prefab": [
+    "Dungeon.Magic_Ruins.Entrance.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

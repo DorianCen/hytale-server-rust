@@ -1,0 +1,230 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Caves-Density-Surface",
+    "Scale": 0.01501,
+    "Density": [
+      0.7501,
+      0.875
+    ],
+    "Jitter": 0.4001
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      116,
+      129,
+      130
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "MIN",
+                "Noise": [
+                  "River"
+                ],
+                "Formula": "INVERTED_RIDGED_SQRT",
+                "Normalize": [
+                  0.5876,
+                  0.9999
+                ]
+              },
+              {
+                "Type": "SIMPLEX",
+                "Seed": "Drylands-Canyon-Rougher",
+                "FractalMode": "OLDSCHOOL",
+                "Formula": "INVERTED",
+                "Octaves": 3,
+                "Persistence": 0.8,
+                "Scale": 0.02
+              }
+            ],
+            "Factors": [
+              0.85,
+              0.15
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 70,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "Drylands-Randomizer",
+                  "Octaves": 3,
+                  "Persistence": 0.8,
+                  "Scale": 0.0014
+                }
+              }
+            ]
+          },
+          "Normalize": 0.45
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Pattern-Monuments-Tier-1",
+          "Formula": "INVERTED_SQRT",
+          "Scale": 0.005,
+          "CellMode": "DISTANCE",
+          "Jitter": 0.75,
+          "Density": [
+            0,
+            1
+          ],
+          "Normalize": 0.6
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.99
+    ]
+  },
+  "Mask": "Replace_All_For_Sand_Soils_And_Grass_And_Dirt",
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Savannah_Boab",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Cave.Nodes.Rock_Sandstone.Surface_Entry.Vertical_Savannah.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone2.Cave_Entrances"
+    },
+    {
+      "Biome": "Custom_Plateau_Savannah_Forest",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Cave.Nodes.Rock_Sandstone.Surface_Entry.Vertical_Savannah.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone2.Cave_Entrances"
+    },
+    {
+      "Biome": "Custom_Plateau_Savannah_Plains",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Cave.Nodes.Rock_Sandstone.Surface_Entry.Vertical_Savannah.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone2.Cave_Entrances"
+    },
+    {
+      "Biome": "Custom_Plateau_Savannah_Rock",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Cave.Nodes.Rock_Sandstone.Surface_Entry.Vertical_Savannah.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone2.Cave_Entrances"
+    },
+    {
+      "Biome": "Custom_Plateau_Scrub_Bushland",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Cave.Nodes.Rock_Sandstone.Surface_Entry.Vertical_Savannah.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone2.Cave_Entrances"
+    },
+    {
+      "Biome": "Tile_Savannah_Boab",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Cave.Nodes.Rock_Sandstone.Surface_Entry.Vertical_Savannah.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone2.Cave_Entrances"
+    },
+    {
+      "Biome": "Tile_Savannah_Forest",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Cave.Nodes.Rock_Sandstone.Surface_Entry.Vertical_Savannah.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone2.Cave_Entrances"
+    },
+    {
+      "Biome": "Tile_Savannah_Plains",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Cave.Nodes.Rock_Sandstone.Surface_Entry.Vertical_Savannah.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone2.Cave_Entrances"
+    },
+    {
+      "Biome": "Tile_Savannah_Rock",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Cave.Nodes.Rock_Sandstone.Surface_Entry.Vertical_Savannah.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone2.Cave_Entrances"
+    },
+    {
+      "Biome": "Tile_Scrub_Bushland",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Cave.Nodes.Rock_Sandstone.Surface_Entry.Vertical_Savannah.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone2.Cave_Entrances"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon.Corridors.Long.Long_007",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Dungeons_Straight_012",
+        "Rooms_Straight_006"
+      ],
+      "Weights": [
+        20,
+        20
+      ],
+      "Offset": [
+        0,
+        -4,
+        28
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Sandstone.System_0.Corridors.Long.*"
+  ],
+  "Mask": "Replace_Soils_And_Ores",
+  "MaskCacheKey": "Zones.Zone2_Tier1.Cave.Dungeons.Dungeon.Mask"
+}

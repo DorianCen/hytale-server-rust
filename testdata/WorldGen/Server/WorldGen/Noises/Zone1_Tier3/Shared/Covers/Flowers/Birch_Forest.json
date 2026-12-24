@@ -1,0 +1,13 @@
+{
+  "Type": "CELL",
+  "Seed": "Grasslands-Pattern-Forest-Moss-Oak",
+  "CellMode": "DISTANCE",
+  "DistanceRange": 1.0,
+  "Formula": "NORMAL",
+  "Density": [
+    0.9,
+    1
+  ],
+  "Scale": 0.045,
+  "Jitter": 0.65
+}

@@ -1,0 +1,50 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Savannah_Forest",
+      "Order": 2,
+      "ConvertedPin": true,
+      "$Comment": "This cover places mushrooms at the base of Birch trees",
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Common_Brown",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Drylands-Savannah-Forest",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Density": [
+            0,
+            0.5
+          ],
+          "Scale": 0.05,
+          "Jitter": 0.7
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Leaves",
+      "Density": 0.065
+    }
+  ]
+}

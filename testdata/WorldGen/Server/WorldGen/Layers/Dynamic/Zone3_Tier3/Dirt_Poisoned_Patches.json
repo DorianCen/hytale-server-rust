@@ -1,0 +1,61 @@
+{
+  "Type": "Dynamic",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Dirt_Poisoned",
+            "Repeat": [
+              2,
+              5
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "groundlayer",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.08
+            }
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.04
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      }
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Octaves": 3,
+      "Persistence": 0.4,
+      "Scale": 0.04
+    },
+    "Threshold": [
+      0,
+      0.4
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Village_Outlander_Tier3",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    }
+  ]
+}

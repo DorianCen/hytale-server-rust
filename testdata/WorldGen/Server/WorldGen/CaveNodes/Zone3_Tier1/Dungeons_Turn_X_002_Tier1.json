@@ -1,0 +1,68 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Level_1.Turn_X.Turn_X_002",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Corridor_004_Tier1",
+        "Corridor_Drop_001_Tier1"
+      ],
+      "Weights": [
+        60,
+        40
+      ],
+      "Offset": [
+        0,
+        0,
+        -21
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Turn_Left_001_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        11,
+        0,
+        -10
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Spacer_001_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -11,
+        0,
+        -10
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Shale.Level_1.Turn_X.*"
+  ],
+  "Mask": "Replace_All",
+  "MaskCacheKey": "Zones.Zone3_Tier1.Cave.Dungeons.Mask"
+}

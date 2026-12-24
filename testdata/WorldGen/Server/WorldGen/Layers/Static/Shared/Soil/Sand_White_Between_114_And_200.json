@@ -1,0 +1,75 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Sand_White"
+          }
+        ]
+      },
+      "Min": [
+        114,
+        117
+      ],
+      "Max": 200,
+      "MinNoise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Height-Threshold",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 2,
+        "Persistence": 0.2,
+        "Scale": 0.02
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Dunes_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Dunes_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Barren",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Mushroom",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Oasis",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Rock",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Springs",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

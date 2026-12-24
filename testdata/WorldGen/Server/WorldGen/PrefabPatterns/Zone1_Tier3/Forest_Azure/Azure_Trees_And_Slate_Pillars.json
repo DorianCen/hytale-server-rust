@@ -1,0 +1,65 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands_Azure_Moss",
+    "Scale": 0.065,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.7
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      112,
+      113
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Monuments_Encounter_Mask"
+      ],
+      "Density": [
+        0,
+        1
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Azure",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Azure.Stage_3.*",
+          "Weight": 15
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Azure.Stage_2.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Pillars.Slate.Azure.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

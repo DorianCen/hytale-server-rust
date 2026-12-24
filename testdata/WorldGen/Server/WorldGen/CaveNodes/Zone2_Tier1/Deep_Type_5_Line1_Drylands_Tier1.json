@@ -1,0 +1,19 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Deep.Type_5.Line1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Type_5_Water_Drylands_Tier1"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Radius": [
+    0
+  ],
+  "Length": [
+    1
+  ]
+}

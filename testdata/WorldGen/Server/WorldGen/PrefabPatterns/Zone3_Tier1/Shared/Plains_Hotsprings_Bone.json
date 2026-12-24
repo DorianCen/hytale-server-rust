@@ -1,0 +1,70 @@
+{
+  "GridGenerator": {
+    "Seed": "Hotsprings_Bone",
+    "Scale": 0.02,
+    "Density": 0.3,
+    "Jitter": 1
+  },
+  "ParentBlocks": "Match_Soil_Gravel",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      105,
+      110,
+      114,
+      123,
+      130,
+      140,
+      145
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_All_For_Bone_Deco_And_Empty_Over_Grass_And_Empty_And_Bone",
+  "FitHeightmap": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Hotsprings",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Fossils.Gigantic.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Fossils.Large.*",
+          "Weight": 3
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Hotsprings",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Fossils.Gigantic.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Fossils.Large.*",
+          "Weight": 3
+        }
+      ]
+    }
+  ]
+}

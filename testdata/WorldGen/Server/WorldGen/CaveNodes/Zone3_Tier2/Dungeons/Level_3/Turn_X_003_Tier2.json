@@ -1,0 +1,70 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Level_3.Turn_X.Turn_X_003",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Room_Small_003_Tier2",
+        "Room_Medium_003_Tier2"
+      ],
+      "Weights": [
+        75,
+        25
+      ],
+      "Offset": [
+        -11,
+        0,
+        -10
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Room_Medium_003_Tier2",
+        "Corridor_Drop_002_Tier2"
+      ],
+      "Weights": [
+        30,
+        70
+      ],
+      "Offset": [
+        0,
+        0,
+        1
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Room_Large_001_Snowlands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        0,
+        0,
+        -21
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Shale.Level_3.Turn_X.*"
+  ],
+  "Mask": "Replace_All",
+  "MaskCacheKey": "Zones.Zone3_Tier2.Cave.Dungeons.Mask"
+}

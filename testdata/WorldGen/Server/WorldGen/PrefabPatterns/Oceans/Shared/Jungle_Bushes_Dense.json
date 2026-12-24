@@ -1,0 +1,67 @@
+{
+  "GridGenerator": {
+    "Scale": 0.07,
+    "Density": 1,
+    "Jitter": 0.6
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Leaves_With_Deep_And_Full",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114,
+      117,
+      120,
+      150
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0.1,
+      0
+    ]
+  },
+  "Mask": "Protect_Soils_For_Plant_Bush_Jungle_And_Jungle",
+  "Biomes": [
+    {
+      "Biome": "Custom_Island_Cold",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Jungle.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Bushes"
+    },
+    {
+      "Biome": "Custom_Island_Temperate",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Jungle.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Bushes"
+    },
+    {
+      "Biome": "Custom_Island_Tropical",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Jungle.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Bushes"
+    }
+  ]
+}

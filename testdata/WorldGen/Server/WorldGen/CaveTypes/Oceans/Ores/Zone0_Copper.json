@@ -1,0 +1,36 @@
+{
+  "Name": "Copper",
+  "SeedName": "Copper",
+  "Entry": "Zone0_CopperPlacement",
+  "EntryPoints": {
+    "$Comment": "Horizontal Density",
+    "Seed": "Caves-Ore-Copper",
+    "Scale": 0.4,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.5
+  },
+  "Pitch": 0,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Water_Source_With_Basalt_And_Quartzite_Single_Volcanic",
+  "FixedEntryHeight": 0,
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Oceans",
+      "Order": 1,
+      "ConvertedPin": true
+    }
+  ]
+}

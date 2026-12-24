@@ -1,0 +1,77 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Savannah-Forest-Dry",
+    "Scale": 0.04,
+    "Density": [
+      0.1,
+      0.9
+    ],
+    "Jitter": 0.7
+  },
+  "ParentBlocks": "Match_Soils_With_Mud_Dry_And_Gravel_Sand_White",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Pattern-Monuments-Tier-1",
+          "Formula": "INVERTED_SQRT",
+          "Scale": 0.005,
+          "CellMode": "DISTANCE",
+          "Jitter": 0.75,
+          "Density": [
+            0,
+            1
+          ],
+          "Normalize": 0.6
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Caves-Density-Surface",
+          "Scale": 0.01501,
+          "Jitter": 0.4001,
+          "DistanceRange": 6,
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Density": [
+            0.7501,
+            0.9999
+          ],
+          "Normalize": 0.4501
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.99
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Tile_Savannah_Forest",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Dry.Stage_0.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Dry.Stage_2.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Dry.Stage_3_Vines.*",
+          "Weight": 50
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

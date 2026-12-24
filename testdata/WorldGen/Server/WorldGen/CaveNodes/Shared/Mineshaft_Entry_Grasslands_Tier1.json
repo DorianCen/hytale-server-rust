@@ -1,0 +1,35 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Mixed_Shaft_Surface_001",
+        "Mixed_Slope_Surface_001",
+        "Slope_Surface_001",
+        "Shaft_Surface_001"
+      ],
+      "Weights": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "Offset": [
+        0,
+        0,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Surface.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

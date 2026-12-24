@@ -1,0 +1,46 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Savannah_Rock",
+      "Order": 4,
+      "ConvertedPin": true,
+      "$Comment": "This cover places Plants at the base of Savannah trees",
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Arid",
+          "SeedIndex": 0,
+          "Weight": 0.08
+        },
+        {
+          "Block": "Plant_Grass_Arid_Tall",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Grass_Dry_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.3
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Drylands-Plateau-Savannah",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 1.0,
+          "Formula": "NORMAL",
+          "Density": 0.85,
+          "Scale": 0.045,
+          "Jitter": 0.6
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Dry_And_Grass",
+      "Density": 0.1
+    }
+  ]
+}

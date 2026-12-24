@@ -1,0 +1,11 @@
+{
+  "Type": "CELL",
+  "Seed": "Forest_Swamp_Trees",
+  "CellMode": "DISTANCE",
+  "Jitter": 0.7,
+  "Density": [
+    0.3,
+    0.5
+  ],
+  "Scale": 0.09
+}

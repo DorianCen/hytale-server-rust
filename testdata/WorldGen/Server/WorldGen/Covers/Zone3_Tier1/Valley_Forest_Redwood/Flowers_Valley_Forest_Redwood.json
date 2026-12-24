@@ -1,0 +1,52 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Valley_Forest_Redwood",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Flax_Blue",
+          "SeedIndex": 0,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Flower_Common_White",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Flower_Common_White",
+          "SeedIndex": 2,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flowers_Bedrock"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.29
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_And_Gravel_With_Cold",
+      "Density": 0.6
+    }
+  ]
+}

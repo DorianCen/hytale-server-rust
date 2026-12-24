@@ -1,0 +1,47 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Caldera_Wastes_Geysers",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rock_Stone_Stalactite_Large",
+          "SeedIndex": 0,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Rock_Stone_Stalactite_Small",
+          "SeedIndex": 1,
+          "Weight": 0.7
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.035
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Stone",
+      "Density": 0.05
+    }
+  ]
+}

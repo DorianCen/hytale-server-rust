@@ -1,0 +1,39 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Savannah_Rock",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Arid_Short",
+          "SeedIndex": 0,
+          "Weight": 0.31
+        },
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 1,
+          "Weight": 0.31
+        },
+        {
+          "Block": "Plant_Grass_Arid_Tall",
+          "SeedIndex": 2,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Rubble_Sandstone",
+          "SeedIndex": 3,
+          "Weight": 0.06
+        },
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 4,
+          "Weight": 0.12
+        }
+      ],
+      "Parent": "Match_Soil_Grass_Dry",
+      "Density": 0.03
+    }
+  ]
+}

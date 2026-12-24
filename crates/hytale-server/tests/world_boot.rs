@@ -42,7 +42,7 @@ fn creates_then_reopens_a_config_and_player() {
     let options = WorldBootOptions {
         assets_pack: repo_root().join("Assets/Assets.zip"),
         assets_root: repo_root().join("Assets/extracted"),
-        world_dir: repo_root().join("testdata/Default"),
+        world_dir: repo_root().join("testdata/legacy/build258/Default"),
         save_dir: save_dir.clone(),
         workers: 1,
         view_radius: 0,

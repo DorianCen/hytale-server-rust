@@ -1,0 +1,52 @@
+{
+  "GridGenerator": {
+    "Seed": "Firelands-Pattern-Monuments-Incidental",
+    "Scale": 0.025,
+    "Density": [
+      0.25,
+      0.65
+    ],
+    "Jitter": 0.65
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      135,
+      136,
+      160,
+      161
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_All_For_Wood_And_Rocks",
+  "Biomes": [
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Basalt.House.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Basalt.Farm.*",
+          "Weight": 0.35
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Basalt.Rich.*",
+          "Weight": 0.05
+        }
+      ]
+    }
+  ]
+}

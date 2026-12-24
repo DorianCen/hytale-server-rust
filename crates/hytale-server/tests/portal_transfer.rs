@@ -56,7 +56,7 @@ fn returning_from_an_instance_restores_the_source_and_strips_ephemeral_items() {
         GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
     )
@@ -183,7 +183,7 @@ fn an_instance_entry_limit_is_enforced() {
         GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
     )
@@ -247,7 +247,7 @@ fn goblin_breach_creates_the_instance_world_and_moves_the_player() {
         GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
     )

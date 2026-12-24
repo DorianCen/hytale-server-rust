@@ -1,0 +1,368 @@
+{
+  "Type": "Custom",
+  "SeedName": "Mountain_Forest_Burned",
+  "Zones": [
+    {
+      "Zone": "Zone4_Tier5",
+      "Order": 12,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      141,
+      143,
+      154,
+      184,
+      230,
+      250,
+      255
+    ],
+    "Values": [
+      1,
+      0.6,
+      0.4,
+      0.28,
+      0.2,
+      0.1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Volcanic"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "522d2d",
+          "Weight": 1
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Color": "704227",
+            "Weight": 50
+          },
+          {
+            "SeedIndex": 1,
+            "Color": "5e3621",
+            "Weight": 50
+          }
+        ],
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base-Tint",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "NoiseMask": {
+          "Noise": {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Forest_Burned_Trees",
+                "CellMode": "DISTANCE",
+                "Density": [
+                  0,
+                  0.7
+                ],
+                "Scale": 0.065,
+                "Jitter": 0.6
+              },
+              {
+                "Type": "CELL",
+                "Seed": "Monuments-Firelands",
+                "CellMode": "DISTANCE",
+                "Scale": 0.005,
+                "Jitter": 0.7
+              }
+            ],
+            "Factors": [
+              0.6,
+              0.4
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone4_Forests"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone4_Encounters_Forest"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Lava_Source",
+      "Min": 108,
+      "Max": [
+        120,
+        145
+      ],
+      "MaxNoise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Firelands-Base",
+            "Octaves": 3,
+            "Persistence": 0.4,
+            "Scale": 0.001
+          },
+          {
+            "Type": "DISTANCE",
+            "Seed": "4554845555",
+            "Distance2Mode": "DIV",
+            "Formula": "SQUARED",
+            "Octaves": 2,
+            "Persistence": 0.3,
+            "Scale": 0.008
+          }
+        ],
+        "Factors": [
+          0.86,
+          0.14
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 31
+    }
+  ],
+  "Fade": {
+    "FadeStart": 0,
+    "FadeLength": 0,
+    "TerrainStart": -100,
+    "TerrainLength": 200,
+    "FadeHeightmap": 0.6
+  },
+  "HeightmapNoise": {
+    "Type": "MAX",
+    "Noise": [
+      {
+        "Type": "CELL",
+        "Seed": "4554845555",
+        "CellMode": "DISTANCE",
+        "Formula": "INVERTED",
+        "Scale": 0.008,
+        "Density": [
+          0,
+          0.3
+        ],
+        "Normalize": [
+          0.85,
+          1
+        ]
+      },
+      {
+        "Type": "MIN",
+        "Noise": [
+          {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "SIMPLEX",
+                "Seed": "Firelands-Base",
+                "Formula": "INVERTED",
+                "Octaves": 3,
+                "Persistence": 0.4,
+                "Scale": 0.001,
+                "Normalize": [
+                  0.045,
+                  0.7
+                ]
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "5683568",
+                "Distance2Mode": "DIV",
+                "Formula": "INVERTED_SQUARED",
+                "Octaves": 2,
+                "Persistence": 0.3,
+                "Scale": 0.025
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "4554845555",
+                "Distance2Mode": "DIV",
+                "Formula": "INVERTED_SQUARED",
+                "Octaves": 2,
+                "Persistence": 0.3,
+                "Scale": 0.008
+              },
+              {
+                "Type": "DISTORTED",
+                "Noise": {
+                  "Type": "DISTANCE",
+                  "Seed": "Firelands_Biomes_Pattern",
+                  "DistanceMode": "NATURAL",
+                  "Distance2Mode": "DIV",
+                  "Scale": 0.003,
+                  "Jitter": 0.711
+                },
+                "Randomizer": {
+                  "Generators": [
+                    {
+                      "Amplitude": 30,
+                      "Noise": {
+                        "Type": "SIMPLEX",
+                        "Seed": "Firelands-Hills",
+                        "Octaves": 4,
+                        "Persistence": 0.3,
+                        "Scale": 0.008
+                      }
+                    }
+                  ]
+                },
+                "Normalize": [
+                  0.75,
+                  1
+                ]
+              }
+            ],
+            "Factors": [
+              0.76,
+              0.02,
+              0.12,
+              0.1
+            ]
+          },
+          {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "4554845555",
+                "CellMode": "DISTANCE",
+                "Scale": 0.008,
+                "Density": [
+                  0,
+                  0.3
+                ]
+              },
+              {
+                "Type": "SIMPLEX",
+                "Seed": "Firelands-Base",
+                "Formula": "INVERTED",
+                "Octaves": 3,
+                "Persistence": 0.4,
+                "Scale": 0.001
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "5683568",
+                "Distance2Mode": "DIV",
+                "Formula": "INVERTED_SQUARED",
+                "Octaves": 2,
+                "Persistence": 0.3,
+                "Scale": 0.025
+              }
+            ],
+            "Factors": [
+              0.58,
+              0.4,
+              0.02
+            ],
+            "Normalize": [
+              0.08,
+              0.9
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "MapColor": "#993333",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Base",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.001
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "4554845555",
+          "Distance2Mode": "DIV",
+          "Formula": "INVERTED_SQUARED",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        }
+      ],
+      "Factors": [
+        0.75,
+        0.15,
+        0.1
+      ]
+    },
+    "Threshold": [
+      0,
+      0.43
+    ],
+    "BiomeMask": [
+      "Forest_Burned"
+    ],
+    "Priority": 8
+  }
+}

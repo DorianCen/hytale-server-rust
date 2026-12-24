@@ -1,0 +1,10 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Level_2.Room_Medium.Room_Medium_002",
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Shale.Room_Medium.*"
+  ],
+  "Mask": "Replace_All",
+  "MaskCacheKey": "Zones.Zone3_Tier2.Cave.Dungeons.Mask"
+}

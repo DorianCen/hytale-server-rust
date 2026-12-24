@@ -1,0 +1,60 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Volcanic.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Temple_Volcanic_Type_0_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 0.4
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Temple_Volcanic_Type_1_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Temple_Volcanic_Type_2_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "Default": [
+    {
+      "Block": "Rock_Calcite",
+      "Replace": false
+    },
+    {
+      "Block": "Ore_Gold_Calcite",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    },
+    {
+      "Fluid": "Water_Source",
+      "Replace": false
+    }
+  ],
+  "Type": "Replacement"
+}

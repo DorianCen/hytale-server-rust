@@ -1,0 +1,14 @@
+{
+  "Blocks": [
+    {
+      "Block": "Soil_Dirt_Burnt"
+    },
+    {
+      "Block": "Soil_Dirt_Cold"
+    },
+    {
+      "Block": "Rock_Basalt"
+    }
+  ],
+  "Type": "Blocks"
+}

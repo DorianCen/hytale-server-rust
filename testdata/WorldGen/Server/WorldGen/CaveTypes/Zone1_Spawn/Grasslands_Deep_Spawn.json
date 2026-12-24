@@ -1,0 +1,66 @@
+{
+  "Name": "Grasslands_Deep",
+  "SeedName": "Grasslands_Deep",
+  "Entry": "Spawn_Deep_Entry",
+  "EntryPoints": {
+    "$Comment": "0.02",
+    "Seed": "Grasslands-Caves-Density-1",
+    "Scale": 0.015,
+    "Density": 1,
+    "Jitter": 0.5
+  },
+  "Yaw": [
+    0,
+    360
+  ],
+  "Pitch": 90,
+  "Depth": 200,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Rocks_And_Soils_With_Sand_And_Water_Source",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        {
+          "$Comment": "|||| GRID GENERATORS & ENTRY POINTS & FACTION NOISEMAPS & ENVIRONMENT NOISEMAPS NEEDS TO BE UPDATED MANUALLY ||||",
+          "Type": "CELL",
+          "Seed": "Pattern_Monuments",
+          "Formula": "INVERTED_SQRT",
+          "CellMode": "DISTANCE",
+          "Scale": 0.004,
+          "Jitter": 0.75
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.7
+    ]
+  },
+  "FixedEntryHeight": [
+    63,
+    73
+  ],
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 24
+  },
+  "Environment": "Env_Zone1_Caves_Plains",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone1_Spawn",
+      "Order": 1,
+      "ConvertedPin": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Nodes_Goblin.Stage_2.Layout_01_Goblin_City.Rooms.Room_Large2_Goblin_City_Top",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Small_Offshoots",
+        "Large_Offshoots"
+      ],
+      "Offset": [
+        -18,
+        -9,
+        31
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Goblin_City_Entry"
+      ],
+      "Offset": [
+        0,
+        -18,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Caves_Goblins",
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Prefabs_Goblin.Room.Large2_Goblin_City.Part_Top.*"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

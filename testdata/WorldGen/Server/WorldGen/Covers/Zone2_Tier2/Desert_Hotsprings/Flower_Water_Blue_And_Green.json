@@ -1,0 +1,37 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Hotsprings",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Water_Blue",
+          "SeedIndex": 0
+        },
+        {
+          "Block": "Plant_Flower_Water_Green",
+          "SeedIndex": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.0125
+        },
+        "Threshold": [
+          0.525,
+          1
+        ]
+      },
+      "Parent": "Match_Water_Source",
+      "Density": 0.01,
+      "OnWater": true
+    }
+  ]
+}

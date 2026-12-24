@@ -1,0 +1,29 @@
+{
+  "Blocks": [
+    {
+      "Block": "Soil_Gravel_Sand_Red"
+    },
+    {
+      "Block": "Rock_Sandstone_Red"
+    },
+    {
+      "Block": "Soil_Clay"
+    },
+    {
+      "Block": "Soil_Clay_Red"
+    },
+    {
+      "Block": "Soil_Mud"
+    },
+    {
+      "Block": "Soil_Mud_Dry"
+    },
+    {
+      "Block": "Soil_Sand_Red"
+    },
+    {
+      "Block": "Soil_Hive"
+    }
+  ],
+  "Type": "Blocks"
+}

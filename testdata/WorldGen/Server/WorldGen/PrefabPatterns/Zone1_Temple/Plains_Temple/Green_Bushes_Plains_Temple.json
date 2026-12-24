@@ -1,0 +1,40 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Boulders",
+    "Scale": 0.025,
+    "Density": [
+      0,
+      0.08
+    ],
+    "Jitter": 0.4
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Dirt_And_Pathway_With_Full",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      116
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "Mask": "Protect_Soils_For_Plant_Bush_Jungle_And_Jungle",
+  "FitHeightmap": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Temple",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Green.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Bushes"
+    }
+  ]
+}

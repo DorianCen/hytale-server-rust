@@ -1,0 +1,172 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Temple",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Yellow2",
+          "SeedIndex": 0,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Flower_Common_Red2",
+          "SeedIndex": 1,
+          "Weight": 0.7
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MAX",
+              "Noise": [
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "Monuments_Encounter"
+                  ],
+                  "Density": [
+                    0,
+                    1
+                  ],
+                  "Normalize": 0.6
+                },
+                {
+                  "Type": "CELL",
+                  "Seed": "Grasslands-Pattern-Plains-Smooth-Grove",
+                  "Density": [
+                    0,
+                    0.15
+                  ],
+                  "CellMode": "DISTANCE",
+                  "Scale": 0.02
+                }
+              ],
+              "Normalize": [
+                0,
+                0.8
+              ]
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Pattern-Plains-Smooth-Grove",
+              "Formula": "INVERTED",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.2
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0.33,
+          0.5
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.01
+    },
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Order": 17,
+      "ConvertedPin": true,
+      "SeedIndex": 17,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Yellow2",
+          "SeedIndex": 0,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Flower_Common_Red2",
+          "SeedIndex": 1,
+          "Weight": 0.7
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MAX",
+              "Noise": [
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "Monuments_Encounter"
+                  ],
+                  "Density": [
+                    0,
+                    1
+                  ],
+                  "Normalize": 0.6
+                },
+                {
+                  "Type": "CELL",
+                  "Seed": "Grasslands-Pattern-Plains-Smooth-Grove",
+                  "Density": [
+                    0,
+                    0.15
+                  ],
+                  "CellMode": "DISTANCE",
+                  "Scale": 0.02
+                }
+              ],
+              "Normalize": [
+                0,
+                0.8
+              ]
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Pattern-Plains-Smooth-Grove",
+              "Formula": "INVERTED",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.2
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0.33,
+          0.5
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.01
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Autumn",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Lush",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "GrasslandsBush",
+          "CellMode": "DISTANCE",
+          "CellType": "HEX",
+          "DistanceRange": 1.0,
+          "Density": [
+            0.4,
+            1
+          ],
+          "Scale": 0.1,
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass",
+      "Density": 0.25
+    },
+    {
+      "Biome": "Custom_River_Forest_Autumn",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Lush",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "GrasslandsBush",
+          "CellMode": "DISTANCE",
+          "CellType": "HEX",
+          "DistanceRange": 1.0,
+          "Density": [
+            0.4,
+            1
+          ],
+          "Scale": 0.1,
+          "Jitter": 0.5
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Sunny_And_Grass",
+      "Density": 0.25
+    }
+  ]
+}

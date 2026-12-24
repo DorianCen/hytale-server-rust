@@ -1,0 +1,46 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Town_Wastes_Ash",
+      "Order": 17,
+      "ConvertedPin": true,
+      "SeedIndex": 17,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Moss_Twisted",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Jungle_Sparse_Bushes",
+          "CellMode": "DISTANCE",
+          "Density": [
+            0.9,
+            1
+          ],
+          "Scale": 0.12,
+          "Jitter": 0.8
+        },
+        "Threshold": [
+          0.1,
+          0.3
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          72,
+          73
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 0.4
+    }
+  ]
+}

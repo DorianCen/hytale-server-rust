@@ -1,0 +1,109 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Test.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Upper_Caves_Type_1_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Upper_Caves_Type_2_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Upper_Caves_Type_3_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "red bushes cave",
+      "SeedIndex": 3,
+      "Node": [
+        "Upper_Caves_Type_4_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Yellow mush cave",
+      "SeedIndex": 4,
+      "Node": [
+        "Upper_Caves_Type_6_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "wraith cave",
+      "SeedIndex": 5,
+      "Node": [
+        "Upper_Caves_Type_7_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

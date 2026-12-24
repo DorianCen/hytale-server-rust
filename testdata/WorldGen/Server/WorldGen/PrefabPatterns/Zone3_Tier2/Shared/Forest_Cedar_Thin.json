@@ -1,0 +1,136 @@
+{
+  "GridGenerator": {
+    "Seed": "Forest_Cedar_Thin",
+    "Scale": 0.085,
+    "Density": 0.75,
+    "Jitter": 0.7
+  },
+  "ParentBlocks": "Match_Dirt_Soils_And_Grass_And_Pathway",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115,
+      144,
+      168
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Monuments_Encounter_Mask"
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Cedar",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Cedar.Stage_2.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Cedar.Stage_1.*",
+          "Weight": 0.5
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Tile_Forest_Cedar_Mixed",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Cedar.Stage_1.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Cedar.Stage_2.*",
+          "Weight": 0.34
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Fir.Stage_1.*",
+          "Weight": 0.08
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Fir.Stage_2.*",
+          "Weight": 0.08
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Cedar",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Cedar.Stage_1.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Cedar.Stage_2.*",
+          "Weight": 0.35
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Cedar.Stage_3.*",
+          "Weight": 0.05
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Cedar_Mixed",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Cedar.Stage_1.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Cedar.Stage_2.*"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Fir.Stage_1.*"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Fir.Stage_2.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

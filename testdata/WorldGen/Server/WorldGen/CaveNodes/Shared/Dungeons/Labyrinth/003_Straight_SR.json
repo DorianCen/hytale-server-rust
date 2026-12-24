@@ -1,0 +1,31 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Labyrinth.Siderooms.003_Straight_SR",
+  "Children": [
+    {
+      "$Comment": "backward",
+      "SeedIndex": 0,
+      "Node": [
+        "003_Corner_EL"
+      ],
+      "Weights": [
+        1
+      ],
+      "Offset": [
+        -13,
+        0,
+        -13
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Labyrinth.Room.Straight_SR.*"
+  ],
+  "Mask": "Replace_All_Empty_Specific",
+  "MaskCacheKey": "Zones.Masks.Zone2.Dungeon_Labyrinth"
+}

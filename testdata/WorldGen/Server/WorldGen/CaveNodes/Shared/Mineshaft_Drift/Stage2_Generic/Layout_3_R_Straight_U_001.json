@@ -1,0 +1,30 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft_Drift.Stage2_Generic.Layout_3.R_Straight_U_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Layout_3_C_Corner_003"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -6,
+        0,
+        -7
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft_Drift.Stage2_Generic.R_Straight_U.*"
+  ],
+  "Mask": "Protect_Empty_For_Rock_Stone",
+  "MaskCacheKey": "Zones.Masks.Zone1.Mineshaft_Drift"
+}

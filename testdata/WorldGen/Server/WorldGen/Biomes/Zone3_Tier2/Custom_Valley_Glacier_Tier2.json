@@ -1,0 +1,610 @@
+{
+  "Type": "Custom",
+  "SeedName": "Valley_Glacier",
+  "Zones": [
+    {
+      "Zone": "Zone3_Tier2",
+      "Order": 12,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      108,
+      110,
+      114,
+      118,
+      135,
+      141
+    ],
+    "Values": [
+      1,
+      0.94,
+      0.92,
+      0.86,
+      0.7,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Shale"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "487E4D",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "36763C",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Biome1_Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone3_Glacial",
+          "Weight": 1
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Block": "Rock_Ice_Permafrost",
+      "Min": [
+        107,
+        165
+      ],
+      "MinNoise": {
+        "Type": "MAX",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Glacier_Underside_Noise",
+            "FractalMode": "OLDSCHOOL",
+            "Octaves": 3,
+            "Persistence": 0.5,
+            "Scale": 0.035,
+            "Normalize": [
+              0,
+              4
+            ]
+          },
+          {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "DISTORTED",
+                "Noise": {
+                  "Type": "MIN",
+                  "Noise": [
+                    "River"
+                  ],
+                  "Formula": "INVERTED_RIDGED"
+                },
+                "Randomizer": {
+                  "Generators": [
+                    {
+                      "Amplitude": 15,
+                      "Noise": {
+                        "Type": "SIMPLEX",
+                        "Seed": "Grasslands-River-Noise",
+                        "Octaves": 3,
+                        "Persistence": 0.6,
+                        "Scale": 0.006
+                      }
+                    }
+                  ]
+                },
+                "Normalize": [
+                  0.95,
+                  1
+                ]
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "Snowlands-Ice",
+                "DistanceMode": "NATURAL",
+                "Jitter": 0.8,
+                "Distance2Mode": "DIV",
+                "Formula": "SQUARED",
+                "Scale": 0.032
+              }
+            ],
+            "Factors": [
+              0.7,
+              0.3
+            ],
+            "Normalize": [
+              0,
+              2.5
+            ]
+          },
+          {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "SIMPLEX",
+                "Seed": "Glacier_Base",
+                "Formula": "INVERTED",
+                "Octaves": 3,
+                "Persistence": 0.5,
+                "Scale": 0.0015
+              },
+              {
+                "Type": "MIN",
+                "Noise": [
+                  "River"
+                ],
+                "Formula": "RIDGED",
+                "Normalize": [
+                  0.2,
+                  1
+                ]
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "Snowlands-Ice",
+                "DistanceMode": "NATURAL",
+                "Jitter": 0.8,
+                "Distance2Mode": "DIV",
+                "Formula": "SQUARED",
+                "Scale": 0.032
+              }
+            ],
+            "Factors": [
+              0.55,
+              0.4,
+              0.05
+            ],
+            "Normalize": [
+              0.21,
+              0.22
+            ]
+          }
+        ]
+      },
+      "Max": [
+        117,
+        159
+      ],
+      "MaxNoise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "MIN",
+            "Noise": [
+              {
+                "Type": "DISTORTED",
+                "Noise": {
+                  "Type": "SUM",
+                  "Noise": [
+                    {
+                      "Type": "MIN",
+                      "Noise": [
+                        "River"
+                      ],
+                      "Formula": "RIDGED"
+                    },
+                    {
+                      "Type": "MIN",
+                      "Noise": [
+                        "Base"
+                      ],
+                      "Normalize": [
+                        0.4,
+                        0.6
+                      ]
+                    }
+                  ],
+                  "Factors": [
+                    0.6,
+                    0.4
+                  ]
+                },
+                "Randomizer": {
+                  "Generators": [
+                    {
+                      "Amplitude": 15,
+                      "Noise": {
+                        "Type": "SIMPLEX",
+                        "Seed": "Grasslands-River-Noise",
+                        "Octaves": 3,
+                        "Persistence": 0.6,
+                        "Scale": 0.006
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Type": "SUM",
+                "Noise": [
+                  {
+                    "Type": "SIMPLEX",
+                    "Seed": "Glacier_Base",
+                    "Octaves": 3,
+                    "Persistence": 0.5,
+                    "Scale": 0.0015
+                  },
+                  {
+                    "Type": "MIN",
+                    "Noise": [
+                      "River"
+                    ],
+                    "Formula": "INVERTED_RIDGED",
+                    "Normalize": [
+                      0,
+                      0.8
+                    ]
+                  },
+                  {
+                    "Type": "DISTANCE",
+                    "Seed": "Snowlands-Ice",
+                    "DistanceMode": "NATURAL",
+                    "Jitter": 0.8,
+                    "Distance2Mode": "DIV",
+                    "Formula": "INVERTED_SQUARED",
+                    "Scale": 0.032
+                  }
+                ],
+                "Factors": [
+                  0.5,
+                  0.35,
+                  0.15
+                ],
+                "Normalize": [
+                  0.7,
+                  0.83
+                ]
+              }
+            ]
+          },
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Glacier_Underside_Noise",
+            "FractalMode": "OLDSCHOOL",
+            "Octaves": 3,
+            "Persistence": 0.5,
+            "Scale": 0.035
+          }
+        ],
+        "Factors": [
+          0.85,
+          0.15
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Block": "Rock_Ice",
+      "Min": [
+        107,
+        165
+      ],
+      "MinNoise": {
+        "Type": "MAX",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Glacier_Underside_Noise",
+            "FractalMode": "OLDSCHOOL",
+            "Octaves": 3,
+            "Persistence": 0.5,
+            "Scale": 0.035,
+            "Normalize": [
+              0,
+              4
+            ]
+          },
+          {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "DISTORTED",
+                "Noise": {
+                  "Type": "MIN",
+                  "Noise": [
+                    "River"
+                  ],
+                  "Formula": "INVERTED_RIDGED"
+                },
+                "Randomizer": {
+                  "Generators": [
+                    {
+                      "Amplitude": 15,
+                      "Noise": {
+                        "Type": "SIMPLEX",
+                        "Seed": "Grasslands-River-Noise",
+                        "Octaves": 3,
+                        "Persistence": 0.6,
+                        "Scale": 0.006
+                      }
+                    }
+                  ]
+                },
+                "Normalize": [
+                  0.95,
+                  1
+                ]
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "Snowlands-Ice",
+                "DistanceMode": "NATURAL",
+                "Jitter": 0.8,
+                "Distance2Mode": "DIV",
+                "Formula": "SQUARED",
+                "Scale": 0.032
+              }
+            ],
+            "Factors": [
+              0.7,
+              0.3
+            ],
+            "Normalize": [
+              0,
+              2.5
+            ]
+          },
+          {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "SIMPLEX",
+                "Seed": "Glacier_Base",
+                "Formula": "INVERTED",
+                "Octaves": 3,
+                "Persistence": 0.5,
+                "Scale": 0.0015
+              },
+              {
+                "Type": "MIN",
+                "Noise": [
+                  "River"
+                ],
+                "Formula": "RIDGED",
+                "Normalize": [
+                  0.2,
+                  1
+                ]
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "Snowlands-Ice",
+                "DistanceMode": "NATURAL",
+                "Jitter": 0.8,
+                "Distance2Mode": "DIV",
+                "Formula": "SQUARED",
+                "Scale": 0.032
+              }
+            ],
+            "Factors": [
+              0.55,
+              0.4,
+              0.05
+            ],
+            "Normalize": [
+              0.21,
+              0.22
+            ]
+          }
+        ]
+      },
+      "Max": [
+        133,
+        175
+      ],
+      "MaxNoise": {
+        "Type": "MIN",
+        "Noise": [
+          {
+            "Type": "DISTORTED",
+            "Noise": {
+              "Type": "SUM",
+              "Noise": [
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "River"
+                  ],
+                  "Formula": "RIDGED"
+                },
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "Base"
+                  ],
+                  "Normalize": [
+                    0.4,
+                    0.6
+                  ]
+                }
+              ],
+              "Factors": [
+                0.6,
+                0.4
+              ]
+            },
+            "Randomizer": {
+              "Generators": [
+                {
+                  "Amplitude": 15,
+                  "Noise": {
+                    "Type": "SIMPLEX",
+                    "Seed": "Grasslands-River-Noise",
+                    "Octaves": 3,
+                    "Persistence": 0.6,
+                    "Scale": 0.006
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "SIMPLEX",
+                "Seed": "Glacier_Base",
+                "Octaves": 3,
+                "Persistence": 0.5,
+                "Scale": 0.0015
+              },
+              {
+                "Type": "MIN",
+                "Noise": [
+                  "River"
+                ],
+                "Formula": "INVERTED_RIDGED",
+                "Normalize": [
+                  0,
+                  0.8
+                ]
+              },
+              {
+                "Type": "DISTANCE",
+                "Seed": "Snowlands-Ice",
+                "DistanceMode": "NATURAL",
+                "Jitter": 0.8,
+                "Distance2Mode": "DIV",
+                "Formula": "INVERTED_SQUARED",
+                "Scale": 0.032
+              }
+            ],
+            "Factors": [
+              0.5,
+              0.35,
+              0.15
+            ],
+            "Normalize": [
+              0.7,
+              0.83
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "DISTORTED",
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED_SQRT"
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Base"
+          ],
+          "Formula": "INVERTED",
+          "Normalize": [
+            0.35,
+            0.55
+          ]
+        }
+      ],
+      "Factors": [
+        0.6,
+        0.4
+      ]
+    },
+    "Randomizer": {
+      "Generators": [
+        {
+          "Amplitude": 15,
+          "Noise": {
+            "Type": "SIMPLEX",
+            "Seed": "Grasslands-River-Noise",
+            "Octaves": 3,
+            "Persistence": 0.6,
+            "Scale": 0.006
+          }
+        }
+      ]
+    }
+  },
+  "MapColor": "#83a4af",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Glacier_Base",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.0015
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED",
+          "Normalize": [
+            0,
+            0.8
+          ]
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "Snowlands-Ice",
+          "DistanceMode": "NATURAL",
+          "Jitter": 0.8,
+          "Distance2Mode": "DIV",
+          "Formula": "INVERTED_SQUARED",
+          "Scale": 0.032
+        }
+      ],
+      "Factors": [
+        0.55,
+        0.4,
+        0.05
+      ]
+    },
+    "Threshold": [
+      0.78,
+      1
+    ],
+    "BiomeMask": [
+      "Forest_Cedar",
+      "Forest_Cedar_Mixed",
+      "Plains_Frozen",
+      "Plains_Tundra"
+    ],
+    "Priority": 2
+  }
+}

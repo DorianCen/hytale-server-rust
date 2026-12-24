@@ -1,0 +1,68 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Plant_Leaves_Oak"
+        },
+        {
+          "Block": "Plant_Leaves_Ash"
+        },
+        {
+          "Block": "Plant_Leaves_Azure"
+        },
+        {
+          "Block": "Plant_Leaves_Birch"
+        },
+        {
+          "Block": "Plant_Leaves_Aspen"
+        },
+        {
+          "Block": "Plant_Leaves_Dry"
+        },
+        {
+          "Block": "Plant_Leaves_Maple"
+        },
+        {
+          "Block": "Wood_Oak_Roots"
+        },
+        {
+          "Block": "Wood_Birch_Roots"
+        },
+        {
+          "Block": "Wood_Fir_Roots"
+        },
+        {
+          "Block": "Wood_Azure_Roots"
+        },
+        {
+          "Block": "Wood_Beech_Roots"
+        },
+        {
+          "Block": "Wood_Oak_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Oak_Branch_Short"
+        },
+        {
+          "Block": "Wood_Oak_Branch_Long"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Replace": false,
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

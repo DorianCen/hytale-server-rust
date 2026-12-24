@@ -1,0 +1,101 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Forest-Moss-Boulders",
+    "Scale": 0.05,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.9
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Monuments_Encounter_Mask"
+          ],
+          "Density": [
+            0,
+            1
+          ],
+          "Normalize": 0.57
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise-2",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED_SQRT",
+          "Octaves": 3,
+          "Persistence": 0.3,
+          "Scale": 0.01,
+          "Normalize": 0.92
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.5
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Moss",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Quartzite.Small.*",
+          "Weight": 15
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Quartzite.Large.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Quartzite.Moss_Small.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Rock_Formations.Rocks.Quartzite.Moss_Large.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Rock_Formations.Rocks.Quartzite.Moss_Small_Health.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Rock_Formations.Rocks.Quartzite.Moss_Large_Health.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Moss",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Quartzite.Small.*",
+          "Weight": 15
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Quartzite.Large.*",
+          "Weight": 35
+        }
+      ]
+    }
+  ]
+}

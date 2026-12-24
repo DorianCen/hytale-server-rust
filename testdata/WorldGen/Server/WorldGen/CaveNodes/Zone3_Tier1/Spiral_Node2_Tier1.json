@@ -1,0 +1,12 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Shallow.Spiral.Node2",
+  "Children": [],
+  "ChildCountBounds": 1,
+  "Priority": 1,
+  "Environment": "Env_Zone3_Caves_Tundra",
+  "Prefab": [
+    "Cave.Nodes.Tree_Spiral.Side.Tree_Spiral_Side_002"
+  ],
+  "Mask": "Protect_Empty_With_Anything_Empty_Before_Anything"
+}

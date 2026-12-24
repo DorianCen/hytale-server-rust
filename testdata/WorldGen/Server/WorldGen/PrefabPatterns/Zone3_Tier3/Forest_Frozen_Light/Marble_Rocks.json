@@ -1,0 +1,37 @@
+{
+  "GridGenerator": {
+    "Scale": 0.1,
+    "Density": 0.4,
+    "Jitter": 0.8
+  },
+  "ParentBlocks": "Match_Soils_With_Dirt_And_Gravel_And_Cold_And_Pebbles_Frozen_And_Pebbles",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "3.141592633",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 3,
+      "Persistence": 0.5,
+      "Scale": 0.01
+    },
+    "Threshold": [
+      0,
+      0.4
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Frozen_Light",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Marble.*",
+          "Weight": 1
+        }
+      ]
+    }
+  ]
+}

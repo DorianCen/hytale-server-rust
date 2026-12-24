@@ -1,0 +1,44 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Shallow_Sand",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Deco_Coral_Shell_Swirly",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Shells_OceanFloor"
+          ]
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Sand_White_And_Grass",
+      "Density": 0.025
+    }
+  ]
+}

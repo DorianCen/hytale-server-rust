@@ -1,0 +1,70 @@
+{
+  "Default": [
+    {
+      "Block": "Soil_Dirt",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass_Deep",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Gravel",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Stone",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Quartzite",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Basalt",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Volcanic",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Slate",
+      "Replace": false
+    },
+    {
+      "Block": "Ore_Cobalt_Slate_Cracked",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Volcanic_Cracked_Lava",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Pathway",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Plant_Leaves_Bamboo"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

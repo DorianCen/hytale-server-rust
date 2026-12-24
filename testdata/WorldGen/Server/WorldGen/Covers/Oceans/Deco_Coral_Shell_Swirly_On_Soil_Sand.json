@@ -1,0 +1,124 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Temperate_Barren",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Deco_Coral_Shell_Swirly",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.09
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Sand",
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Temperate_Kelp",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Deco_Coral_Shell_Swirly",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.09
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Sand",
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Temperate_Reef",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Deco_Coral_Shell_Swirly",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.09
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Sand",
+      "Density": 0.015
+    },
+    {
+      "Biome": "Tile_Temperate_Sandy",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Deco_Coral_Shell_Swirly",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.09
+        },
+        "Threshold": [
+          0.695,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Sand",
+      "Density": 0.015
+    }
+  ]
+}

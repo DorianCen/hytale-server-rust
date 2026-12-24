@@ -1,0 +1,49 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Forest_Swamp",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Reeds_Water",
+          "SeedIndex": 0,
+          "Weight": 0.65
+        },
+        {
+          "Block": "Plant_Grass_Gnarled",
+          "SeedIndex": 1,
+          "Weight": 0.35
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base-Tint",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.68,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Burnt",
+      "Density": 0.65
+    }
+  ]
+}

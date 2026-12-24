@@ -1,0 +1,44 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Wastes_Grasslands",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Wheat_Stage_4_Burnt",
+          "SeedIndex": 0,
+          "Weight": 0.9
+        },
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 1,
+          "Weight": 0.1
+        }
+      ],
+      "Parent": "Match_Soil_Ash",
+      "Density": 0.7
+    },
+    {
+      "Biome": "Custom_Wastes_Grasslands_Village",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Wheat_Stage_4_Burnt",
+          "SeedIndex": 0,
+          "Weight": 0.9
+        },
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 1,
+          "Weight": 0.1
+        }
+      ],
+      "Parent": "Match_Soil_Ash",
+      "Density": 0.7
+    }
+  ]
+}

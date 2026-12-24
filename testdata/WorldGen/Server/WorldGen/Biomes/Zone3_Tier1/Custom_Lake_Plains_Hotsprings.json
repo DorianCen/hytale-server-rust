@@ -1,0 +1,274 @@
+{
+  "Type": "Custom",
+  "SeedName": "Lake_Plains_Hotsprings",
+  "Zones": [
+    {
+      "Zone": "Zone3_Tier1",
+      "Order": 10,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "CELL",
+          "Seed": "lake_noise",
+          "CellMode": "NOISE_LOOKUP",
+          "NoiseLookup": {
+            "Type": "OLD_SIMPLEX",
+            "Seed": "Grasslands-River-Noise",
+            "FractalMode": "OLDSCHOOL",
+            "Formula": "INVERTED_RIDGED_SQRT",
+            "Octaves": 1,
+            "Persistence": 0.1,
+            "Scale": 0.08
+          },
+          "Scale": 0.05
+        },
+        {
+          "Type": "CELL",
+          "Seed": "lake_noise",
+          "CellMode": "NOISE_LOOKUP",
+          "NoiseLookup": {
+            "Type": "OLD_SIMPLEX",
+            "Seed": "Grasslands-Base",
+            "FractalMode": "OLDSCHOOL",
+            "Formula": "INVERTED",
+            "Octaves": 5,
+            "Persistence": 0.6,
+            "Scale": 0.04
+          },
+          "Scale": 0.05
+        }
+      ],
+      "Factors": [
+        0.27,
+        0.73
+      ]
+    },
+    "Keys": [
+      0.65,
+      0.7,
+      0.73,
+      0.78
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            108,
+            109,
+            110,
+            114,
+            123,
+            135
+          ],
+          "Values": [
+            1,
+            0.8,
+            0.75,
+            0.72,
+            0.67,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            108,
+            109,
+            110,
+            114,
+            119,
+            119
+          ],
+          "Values": [
+            1,
+            0.8,
+            0.75,
+            0.72,
+            0.67,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 2,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            108,
+            109,
+            110,
+            114,
+            117,
+            117
+          ],
+          "Values": [
+            1,
+            0.8,
+            0.75,
+            0.72,
+            0.67,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 3,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            108,
+            109,
+            110,
+            112,
+            113,
+            113
+          ],
+          "Values": [
+            1,
+            0.8,
+            0.75,
+            0.72,
+            0.67,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Basalt"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "3D6922"
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "5C5B30"
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Biome1_Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone3_Tundra"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "MIN",
+        "Noise": [
+          "River"
+        ],
+        "Formula": "INVERTED_RIDGED_SQRT"
+      },
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Base",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED",
+        "Octaves": 5,
+        "Persistence": 0.6,
+        "Scale": 0.002
+      },
+      {
+        "Type": "CELL",
+        "Seed": "lake_noise",
+        "Density": [
+          0,
+          0.7
+        ],
+        "DistanceRange": [
+          1,
+          4
+        ],
+        "CellMode": "DISTANCE",
+        "Scale": 0.05,
+        "Normalize": [
+          0.4,
+          0.65
+        ]
+      }
+    ],
+    "Factors": [
+      0.27,
+      0.63,
+      0.1
+    ]
+  },
+  "MapColor": "#415611",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED"
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 5,
+          "Persistence": 0.6,
+          "Scale": 0.002
+        }
+      ],
+      "Factors": [
+        0.3,
+        0.7
+      ]
+    },
+    "Threshold": [
+      0.72,
+      1
+    ],
+    "BiomeMask": [
+      "Plains_Hotsprings"
+    ],
+    "Priority": 3
+  }
+}

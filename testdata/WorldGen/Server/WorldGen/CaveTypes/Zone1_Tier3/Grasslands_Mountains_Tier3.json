@@ -1,0 +1,266 @@
+{
+  "Name": "Grasslands_Mountains",
+  "SeedName": "Grasslands_Mountains",
+  "Entry": "Mountains_Entry_Tier3",
+  "EntryPoints": {
+    "Seed": "Grasslands-Caves-Density",
+    "Scale": 0.018,
+    "Density": 1,
+    "Jitter": 0.5
+  },
+  "Yaw": [
+    0,
+    360
+  ],
+  "Pitch": 90,
+  "Depth": 200,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Soils_And_Rocks_With_Gravel_And_Water_Source",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            {
+              "Type": "SUM",
+              "Noise": [
+                {
+                  "Type": "SUM",
+                  "Noise": [
+                    {
+                      "Type": "SUM",
+                      "Noise": [
+                        {
+                          "Type": "SUM",
+                          "Noise": [
+                            {
+                              "Type": "DISTANCE",
+                              "Seed": "MountainGrid",
+                              "Distance2Mode": "MIN",
+                              "CellType": "HEX",
+                              "Jitter": 0.5,
+                              "Scale": 0.001,
+                              "Density": [
+                                0,
+                                0.5
+                              ],
+                              "DistanceRange": [
+                                5,
+                                10
+                              ],
+                              "Normalize": [
+                                0,
+                                1
+                              ]
+                            },
+                            {
+                              "Type": "DISTANCE",
+                              "Seed": "MountainGrid",
+                              "Distance2Mode": "MIN",
+                              "CellType": "HEX",
+                              "Jitter": 1,
+                              "Scale": 0.005,
+                              "Normalize": [
+                                0,
+                                1
+                              ]
+                            }
+                          ],
+                          "Factors": [
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "Type": "MIN",
+                          "Noise": [
+                            {
+                              "Type": "CELL",
+                              "Seed": "MountainPeaks1",
+                              "CellType": "HEX",
+                              "CellMode": "DISTANCE",
+                              "DistanceRange": [
+                                0.25,
+                                0.75
+                              ],
+                              "Scale": 0.006,
+                              "Normalize": [
+                                0,
+                                0.75
+                              ]
+                            },
+                            {
+                              "Type": "DISTANCE",
+                              "Seed": "MountainPeaks2",
+                              "Distance2Mode": "MIN",
+                              "CellType": "HEX",
+                              "Jitter": 0.5,
+                              "Scale": 0.007,
+                              "DistanceRange": [
+                                0.25,
+                                0.75
+                              ],
+                              "Normalize": [
+                                0,
+                                0.75
+                              ]
+                            },
+                            {
+                              "Type": "DISTANCE",
+                              "Seed": "MountainPeaks3",
+                              "Distance2Mode": "MIN",
+                              "CellType": "HEX",
+                              "Jitter": 0.5,
+                              "Scale": 0.0125,
+                              "DistanceRange": [
+                                0.25,
+                                0.75
+                              ],
+                              "Normalize": [
+                                -0.1,
+                                0.85
+                              ]
+                            }
+                          ],
+                          "Curve": {
+                            "A": 2.0,
+                            "B": -2.0
+                          }
+                        }
+                      ],
+                      "Factors": [
+                        1,
+                        1
+                      ]
+                    },
+                    {
+                      "Type": "DISTANCE",
+                      "Seed": "MountainNoise",
+                      "Measurement": "BORDER_DISTANCE",
+                      "Distance2Mode": "MIN",
+                      "CellType": "HEX",
+                      "Octaves": 2,
+                      "Jitter": 0.5,
+                      "DistanceRange": 10.0,
+                      "Scale": 0.01
+                    }
+                  ],
+                  "Factors": [
+                    1,
+                    0.4
+                  ]
+                },
+                {
+                  "Type": "SIMPLEX",
+                  "Seed": "MountainSimplex",
+                  "Octaves": 4,
+                  "Scale": 0.015
+                }
+              ],
+              "Factors": [
+                1,
+                0.2
+              ]
+            },
+            {
+              "Type": "SUM",
+              "Noise": [
+                {
+                  "Type": "SUM",
+                  "Noise": [
+                    {
+                      "Type": "DISTANCE",
+                      "Seed": "MountainGrid",
+                      "Distance2Mode": "MIN",
+                      "CellType": "HEX",
+                      "Jitter": 0.5,
+                      "Scale": 0.001,
+                      "Density": [
+                        0,
+                        0.5
+                      ],
+                      "DistanceRange": [
+                        5,
+                        7
+                      ],
+                      "Normalize": [
+                        0,
+                        1
+                      ]
+                    },
+                    {
+                      "Type": "DISTANCE",
+                      "Seed": "MountainGrid",
+                      "Distance2Mode": "MIN",
+                      "CellType": "HEX",
+                      "Jitter": 1,
+                      "Scale": 0.005,
+                      "Normalize": [
+                        0,
+                        1
+                      ]
+                    }
+                  ],
+                  "Curve": {
+                    "A": 2.0,
+                    "B": -1
+                  },
+                  "Factors": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "Type": "SIMPLEX",
+                  "Seed": "MountainSimplex",
+                  "Octaves": 4,
+                  "Scale": 0.01
+                }
+              ],
+              "Normalize": [
+                -1.25,
+                1
+              ],
+              "Factors": [
+                1,
+                0.2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.95
+    ]
+  },
+  "FixedEntryHeight": [
+    115,
+    165
+  ],
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 24
+  },
+  "Environment": "Env_Zone1_Caves_Plains",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone1_Tier3",
+      "Order": 1,
+      "ConvertedPin": true
+    }
+  ]
+}

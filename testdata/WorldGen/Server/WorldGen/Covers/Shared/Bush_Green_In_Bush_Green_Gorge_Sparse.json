@@ -1,0 +1,160 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Aspen",
+      "Order": 16,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 16,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Gorge"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.4
+    },
+    {
+      "Biome": "Tile_Forest_Gully",
+      "Order": 11,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Gorge"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.4
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier2",
+      "Order": 13,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Gorge"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.4
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier3",
+      "Order": 13,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Green_Gorge"
+          ]
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Full_Before_Deep",
+      "Density": 0.4
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Fluid": "Water_Source"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Flower_Water_Green"
+        },
+        {
+          "Block": "Plant_Flower_Water_Blue"
+        },
+        {
+          "Block": "Plant_Bush_Arid_Palm"
+        },
+        {
+          "Block": "Plant_Reeds_Arid"
+        },
+        {
+          "Block": "Plant_Bush_Arid_Sharp"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

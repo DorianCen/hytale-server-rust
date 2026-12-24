@@ -1,0 +1,171 @@
+{
+  "Type": "Custom",
+  "SeedName": "Desert_Mushroom_Foot",
+  "Zones": [
+    {
+      "Zone": "Zone2_Tier3",
+      "Order": 3,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115,
+      117,
+      120
+    ],
+    "Values": [
+      1,
+      0.9,
+      0.5,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "d6c565",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "e3c75d",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "SIMPLEX",
+        "Seed": "Plant_Grass_Sharp",
+        "Octaves": 5,
+        "Persistence": 0.6,
+        "Scale": 0.015
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Deserts"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone2_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone2_Feran"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Feran_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [],
+  "Fade": {
+    "FadeStart": -25,
+    "FadeLength": 120,
+    "TerrainStart": 5,
+    "TerrainLength": 100,
+    "FadeHeightmap": 0.55
+  },
+  "HeightmapNoise": {
+    "Type": "OLD_SIMPLEX",
+    "Seed": "Grasslands-Height-Threshold",
+    "FractalMode": "OLDSCHOOL",
+    "Octaves": 2,
+    "Persistence": 0.2,
+    "Scale": 0.02
+  },
+  "MapColor": "#b09a5b",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Drylands-Base",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.002
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Drylands-Base-2",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.9,
+          "Scale": 0.004
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Drylands-Base-3",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 5,
+          "Persistence": 0.7,
+          "Scale": 0.011
+        }
+      ],
+      "Factors": [
+        0.75,
+        0.16,
+        0.16
+      ]
+    },
+    "Threshold": [
+      0,
+      0.39
+    ],
+    "BiomeMask": [
+      "Desert_Mushroom"
+    ],
+    "Priority": 1
+  }
+}

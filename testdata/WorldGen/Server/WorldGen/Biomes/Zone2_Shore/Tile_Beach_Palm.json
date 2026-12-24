@@ -1,0 +1,173 @@
+{
+  "Type": "Tile",
+  "SeedName": "Beach_Palm",
+  "Zones": [
+    {
+      "Zone": "Zone2_Shore",
+      "Order": 0,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "lake_noise",
+      "Octaves": 4,
+      "Persistence": 0.4,
+      "Scale": 0.05
+    },
+    "Keys": [
+      0.28,
+      0.36
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            106,
+            116,
+            120,
+            122
+          ],
+          "Values": [
+            1,
+            0.8,
+            0.35,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            102,
+            114,
+            117,
+            118
+          ],
+          "Values": [
+            1,
+            0.75,
+            0.3,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "#D5BA6E"
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "#cfbe6d"
+        },
+        {
+          "SeedIndex": 2,
+          "Color": "CDB868"
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Plant_Grass_Sharp",
+        "Octaves": 5,
+        "Persistence": 0.6,
+        "Scale": 0.015
+      }
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Color": "#CFC06D"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Grasslands-River-Noise",
+                "Formula": "INVERTED_RIDGED_SQRT",
+                "Octaves": 6,
+                "Persistence": 0.5,
+                "Scale": 0.0043
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Grasslands-Base",
+                "Formula": "INVERTED",
+                "Octaves": 3,
+                "Persistence": 0.4,
+                "Scale": 0.0033
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Plant_Grass_Sharp",
+                "Octaves": 3,
+                "Persistence": 0.2,
+                "Scale": 0.02
+              }
+            ],
+            "Factors": [
+              0.4,
+              0.35,
+              0.25
+            ]
+          },
+          "Threshold": [
+            [
+              0.66,
+              1
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Shores",
+          "Weight": 1
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "OLD_SIMPLEX",
+    "Seed": "Grasslands-Height-Threshold",
+    "Formula": "INVERTED",
+    "Octaves": 4,
+    "Persistence": 0.3,
+    "Scale": 0.02
+  },
+  "MapColor": "#bfbfa1",
+  "Weight": 1
+}

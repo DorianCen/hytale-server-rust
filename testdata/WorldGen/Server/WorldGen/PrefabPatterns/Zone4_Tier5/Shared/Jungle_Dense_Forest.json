@@ -1,0 +1,197 @@
+{
+  "GridGenerator": {
+    "Seed": "Jungle-Forest",
+    "Scale": 0.045,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.65
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      31,
+      32,
+      38,
+      39
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "Firelands-Hills",
+      "Octaves": 4,
+      "Persistence": 0.3,
+      "Scale": 0.008
+    },
+    "Threshold": [
+      0.4,
+      1
+    ]
+  },
+  "Mask": "Replace_Plants_And_Rubble_For_Leaves_And_Fire_And_Empty",
+  "DeepSearch": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Jungle_Crystal.Stage_3.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Jungle_Crystal.Stage_2.*"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Jungle_Crystal.Stage_1.*"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Slothian.Biome.Trees.Crystal.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Jungle2.Boulder_Red.*",
+          "Weight": 37.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 52.5
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Jungle1.Stage_3_Crystal_Red.*",
+          "Weight": 15
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Slothian.Biome.Trees.Jungle.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Jungle_Crystal.Stage_3.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Jungle_Crystal.Stage_2.*"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Jungle_Crystal.Stage_1.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Jungle_Crystal.Stage_3.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Jungle_Crystal.Stage_2.*"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Jungle_Crystal.Stage_1.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Jungle2.Boulder_Red.*",
+          "Weight": 37.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 52.5
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Jungle1.Stage_3_Crystal_Red.*",
+          "Weight": 15
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Slothian.Biome.Trees.Jungle.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    },
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 18,
+      "ConvertedPin": true,
+      "SeedIndex": 18,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Jungle2.Boulder.*",
+          "Weight": 37.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Jungle.Stage_2.*",
+          "Weight": 52.5
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Banyan.Stage_3.*",
+          "Weight": 15
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Slothian.Biome.Trees.Banyan.*",
+          "Weight": 5
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier5.Masks.Trees"
+    }
+  ]
+}

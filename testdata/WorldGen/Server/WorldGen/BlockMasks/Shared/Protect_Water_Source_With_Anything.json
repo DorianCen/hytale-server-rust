@@ -1,0 +1,12 @@
+{
+  "Default": [
+    {
+      "Fluid": "Water_Source",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    }
+  ],
+  "Type": "Replacement"
+}

@@ -35,6 +35,7 @@
 //! * **`execute` takes the resource** (`execute(&mut self, seed, resource)`)
 //!   because Java reaches the reused scratch buffers through the static
 //!   `ChunkGenerator.getResource()`.
+use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Instant;
@@ -48,6 +49,9 @@ use worldgen_model::chunk::GeneratedChunk;
 use worldgen_model::registry::Registries;
 
 use crate::cache::core_data_cache_entry::CoreDataCacheEntry;
+use crate::chunk::cave_surface_height_tracker::{
+    CaveSurfaceHeightStatistics, CaveSurfaceHeightTracker,
+};
 use crate::chunk::chunk_generator::{ChunkGenerator, TINT_INTERPOLATION_RADIUS};
 use crate::chunk::chunk_generator_resource::ChunkGeneratorResource;
 use crate::chunk::height_threshold_interpolator::HeightThresholdInterpolator;
@@ -94,6 +98,8 @@ pub struct ChunkGeneratorExecution {
     interpolator: HeightThresholdInterpolator,
     /// Java `private BlockPriorityModifier blockPriorityModifier`.
     block_priority_modifier: Rc<dyn BlockPriorityModifier>,
+    /// Java `@Nullable private CaveSurfaceHeightTracker caveSurfaceHeightTracker`.
+    cave_surface_height_tracker: RefCell<Option<CaveSurfaceHeightTracker>>,
     /// Java `BlockType.getAssetMap()` / `Fluid.getAssetMap()` — the block and
     /// fluid registries.
     ///
@@ -144,6 +150,7 @@ impl ChunkGeneratorExecution {
             priority_chunk,
             interpolator,
             block_priority_modifier: Rc::new(NoneModifier::NONE),
+            cave_surface_height_tracker: RefCell::new(None),
             registry,
             timings: StageTimings::default(),
         }
@@ -327,22 +334,75 @@ impl ChunkGeneratorExecution {
         self.block_priority_modifier = block_priority_modifier;
     }
 
+    /// Java `public void beginCaveSurfaceHeightTracking(boolean trackerEnabled,
+    /// boolean collectStatistics)`.
+    pub fn begin_cave_surface_height_tracking(
+        &self,
+        tracker_enabled: bool,
+        collect_statistics: bool,
+    ) {
+        if self.cave_surface_height_tracker.borrow().is_some() {
+            panic!("Cave surface height tracking is already active");
+        }
+        if tracker_enabled || collect_statistics {
+            *self.cave_surface_height_tracker.borrow_mut() = Some(CaveSurfaceHeightTracker::new(
+                tracker_enabled,
+                collect_statistics,
+            ));
+        }
+    }
+
+    /// Java `public CaveSurfaceHeightStatistics endCaveSurfaceHeightTracking()`.
+    pub fn end_cave_surface_height_tracking(&self) -> CaveSurfaceHeightStatistics {
+        let tracker = self.cave_surface_height_tracker.borrow_mut().take();
+        tracker
+            .map(|tracker| tracker.statistics())
+            .unwrap_or_default()
+    }
+
+    /// Java `public int getCaveSurfaceHeight(int x, int z)`.
+    pub fn get_cave_surface_height(&self, x: i32, z: i32) -> i32 {
+        let mut tracker = self.cave_surface_height_tracker.borrow_mut();
+        match tracker.as_mut() {
+            Some(tracker) => tracker.get_height(&self.chunk, &self.registry, x, z),
+            None => crate::chunk::cave_surface_height_tracker::chunk_height(
+                &self.chunk,
+                &self.registry,
+                x,
+                z,
+            ),
+        }
+    }
+
+    /// Java `public void recordAcceptedCaveBlockWrite(int x, int y, int z,
+    /// int blockId)`.
+    pub fn record_accepted_cave_block_write(&self, x: i32, y: i32, z: i32, block_id: i32) {
+        if let Some(tracker) = self.cave_surface_height_tracker.borrow_mut().as_mut() {
+            tracker.record_accepted_write(&self.chunk, &self.registry, x, y, z, block_id);
+        }
+    }
+
+    /// Java `public void invalidateCaveSurfaceHeights()`.
+    pub fn invalidate_cave_surface_heights(&self) {
+        if let Some(tracker) = self.cave_surface_height_tracker.borrow_mut().as_mut() {
+            tracker.invalidate_all();
+        }
+    }
+
     /// Java `int getHeight(final int seed, final int worldX, final int
     /// worldZ)`.
-    ///
-    /// Deviation: the Java method returns the *raw* `height` field of the
-    /// table entry, which is `CoreDataCacheEntry.NO_HEIGHT` (`-1`) until the
-    /// height of that column has been computed. The Rust port keeps that
-    /// behaviour (the value is not recomputed here).
     pub fn get_height(&self, seed: i32, world_x: i32, world_z: i32) -> i32 {
         if chunk_util::is_inside_chunk(self.get_x(), self.get_z(), world_x, world_z) {
             let cx = world_x & chunk_util::SIZE_MASK;
             let cz = world_z & chunk_util::SIZE_MASK;
-            return self
+            let height = self
                 .interpolator
                 .table_entry(cx, cz)
                 .height
                 .load(std::sync::atomic::Ordering::SeqCst);
+            if height != CoreDataCacheEntry::NO_HEIGHT {
+                return height;
+            }
         }
         self.chunk_generator.get_height(seed, world_x, world_z)
     }

@@ -153,9 +153,9 @@ per-cycle session state.
 Java: HytaleServer `0.0.0-dev` revision `387dc7e0aa08a887d3e013de7ec1752b8ae9e53e`
 (archived build-258 baseline), Temurin JDK 25.0.4, same host. Reproduce with
 `tools/java-baseline.sh`; raw logs are under `target/perf/java-*`. The table
-below remains the archived baseline measurement; build-299 comparison boot/run
-numbers have not been re-measured against the build-299 pack installed in T80
-(they are tracked as a follow-up alongside the T82 worldgen work).
+below remains the archived baseline measurement; T82 refreshed the build-299
+worldgen runtime and goldens, while a full build-299 Java comparison boot/run
+re-measurement remains a follow-up.
 
 | Probe | Rust | Java | Notes |
 |---|---:|---:|---|
@@ -271,11 +271,15 @@ hytale-server serve --universe <root> --world Default \
 
 Hardware: same dev box as the T63/T72 rows.
 Build: release, default features.
-Command:
+Command (archived folder fixture; legacy mode):
 
 ```sh
-cargo run --release -p worldgen-cli --bin surface_only_probe -- testdata/Default 0
+cargo run --release -p worldgen-cli --bin surface_only_probe -- testdata/legacy/build258/Default 0
 ```
+
+The build-299 asset-backed default runtime and goldens are covered by T82;
+the surface-only query mode remains available on the legacy folder fixture
+and the shared service path.
 
 Result (64 chunks at the origin, one generator, serial, seed 0):
 

@@ -1,0 +1,31 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Labyrinth.Siderooms.005_Corner_EL",
+  "Children": [
+    {
+      "$Comment": "backward",
+      "SeedIndex": 0,
+      "Node": [
+        "005_Straight_WL"
+      ],
+      "Weights": [
+        1
+      ],
+      "Offset": [
+        0,
+        0,
+        -27
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Labyrinth.Room.Corner_EL.*"
+  ],
+  "Mask": "Replace_All_Empty_Specific",
+  "MaskCacheKey": "Zones.Masks.Zone2.Dungeon_Labyrinth"
+}

@@ -1,0 +1,182 @@
+{
+  "Type": "Tile",
+  "SeedName": "Forest_Swamp",
+  "Zones": [
+    {
+      "Zone": "Zone1_Tier3",
+      "Order": 3,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      108,
+      109,
+      111,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "Values": [
+      1,
+      0.95,
+      0.82,
+      0.675,
+      0.6,
+      0.5,
+      0.25,
+      0.1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0x445f0f",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "0x4b6919",
+          "Weight": 55
+        },
+        {
+          "SeedIndex": 2,
+          "Color": "0x212f0b",
+          "Weight": 10
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Tint-Forest",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.07
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Swamps"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone1_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "DISTORTED",
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "River"
+              ],
+              "Formula": "INVERTED_RIDGED_SQRT",
+              "Normalize": [
+                0.5876,
+                0.9999
+              ]
+            },
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Base"
+              ],
+              "Normalize": [
+                0.42,
+                0.55
+              ]
+            }
+          ]
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Grasslands-Rivers-Ponds",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.02,
+          "Normalize": [
+            0,
+            1.2
+          ]
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Monuments_Encounter"
+          ],
+          "Density": [
+            0.5,
+            1
+          ]
+        }
+      ]
+    },
+    "Randomizer": {
+      "Generators": [
+        {
+          "Amplitude": 15,
+          "Noise": {
+            "Type": "SIMPLEX",
+            "Seed": "Grasslands-River-Noise",
+            "Octaves": 3,
+            "Persistence": 0.6,
+            "Scale": 0.006
+          }
+        }
+      ]
+    }
+  },
+  "MapColor": "#4b6919",
+  "Weight": 12.5,
+  "SizeModifier": 0.75
+}

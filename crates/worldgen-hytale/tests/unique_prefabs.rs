@@ -37,7 +37,7 @@ const SEEDS: [i32; 4] = [0, 1, 42, 1234567];
 
 fn manifest_root() -> PathBuf {
     PathBuf::from(format!(
-        "{}/../../testdata/Default",
+        "{}/../../testdata/legacy/build258/Default",
         std::env::var("CARGO_MANIFEST_DIR").unwrap()
     ))
 }

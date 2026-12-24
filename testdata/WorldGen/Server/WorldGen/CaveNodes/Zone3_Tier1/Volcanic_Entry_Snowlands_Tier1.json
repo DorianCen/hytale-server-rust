@@ -1,0 +1,61 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Volcanic.Entry",
+  "Children": [
+    {
+      "$Comment": "Ice",
+      "SeedIndex": 0,
+      "Node": [
+        "Volcanic_Type_1_Entry_Snowlands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Vents",
+      "SeedIndex": 1,
+      "Node": [
+        "Volcanic_Type_2_Entry_Snowlands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Vents",
+      "SeedIndex": 2,
+      "Node": [
+        "Volcanic_Type_3_Entry_Snowlands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

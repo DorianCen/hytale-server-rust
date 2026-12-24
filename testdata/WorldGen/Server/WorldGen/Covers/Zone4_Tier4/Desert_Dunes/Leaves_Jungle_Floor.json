@@ -1,0 +1,53 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Leaves_Jungle_Floor",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Jungle_Forests",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.017,
+              "Normalize": [
+                0.5,
+                0.7
+              ]
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Jungle_Trees",
+              "CellMode": "DISTANCE",
+              "Density": 0.8,
+              "Scale": 0.04,
+              "Jitter": 0.6
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_And_Grass_With_Grass_Deep",
+      "Density": 0.4
+    }
+  ]
+}

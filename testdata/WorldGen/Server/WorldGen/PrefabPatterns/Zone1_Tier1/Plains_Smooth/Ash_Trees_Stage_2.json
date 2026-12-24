@@ -1,0 +1,61 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Plains-Smooth",
+    "Scale": 0.02,
+    "Density": [
+      0,
+      0.1204
+    ],
+    "Jitter": 0.9
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Deep",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Monuments_Encounter_Mask"
+      ],
+      "Density": [
+        0,
+        1
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Ash.Stage_2.*",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Ash.Stage_3.*",
+          "Weight": 3
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

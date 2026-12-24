@@ -1,0 +1,58 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Slate"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "5683568",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED_SQRT",
+          "Octaves": 4,
+          "Persistence": 0.5,
+          "Scale": 0.055
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      },
+      "Min": 100,
+      "Max": 255
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "5683568",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "INVERTED_RIDGED_SQRT",
+      "Octaves": 4,
+      "Persistence": 0.5,
+      "Scale": 0.055
+    },
+    "Threshold": [
+      0.76,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Labyrinth.Boss.Boss_Prep_001",
+  "Children": [
+    {
+      "$Comment": "forward main",
+      "SeedIndex": 0,
+      "Node": [
+        "Labyrinth_Boss_001",
+        "Boss_End_001"
+      ],
+      "Weights": [
+        0.8,
+        0.2
+      ],
+      "Offset": [
+        0,
+        0,
+        10
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Labyrinth.Boss_Prep.*"
+  ],
+  "Mask": "Replace_All_Empty_Specific",
+  "MaskCacheKey": "Zones.Masks.Zone2.Dungeon_Labyrinth"
+}

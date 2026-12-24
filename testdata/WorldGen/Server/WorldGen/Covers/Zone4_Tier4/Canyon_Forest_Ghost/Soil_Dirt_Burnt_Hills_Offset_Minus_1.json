@@ -1,0 +1,64 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Forest_Ghost",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Dirt_Burnt",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "DISTANCE",
+            "Seed": "Firelands_Biomes_Pattern",
+            "DistanceMode": "NATURAL",
+            "Distance2Mode": "DIV",
+            "Scale": 0.003,
+            "Jitter": 0.711
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 30,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "Firelands-Hills",
+                  "Octaves": 4,
+                  "Persistence": 0.3,
+                  "Scale": 0.008
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.85,
+          0.98
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          112,
+          113,
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    }
+  ]
+}

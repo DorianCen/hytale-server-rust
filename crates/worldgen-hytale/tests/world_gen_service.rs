@@ -32,7 +32,7 @@ fn assets_available() -> bool {
 
 fn default_world() -> Rc<ChunkGenerator> {
     let root = PathBuf::from(format!(
-        "{}/../../testdata/Default",
+        "{}/../../testdata/legacy/build258/Default",
         std::env::var("CARGO_MANIFEST_DIR").unwrap()
     ));
     let config = WorldGenConfig::new(root, "Default".to_string(), "0.0.0".to_string());
@@ -78,7 +78,7 @@ fn the_worker_pool_matches_the_direct_generation() {
     );
 
     let root = PathBuf::from(format!(
-        "{}/../../testdata/Default",
+        "{}/../../testdata/legacy/build258/Default",
         std::env::var("CARGO_MANIFEST_DIR").unwrap()
     ));
     let config = WorldGenConfig::new(root, "Default".to_string(), "0.0.0".to_string());
@@ -126,7 +126,7 @@ fn a_cancelled_request_never_generates() {
         return;
     }
     let root = PathBuf::from(format!(
-        "{}/../../testdata/Default",
+        "{}/../../testdata/legacy/build258/Default",
         std::env::var("CARGO_MANIFEST_DIR").unwrap()
     ));
     let config = WorldGenConfig::new(root, "Default".to_string(), "0.0.0".to_string());
@@ -168,7 +168,7 @@ fn a_registry_snapshot_path_is_loaded_by_the_workers() {
     std::fs::write(&snapshot, "{}").expect("write the broken snapshot");
 
     let root = PathBuf::from(format!(
-        "{}/../../testdata/Default",
+        "{}/../../testdata/legacy/build258/Default",
         std::env::var("CARGO_MANIFEST_DIR").unwrap()
     ));
     let config = WorldGenConfig::new(root, "Default".to_string(), "0.0.0".to_string());

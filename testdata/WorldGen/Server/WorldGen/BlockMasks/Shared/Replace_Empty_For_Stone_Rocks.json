@@ -1,0 +1,25 @@
+{
+  "Default": [
+    {
+      "Block": "Empty"
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Stone"
+        },
+        {
+          "Block": "Rock_Stone_Mossy"
+        }
+      ],
+      "Rule": [
+        {
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

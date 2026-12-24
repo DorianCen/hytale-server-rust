@@ -1,0 +1,316 @@
+{
+  "Type": "Custom",
+  "SeedName": "Trenches_Cold",
+  "Zones": [
+    {
+      "Zone": "Zone3_Shallow_Ocean_Tier2",
+      "Order": 3,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "DISTANCE",
+          "Distance2Mode": "DIV",
+          "DistanceRange": [
+            1,
+            5
+          ],
+          "Jitter": 0.7,
+          "Scale": 0.015
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Rock_Outcrops",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.05
+        }
+      ],
+      "Factors": [
+        0.7,
+        0.3
+      ]
+    },
+    "Keys": [
+      0.75,
+      0.81
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            68,
+            74,
+            81,
+            85,
+            98,
+            107,
+            113
+          ],
+          "Values": [
+            1,
+            0.8,
+            0.73,
+            0.68,
+            0.6,
+            0.54,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            68,
+            74,
+            81,
+            85,
+            93,
+            93,
+            98,
+            100,
+            107,
+            113
+          ],
+          "Values": [
+            1,
+            0.8,
+            0.73,
+            0.68,
+            0.62,
+            0,
+            0,
+            0.52,
+            0.54,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Shale"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0x3cb878"
+        }
+      ]
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone3_Shores"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone3_Outlander_Village"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Outlanders_Environments_Lake"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Block": "Rock_Ice",
+      "Min": [
+        111,
+        165
+      ],
+      "MinNoise": {
+        "Type": "DISTANCE",
+        "Seed": "Snowlands-Ice",
+        "DistanceMode": "NATURAL",
+        "Jitter": 0.8,
+        "Distance2Mode": "DIV",
+        "Formula": "SQUARED",
+        "Octaves": 2,
+        "Lacunarity": 1.25,
+        "Scale": 0.032,
+        "Normalize": [
+          0.3,
+          0.65
+        ]
+      },
+      "Max": [
+        118,
+        125
+      ],
+      "MaxNoise": {
+        "Type": "SIMPLEX",
+        "Seed": "Icebergs",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.008
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MAX",
+          "Noise": [
+            {
+              "Type": "SUM",
+              "Noise": [
+                {
+                  "Type": "SIMPLEX",
+                  "Seed": "Glacier_Base",
+                  "Octaves": 3,
+                  "Persistence": 0.5,
+                  "Scale": 0.0015
+                },
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "River"
+                  ],
+                  "Formula": "INVERTED_RIDGED",
+                  "Normalize": [
+                    0,
+                    0.8
+                  ]
+                },
+                {
+                  "Type": "DISTANCE",
+                  "Seed": "Snowlands-Ice",
+                  "DistanceMode": "NATURAL",
+                  "Jitter": 0.8,
+                  "Distance2Mode": "DIV",
+                  "Formula": "SQUARED",
+                  "Scale": 0.032
+                }
+              ],
+              "Factors": [
+                0.55,
+                0.4,
+                0.05
+              ],
+              "Normalize": [
+                0.78
+              ]
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Snowlands-Ice",
+              "DistanceMode": "NATURAL",
+              "Jitter": 0.8,
+              "Scale": 0.032
+            }
+          ]
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Height-Threshold",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED",
+        "Octaves": 4,
+        "Persistence": 0.3,
+        "Scale": 0.02
+      },
+      {
+        "Type": "MIN",
+        "Noise": [
+          "Base"
+        ],
+        "Formula": "INVERTED"
+      }
+    ],
+    "Factors": [
+      0.7,
+      0.3
+    ],
+    "Normalize": [
+      0.1,
+      0.95
+    ]
+  },
+  "MapColor": "#1c86ed",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Height-Threshold",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.02
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Base"
+          ],
+          "Formula": "INVERTED"
+        }
+      ],
+      "Factors": [
+        0.7,
+        0.3
+      ],
+      "Normalize": [
+        0.1,
+        0.95
+      ]
+    },
+    "Threshold": [
+      0.55,
+      1
+    ],
+    "BiomeMask": [
+      "Shore_Cold"
+    ],
+    "Priority": 3
+  }
+}

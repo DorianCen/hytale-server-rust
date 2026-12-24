@@ -1,0 +1,28 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Sandstone_Brick_Smooth_Half"
+        },
+        {
+          "Block": "Rock_Sandstone_Brick_Half"
+        },
+        {
+          "Block": "Wood_Goldenwood_Fence"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

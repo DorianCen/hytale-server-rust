@@ -1,0 +1,113 @@
+{
+  "GridGenerator": {
+    "Seed": "Firelands-Pattern-Monuments-Incidental",
+    "Scale": 0.015,
+    "Density": 0.75,
+    "Jitter": 0.4
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      30,
+      31,
+      40,
+      41
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Firelands-Pattern-Monuments-Tier-5",
+      "Formula": "INVERTED_SQRT",
+      "CellMode": "DISTANCE",
+      "Scale": 0.005,
+      "Jitter": 0.75
+    },
+    "Threshold": [
+      0.25,
+      0.6
+    ]
+  },
+  "Mask": "Replace_All_For_Volcanic_Rocks_And_Basalt",
+  "DeepSearch": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Slothian.Land.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Slothian.Land.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Slothian.Land.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Slothian.Land.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 18,
+      "ConvertedPin": true,
+      "SeedIndex": 18,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Slothian.Land.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 22,
+      "ConvertedPin": true,
+      "SeedIndex": 22,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Slothian.Land.*"
+        }
+      ]
+    }
+  ]
+}

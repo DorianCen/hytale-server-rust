@@ -1,0 +1,31 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Labyrinth.Stage1.Medium_001.Single_EL_001",
+  "Children": [
+    {
+      "$Comment": "right main",
+      "SeedIndex": 0,
+      "Node": [
+        "Corner_NR_001"
+      ],
+      "Weights": [
+        1
+      ],
+      "Offset": [
+        -40,
+        0,
+        13
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Labyrinth.Room.Single_EL.*"
+  ],
+  "Mask": "Replace_All_Empty_Specific",
+  "MaskCacheKey": "Zones.Masks.Zone2.Dungeon_Labyrinth"
+}

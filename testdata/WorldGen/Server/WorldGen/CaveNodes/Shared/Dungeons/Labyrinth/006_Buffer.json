@@ -1,0 +1,31 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Labyrinth.Siderooms.006_Buffer",
+  "Children": [
+    {
+      "$Comment": "from WL",
+      "SeedIndex": 0,
+      "Node": [
+        "006_Straight_WR"
+      ],
+      "Weights": [
+        1
+      ],
+      "Offset": [
+        -21,
+        0,
+        13
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Labyrinth.Wall.Regular.Labyrinth_Wall_Regular_Empty"
+  ],
+  "Mask": "Replace_All_Empty_Specific",
+  "MaskCacheKey": "Zones.Masks.Zone2.Dungeon_Labyrinth"
+}

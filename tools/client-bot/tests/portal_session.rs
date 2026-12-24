@@ -55,7 +55,7 @@ async fn a_connected_player_arrives_in_goblin_breach_after_the_handoff() {
         GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         SocketAddr::from((Ipv4Addr::LOCALHOST, 0)),

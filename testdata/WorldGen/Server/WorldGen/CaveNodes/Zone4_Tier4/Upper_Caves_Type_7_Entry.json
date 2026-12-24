@@ -1,0 +1,51 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Test.Type_7.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Upper_Caves_Type_7_Line1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        8,
+        13
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawSet": [
+        89
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Upper_Caves_Type_7_Line1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        8,
+        13
+      ],
+      "PitchSet": [
+        100
+      ],
+      "YawSet": [
+        265
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 0,
+  "Prefab": [
+    "Cave.Nodes.Rock_Basalt.Wraith.*"
+  ],
+  "Mask": "Protect_Wood_And_Rocks"
+}

@@ -1,0 +1,29 @@
+{
+  "Default": [
+    {
+      "Block": "Rock_Volcanic"
+    },
+    {
+      "Block": "Rock_Shale"
+    },
+    {
+      "Block": "Soil_Ash"
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Empty"
+        }
+      ],
+      "Rule": [
+        {
+          "Replace": false,
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

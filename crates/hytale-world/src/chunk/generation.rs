@@ -13,9 +13,8 @@
 //!   `generateColumn`; [`SectionHolder`] carries one generated section's
 //!   components plus the `PendingSpawnSection`/newly-generated markers.
 //!
-//! The concrete Flat/Void/Dummy/CubicTest providers and the real worldgen
-//! implementation live behind this boundary (T82), while the chunk-grid
-//! lifecycle consumes it (T87).
+//! The concrete Flat/Void/Dummy/CubicTest providers live behind this boundary
+//! (`providers`), while the chunk-grid lifecycle consumes it (T87).
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;

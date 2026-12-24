@@ -1,0 +1,49 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Deep.Type_0.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Spawn_Deep_Type_0_Straight1",
+        "Spawn_Type_0_Straight2"
+      ],
+      "ChildrenLimit": [
+        15,
+        20
+      ],
+      "PitchSet": [
+        100
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Spawn_Deep_Type_0_Straight1",
+        "Spawn_Type_0_Straight2"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchSet": [
+        110
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    }
+  ],
+  "Environment": "Env_Zone1_Caves_Plains",
+  "Radius": [
+    3
+  ],
+  "Length": [
+    0
+  ]
+}

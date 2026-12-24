@@ -1,0 +1,46 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Forest_Burned",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Red",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Rock_Crystal_Red_Large",
+          "SeedIndex": 1,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Rock_Crystal_Red_Medium",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        },
+        {
+          "Block": "Rock_Crystal_Red_Small",
+          "SeedIndex": 3,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Flowers_Wastes"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Burnt_And_Grass",
+      "Density": 0.25
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Fir",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Lush",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Redwood"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Cold_Grass_Before_Cold",
+      "Density": 0.35
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Fir",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Lush",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Redwood"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.25
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Cold_Grass_Before_Cold",
+      "Density": 0.35
+    }
+  ]
+}

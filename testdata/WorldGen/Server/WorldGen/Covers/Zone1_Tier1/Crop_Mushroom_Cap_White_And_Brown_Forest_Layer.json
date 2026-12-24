@@ -1,0 +1,130 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Birch",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_White",
+          "SeedIndex": 0,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown",
+          "SeedIndex": 1,
+          "Weight": 0.85
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Tint-Forest",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 4,
+              "Persistence": 0.5,
+              "Scale": 0.07
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Layer-Forest-Patches",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "RIDGED_SQRT",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.02
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0,
+          0.22
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pathway_And_Leaves",
+      "Density": 0.1
+    },
+    {
+      "Biome": "Custom_Forest_Birch_Trork",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_White",
+          "SeedIndex": 0,
+          "Weight": 0.15
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown",
+          "SeedIndex": 1,
+          "Weight": 0.85
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Tint-Forest",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 4,
+              "Persistence": 0.5,
+              "Scale": 0.07
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Layer-Forest-Patches",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "RIDGED_SQRT",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.02
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.5
+          ]
+        },
+        "Threshold": [
+          0,
+          0.22
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pathway_And_Leaves",
+      "Density": 0.1
+    }
+  ]
+}

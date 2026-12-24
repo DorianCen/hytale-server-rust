@@ -1,0 +1,37 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Red",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dry_Sandthorn",
+          "SeedIndex": 0,
+          "Weight": 50
+        },
+        {
+          "Block": "Plant_Grass_Arid_Tall",
+          "SeedIndex": 1,
+          "Weight": 50
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.07
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Dry",
+      "Density": 0.4
+    }
+  ]
+}

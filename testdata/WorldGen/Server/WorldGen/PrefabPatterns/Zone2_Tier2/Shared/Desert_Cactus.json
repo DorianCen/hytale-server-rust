@@ -1,0 +1,123 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Pattern-Desert-Cactus",
+    "Scale": 0.02,
+    "Density": [
+      0,
+      0.3
+    ],
+    "Jitter": 0.5
+  },
+  "ParentBlocks": "Match_Soils_With_Sand_White",
+  "Mask": "Replace_Plants_And_Empty_With_Bramble_Dry_Twisted",
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Oasis",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Cacti.Full.Stage_0.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Cacti.Full.Stage_1.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Dunes_Tier2",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Cacti.Full.Stage_1.*",
+          "Weight": 3
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Cacti.Full.Stage_2.*",
+          "Weight": 2
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Cacti.Full.Stage_3.*",
+          "Weight": 3
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Oasis",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Cacti.Full.Stage_1.*",
+          "Weight": 3
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Cacti.Full.Stage_2.*",
+          "Weight": 2
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Cacti.Full.Stage_3.*",
+          "Weight": 3
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Rock",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Cacti.Full.Stage_1.*",
+          "Weight": 3
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Cacti.Full.Stage_2.*",
+          "Weight": 2
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Cacti.Full.Stage_3.*",
+          "Weight": 3
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Springs",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Cacti.Full.Stage_1.*",
+          "Weight": 3
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Cacti.Full.Stage_2.*",
+          "Weight": 2
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Cacti.Full.Stage_3.*",
+          "Weight": 3
+        }
+      ]
+    }
+  ]
+}

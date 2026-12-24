@@ -1,0 +1,39 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Test2.Type_7.Line2",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Lower_Caves_Type_7_Straight1"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Lower_Caves_Type_7_Straight1"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Radius": [
+    0
+  ],
+  "Length": [
+    11
+  ]
+}

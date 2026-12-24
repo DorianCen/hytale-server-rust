@@ -1,0 +1,53 @@
+{
+  "Name": "Caldera",
+  "SeedName": "Caldera",
+  "Entry": "Caldera_Entry",
+  "EntryPoints": {
+    "Seed": "Grasslands-Base",
+    "Scale": 0.003,
+    "Density": [
+      0,
+      0.075
+    ]
+  },
+  "Yaw": [
+    0,
+    360
+  ],
+  "Pitch": 90,
+  "Depth": 200,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Water_Source_With_Basalt_And_Volcanic",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      120,
+      121
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 24
+  },
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Oceans",
+      "Order": 0,
+      "ConvertedPin": true
+    }
+  ]
+}

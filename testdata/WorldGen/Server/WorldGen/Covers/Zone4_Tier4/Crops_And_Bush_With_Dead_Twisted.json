@@ -1,0 +1,82 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Wastes_Geysers",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Red",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Wastes_Geysers_Stumps",
+          "CellMode": "DISTANCE",
+          "Scale": 0.08,
+          "Density": 0.5,
+          "Jitter": 1
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Burnt_And_Mud",
+      "Density": 0.7
+    },
+    {
+      "Biome": "Custom_Wastes_Geysers_Village",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Red",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Wastes_Geysers_Stumps",
+          "CellMode": "DISTANCE",
+          "Scale": 0.08,
+          "Density": 0.5,
+          "Jitter": 1
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_Burnt_And_Mud",
+      "Density": 0.7
+    }
+  ]
+}

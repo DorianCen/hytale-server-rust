@@ -1,0 +1,46 @@
+{
+  "Default": [
+    {
+      "Block": "Empty",
+      "Replace": false
+    },
+    {
+      "Fluid": "Water_Source",
+      "Replace": false
+    },
+    {
+      "Fluid": "Lava_Source",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Empty"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty",
+          "Replace": false
+        },
+        {
+          "Fluid": "Water_Source",
+          "Replace": false
+        },
+        {
+          "Fluid": "Lava_Source",
+          "Replace": false
+        },
+        {
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

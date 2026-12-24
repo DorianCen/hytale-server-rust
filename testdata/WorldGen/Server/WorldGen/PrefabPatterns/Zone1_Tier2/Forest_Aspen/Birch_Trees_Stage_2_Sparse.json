@@ -1,0 +1,55 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Forest-Aspen",
+    "Scale": 0.09,
+    "Density": [
+      0,
+      0.125
+    ],
+    "Jitter": 0.7
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Leaves_With_Deep_And_Full",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Monuments_Encounter_Mask"
+      ],
+      "Density": [
+        0,
+        1
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Aspen",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Birch.Stage_2.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

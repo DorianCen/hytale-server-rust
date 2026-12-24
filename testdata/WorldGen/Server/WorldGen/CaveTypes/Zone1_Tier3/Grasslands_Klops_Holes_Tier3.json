@@ -1,0 +1,87 @@
+{
+  "Name": "Grasslands_Klops_Holes",
+  "SeedName": "Grasslands_Klops_Holes",
+  "Entry": "Klops_Entry_Grasslands_Tier1",
+  "EntryPoints": {
+    "Seed": "Caves-Klops",
+    "Scale": 0.0027,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.4
+  },
+  "Pitch": 0,
+  "Depth": 60,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED_RIDGED",
+          "Octaves": 3,
+          "Persistence": 0.3,
+          "Scale": 0.004
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.002
+        }
+      ],
+      "Factors": [
+        0.85,
+        0.15
+      ]
+    },
+    "Threshold": [
+      0,
+      0.91
+    ]
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114,
+      119,
+      120
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 24
+  },
+  "Environment": "Env_Zone1_Caves",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone1_Tier3",
+      "Order": 5,
+      "ConvertedPin": true
+    }
+  ]
+}

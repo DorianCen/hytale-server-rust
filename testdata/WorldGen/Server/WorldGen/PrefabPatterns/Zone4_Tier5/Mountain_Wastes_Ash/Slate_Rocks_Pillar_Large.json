@@ -1,0 +1,39 @@
+{
+  "GridGenerator": {
+    "Scale": 0.035,
+    "Density": 0.05
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      130,
+      135,
+      170,
+      190
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Displacement": [
+    -10,
+    -15
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Wastes_Ash",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Slate.Pillar_Large.*"
+        }
+      ]
+    }
+  ]
+}

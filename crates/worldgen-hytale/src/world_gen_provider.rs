@@ -1,6 +1,7 @@
 // Ported from: `.hytale-source/.../worldgen/HytaleWorldGenProvider.java`
 //! Archived folder-layout provider retained as an **explicit legacy/test
-//! fixture mode** until T82 replaces `testdata/Default`.
+//! fixture mode**; the default build-299 path uses `HytaleAssets` / the
+//! `assets::runtime` graph builder.
 //!
 //! Build 299 removed the folder layout: `IWorldGenProvider` now selects
 //! `HytaleAssets` (or the legacy `Hytale` alias mapping `Name -> Config`),
@@ -8,7 +9,7 @@
 //! [`crate::world_gen_provider_config`]. This struct preserves the archived
 //! `Name`/`Version`/`Path` folder semantics (`World.json`, the legacy
 //! "World.json in the configured folder" rule and `ChunkGeneratorJsonLoader`)
-//! so existing golden tests can keep using `testdata/Default` through an
+//! so existing golden tests can keep using `testdata/legacy/build258/Default` through an
 //! explicit fixture flag or `--world <folder>`.
 
 use std::path::{Component, Path, PathBuf};

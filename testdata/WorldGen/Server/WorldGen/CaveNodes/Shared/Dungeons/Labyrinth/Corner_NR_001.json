@@ -1,0 +1,50 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Labyrinth.Stage1.Medium_001.Corner_NR_001",
+  "Children": [
+    {
+      "$Comment": "right main",
+      "SeedIndex": 0,
+      "Node": [
+        "Stairs_Top_T_001"
+      ],
+      "Weights": [
+        1
+      ],
+      "Offset": [
+        -27,
+        0,
+        26
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "backward",
+      "SeedIndex": 1,
+      "Node": [
+        "Single"
+      ],
+      "Weights": [
+        1
+      ],
+      "Offset": [
+        0,
+        0,
+        -1
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Labyrinth.Room.Corner_NR.*"
+  ],
+  "Mask": "Replace_All_Empty_Specific",
+  "MaskCacheKey": "Zones.Masks.Zone2.Dungeon_Labyrinth"
+}

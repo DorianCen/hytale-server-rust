@@ -1,0 +1,32 @@
+{
+  "SeedName": "Zone1_Temple",
+  "Worlds": [
+    {
+      "World": "Default",
+      "Order": 4,
+      "ConvertedPin": true,
+      "Colors": [
+        {
+          "Color": "#ffff00",
+          "Rank": 0,
+          "ConvertedPin": true
+        }
+      ],
+      "UniqueZones": []
+    },
+    {
+      "World": "Instance_Default_Old",
+      "Order": 4,
+      "ConvertedPin": true,
+      "Colors": [],
+      "UniqueZones": []
+    }
+  ],
+  "CaveConfig": "Zone1_Temple",
+  "BiomeGenerator": {
+    "GridGenerator": {
+      "Seed": "Grasslands-Biomes-Distrobution",
+      "Scale": 0.004
+    }
+  }
+}

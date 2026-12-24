@@ -1,0 +1,69 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Deep.Type_6.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Type_6_Straight1_Grasslands_Tier2",
+        "Type_6_Straight2_Grasslands_Tier2"
+      ],
+      "ChildrenLimit": [
+        15,
+        20
+      ],
+      "PitchSet": [
+        100
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Type_6_Straight1_Grasslands_Tier2",
+        "Type_6_Straight2_Grasslands_Tier2"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchSet": [
+        110
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 2,
+      "Node": [
+        "Type_6_Line1_Grasslands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        180
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "Environment": "Env_Zone1_Caves_Forests",
+  "Radius": [
+    2
+  ],
+  "Length": [
+    1
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Temperate_Barren",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Oceans_Seaweed_Plants_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Parent": "Match_Plant_Moss_Block_Green",
+      "Density": 0.35
+    },
+    {
+      "Biome": "Tile_Temperate_Kelp",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Oceans_Seaweed_Plants_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Parent": "Match_Plant_Moss_Block_Green",
+      "Density": 0.35
+    },
+    {
+      "Biome": "Tile_Temperate_Reef",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Oceans_Seaweed_Plants_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Parent": "Match_Plant_Moss_Block_Green",
+      "Density": 0.35
+    },
+    {
+      "Biome": "Tile_Temperate_Sandy",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Oceans_Seaweed_Plants_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Parent": "Match_Plant_Moss_Block_Green",
+      "Density": 0.35
+    },
+    {
+      "Biome": "Custom_Tempreate_Cities",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Seaweed_Grass_Tall",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Oceans_Seaweed_Plants_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Parent": "Match_Plant_Moss_Block_Green",
+      "Density": 0.35
+    }
+  ]
+}

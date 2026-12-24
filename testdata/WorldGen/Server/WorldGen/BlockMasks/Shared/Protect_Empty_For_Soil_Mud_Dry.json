@@ -1,0 +1,66 @@
+{
+  "Default": [
+    {
+      "Block": "Empty",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Soil_Mud_Dry"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Sand_Red",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Sand",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Sand_White",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Sandstone_Red",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Clay",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Grass_Dry",
+          "Replace": false
+        },
+        {
+          "Block": "Plant_Grass_Dry",
+          "Replace": false
+        },
+        {
+          "Block": "Plant_Grass_Dry_Tall",
+          "Replace": false
+        },
+        {
+          "Block": "Plant_Grass_Arid_Tall",
+          "Replace": false
+        },
+        {
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

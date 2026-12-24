@@ -1,0 +1,7 @@
+{
+  "Type": "SIMPLEX",
+  "Seed": "Drylands-Canyon-Noise",
+  "Octaves": 1,
+  "Persistence": 0.8,
+  "Scale": 0.0012
+}

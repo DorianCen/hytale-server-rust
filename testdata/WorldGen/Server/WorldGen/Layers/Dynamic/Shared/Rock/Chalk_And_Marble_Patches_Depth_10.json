@@ -1,0 +1,185 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Chalk",
+            "Repeat": 10
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SUM",
+              "Noise": [
+                {
+                  "Type": "SUM",
+                  "Noise": [
+                    "Mountain_Grid",
+                    {
+                      "Type": "MIN",
+                      "Noise": [
+                        "Mountain_Peak1",
+                        "Mountain_Peak2",
+                        "Mountain_Peak3"
+                      ]
+                    }
+                  ],
+                  "Factors": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "Type": "DISTANCE",
+                  "Seed": "MountainNoise",
+                  "Measurement": "BORDER_DISTANCE",
+                  "Distance2Mode": "MIN",
+                  "CellType": "HEX",
+                  "Octaves": 2,
+                  "Jitter": 0.5,
+                  "DistanceRange": 10.0,
+                  "Scale": 0.01
+                }
+              ],
+              "Factors": [
+                1,
+                0.4
+              ],
+              "Normalize": [
+                0.8,
+                0.81
+              ]
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "MountainSimplex",
+              "Octaves": 4,
+              "Scale": 0.015,
+              "Normalize": [
+                0.24,
+                0.25
+              ]
+            }
+          ],
+          "Factors": [
+            1,
+            0.2
+          ]
+        },
+        "Threshold": [
+          0,
+          0.01
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Marble",
+            "Repeat": 10
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SUM",
+              "Noise": [
+                {
+                  "Type": "SUM",
+                  "Noise": [
+                    "Mountain_Grid",
+                    {
+                      "Type": "MIN",
+                      "Noise": [
+                        "Mountain_Peak1",
+                        "Mountain_Peak2",
+                        "Mountain_Peak3"
+                      ]
+                    }
+                  ],
+                  "Factors": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "Type": "DISTANCE",
+                  "Seed": "MountainNoise",
+                  "Measurement": "BORDER_DISTANCE",
+                  "Distance2Mode": "MIN",
+                  "CellType": "HEX",
+                  "Octaves": 2,
+                  "Jitter": 0.5,
+                  "DistanceRange": 10.0,
+                  "Scale": 0.01
+                }
+              ],
+              "Factors": [
+                1,
+                0.4
+              ],
+              "Normalize": [
+                0.8,
+                0.81
+              ]
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "MountainSimplex",
+              "Octaves": 4,
+              "Scale": 0.015,
+              "Normalize": [
+                0.5,
+                0.51
+              ]
+            }
+          ],
+          "Factors": [
+            1,
+            0.2
+          ]
+        },
+        "Threshold": [
+          0,
+          0.01
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier1",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    }
+  ]
+}

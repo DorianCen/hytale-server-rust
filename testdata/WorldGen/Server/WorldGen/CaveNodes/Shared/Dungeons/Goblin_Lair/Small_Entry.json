@@ -1,0 +1,36 @@
+{
+  "$Comment": "WARNING: Changing this node's parameters will affect all layouts that use this node!",
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Nodes_Goblin.Offshoots.Small.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Beast",
+        "Corridor_Treasure",
+        "Corridor"
+      ],
+      "Weights": [
+        2,
+        1,
+        1
+      ],
+      "Offset": [
+        0,
+        0,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Caves_Goblins",
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Goblin_Lair_Empty"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

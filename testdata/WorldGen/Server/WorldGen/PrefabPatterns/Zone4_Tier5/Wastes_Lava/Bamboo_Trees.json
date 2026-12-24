@@ -1,0 +1,108 @@
+{
+  "GridGenerator": {
+    "Seed": "Jungle-Forest-Bamboo",
+    "Scale": 0.2,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.65
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      31,
+      32,
+      38,
+      39
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008,
+          "Normalize": 0.65
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Jungle-Forest",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Density": [
+            0,
+            1
+          ],
+          "Scale": 0.05,
+          "Jitter": 0.65,
+          "Normalize": 0.7
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Jungle-Forest-Small",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Density": [
+            0,
+            1
+          ],
+          "Scale": 0.055,
+          "Jitter": 0.65,
+          "Normalize": 0.7
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Jungle-Forest-Bamboo",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.02,
+          "Normalize": 0.4
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.5
+    ]
+  },
+  "Mask": "Protect_Rocks_And_Soils_For_Plant_Leaves_Bamboo",
+  "DeepSearch": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 20,
+      "ConvertedPin": true,
+      "SeedIndex": 20,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Bamboo.Stage_0.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Bamboo.Stage_1.*"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Bamboo.Stage_2.*"
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Bamboo.Giant.*"
+        }
+      ]
+    }
+  ]
+}

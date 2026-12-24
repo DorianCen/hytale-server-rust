@@ -1,0 +1,67 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Birch",
+      "Order": 7,
+      "ConvertedPin": true,
+      "$Comment": "This cover places bushes around Monuments/Ruins",
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Green",
+          "SeedIndex": 0,
+          "Weight": 92
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal",
+          "SeedIndex": 1,
+          "Weight": 8
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Monuments_Encounter"
+              ],
+              "DistanceRange": 40.0,
+              "Density": [
+                0,
+                0.6
+              ]
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "NORMAL",
+              "Octaves": 3,
+              "Persistence": 0.8,
+              "Scale": 0.02,
+              "Normalize": 0.85
+            }
+          ],
+          "Normalize": 0.2
+        },
+        "Threshold": [
+          0.2,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_With_Full_And_Deep_And_Sunny",
+      "Density": 0.4
+    }
+  ]
+}

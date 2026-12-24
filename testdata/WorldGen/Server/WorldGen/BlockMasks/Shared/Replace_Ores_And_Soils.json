@@ -1,0 +1,98 @@
+{
+  "Default": [
+    {
+      "Block": "Soil_Grass_Dry"
+    },
+    {
+      "Block": "Soil_Dirt_Dry"
+    },
+    {
+      "Block": "Soil_Dirt"
+    },
+    {
+      "Block": "Soil_Sand_White"
+    },
+    {
+      "Block": "Soil_Sand_Red"
+    },
+    {
+      "Block": "Soil_Sand"
+    },
+    {
+      "Block": "Soil_Gravel_Sand"
+    },
+    {
+      "Block": "Soil_Gravel_Sand_White"
+    },
+    {
+      "Block": "Rock_Sandstone"
+    },
+    {
+      "Block": "Rock_Sandstone_White"
+    },
+    {
+      "Block": "Rock_Sandstone_Red"
+    },
+    {
+      "Block": "Soil_Clay"
+    },
+    {
+      "Block": "Rock_Volcanic"
+    },
+    {
+      "Block": "Rock_Volcanic_Cracked_Lava"
+    },
+    {
+      "Block": "Ore_Copper_Sandstone"
+    },
+    {
+      "Block": "Ore_Copper_Stone"
+    },
+    {
+      "Block": "Ore_Iron_Sandstone"
+    },
+    {
+      "Block": "Ore_Iron_Stone"
+    },
+    {
+      "Block": "Ore_Silver_Sandstone"
+    },
+    {
+      "Block": "Ore_Silver_Stone"
+    },
+    {
+      "Block": "Ore_Gold_Sandstone"
+    },
+    {
+      "Block": "Ore_Gold_Stone"
+    },
+    {
+      "Block": "Ore_Cobalt_Shale"
+    },
+    {
+      "Block": "Ore_Cobalt_Shale"
+    },
+    {
+      "Block": "Ore_Thorium_Sandstone"
+    },
+    {
+      "Block": "Ore_Thorium_Sandstone"
+    },
+    {
+      "Block": "Ore_Gold_Volcanic"
+    },
+    {
+      "Block": "Ore_Silver_Volcanic"
+    },
+    {
+      "Block": "Ore_Iron_Volcanic"
+    },
+    {
+      "Block": "Ore_Copper_Stone"
+    },
+    {
+      "Block": "Ore_Thorium_Sandstone"
+    }
+  ],
+  "Type": "Replacement"
+}

@@ -1,0 +1,36 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Forest_Hedera",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Rubble_Shale",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Shale_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Forest"
+          ]
+        },
+        "Threshold": [
+          0.7,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_And_Rocks_With_Pebbles_Frozen",
+      "Density": 0.2
+    }
+  ]
+}

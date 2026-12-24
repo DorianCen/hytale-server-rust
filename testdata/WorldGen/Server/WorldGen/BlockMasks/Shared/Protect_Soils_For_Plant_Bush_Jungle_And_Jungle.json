@@ -1,0 +1,905 @@
+{
+  "Default": [
+    {
+      "Block": "Empty"
+    },
+    {
+      "Wildcard": true
+    },
+    {
+      "Block": "Soil_Ash",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay_Black",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay_Blue",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay_Brick",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay_Cyan",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay_Green",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay_Grey",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay_Lime",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay_Ocean",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay_Orange",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay_Pink",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay_Purple",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay_Red",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay_White",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay_Yellow",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Clay",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Dirt_Burnt",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Dirt_Cold",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Dirt_Dry",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Dirt_Poisoned",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Dirt_Tilled",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Dirt",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass_Burnt",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass_Cold",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass_Deep",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass_Dry",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass_Full",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass_Sunny",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass_Wet",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Gravel_Half",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Gravel_Mossy_Half",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Gravel_Mossy",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Gravel_Sand_Half",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Gravel_Sand_Red_Half",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Gravel_Sand_Red",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Gravel_Sand_White_Half",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Gravel_Sand_White",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Gravel_Sand",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Gravel",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Hive_Corrupted",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Hive",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Leaves",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Mud_Dry",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Mud",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Needles",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Pathway_Half",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Pathway",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Pebbles_Frozen",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Pebbles",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Roots_Poisoned",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Sand_Ashen",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Sand_Red",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Sand_White_Path_Half",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Sand_White",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Sand",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Seaweed_Block",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Snow",
+      "Replace": false
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Jungle"
+        },
+        {
+          "Block": "Wood_Jungle_Branch_Long"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Deco_Fire"
+        },
+        {
+          "Block": "Ingredient_Charcoal"
+        },
+        {
+          "Block": "Rubble_Basalt"
+        },
+        {
+          "Block": "Rubble_Basalt_Medium"
+        },
+        {
+          "Block": "Rubble_Ice"
+        },
+        {
+          "Block": "Rubble_Ice_Medium"
+        },
+        {
+          "Block": "Rubble_Marble"
+        },
+        {
+          "Block": "Rubble_Marble_Medium"
+        },
+        {
+          "Block": "Rubble_Sandstone"
+        },
+        {
+          "Block": "Rubble_Sandstone_Medium"
+        },
+        {
+          "Block": "Rubble_Sandstone_Red"
+        },
+        {
+          "Block": "Rubble_Sandstone_Red_Medium"
+        },
+        {
+          "Block": "Rubble_Sandstone_White"
+        },
+        {
+          "Block": "Rubble_Sandstone_White_Medium"
+        },
+        {
+          "Block": "Rubble_Shale"
+        },
+        {
+          "Block": "Rubble_Shale_Medium"
+        },
+        {
+          "Block": "Rubble_Slate"
+        },
+        {
+          "Block": "Rubble_Slate_Medium"
+        },
+        {
+          "Block": "Rubble_Stone"
+        },
+        {
+          "Block": "Rubble_Stone_Medium"
+        },
+        {
+          "Block": "Rubble_Stone_Mossy"
+        },
+        {
+          "Block": "Rubble_Stone_Mossy_Medium"
+        },
+        {
+          "Block": "Rubble_Volcanic"
+        },
+        {
+          "Block": "Rubble_Volcanic_Medium"
+        },
+        {
+          "Block": "Plant_Bramble_Dead_Lavathorn"
+        },
+        {
+          "Block": "Plant_Bramble_Dead_Twisted"
+        },
+        {
+          "Block": "Plant_Bramble_Dry_Magic"
+        },
+        {
+          "Block": "Plant_Bramble_Dry_Sandthorn"
+        },
+        {
+          "Block": "Plant_Bramble_Dry_Twisted"
+        },
+        {
+          "Block": "Plant_Bramble_Moss_Twisted"
+        },
+        {
+          "Block": "Plant_Bramble_Winter"
+        },
+        {
+          "Block": "Plant_Bush"
+        },
+        {
+          "Block": "Plant_Bush_Arid"
+        },
+        {
+          "Block": "Plant_Bush_Arid_Palm"
+        },
+        {
+          "Block": "Plant_Bush_Arid_Sharp"
+        },
+        {
+          "Block": "Plant_Bush_Bramble"
+        },
+        {
+          "Block": "Plant_Bush_Crystal"
+        },
+        {
+          "Block": "Plant_Bush_Dead"
+        },
+        {
+          "Block": "Plant_Bush_Dead_Tall"
+        },
+        {
+          "Block": "Plant_Bush_Dead_Twisted"
+        },
+        {
+          "Block": "Plant_Bush_Green"
+        },
+        {
+          "Block": "Plant_Bush_Winter"
+        },
+        {
+          "Block": "Plant_Bush_Winter_Red"
+        },
+        {
+          "Block": "Plant_Bush_Winter_Sharp"
+        },
+        {
+          "Block": "Plant_Bush_Winter_Snow"
+        },
+        {
+          "Block": "Plant_Cactus_1"
+        },
+        {
+          "Block": "Plant_Cactus_2"
+        },
+        {
+          "Block": "Plant_Cactus_3"
+        },
+        {
+          "Block": "Plant_Cactus_Flat_1"
+        },
+        {
+          "Block": "Plant_Cactus_Flat_2"
+        },
+        {
+          "Block": "Plant_Cactus_Flat_3"
+        },
+        {
+          "Block": "Plant_Cactus_Flower"
+        },
+        {
+          "Block": "Plant_Coral_Bush_Cyan"
+        },
+        {
+          "Block": "Plant_Coral_Bush_Grey"
+        },
+        {
+          "Block": "Plant_Coral_Model_Cyan"
+        },
+        {
+          "Block": "Plant_Coral_Model_Grey"
+        },
+        {
+          "Block": "Plant_Coral_Model_Orange"
+        },
+        {
+          "Block": "Plant_Crop_Aubergine_Block"
+        },
+        {
+          "Block": "Plant_Crop_Berry_Block"
+        },
+        {
+          "Block": "Plant_Crop_Berry_Winter_Block"
+        },
+        {
+          "Block": "Plant_Crop_Carrot_Block"
+        },
+        {
+          "Block": "Plant_Crop_Cauliflower_Block"
+        },
+        {
+          "Block": "Plant_Crop_Chilli_Block"
+        },
+        {
+          "Block": "Plant_Crop_Cotton_Block"
+        },
+        {
+          "Block": "Plant_Crop_Health1"
+        },
+        {
+          "Block": "Plant_Crop_Lettuce_Block"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Block_Green"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Boomshroom_Large"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Boomshroom_Small"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Green"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Poison"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Red"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_White"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Common_Blue"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Common_Brown"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Flatcap_Blue"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Flatcap_Green"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Shelve_Brown"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Shelve_Green"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Shelve_Yellow"
+        },
+        {
+          "Block": "Plant_Crop_Pumpkin_Block"
+        },
+        {
+          "Block": "Plant_Crop_Wheat_Block"
+        },
+        {
+          "Block": "Plant_Fern"
+        },
+        {
+          "Block": "Plant_Fern_Forest"
+        },
+        {
+          "Block": "Plant_Fern_Tall"
+        },
+        {
+          "Block": "Plant_Fern_Winter"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Blue"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Cyan"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Green"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Grey"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Orange"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Poisoned"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Purple"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Red"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Violet"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_White"
+        },
+        {
+          "Block": "Plant_Flower_Common_Blue"
+        },
+        {
+          "Block": "Plant_Flower_Common_Cyan2"
+        },
+        {
+          "Block": "Plant_Flower_Common_Lime2"
+        },
+        {
+          "Block": "Plant_Flower_Common_Pink"
+        },
+        {
+          "Block": "Plant_Flower_Common_Red2"
+        },
+        {
+          "Block": "Plant_Flower_Common_Violet"
+        },
+        {
+          "Block": "Plant_Flower_Common_White"
+        },
+        {
+          "Block": "Plant_Flower_Common_White2"
+        },
+        {
+          "Block": "Plant_Flower_Common_Yellow"
+        },
+        {
+          "Block": "Plant_Flower_Common_Yellow2"
+        },
+        {
+          "Block": "Plant_Flower_Flax_Blue"
+        },
+        {
+          "Block": "Plant_Flower_Flax_Orange"
+        },
+        {
+          "Block": "Plant_Flower_Flax_Pink"
+        },
+        {
+          "Block": "Plant_Flower_Flax_Purple"
+        },
+        {
+          "Block": "Plant_Flower_Orchid_Blue"
+        },
+        {
+          "Block": "Plant_Flower_Orchid_Cyan"
+        },
+        {
+          "Block": "Plant_Flower_Orchid_Orange"
+        },
+        {
+          "Block": "Plant_Flower_Orchid_Purple"
+        },
+        {
+          "Block": "Plant_Flower_Tall_Cyan"
+        },
+        {
+          "Block": "Plant_Flower_Tall_Cyan2"
+        },
+        {
+          "Block": "Plant_Flower_Tall_Pink"
+        },
+        {
+          "Block": "Plant_Flower_Tall_Purple"
+        },
+        {
+          "Block": "Plant_Flower_Tall_Red"
+        },
+        {
+          "Block": "Plant_Flower_Tall_Yellow"
+        },
+        {
+          "Block": "Plant_Flower_Water_Green"
+        },
+        {
+          "Block": "Plant_Fruit_Coconut"
+        },
+        {
+          "Block": "Plant_Grass_Arid"
+        },
+        {
+          "Block": "Plant_Grass_Arid_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Cave_Short"
+        },
+        {
+          "Block": "Plant_Grass_Dry"
+        },
+        {
+          "Block": "Plant_Grass_Dry_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled_Short"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Jungle"
+        },
+        {
+          "Block": "Plant_Grass_Jungle_Short"
+        },
+        {
+          "Block": "Plant_Grass_Jungle_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Lush"
+        },
+        {
+          "Block": "Plant_Grass_Lush_Short"
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Sharp"
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Winter"
+        },
+        {
+          "Block": "Plant_Grass_Winter_Tall"
+        },
+        {
+          "Block": "Plant_Leaves_Ash"
+        },
+        {
+          "Block": "Plant_Leaves_Aspen"
+        },
+        {
+          "Block": "Plant_Leaves_Autumn_Floor"
+        },
+        {
+          "Block": "Plant_Leaves_Azure"
+        },
+        {
+          "Block": "Plant_Leaves_Bamboo"
+        },
+        {
+          "Block": "Plant_Leaves_Banyan"
+        },
+        {
+          "Block": "Plant_Leaves_Beech"
+        },
+        {
+          "Block": "Plant_Leaves_Birch"
+        },
+        {
+          "Block": "Plant_Leaves_Bottle"
+        },
+        {
+          "Block": "Plant_Leaves_Bramble"
+        },
+        {
+          "Block": "Plant_Leaves_Burnt"
+        },
+        {
+          "Block": "Plant_Leaves_Camphor"
+        },
+        {
+          "Block": "Plant_Leaves_Cedar"
+        },
+        {
+          "Block": "Plant_Leaves_Crystal"
+        },
+        {
+          "Block": "Plant_Leaves_Dead"
+        },
+        {
+          "Block": "Plant_Leaves_Dry"
+        },
+        {
+          "Block": "Plant_Leaves_Fir"
+        },
+        {
+          "Block": "Plant_Leaves_Fir_Red"
+        },
+        {
+          "Block": "Plant_Leaves_Fir_Snow"
+        },
+        {
+          "Block": "Plant_Leaves_Fire"
+        },
+        {
+          "Block": "Plant_Leaves_Gumboab"
+        },
+        {
+          "Block": "Plant_Leaves_Jungle"
+        },
+        {
+          "Block": "Plant_Leaves_Jungle_Floor"
+        },
+        {
+          "Block": "Plant_Leaves_Maple"
+        },
+        {
+          "Block": "Plant_Leaves_Oak"
+        },
+        {
+          "Block": "Plant_Leaves_Palm"
+        },
+        {
+          "Block": "Plant_Leaves_Redwood"
+        },
+        {
+          "Block": "Plant_Leaves_Windwillow"
+        },
+        {
+          "Block": "Plant_Moss_Block_Blue"
+        },
+        {
+          "Block": "Plant_Moss_Block_Green"
+        },
+        {
+          "Block": "Plant_Moss_Block_Green_Dark"
+        },
+        {
+          "Block": "Plant_Moss_Block_Yellow"
+        },
+        {
+          "Block": "Plant_Moss_Cave_Green"
+        },
+        {
+          "Block": "Plant_Moss_Green"
+        },
+        {
+          "Block": "Plant_Moss_Rug_Blue"
+        },
+        {
+          "Block": "Plant_Moss_Rug_Green"
+        },
+        {
+          "Block": "Plant_Moss_Rug_Green_Dark"
+        },
+        {
+          "Block": "Plant_Moss_Rug_Lime"
+        },
+        {
+          "Block": "Plant_Moss_Rug_Yellow"
+        },
+        {
+          "Block": "Plant_Moss_Short_Green"
+        },
+        {
+          "Block": "Plant_Moss_Wall_Blue"
+        },
+        {
+          "Block": "Plant_Moss_Wall_Green"
+        },
+        {
+          "Block": "Plant_Moss_Wall_Yellow"
+        },
+        {
+          "Block": "Plant_Reeds_Lava"
+        },
+        {
+          "Block": "Plant_Reeds_Marsh"
+        },
+        {
+          "Block": "Plant_Reeds_Poison"
+        },
+        {
+          "Block": "Plant_Reeds_Water"
+        },
+        {
+          "Block": "Plant_Roots_Cave_Small"
+        },
+        {
+          "Block": "Plant_Sapling_Ash"
+        },
+        {
+          "Block": "Plant_Sapling_Beech"
+        },
+        {
+          "Block": "Plant_Sapling_Birch"
+        },
+        {
+          "Block": "Plant_Sapling_Cedar"
+        },
+        {
+          "Block": "Plant_Sapling_Crystal"
+        },
+        {
+          "Block": "Plant_Sapling_Dry"
+        },
+        {
+          "Block": "Plant_Sapling_Oak"
+        },
+        {
+          "Block": "Plant_Sapling_Palm"
+        },
+        {
+          "Block": "Plant_Sapling_Redwood"
+        },
+        {
+          "Block": "Plant_Sapling_Spruce"
+        },
+        {
+          "Block": "Plant_Sapling_Spruce_Frozen"
+        },
+        {
+          "Block": "Plant_Sapling_Windwillow"
+        },
+        {
+          "Block": "Plant_Seaweed_Dead_Eerie"
+        },
+        {
+          "Block": "Plant_Seaweed_Dead_Ghostly"
+        },
+        {
+          "Block": "Plant_Seaweed_Dead_Short"
+        },
+        {
+          "Block": "Plant_Seaweed_Grass"
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Short"
+        },
+        {
+          "Block": "Plant_Seaweed_Grass_Tall"
+        },
+        {
+          "Block": "Plant_Vine"
+        },
+        {
+          "Block": "Plant_Vine_Hanging"
+        },
+        {
+          "Block": "Plant_Vine_Jungle"
+        },
+        {
+          "Block": "Plant_Vine_Liana"
+        },
+        {
+          "Block": "Plant_Vine_Liana_End"
+        },
+        {
+          "Block": "Plant_Vine_Wall"
+        },
+        {
+          "Block": "Plant_Vine_Wall_Dry"
+        },
+        {
+          "Block": "Plant_Vine_Wall_Winter"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

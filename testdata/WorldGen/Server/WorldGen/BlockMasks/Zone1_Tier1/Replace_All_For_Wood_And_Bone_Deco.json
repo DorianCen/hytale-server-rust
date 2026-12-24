@@ -1,0 +1,166 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Wood_Beech_Branch_Long"
+        },
+        {
+          "Block": "Wood_Beech_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Beech_Branch_Short"
+        },
+        {
+          "Block": "Wood_Softwood_Beam"
+        },
+        {
+          "Block": "Wood_Softwood_Fence"
+        },
+        {
+          "Block": "Wood_Softwood_Stairs"
+        },
+        {
+          "Block": "Rock_Stone_Cobble_Half"
+        },
+        {
+          "Block": "Deco_Bone_Ribs"
+        },
+        {
+          "Block": "Deco_Bone_Ribs_Long"
+        },
+        {
+          "Block": "Wood_Oak_Branch_Long"
+        },
+        {
+          "Block": "Cloth_Roof_Hide"
+        },
+        {
+          "Block": "*Cloth_Roof_Hide_State_Definitions_Corner_Right"
+        },
+        {
+          "Block": "*Cloth_Roof_Hide_State_Definitions_Corner_Left"
+        },
+        {
+          "Block": "Cloth_Roof_Hide_Flat"
+        },
+        {
+          "Block": "Soil_Pathway_Half"
+        },
+        {
+          "Block": "Rubble_Stone"
+        },
+        {
+          "Block": "Rubble_Stone_Medium"
+        },
+        {
+          "Block": "Deco_Bone_Pile"
+        },
+        {
+          "Block": "Deco_Bone_Skulls"
+        },
+        {
+          "Block": "Wood_Hardwood_Fence"
+        },
+        {
+          "Block": "Furniture_Crude_Sign"
+        },
+        {
+          "Block": "Furniture_Crude_Ladder"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Grass_Sharp"
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Lush_Short"
+        },
+        {
+          "Block": "Plant_Grass_Lush"
+        },
+        {
+          "Block": "Plant_Bush"
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "Plant_Fern_Winter"
+        },
+        {
+          "Block": "Plant_Fern_Forest"
+        },
+        {
+          "Block": "Plant_Bush_Green"
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Editor_Empty"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Plant_Grass_Sharp"
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Lush_Short"
+        },
+        {
+          "Block": "Plant_Grass_Lush"
+        },
+        {
+          "Block": "Plant_Bush"
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "Plant_Fern_Winter"
+        },
+        {
+          "Block": "Plant_Fern_Forest"
+        },
+        {
+          "Block": "Soil_Grass"
+        },
+        {
+          "Block": "Soil_Grass_Full"
+        },
+        {
+          "Block": "Soil_Dirt"
+        },
+        {
+          "Block": "Soil_Leaves"
+        },
+        {
+          "Block": "Plant_Flower_Tall_Yellow"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown"
+        },
+        {
+          "Block": "Plant_Flower_Common_White"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

@@ -1,0 +1,114 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Shallow.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Temple_Shallow_Type_0_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Temple_Shallow_Type_1_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Spider",
+      "SeedIndex": 2,
+      "Node": [
+        "Temple_Shallow_Type_2_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Crystal",
+      "SeedIndex": 3,
+      "Node": [
+        "Temple_Shallow_Type_3_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Boomshroom",
+      "SeedIndex": 4,
+      "Node": [
+        "Temple_Shallow_Type_4_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Rat",
+      "SeedIndex": 5,
+      "Node": [
+        "Temple_Shallow_Type_5_Entry"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

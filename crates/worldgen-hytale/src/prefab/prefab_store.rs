@@ -79,12 +79,38 @@ impl PrefabStore {
         &self.registries
     }
 
+    /// Clears the cached prefab paths and buffers (build-299
+    /// `WorldGenPrefabLoader` cache / `PrefabLoadingCache.clear()`).
+    pub fn clear_cache(&self) {
+        self.buffers.borrow_mut().clear();
+        self.names.borrow_mut().clear();
+    }
+
+    /// Java build-299 `WorldGenPrefabLoader.validatePrefabKey(Path root, String key)`.
+    pub fn validate_prefab_key(root: &Path, key: &str) -> Result<(), String> {
+        let folder = key.ends_with(".*");
+        let relative = (if folder { &key[..key.len() - 2] } else { key })
+            .replace('.', std::path::MAIN_SEPARATOR_STR);
+        let resolved = root.join(format!(
+            "{relative}{}",
+            if folder { "" } else { JSON_FILE_SUFFIX }
+        ));
+        if !is_child_of(root, &resolved) {
+            return Err(format!(
+                "WG-ASSET-INVALID: Prefabs '{key}' field 'Prefabs': Invalid prefab resource path: {key}"
+            ));
+        }
+        Ok(())
+    }
+
     /// Java `PrefabLoader.resolvePrefabs(rootFolder, prefabName,
     /// pathConsumer)` — the paths the name matches.
     pub fn resolve(&self, prefab_name: &str) -> Rc<Vec<PathBuf>> {
         if let Some(cached) = self.names.borrow().get(prefab_name) {
             return Rc::clone(cached);
         }
+        Self::validate_prefab_key(&self.root, prefab_name)
+            .unwrap_or_else(|error| panic!("{error}"));
         let mut paths = Vec::new();
         if prefab_name.ends_with(".*") {
             self.resolve_prefab_folder(prefab_name, &mut paths);
@@ -93,11 +119,17 @@ impl PrefabStore {
             for suffix in [LPF_FILE_SUFFIX, JSON_FILE_SUFFIX] {
                 let prefab_path = self.root.join(format!("{relative_path}{suffix}"));
                 if !is_child_of(&self.root, &prefab_path) {
-                    panic!("Invalid prefab name: {prefab_name}");
+                    panic!(
+                        "WG-ASSET-INVALID: Prefabs '{prefab_name}' field 'Prefabs': Invalid prefab resource path: {prefab_name}"
+                    );
                 }
                 if prefab_path.exists() {
                     paths.push(prefab_path);
-                    return Rc::new(paths);
+                    let paths = Rc::new(paths);
+                    self.names
+                        .borrow_mut()
+                        .insert(prefab_name.to_string(), Rc::clone(&paths));
+                    return paths;
                 }
             }
         }
@@ -114,7 +146,9 @@ impl PrefabStore {
         let prefab_directory = &prefab_name[..prefab_name.len() - 2];
         let directory_path = self.root.join(prefab_directory.replace('.', "/"));
         if !is_child_of(&self.root, &directory_path) {
-            panic!("Invalid prefab name: {prefab_name}");
+            panic!(
+                "WG-ASSET-INVALID: Prefabs '{prefab_name}' field 'Prefabs': Invalid prefab resource path: {prefab_name}"
+            );
         }
         if !directory_path.exists() {
             return;
@@ -295,5 +329,39 @@ mod tests {
         // The generated cache file is not a prefab.
         assert!(!is_prefab_file_name("Foo.prefab.json.lpf"));
         assert!(!is_prefab_file_name("Foo.json"));
+    }
+
+    #[test]
+    fn prefab_key_validation_rejects_traversal_and_accepts_selections() {
+        let root = Path::new("/tmp/prefabs");
+        assert!(PrefabStore::validate_prefab_key(root, "Zone1.Forest").is_ok());
+        assert!(PrefabStore::validate_prefab_key(root, "Zone1.Forest.*").is_ok());
+        let error = PrefabStore::validate_prefab_key(root, "../Outside").expect_err("traversal");
+        assert!(error.contains("WG-ASSET-INVALID"));
+        assert!(error.contains("Invalid prefab resource path"));
+        let error =
+            PrefabStore::validate_prefab_key(root, "/absolute/Outside").expect_err("absolute key");
+        assert!(error.contains("Invalid prefab resource path"));
+    }
+
+    #[test]
+    fn clear_cache_forgets_resolved_names() {
+        let root = std::env::temp_dir().join(format!(
+            "hytale-prefab-clear-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::fs::create_dir_all(root.join("Zone")).unwrap();
+        std::fs::write(root.join("Zone/Foo.prefab.json"), "{}").unwrap();
+        let store = PrefabStore::new(root.clone(), Rc::new(Registries::empty()));
+        assert_eq!(store.resolve("Zone.Foo").len(), 1);
+        assert!(!store.names.borrow().is_empty());
+        store.clear_cache();
+        assert!(store.names.borrow().is_empty());
+        assert!(store.buffers.borrow().is_empty());
+        let _ = std::fs::remove_dir_all(root);
     }
 }

@@ -1,0 +1,28 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Magic_Ruins.Stage_3.Corridors.Corner_008",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Stage_3_Corridors_Medium_007"
+      ],
+      "Offset": [
+        5,
+        0,
+        -4
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Magic_Ruins.Structured_Cave.Corridors.Corner.*"
+  ],
+  "Mask": "Replace_Empty_With_Anything_Anything_Before_Empty",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Magic_Ruins_Cave"
+}

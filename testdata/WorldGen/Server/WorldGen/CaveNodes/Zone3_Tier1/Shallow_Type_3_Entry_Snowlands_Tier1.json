@@ -1,0 +1,87 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Shallow.Type_3.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Shallow_Type_3_Straight1_Snowlands_Tier1",
+        "Shallow_Type_3_Straight2_Tier1"
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        60
+      ],
+      "YawAdd": [
+        97
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Shallow_Type_3_Straight1_Snowlands_Tier1",
+        "Shallow_Type_3_Straight2_Tier1"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        92
+      ],
+      "YawAdd": [
+        3
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Shallow_Type_3_Straight1_Snowlands_Tier1",
+        "Shallow_Type_3_Straight2_Tier1"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        105
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 3,
+      "Node": [
+        "Shallow_Type_3_Straight1_Snowlands_Tier1",
+        "Shallow_Type_3_Straight2_Tier1"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchAdd": [
+        85
+      ],
+      "YawAdd": [
+        278
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone3_Caves_Tundra",
+  "Prefab": [
+    "Cave.Nodes.Rock_Shale.Shallow_Ice.*"
+  ]
+}

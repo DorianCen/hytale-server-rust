@@ -1,0 +1,121 @@
+{
+  "Type": "Tile",
+  "SeedName": "Forest_Birch",
+  "Zones": [
+    {
+      "Zone": "Zone1_Tier1",
+      "Order": 0,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      130
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "7f9b1f",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "69970f",
+          "Weight": 60
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Tint-Forest",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.07
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Forests"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone1_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "MIN",
+        "Noise": [
+          "River"
+        ],
+        "Formula": "RIDGED",
+        "Normalize": [
+          -0.5,
+          0.8
+        ]
+      },
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Grassland",
+        "Octaves": 3,
+        "Persistence": 0.4,
+        "Scale": 0.02
+      }
+    ],
+    "Factors": [
+      0.7,
+      0.3
+    ]
+  },
+  "MapColor": "#9ec752",
+  "Weight": 9,
+  "SizeModifier": 0.5
+}

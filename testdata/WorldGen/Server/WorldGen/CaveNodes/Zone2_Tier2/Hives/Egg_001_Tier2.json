@@ -1,0 +1,10 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Hives.Ends.Egg.Egg_001",
+  "Priority": 1,
+  "Prefab": [
+    "Npc.Scarak.Scarak_Hives.Tier_2.Ends.Egg.*"
+  ],
+  "Mask": "Protect_Empty_For_Soil_Mud_Dry",
+  "MaskCacheKey": "Zones.Zone2_Tier2.Cave.Hives.Mask"
+}

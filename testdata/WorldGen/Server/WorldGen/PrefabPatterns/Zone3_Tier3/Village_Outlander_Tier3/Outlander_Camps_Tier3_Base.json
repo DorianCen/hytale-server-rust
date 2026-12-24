@@ -1,0 +1,40 @@
+{
+  "GridGenerator": {
+    "Seed": "Pattern_Monuments",
+    "Scale": 0.004,
+    "Density": [
+      0.69,
+      0.75
+    ],
+    "Jitter": 0.75
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "Mask": "Replace_All_For_Plants_And_Quartzite_Rocks",
+  "FitHeightmap": true,
+  "MaxSize": 100,
+  "Biomes": [
+    {
+      "Biome": "Custom_Village_Outlander_Tier3",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Outlander.Camps.Tier3.Base.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Zone1.Monuments_Encounter"
+    }
+  ]
+}

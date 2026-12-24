@@ -1,0 +1,359 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Forest_Ghost",
+      "Order": 16,
+      "ConvertedPin": true,
+      "SeedIndex": 16,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Blue",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "DISTANCE",
+              "Seed": "Lava_Cracks",
+              "DistanceMode": "NATURAL",
+              "DistanceRange": [
+                1,
+                3
+              ],
+              "Distance2Mode": "DIV",
+              "Scale": 0.05
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Calderas",
+              "CellMode": "DISTANCE",
+              "DistanceRange": [
+                1,
+                5
+              ],
+              "Formula": "INVERTED",
+              "Density": 0.5,
+              "Scale": 0.02
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Moss_Noise",
+              "DistanceMode": "NATURAL",
+              "Distance2Mode": "DIV",
+              "Scale": 0.11
+            }
+          ],
+          "Factors": [
+            0.35,
+            0.45,
+            0.2
+          ]
+        },
+        "Threshold": [
+          0.585,
+          0.67
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Swamp",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Blue",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "DISTANCE",
+              "Seed": "Lava_Cracks",
+              "DistanceMode": "NATURAL",
+              "DistanceRange": [
+                1,
+                3
+              ],
+              "Distance2Mode": "DIV",
+              "Scale": 0.05
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Calderas",
+              "CellMode": "DISTANCE",
+              "DistanceRange": [
+                1,
+                5
+              ],
+              "Formula": "INVERTED",
+              "Density": 0.5,
+              "Scale": 0.02
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Moss_Noise",
+              "DistanceMode": "NATURAL",
+              "Distance2Mode": "DIV",
+              "Scale": 0.11
+            }
+          ],
+          "Factors": [
+            0.35,
+            0.45,
+            0.2
+          ]
+        },
+        "Threshold": [
+          0.585,
+          0.67
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Geysers",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Blue",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "DISTANCE",
+              "Seed": "Lava_Cracks",
+              "DistanceMode": "NATURAL",
+              "DistanceRange": [
+                1,
+                3
+              ],
+              "Distance2Mode": "DIV",
+              "Scale": 0.05
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Calderas",
+              "CellMode": "DISTANCE",
+              "DistanceRange": [
+                1,
+                5
+              ],
+              "Formula": "INVERTED",
+              "Density": 0.5,
+              "Scale": 0.02
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Moss_Noise",
+              "DistanceMode": "NATURAL",
+              "Distance2Mode": "DIV",
+              "Scale": 0.11
+            }
+          ],
+          "Factors": [
+            0.35,
+            0.45,
+            0.2
+          ]
+        },
+        "Threshold": [
+          0.585,
+          0.67
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Grasslands",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Blue",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "DISTANCE",
+              "Seed": "Lava_Cracks",
+              "DistanceMode": "NATURAL",
+              "DistanceRange": [
+                1,
+                3
+              ],
+              "Distance2Mode": "DIV",
+              "Scale": 0.05
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Calderas",
+              "CellMode": "DISTANCE",
+              "DistanceRange": [
+                1,
+                5
+              ],
+              "Formula": "INVERTED",
+              "Density": 0.5,
+              "Scale": 0.02
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Moss_Noise",
+              "DistanceMode": "NATURAL",
+              "Distance2Mode": "DIV",
+              "Scale": 0.11
+            }
+          ],
+          "Factors": [
+            0.35,
+            0.45,
+            0.2
+          ]
+        },
+        "Threshold": [
+          0.585,
+          0.67
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Lava",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Blue",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "DISTANCE",
+              "Seed": "Lava_Cracks",
+              "DistanceMode": "NATURAL",
+              "DistanceRange": [
+                1,
+                3
+              ],
+              "Distance2Mode": "DIV",
+              "Scale": 0.05
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Calderas",
+              "CellMode": "DISTANCE",
+              "DistanceRange": [
+                1,
+                5
+              ],
+              "Formula": "INVERTED",
+              "Density": 0.5,
+              "Scale": 0.02
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Moss_Noise",
+              "DistanceMode": "NATURAL",
+              "Distance2Mode": "DIV",
+              "Scale": 0.11
+            }
+          ],
+          "Factors": [
+            0.35,
+            0.45,
+            0.2
+          ]
+        },
+        "Threshold": [
+          0.585,
+          0.67
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          25,
+          26
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Density": 1
+    }
+  ]
+}

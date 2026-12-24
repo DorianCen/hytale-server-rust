@@ -83,22 +83,29 @@ The default `Assets/` pack is the build-299 pack installed in T80 (the old
 build-258 pack is archived under `target/assets-archive-build258/`, with
 provenance in `target/assets-build299/provenance.json`).
 `tools/build-asset-pack.py` reproduces new packs deterministically; see
-`JAVA_VERSION_DIFF.md` and `GOLDEN_DATA.md`. Tests that still read the
-archived `testdata/Default`/folder-worldgen layout are T81/T82-blocked:
-`crates/hytale-world/tests/chunk_packets_golden.rs` skips with an explicit
-`T82-blocked` message unless the archived `Server/World/Default` pack path is
-present, and `crates/worldgen-hytale/tests/loader_golden_dump.rs` skips with a
-`T82-blocked` message while `loader.json` still carries build-258 block ids.
-The worldgen dumpers under `tools/java-dumper/src/worldgen/java/` and
-`testdata/golden/{zoom,climate,loader,chunks}.json` plus
-`testdata/golden/server/chunks-pkts/` remain the archived build-258
-baseline; build-299-compatible worldgen/loader ids in the fast tests were
-updated from the refreshed `registries.json` (Rock_Stone 1527→1528,
-Rock_Bedrock 445→449). The remaining `worldgen-hytale` worldgen golden suites
-(`chunks_golden`, `render_golden` and the `testdata/Default`-dependent slow
-world tests) stay pinned to that archived oracle until T82 migrates the
-worldgen fixtures; `crates/worldgen-hytale/tests/chunks_golden.rs` skips with a
-`T82-blocked` message when the refreshed build-299 registries are active.
+`JAVA_VERSION_DIFF.md` and `GOLDEN_DATA.md`. T82 migrated the worldgen
+fixtures and dumpers to build 299:
+
+- The build-299 Java dumpers (`Phase2Dumper`, `LoaderDumper`, `ChunkDumper`)
+  live in `tools/java-dumper/src/build299/java/` alongside T84/T85's
+  `StorageDumper`/`ChunkPacketDumper`; `tools/java-dumper/check.sh` passes and
+  regenerates `testdata/golden/{zoom,climate,loader,chunks}.json` from the
+  build-299 asset graph. `chunks-pkts/` is the build-299 T85 fixture.
+- New golden gates: `crates/worldgen-hytale/tests/golden.rs` (build-299
+  zoom/climate/registries), `chunks_golden.rs` (9 build-299 chunks / 9,216
+  columns), `loader_golden_build299.rs` (graph + per-seed samples),
+  `world_gen_runtime.rs` (synthetic/zip/Default/Flat/Void runtime builds,
+  staged reload/rollback) and `crates/worldgen-cli/tests/render_golden.rs`
+  (build-299 Default render PNGs).
+- The archived folder fixture moved to `testdata/legacy/build258/Default` and
+  its old Java goldens to `testdata/legacy/build258/golden/`; the explicit
+  legacy folder-loader tests read those versioned files (including the
+  build-258 registries dump where their pinned ids require it). The small
+  build-299 fixture lives at `testdata/WorldGen/` (Default closure + worlds +
+  MaskImages; prefabs come from `Assets/extracted`).
+- `--world <folder>` / `--legacy-fixture` remains the explicit archived folder
+  mode; the default CLI/server path uses the selected build-299 provider
+  (`HytaleAssets`/`Hytale`/`Flat`/`Void`/`Dummy`/`CubicTest`).
 
 The build-299 `Server/WorldGen` stores can be validated without a legacy world
 folder:
@@ -109,10 +116,23 @@ cargo run -p worldgen-cli --bin worldgen-cli -- validate \
 # 6207 assets loaded; world 'Default' resolves 28 zones, 270 biomes, 290 layers ...
 ```
 
+Generation works through the same provider selection:
+
+```sh
+cargo run -p worldgen-cli --bin worldgen-cli -- generate \
+    --seed 0 --chunk 0,0 --out /tmp/worldgen.json
+cargo run -p worldgen-cli --bin worldgen-cli -- generate \
+    --provider flat --seed 0 --chunk 0,0 --out /tmp/flat.json
+# the small fixture is accepted when prefabs come from the extracted pack:
+cargo run -p worldgen-cli --bin worldgen-cli -- generate \
+    --assets-pack testdata/WorldGen --assets-root Assets/extracted \
+    --seed 0 --chunk 0,0 --out /tmp/fixture.json
+```
+
 `--world-gen '{"Type":"HytaleAssets","Config":"Default"}'` selects any provider
 config; `--provider hytale` maps `Name -> Config`; `--provider flat|void|dummy|cubic-test`
 selects the synthetic providers. `--world <folder>` / `--legacy-fixture` is the
-explicit archived `testdata/Default` folder mode.
+explicit archived `testdata/legacy/build258/Default` folder mode.
 
 `tools/test.sh` sets `HYTALE_SHARED_ASSETS=1`. The first `WorldGenerator` in a
 test process decodes the phase-2 registry, interaction catalog and config

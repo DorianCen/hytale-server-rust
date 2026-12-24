@@ -1,0 +1,31 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Entrance_Mine_Entry",
+        "Entrance_Library_Entry"
+      ],
+      "Weights": [
+        1,
+        1
+      ],
+      "Offset": [
+        0,
+        0,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Caves_Goblins",
+  "Length": [
+    0
+  ]
+}

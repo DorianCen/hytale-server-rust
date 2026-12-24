@@ -1,0 +1,167 @@
+{
+  "Type": "Custom",
+  "SeedName": "Forest_Ghost_Town",
+  "Zones": [
+    {
+      "Zone": "Zone4_Tier4",
+      "Order": 13,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      126,
+      142,
+      160
+    ],
+    "Values": [
+      1,
+      0.5,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Slate"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "62626C",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "595F6D",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Base-Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone4_Forests"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone4_Villages_Forests"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments_Villages"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "CELL",
+        "Seed": "Lava_Cracks",
+        "DistanceMode": "NATURAL",
+        "DistanceRange": [
+          1,
+          3
+        ],
+        "CellMode": "NOISE_LOOKUP",
+        "NoiseLookup": {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Base",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.02
+        },
+        "Scale": 0.05
+      },
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Firelands-Hills",
+        "Octaves": 4,
+        "Persistence": 0.3,
+        "Scale": 0.008
+      }
+    ],
+    "Factors": [
+      0.7,
+      0.3
+    ]
+  },
+  "MapColor": "#67787e",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "DISTORTED",
+      "Noise": {
+        "Type": "DISTANCE",
+        "Seed": "Monuments-Firelands",
+        "DistanceMode": "NATURAL",
+        "Distance2Mode": "DIV",
+        "Density": [
+          0.8,
+          1
+        ],
+        "Scale": 0.003,
+        "Jitter": 0.75
+      },
+      "Randomizer": {
+        "Generators": [
+          {
+            "Amplitude": 30,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Firelands-Hills",
+              "Octaves": 4,
+              "Persistence": 0.3,
+              "Scale": 0.008
+            }
+          }
+        ]
+      }
+    },
+    "Threshold": [
+      0.01,
+      0.42
+    ],
+    "BiomeMask": [
+      "Forest_Ghost"
+    ],
+    "Priority": 5
+  }
+}

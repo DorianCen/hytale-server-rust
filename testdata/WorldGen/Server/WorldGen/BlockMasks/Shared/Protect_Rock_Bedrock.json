@@ -1,0 +1,12 @@
+{
+  "Default": [
+    {
+      "Block": "Rock_Bedrock",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    }
+  ],
+  "Type": "Replacement"
+}

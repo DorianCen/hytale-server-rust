@@ -1,0 +1,50 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Mines.Branch_Right.Right_001",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Mines_End_001_Tier2"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        0,
+        0,
+        -15
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right",
+      "SeedIndex": 1,
+      "Node": [
+        "Mines_End_001_Tier2"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        -1,
+        0,
+        -4
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Dry.Mines_Lvl2.Branch_Right.*"
+  ],
+  "Mask": "Replace_Ores_And_Rocks",
+  "MaskCacheKey": "Zones.Zone2_Tier1.Cave.Mineshaft.Mask"
+}

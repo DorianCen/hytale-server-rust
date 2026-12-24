@@ -1,0 +1,172 @@
+{
+  "Type": "Custom",
+  "SeedName": "Forest_Moss_Trork",
+  "Zones": [
+    {
+      "Zone": "Zone1_Tier3",
+      "Order": 7,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      125
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "65750d",
+          "Weight": 100
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Color": "0x947a0c"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Gully_Cliffs",
+                "FractalMode": "OLDSCHOOL",
+                "Octaves": 4,
+                "Persistence": 0.4,
+                "Scale": 0.05
+              },
+              {
+                "Type": "CELL",
+                "Seed": "Pattern_Monuments",
+                "CellMode": "DISTANCE",
+                "DistanceRange": [
+                  2.5,
+                  3
+                ],
+                "Density": 0.6,
+                "Scale": 0.005,
+                "Jitter": 0.75
+              }
+            ],
+            "Factors": [
+              0.25,
+              0.75
+            ]
+          },
+          "Threshold": [
+            0,
+            0.33
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Color": "b8970d"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Gully_Cliffs",
+                "FractalMode": "OLDSCHOOL",
+                "Octaves": 4,
+                "Persistence": 0.4,
+                "Scale": 0.05
+              },
+              {
+                "Type": "CELL",
+                "Seed": "Pattern_Monuments",
+                "CellMode": "DISTANCE",
+                "DistanceRange": [
+                  2.5,
+                  3
+                ],
+                "Density": 0.6,
+                "Scale": 0.005,
+                "Jitter": 0.75
+              }
+            ],
+            "Factors": [
+              0.25,
+              0.75
+            ]
+          },
+          "Threshold": [
+            0.3,
+            0.34
+          ]
+        }
+      }
+    ]
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Trork"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "Fade": {
+    "FadeStart": 0,
+    "FadeLength": 0,
+    "TerrainStart": 5,
+    "TerrainLength": 25,
+    "FadeHeightmap": 1
+  },
+  "HeightmapNoise": "Faction",
+  "MapColor": "#65750d",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Faction_Trorks"
+      ],
+      "Normalize": 0.4
+    },
+    "Threshold": [
+      0,
+      0.9
+    ],
+    "BiomeMask": [
+      "Forest_Moss",
+      "Forest_Swamp"
+    ],
+    "Priority": 3
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "Type": "Custom",
+  "SeedName": "Savannah_Mudflats",
+  "Zones": [
+    {
+      "Zone": "Zone2_Tier1",
+      "Order": 11,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      108,
+      110,
+      112,
+      114,
+      119,
+      121
+    ],
+    "Values": [
+      1,
+      0.8,
+      0.75,
+      0.71,
+      0.68,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "bfac29",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "b7b82e",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "SIMPLEX",
+        "Seed": "Plant_Grass_Sharp",
+        "Octaves": 5,
+        "Persistence": 0.6,
+        "Scale": 0.015
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Savanna"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Block": "Soil_Mud",
+      "Min": 10,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "OLD_SIMPLEX",
+    "Seed": "458u56i8637oi6",
+    "FractalMode": "OLDSCHOOL",
+    "Formula": "INVERTED",
+    "Octaves": 4,
+    "Persistence": 0.6,
+    "Scale": 0.004
+  },
+  "MapColor": "#d4da93",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "458u56i8637oi6",
+      "FractalMode": "OLDSCHOOL",
+      "Formula": "INVERTED",
+      "Octaves": 4,
+      "Persistence": 0.6,
+      "Scale": 0.004
+    },
+    "Threshold": [
+      0.68,
+      1
+    ],
+    "BiomeMask": [
+      "Savannah_Forest"
+    ],
+    "Priority": 1
+  }
+}

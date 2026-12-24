@@ -1,0 +1,139 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Plains_Spawn",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Stone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mixed_River"
+          ]
+        },
+        "Threshold": [
+          0.84,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Gravel_Soils",
+      "Density": 0.7
+    },
+    {
+      "Biome": "Custom_River_Plains_Temple",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Stone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mixed_River"
+          ]
+        },
+        "Threshold": [
+          0.84,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Gravel_Soils",
+      "Density": 0.7
+    },
+    {
+      "Biome": "Custom_River_Plains_Smooth",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Rubble_Stone",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Stone_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mixed_River"
+          ]
+        },
+        "Threshold": [
+          0.84,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115,
+          116
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Gravel_Soils",
+      "Density": 0.7
+    }
+  ]
+}

@@ -1,0 +1,582 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Deep.Type_1.Straight1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Deep_Type_1_Straight1_Drylands_Tier3",
+        "Deep_Type_1_Straight2_Drylands_Tier3"
+      ],
+      "PitchAdd": [
+        -10,
+        -5
+      ],
+      "YawAdd": [
+        -55,
+        -5
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Deep_Type_1_Straight1_Drylands_Tier3",
+        "Deep_Type_1_Straight2_Drylands_Tier3"
+      ],
+      "PitchAdd": [
+        5,
+        10
+      ],
+      "YawAdd": [
+        5,
+        55
+      ],
+      "Chance": 1
+    }
+  ],
+  "Prefabs": {
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Prefab": [
+          "Cave.Stalagmites.Rock_Sandstone.Ceiling.*",
+          "Cave.Stalagmites.Wood_Dry_Roots.*",
+          "Rock_Formations.Rocks.Empty.Large.*"
+        ],
+        "Weight": [
+          45,
+          45,
+          30
+        ],
+        "Config": {
+          "Rotations": [
+            "ROTATION_0",
+            "ROTATION_90",
+            "ROTATION_180",
+            "ROTATION_270"
+          ],
+          "Placement": "CEILING",
+          "Mask": "Protect_Soils_And_Rocks_For_Sandstone_Rocks",
+          "Iterations": 1,
+          "HeightThreshold": {
+            "Type": "Basic",
+            "Positions": [
+              45,
+              46,
+              100,
+              101
+            ],
+            "Values": [
+              0,
+              1,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Prefab": [
+          "Cave.Formations.Rock_Volcanic.*",
+          "Cave.Stalagmites.Rock_Volcanic_Large.Floor.*"
+        ],
+        "Weight": [
+          10,
+          90
+        ],
+        "Config": {
+          "Rotations": [
+            "ROTATION_0",
+            "ROTATION_90",
+            "ROTATION_180",
+            "ROTATION_270"
+          ],
+          "Placement": "FLOOR",
+          "Mask": "Protect_Soils_And_Rocks_With_Dry",
+          "Iterations": 1,
+          "HeightThreshold": {
+            "Type": "Basic",
+            "Positions": [
+              24,
+              25,
+              39,
+              40
+            ],
+            "Values": [
+              0,
+              1,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "SeedIndex": 2,
+        "Prefab": [
+          "Cave.Stalagmites.Rock_Volcanic_Large.Ceiling.*"
+        ],
+        "Weight": [
+          100
+        ],
+        "Config": {
+          "Rotations": [
+            "ROTATION_90"
+          ],
+          "Placement": "CEILING",
+          "Mask": "Protect_Soils_And_Rocks_For_Volcanic_Rocks",
+          "Iterations": 2,
+          "HeightThreshold": {
+            "Type": "Basic",
+            "Positions": [
+              24,
+              25,
+              39,
+              40
+            ],
+            "Values": [
+              0,
+              1,
+              1,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "ChildCountBounds": 1,
+  "Covers": [
+    {
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          97,
+          100
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Sandstone_Rocks_And_Dirt"
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand_White",
+          "Weight": 100,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          97,
+          100
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Sandstone_Rocks_And_Dirt"
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Arid",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          85,
+          98,
+          104,
+          106,
+          108,
+          110
+        ],
+        "Values": [
+          0,
+          0.5,
+          1,
+          1,
+          0.5,
+          0
+        ]
+      },
+      "Density": 0.1
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_White",
+          "Weight": 20,
+          "Offset": 1
+        },
+        {
+          "Block": "Rubble_Sandstone",
+          "Weight": 80,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          85,
+          98,
+          104,
+          106,
+          108,
+          110
+        ],
+        "Values": [
+          0,
+          0.5,
+          1,
+          1,
+          0.5,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.35
+        },
+        "Threshold": [
+          0,
+          0.55
+        ]
+      },
+      "Density": 0.1
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Common_Brown",
+          "Weight": 30,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "Weight": 70,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          55,
+          56,
+          70,
+          75
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Caves-Mushrooms-Brambles",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      },
+      "Density": 0.5
+    },
+    {
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Roots_Cave_Small",
+          "Weight": 30,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Flower_Orchid_Blue",
+          "Weight": 70,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          55,
+          56,
+          70,
+          75
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Caves-Roots-Orchid",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      },
+      "Density": 0.25
+    },
+    {
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dead_Twisted",
+          "Weight": 30,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Bramble_Dead_Lavathorn",
+          "Weight": 70,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          24,
+          25,
+          55,
+          56
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Caves-Roots-Orchid",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "Density": 0.5
+    },
+    {
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          60,
+          61,
+          73,
+          74
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Cave-Shallow-Spider-Soil",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.55
+        ]
+      },
+      "Parent": "Match_Sandstone_Rocks_And_Dirt"
+    },
+    {
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Soil_Gravel_Sand",
+          "Weight": 100,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          60,
+          61,
+          73,
+          74
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Cave-Shallow-Spider-Soil",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.55
+        ]
+      },
+      "Parent": "Match_Sandstone_Rocks_And_Dirt"
+    },
+    {
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Rock_Volcanic_Cracked_Lava",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          24,
+          25,
+          40,
+          50
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Cave-Volcanic-Cracked",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "RIDGED_FIX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.18
+        ]
+      },
+      "Parent": "Match_Rock_Volcanic"
+    },
+    {
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Fluid": "Lava_Source",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          23,
+          24,
+          29,
+          30
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslands-Cave-Volcanic-Lava",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "RIDGED",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.018
+        },
+        "Threshold": [
+          0,
+          0.015
+        ]
+      },
+      "Parent": "Match_Rock_Volcanic"
+    }
+  ],
+  "Environment": "Env_Zone2_Caves_Deserts",
+  "Radius": [
+    2.5,
+    3
+  ],
+  "Length": [
+    4,
+    6
+  ]
+}

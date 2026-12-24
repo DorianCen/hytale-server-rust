@@ -1,0 +1,198 @@
+{
+  "Type": "Tile",
+  "SeedName": "Forest_Autumn",
+  "Zones": [
+    {
+      "Zone": "Zone1_Tier3",
+      "Order": 0,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      115,
+      140
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "A66033",
+          "Weight": 55
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "C07321",
+          "Weight": 45
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Tint-Forest",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.07
+      }
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Color": "#a07d2b"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "DISTORTED",
+            "Noise": {
+              "Type": "DISTANCE",
+              "Seed": "Grasslands-Biomes-Distrobution",
+              "Distance2Mode": "DIV",
+              "Formula": "SQRT",
+              "Scale": 0.004
+            },
+            "Randomizer": {
+              "Generators": [
+                {
+                  "Amplitude": 75,
+                  "Noise": {
+                    "Type": "OLD_SIMPLEX",
+                    "Seed": "Grasslands-Base-Randomizer-1",
+                    "Octaves": 3,
+                    "Persistence": 0.5,
+                    "Scale": 0.005
+                  }
+                },
+                {
+                  "Amplitude": 30,
+                  "Noise": {
+                    "Type": "OLD_SIMPLEX",
+                    "Seed": "Grasslands-Base-Randomizer-2",
+                    "Octaves": 4,
+                    "Persistence": 0.5,
+                    "Scale": 0.01
+                  }
+                }
+              ]
+            },
+            "Normalize": [
+              0,
+              1.2
+            ]
+          },
+          "Threshold": [
+            0.75,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Autumn"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone1_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-River-Noise",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED_RIDGED",
+        "Octaves": 3,
+        "Persistence": 1,
+        "Scale": 0.004,
+        "Normalize": [
+          0.5,
+          0.95
+        ]
+      },
+      {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "GrasslandsAutumnForest",
+            "Formula": "INVERTED",
+            "Octaves": 3,
+            "Persistence": 0.1,
+            "Scale": 0.01
+          },
+          {
+            "Type": "SIMPLEX",
+            "Seed": "GrasslandsAutumnForest",
+            "Octaves": 3,
+            "Persistence": 0.5,
+            "Scale": 0.025
+          }
+        ],
+        "Factors": [
+          0.9,
+          0.1
+        ]
+      }
+    ],
+    "Factors": [
+      0.8,
+      0.2
+    ],
+    "Normalize": [
+      0.25,
+      1
+    ]
+  },
+  "MapColor": "#9E4D2F",
+  "Weight": 12.5,
+  "SizeModifier": 1
+}

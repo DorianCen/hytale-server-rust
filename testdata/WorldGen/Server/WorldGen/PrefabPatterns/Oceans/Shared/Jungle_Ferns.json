@@ -1,0 +1,62 @@
+{
+  "GridGenerator": {
+    "Scale": 0.05,
+    "Density": 0.5,
+    "Jitter": 1
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Leaves_With_Deep_And_Full",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114,
+      120,
+      150
+    ],
+    "Values": [
+      0,
+      1,
+      0.8,
+      0
+    ]
+  },
+  "Mask": "Replace_Empty",
+  "Biomes": [
+    {
+      "Biome": "Custom_Island_Cold",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Jungle.Ferns.Island.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Island_Temperate",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Jungle.Ferns.Island.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Island_Tropical",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Jungle.Ferns.Island.*"
+        }
+      ]
+    }
+  ]
+}

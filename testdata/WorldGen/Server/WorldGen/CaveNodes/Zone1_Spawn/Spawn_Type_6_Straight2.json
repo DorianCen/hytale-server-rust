@@ -1,0 +1,648 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Deep.Type_6.Straight2",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Spawn_Type_6_Straight1",
+        "Spawn_Type_6_Straight2"
+      ],
+      "PitchAdd": [
+        -10,
+        -5
+      ],
+      "YawAdd": [
+        -55,
+        -5
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Spawn_Type_6_Straight1",
+        "Spawn_Type_6_Straight2"
+      ],
+      "PitchAdd": [
+        5,
+        10
+      ],
+      "YawAdd": [
+        5,
+        55
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Covers": [
+    {
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Flatcap_Green",
+          "Weight": 30,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Moss_Rug_Green",
+          "Weight": 70,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          70,
+          80,
+          120,
+          130
+        ],
+        "Values": [
+          0,
+          0.5,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Cave_Shallow_Lightsources",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.2
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Density": 0.5
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Orange",
+          "Weight": 20,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Grass_Cave_Short",
+          "Weight": 80,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          0,
+          50,
+          80,
+          90
+        ],
+        "Values": [
+          0,
+          0.8,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Cave_Deep_Lightsources",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.06
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      },
+      "Density": 0.4
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Orchid_Blue",
+          "Weight": 20,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Roots_Cave_Small",
+          "Weight": 80,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          45,
+          50,
+          90,
+          100
+        ],
+        "Values": [
+          0,
+          1,
+          0.8,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Cave_Deep_Lightsources",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.06
+        },
+        "Threshold": [
+          0.72,
+          1
+        ]
+      },
+      "Density": 0.4
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rock_Stone_Mossy",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          85,
+          98,
+          104,
+          106,
+          108,
+          110
+        ],
+        "Values": [
+          0,
+          0.5,
+          1,
+          1,
+          0.5,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.2
+        },
+        "Threshold": [
+          0,
+          0.55
+        ]
+      },
+      "Parent": "Match_Rock_Stone"
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Green",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          85,
+          98,
+          104,
+          106,
+          108,
+          110
+        ],
+        "Values": [
+          0,
+          0.5,
+          1,
+          1,
+          0.5,
+          0
+        ]
+      },
+      "Density": 0.2
+    },
+    {
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown",
+          "Weight": 20,
+          "Offset": 1
+        },
+        {
+          "Block": "Rubble_Stone_Mossy",
+          "Weight": 80,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          85,
+          98,
+          104,
+          106,
+          108,
+          110
+        ],
+        "Values": [
+          0,
+          0.5,
+          1,
+          1,
+          0.5,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.35
+        },
+        "Threshold": [
+          0,
+          0.55
+        ]
+      },
+      "Density": 0.2
+    },
+    {
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Common_Brown",
+          "Weight": 30,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Leaves_Bramble",
+          "Weight": 70,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          55,
+          56,
+          70,
+          75
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Caves-Mushrooms-Brambles",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0,
+          0.28
+        ]
+      },
+      "Density": 0.5
+    },
+    {
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Bramble_Dead_Twisted",
+          "Weight": 30,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Bramble_Dead_Lavathorn",
+          "Weight": 70,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          24,
+          25,
+          55,
+          56
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Caves-Roots-Orchid",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.08
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "Density": 0.5
+    },
+    {
+      "SeedIndex": 8,
+      "Blocks": [
+        {
+          "Block": "Plant_Roots_Cave_Small|Pitch=180",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          55,
+          56,
+          70,
+          75
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Density": 0.5,
+      "AnchorType": "CEILING"
+    },
+    {
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Soil_Dirt_Burnt",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          52,
+          53,
+          73,
+          74
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Cave-Shallow-Spider-Soil",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.55
+        ]
+      },
+      "Parent": "Match_Rock_Stone"
+    },
+    {
+      "SeedIndex": 10,
+      "Blocks": [
+        {
+          "Block": "Soil_Dirt_Burnt",
+          "Weight": 100,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          52,
+          53,
+          73,
+          74
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Cave-Shallow-Spider-Soil",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 1,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0,
+          0.55
+        ]
+      },
+      "Parent": "Match_Rock_Stone"
+    },
+    {
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Rock_Volcanic_Cracked_Lava",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          24,
+          25,
+          35,
+          40
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Cave-Volcanic-Cracked",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "RIDGED_FIX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.05
+        },
+        "Threshold": [
+          0,
+          0.18
+        ]
+      },
+      "Parent": "Match_Rock_Volcanic"
+    },
+    {
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Fluid": "Lava_Source",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          23,
+          24,
+          29,
+          30
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslands-Cave-Volcanic-Lava",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "RIDGED",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.018
+        },
+        "Threshold": [
+          0,
+          0.015
+        ]
+      },
+      "Parent": "Match_Rock_Volcanic"
+    },
+    {
+      "SeedIndex": 13,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Cave_Green|Pitch=180",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          95,
+          100,
+          113,
+          114
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0.2
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.35
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "Density": 0.75,
+      "Parent": "Match_Rock_Stone",
+      "AnchorType": "CEILING"
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Caves_Plains",
+  "Radius": [
+    3,
+    4.5
+  ],
+  "Length": [
+    4,
+    6
+  ]
+}

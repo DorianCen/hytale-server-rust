@@ -1,0 +1,198 @@
+{
+  "GridGenerator": {
+    "Scale": 0.1,
+    "Density": 0.4,
+    "Jitter": 0.8
+  },
+  "ParentBlocks": "Match_Soils_With_Dirt_And_Gravel_And_Cold_And_Pebbles_Frozen_And_Pebbles",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "3.141592633",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 3,
+      "Persistence": 0.5,
+      "Scale": 0.01
+    },
+    "Threshold": [
+      0,
+      0.4
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Redwood",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Redwood",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Redwood",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Small.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 1
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Tundra",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Small.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.5
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Shire",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Small.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 1
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Redwood",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Small.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.5
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Cedar",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.*",
+          "Weight": 0.66
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.34
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Cedar_Mixed",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Tundra",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Small.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*",
+          "Weight": 0.5
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Cedar",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Stone.Small.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Stone.Large.*",
+          "Weight": 0.5
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Cedar_Mixed",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Large.*"
+        }
+      ]
+    }
+  ]
+}

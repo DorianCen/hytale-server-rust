@@ -1,0 +1,99 @@
+{
+  "GridGenerator": {
+    "Seed": "Lava_Cracks",
+    "Scale": 0.05,
+    "Density": [
+      0,
+      0.2
+    ],
+    "Jitter": 1
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      169,
+      170
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Calderas",
+      "CellMode": "NOISE_LOOKUP",
+      "DistanceRange": [
+        1,
+        5
+      ],
+      "NoiseLookup": {
+        "Type": "DISTANCE",
+        "Seed": "Firelands_Biomes_Pattern",
+        "DistanceMode": "NATURAL",
+        "Distance2Mode": "DIV",
+        "Scale": 0.15,
+        "Jitter": 0.711
+      },
+      "Scale": 0.02,
+      "Jitter": 0.7
+    },
+    "Threshold": [
+      0,
+      0.75
+    ]
+  },
+  "Displacement": [
+    -4,
+    -2
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Wastes_Geysers",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Pillars.Geysers.Medium.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Pillars.Geysers.Jungle.Medium.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Pillars.Geysers.Low.*",
+          "Weight": 0.55
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Rock_Formations.Pillars.Geysers.Jungle.Low.*",
+          "Weight": 0.15
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Wastes_Geysers_Village",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Pillars.Geysers.Medium.*",
+          "Weight": 0.3
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Pillars.Geysers.Low.*",
+          "Weight": 0.7
+        }
+      ]
+    }
+  ]
+}

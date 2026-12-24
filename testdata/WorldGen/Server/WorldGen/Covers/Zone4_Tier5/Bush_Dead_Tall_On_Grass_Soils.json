@@ -1,0 +1,34 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Wastes_Lava",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "Parent": "Match_Soils_And_Rock_Volcanic_With_Grass",
+      "Density": 0.001
+    },
+    {
+      "Biome": "Custom_Volcano_Wastes_Lava",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "Parent": "Match_Soils_And_Rock_Volcanic_With_Grass",
+      "Density": 0.001
+    }
+  ]
+}

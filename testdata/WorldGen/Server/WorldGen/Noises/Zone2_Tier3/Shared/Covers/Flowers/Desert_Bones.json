@@ -1,0 +1,13 @@
+{
+  "Type": "CELL",
+  "Seed": "Drylands-Pattern-Desert-Bones",
+  "CellMode": "DISTANCE",
+  "DistanceRange": 1.0,
+  "Formula": "NORMAL",
+  "Density": [
+    0.12,
+    0.3
+  ],
+  "Scale": 0.013,
+  "Jitter": 1
+}

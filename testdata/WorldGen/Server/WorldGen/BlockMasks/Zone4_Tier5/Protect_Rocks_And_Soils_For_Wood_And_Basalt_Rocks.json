@@ -1,0 +1,101 @@
+{
+  "Default": [
+    {
+      "Block": "Rock_Bedrock",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Grass_Deep",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Dirt",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Gravel_Sand_White",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Dirt_Burnt",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Mud_Dry",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Stone",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Quartzite",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Gravel",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Basalt",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Slate",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Volcanic",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Volcanic_Cracked_Lava",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Volcanic_Cracked_Poisoned",
+      "Replace": false
+    },
+    {
+      "Block": "Soil_Ash",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Wood_Bamboo_Trunk_Deco"
+        },
+        {
+          "Block": "Wood_Softwood_Planks"
+        },
+        {
+          "Block": "Wood_Goldenwood_Planks"
+        },
+        {
+          "Block": "Rock_Basalt"
+        },
+        {
+          "Block": "Rock_Basalt_Brick"
+        },
+        {
+          "Block": "Empty"
+        }
+      ],
+      "Rule": [
+        {
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

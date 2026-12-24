@@ -1,0 +1,1292 @@
+{
+  "Default": [
+    {
+      "Block": "Soil_Grass"
+    },
+    {
+      "Block": "Soil_Grass_Full"
+    },
+    {
+      "Block": "Soil_Leaves"
+    },
+    {
+      "Block": "Soil_Pathway"
+    },
+    {
+      "Block": "Soil_Grass_Deep"
+    },
+    {
+      "Block": "Soil_Pathway"
+    },
+    {
+      "Block": "Soil_Grass_Sunny"
+    },
+    {
+      "Block": "Soil_Grass_Cold"
+    },
+    {
+      "Block": "Soil_Grass_Dry"
+    },
+    {
+      "Block": "Soil_Grass_Burnt"
+    },
+    {
+      "Block": "Rubble_Volcanic_Medium"
+    },
+    {
+      "Block": "Rubble_Volcanic"
+    },
+    {
+      "Block": "Rubble_Slate_Medium"
+    },
+    {
+      "Block": "Rubble_Slate"
+    },
+    {
+      "Block": "Rubble_Shale_Medium"
+    },
+    {
+      "Block": "Rubble_Shale"
+    },
+    {
+      "Block": "Rubble_Sandstone_White_Medium"
+    },
+    {
+      "Block": "Rubble_Sandstone_White"
+    },
+    {
+      "Block": "Rubble_Sandstone_Red_Medium"
+    },
+    {
+      "Block": "Rubble_Sandstone_Red"
+    },
+    {
+      "Block": "Rubble_Sandstone"
+    },
+    {
+      "Block": "Rubble_Sandstone_Medium"
+    },
+    {
+      "Block": "Rubble_Ice_Medium"
+    },
+    {
+      "Block": "Rubble_Ice"
+    },
+    {
+      "Block": "Rubble_Stone_Mossy"
+    },
+    {
+      "Block": "Rubble_Stone_Mossy_Medium"
+    },
+    {
+      "Block": "Rubble_Stone"
+    },
+    {
+      "Block": "Rubble_Stone_Medium"
+    },
+    {
+      "Block": "Rubble_Marble"
+    },
+    {
+      "Block": "Rubble_Marble_Medium"
+    },
+    {
+      "Block": "Rubble_Basalt"
+    },
+    {
+      "Block": "Rubble_Basalt_Medium"
+    },
+    {
+      "Block": "Plant_Vine_Wall"
+    },
+    {
+      "Block": "*Plant_Crop_Wheat_Block_State_Definitions_StageFinal"
+    },
+    {
+      "Block": "Plant_Crop_Wheat_Stage_4_Burnt"
+    },
+    {
+      "Block": "Plant_Flower_Water_Green"
+    },
+    {
+      "Block": "Plant_Vine_Wall_Dry"
+    },
+    {
+      "Block": "Plant_Vine_Wall_Winter"
+    },
+    {
+      "Block": "Plant_Moss_Rug_Lime"
+    },
+    {
+      "Block": "Plant_Bush_Winter"
+    },
+    {
+      "Block": "Plant_Bush_Dead_Tall"
+    },
+    {
+      "Block": "Plant_Sapling_Spruce_Frozen"
+    },
+    {
+      "Block": "Plant_Sapling_Spruce"
+    },
+    {
+      "Block": "Plant_Sapling_Oak"
+    },
+    {
+      "Block": "Plant_Sapling_Birch"
+    },
+    {
+      "Block": "Plant_Sapling_Beech"
+    },
+    {
+      "Block": "Plant_Bramble_Dry_Sandthorn"
+    },
+    {
+      "Block": "Plant_Sapling_Windwillow"
+    },
+    {
+      "Block": "*Plant_Crop_Lettuce_Block_State_Definitions_StageFinal"
+    },
+    {
+      "Block": "Plant_Roots_Cave_Small"
+    },
+    {
+      "Block": "Plant_Reeds_Marsh"
+    },
+    {
+      "Block": "Plant_Sapling_Redwood"
+    },
+    {
+      "Block": "*Plant_Crop_Pumpkin_Block_State_Definitions_StageFinal"
+    },
+    {
+      "Block": "Plant_Sapling_Palm"
+    },
+    {
+      "Block": "Plant_Flower_Orchid_Purple"
+    },
+    {
+      "Block": "Plant_Flower_Bushy_Purple"
+    },
+    {
+      "Block": "Plant_Flower_Bushy_Green"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Cap_Red"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Glowing_Red"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Glowing_Violet"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Glowing_Green"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Glowing_Blue"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Cap_White"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Cap_Brown"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Cap_Red"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Shelve_Yellow"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Shelve_Green"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Shelve_Brown"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Cap_Green"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Flatcap_Green"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Flatcap_Blue"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Common_Brown"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Common_Blue"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Cap_Poison"
+    },
+    {
+      "Block": "Plant_Moss_Short_Green"
+    },
+    {
+      "Block": "Plant_Moss_Rug_Yellow"
+    },
+    {
+      "Block": "Plant_Moss_Rug_Blue"
+    },
+    {
+      "Block": "Plant_Moss_Rug_Green"
+    },
+    {
+      "Block": "Plant_Moss_Green"
+    },
+    {
+      "Block": "Plant_Vine_Hanging"
+    },
+    {
+      "Block": "Plant_Vine_Liana_End"
+    },
+    {
+      "Block": "Plant_Vine_Liana"
+    },
+    {
+      "Block": "Plant_Leaves_Jungle_Floor"
+    },
+    {
+      "Block": "Plant_Leaves_Autumn_Floor"
+    },
+    {
+      "Block": "Plant_Flower_Tall_Purple"
+    },
+    {
+      "Block": "Plant_Bramble_Dead_Lavathorn"
+    },
+    {
+      "Block": "Plant_Vine_Jungle"
+    },
+    {
+      "Block": "Plant_Vine"
+    },
+    {
+      "Block": "Plant_Flower_Bushy_Violet"
+    },
+    {
+      "Block": "Plant_Flower_Common_White"
+    },
+    {
+      "Block": "Plant_Flower_Common_Yellow"
+    },
+    {
+      "Block": "Plant_Flower_Common_Cyan2"
+    },
+    {
+      "Block": "Plant_Bush"
+    },
+    {
+      "Block": "Plant_Grass_Winter_Tall"
+    },
+    {
+      "Block": "Plant_Grass_Winter"
+    },
+    {
+      "Block": "Plant_Bush_Winter_Sharp"
+    },
+    {
+      "Block": "Plant_Reeds_Water"
+    },
+    {
+      "Block": "Plant_Grass_Sharp_Tall"
+    },
+    {
+      "Block": "Plant_Grass_Gnarled_Short"
+    },
+    {
+      "Block": "Plant_Grass_Sharp"
+    },
+    {
+      "Block": "Plant_Grass_Lush_Short"
+    },
+    {
+      "Block": "Plant_Grass_Arid_Tall"
+    },
+    {
+      "Block": "Plant_Grass_Lush"
+    },
+    {
+      "Block": "Plant_Grass_Lush_Tall"
+    },
+    {
+      "Block": "Plant_Grass_Jungle"
+    },
+    {
+      "Block": "Plant_Grass_Gnarled"
+    },
+    {
+      "Block": "Plant_Fern_Tall"
+    },
+    {
+      "Block": "Plant_Grass_Dry_Tall"
+    },
+    {
+      "Block": "Plant_Grass_Arid"
+    },
+    {
+      "Block": "Plant_Bush_Arid_Sharp"
+    },
+    {
+      "Block": "Plant_Flower_Bushy_White"
+    },
+    {
+      "Block": "Plant_Flower_Flax_Blue"
+    },
+    {
+      "Block": "Plant_Flower_Flax_Pink"
+    },
+    {
+      "Block": "Plant_Flower_Flax_Purple"
+    },
+    {
+      "Block": "Plant_Flower_Bushy_Cyan"
+    },
+    {
+      "Block": "Plant_Fern_Winter"
+    },
+    {
+      "Block": "Plant_Fern_Jungle"
+    },
+    {
+      "Block": "Plant_Fern_Forest"
+    },
+    {
+      "Block": "Plant_Fern"
+    },
+    {
+      "Block": "Plant_Flower_Bushy_Red"
+    },
+    {
+      "Block": "Plant_Sapling_Dry"
+    },
+    {
+      "Block": "Plant_Sapling_Crystal"
+    },
+    {
+      "Block": "Plant_Fruit_Coconut"
+    },
+    {
+      "Block": "Plant_Sapling_Cedar"
+    },
+    {
+      "Block": "Plant_Cactus_3"
+    },
+    {
+      "Block": "Plant_Cactus_2"
+    },
+    {
+      "Block": "Plant_Cactus_1"
+    },
+    {
+      "Block": "Plant_Cactus_Flat_3"
+    },
+    {
+      "Block": "Plant_Cactus_Flat_2"
+    },
+    {
+      "Block": "Plant_Cactus_Flat_1"
+    },
+    {
+      "Block": "Plant_Bush_Winter_Snow"
+    },
+    {
+      "Block": "Plant_Bush_Winter_Red"
+    },
+    {
+      "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal"
+    },
+    {
+      "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal"
+    },
+    {
+      "Block": "Plant_Bush"
+    },
+    {
+      "Block": "Plant_Bush_Dead_Twisted"
+    },
+    {
+      "Block": "Plant_Bush_Dead"
+    },
+    {
+      "Block": "Plant_Bramble_Dry_Twisted"
+    },
+    {
+      "Block": "Plant_Bush_Green"
+    },
+    {
+      "Block": "Plant_Bush_Arid_Palm"
+    },
+    {
+      "Block": "Plant_Bush_Arid"
+    },
+    {
+      "Block": "Plant_Bramble_Winter"
+    },
+    {
+      "Block": "Plant_Bramble_Dry_Magic"
+    },
+    {
+      "Block": "Plant_Bush_Bramble"
+    },
+    {
+      "Block": "Plant_Bramble_Moss_Twisted"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Boomshroom_Small"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Boomshroom_Large"
+    },
+    {
+      "Block": "Plant_Sapling_Ash"
+    },
+    {
+      "Block": "Plant_Flower_Bushy_Blue"
+    },
+    {
+      "Block": "Plant_Flower_Common_Blue"
+    },
+    {
+      "Block": "Plant_Flower_Common_White"
+    },
+    {
+      "Block": "Plant_Flower_Common_Yellow2"
+    },
+    {
+      "Block": "Plant_Flower_Common_White2"
+    },
+    {
+      "Block": "Plant_Flower_Common_Violet"
+    },
+    {
+      "Block": "Plant_Flower_Tall_Yellow"
+    },
+    {
+      "Block": "Plant_Flower_Orchid_Cyan"
+    },
+    {
+      "Block": "Plant_Flower_Common_Red2"
+    },
+    {
+      "Block": "Plant_Flower_Flax_Orange"
+    },
+    {
+      "Block": "*Plant_Crop_Chilli_Block_State_Definitions_StageFinal"
+    },
+    {
+      "Block": "Plant_Cactus_Flower"
+    },
+    {
+      "Block": "Plant_Flower_Orchid_Blue"
+    },
+    {
+      "Block": "*Plant_Crop_Cauliflower_Block_State_Definitions_StageFinal"
+    },
+    {
+      "Block": "*Plant_Crop_Carrot_Block_State_Definitions_StageFinal"
+    },
+    {
+      "Block": "*Plant_Crop_Aubergine_Block_State_Definitions_StageFinal"
+    },
+    {
+      "Block": "Empty"
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Plant_Leaves_Oak"
+        },
+        {
+          "Block": "Plant_Leaves_Aspen"
+        },
+        {
+          "Block": "Plant_Leaves_Ash"
+        },
+        {
+          "Block": "Plant_Leaves_Azure"
+        },
+        {
+          "Block": "Plant_Leaves_Birch"
+        },
+        {
+          "Block": "Plant_Leaves_Aspen"
+        },
+        {
+          "Block": "Plant_Leaves_Beech"
+        },
+        {
+          "Block": "Plant_Leaves_Windwillow"
+        },
+        {
+          "Block": "Plant_Leaves_Bottle"
+        },
+        {
+          "Block": "Plant_Leaves_Burnt"
+        },
+        {
+          "Block": "Plant_Leaves_Dry"
+        },
+        {
+          "Block": "Plant_Leaves_Cedar"
+        },
+        {
+          "Block": "Plant_Leaves_Cedar"
+        },
+        {
+          "Block": "Plant_Leaves_Cedar"
+        },
+        {
+          "Block": "Plant_Leaves_Cedar"
+        },
+        {
+          "Block": "Plant_Leaves_Cedar"
+        },
+        {
+          "Block": "Plant_Leaves_Crystal"
+        },
+        {
+          "Block": "Plant_Leaves_Dry"
+        },
+        {
+          "Block": "Plant_Leaves_Fir"
+        },
+        {
+          "Block": "Plant_Leaves_Fir_Snow"
+        },
+        {
+          "Block": "Plant_Leaves_Bramble"
+        },
+        {
+          "Block": "Plant_Leaves_Gumboab"
+        },
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Leaves_Palm"
+        },
+        {
+          "Block": "Plant_Leaves_Fir_Red"
+        },
+        {
+          "Block": "Plant_Leaves_Redwood"
+        },
+        {
+          "Block": "Plant_Leaves_Dead"
+        },
+        {
+          "Block": "Plant_Leaves_Maple"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Replace": false,
+          "Wildcard": true
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Wood_Bottletree_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Bottletree_Branch_Long"
+        },
+        {
+          "Block": "Wood_Bottletree_Branch_Short"
+        },
+        {
+          "Block": "Wood_Aspen_Branch_Long"
+        },
+        {
+          "Block": "Wood_Aspen_Branch_Short"
+        },
+        {
+          "Block": "Wood_Aspen_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Oak_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Oak_Branch_Short"
+        },
+        {
+          "Block": "Wood_Oak_Branch_Long"
+        },
+        {
+          "Block": "Wood_Ash_Branch_Long"
+        },
+        {
+          "Block": "Wood_Ash_Branch_Short"
+        },
+        {
+          "Block": "Wood_Ash_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Azure_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Azure_Branch_Short"
+        },
+        {
+          "Block": "Wood_Azure_Branch_Long"
+        },
+        {
+          "Block": "Wood_Beech_Branch_Long"
+        },
+        {
+          "Block": "Wood_Beech_Branch_Short"
+        },
+        {
+          "Block": "Wood_Beech_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Birch_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Birch_Branch_Short"
+        },
+        {
+          "Block": "Wood_Birch_Branch_Long"
+        },
+        {
+          "Block": "Wood_Burnt_Branch_Long"
+        },
+        {
+          "Block": "Wood_Burnt_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Burnt_Branch_Short"
+        },
+        {
+          "Block": "Wood_Cedar_Branch_Short"
+        },
+        {
+          "Block": "Wood_Cedar_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Cedar_Branch_Long"
+        },
+        {
+          "Block": "Wood_Maple_Branch_Long"
+        },
+        {
+          "Block": "Wood_Maple_Branch_Short"
+        },
+        {
+          "Block": "Wood_Maple_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Crystal_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Crystal_Branch_Long"
+        },
+        {
+          "Block": "Wood_Crystal_Branch_Short"
+        },
+        {
+          "Block": "Wood_Dry_Branch_Short"
+        },
+        {
+          "Block": "Wood_Dry_Branch_Long"
+        },
+        {
+          "Block": "Wood_Dry_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Gumboab_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Gumboab_Branch_Long"
+        },
+        {
+          "Block": "Wood_Gumboab_Branch_Short"
+        },
+        {
+          "Block": "Wood_Palm_Branch_Short"
+        },
+        {
+          "Block": "Wood_Palm_Branch_Long"
+        },
+        {
+          "Block": "Wood_Palm_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Redwood_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Redwood_Branch_Long"
+        },
+        {
+          "Block": "Wood_Redwood_Branch_Short"
+        },
+        {
+          "Block": "Wood_Windwillow_Branch_Short"
+        },
+        {
+          "Block": "Wood_Windwillow_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Windwillow_Branch_Long"
+        },
+        {
+          "Block": "Wood_Fir_Branch_Long"
+        },
+        {
+          "Block": "Wood_Fir_Branch_Short"
+        },
+        {
+          "Block": "Wood_Fir_Branch_Corner"
+        },
+        {
+          "Block": "Wood_Aspen_Roots"
+        },
+        {
+          "Block": "Wood_Oak_Roots"
+        },
+        {
+          "Block": "Wood_Birch_Roots"
+        },
+        {
+          "Block": "Wood_Fir_Roots"
+        },
+        {
+          "Block": "Wood_Azure_Roots"
+        },
+        {
+          "Block": "Wood_Beech_Roots"
+        },
+        {
+          "Block": "Wood_Cedar_Roots"
+        },
+        {
+          "Block": "Wood_Maple_Roots"
+        },
+        {
+          "Block": "Wood_Ash_Roots"
+        },
+        {
+          "Block": "Wood_Crystal_Roots"
+        },
+        {
+          "Block": "Wood_Dry_Roots"
+        },
+        {
+          "Block": "Wood_Gumboab_Roots"
+        },
+        {
+          "Block": "Wood_Palm_Roots"
+        },
+        {
+          "Block": "Wood_Redwood_Roots"
+        },
+        {
+          "Block": "Wood_Windwillow_Roots"
+        },
+        {
+          "Block": "Wood_Fir_Roots"
+        },
+        {
+          "Block": "Wood_Bottletree_Roots"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Vine_Wall"
+        },
+        {
+          "Block": "*Plant_Crop_Wheat_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "Plant_Crop_Wheat_Stage_4_Burnt"
+        },
+        {
+          "Block": "Plant_Flower_Water_Green"
+        },
+        {
+          "Block": "Plant_Vine_Wall_Dry"
+        },
+        {
+          "Block": "Plant_Vine_Wall_Winter"
+        },
+        {
+          "Block": "Plant_Moss_Rug_Lime"
+        },
+        {
+          "Block": "Plant_Bush_Winter"
+        },
+        {
+          "Block": "Plant_Bush_Dead_Tall"
+        },
+        {
+          "Block": "Plant_Sapling_Spruce_Frozen"
+        },
+        {
+          "Block": "Plant_Sapling_Spruce"
+        },
+        {
+          "Block": "Plant_Sapling_Oak"
+        },
+        {
+          "Block": "Plant_Sapling_Birch"
+        },
+        {
+          "Block": "Plant_Sapling_Beech"
+        },
+        {
+          "Block": "Plant_Bramble_Dry_Sandthorn"
+        },
+        {
+          "Block": "Plant_Sapling_Windwillow"
+        },
+        {
+          "Block": "*Plant_Crop_Lettuce_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "Plant_Roots_Cave_Small"
+        },
+        {
+          "Block": "Plant_Reeds_Marsh"
+        },
+        {
+          "Block": "Plant_Sapling_Redwood"
+        },
+        {
+          "Block": "*Plant_Crop_Pumpkin_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "Plant_Sapling_Palm"
+        },
+        {
+          "Block": "Plant_Flower_Orchid_Purple"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Purple"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Green"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Red"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Red"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Violet"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Green"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Blue"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_White"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Red"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Shelve_Yellow"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Shelve_Green"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Shelve_Brown"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Green"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Flatcap_Green"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Flatcap_Blue"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Common_Brown"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Common_Blue"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Poison"
+        },
+        {
+          "Block": "Plant_Moss_Short_Green"
+        },
+        {
+          "Block": "Plant_Moss_Rug_Yellow"
+        },
+        {
+          "Block": "Plant_Moss_Rug_Blue"
+        },
+        {
+          "Block": "Plant_Moss_Rug_Green"
+        },
+        {
+          "Block": "Plant_Moss_Green"
+        },
+        {
+          "Block": "Plant_Vine_Hanging"
+        },
+        {
+          "Block": "Plant_Vine_Liana_End"
+        },
+        {
+          "Block": "Plant_Vine_Liana"
+        },
+        {
+          "Block": "Plant_Leaves_Jungle_Floor"
+        },
+        {
+          "Block": "Plant_Leaves_Autumn_Floor"
+        },
+        {
+          "Block": "Plant_Flower_Tall_Purple"
+        },
+        {
+          "Block": "Plant_Bramble_Dead_Lavathorn"
+        },
+        {
+          "Block": "Plant_Vine_Jungle"
+        },
+        {
+          "Block": "Plant_Vine"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Violet"
+        },
+        {
+          "Block": "Plant_Flower_Common_White"
+        },
+        {
+          "Block": "Plant_Flower_Common_Yellow"
+        },
+        {
+          "Block": "Plant_Flower_Common_Cyan2"
+        },
+        {
+          "Block": "Plant_Bush"
+        },
+        {
+          "Block": "Plant_Grass_Winter_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Winter"
+        },
+        {
+          "Block": "Plant_Bush_Winter_Sharp"
+        },
+        {
+          "Block": "Plant_Reeds_Water"
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled_Short"
+        },
+        {
+          "Block": "Plant_Grass_Sharp"
+        },
+        {
+          "Block": "Plant_Grass_Lush_Short"
+        },
+        {
+          "Block": "Plant_Grass_Arid_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Lush"
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Jungle"
+        },
+        {
+          "Block": "Plant_Grass_Gnarled"
+        },
+        {
+          "Block": "Plant_Fern_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Dry_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Arid"
+        },
+        {
+          "Block": "Plant_Bush_Arid_Sharp"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_White"
+        },
+        {
+          "Block": "Plant_Flower_Flax_Blue"
+        },
+        {
+          "Block": "Plant_Flower_Flax_Pink"
+        },
+        {
+          "Block": "Plant_Flower_Flax_Purple"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Cyan"
+        },
+        {
+          "Block": "Plant_Fern_Winter"
+        },
+        {
+          "Block": "Plant_Fern_Jungle"
+        },
+        {
+          "Block": "Plant_Fern_Forest"
+        },
+        {
+          "Block": "Plant_Fern"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Red"
+        },
+        {
+          "Block": "Plant_Sapling_Dry"
+        },
+        {
+          "Block": "Plant_Sapling_Crystal"
+        },
+        {
+          "Block": "Plant_Fruit_Coconut"
+        },
+        {
+          "Block": "Plant_Sapling_Cedar"
+        },
+        {
+          "Block": "Plant_Cactus_3"
+        },
+        {
+          "Block": "Plant_Cactus_2"
+        },
+        {
+          "Block": "Plant_Cactus_1"
+        },
+        {
+          "Block": "Plant_Cactus_Flat_3"
+        },
+        {
+          "Block": "Plant_Cactus_Flat_2"
+        },
+        {
+          "Block": "Plant_Cactus_Flat_1"
+        },
+        {
+          "Block": "Plant_Bush_Winter_Snow"
+        },
+        {
+          "Block": "Plant_Bush_Winter_Red"
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Winter_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "Plant_Bush"
+        },
+        {
+          "Block": "Plant_Bush_Dead_Twisted"
+        },
+        {
+          "Block": "Plant_Bush_Dead"
+        },
+        {
+          "Block": "Plant_Bramble_Dry_Twisted"
+        },
+        {
+          "Block": "Plant_Bush_Green"
+        },
+        {
+          "Block": "Plant_Bush_Arid_Palm"
+        },
+        {
+          "Block": "Plant_Bush_Arid"
+        },
+        {
+          "Block": "Plant_Bramble_Winter"
+        },
+        {
+          "Block": "Plant_Bramble_Dry_Magic"
+        },
+        {
+          "Block": "Plant_Bush_Bramble"
+        },
+        {
+          "Block": "Plant_Bramble_Moss_Twisted"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Boomshroom_Small"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Boomshroom_Large"
+        },
+        {
+          "Block": "Plant_Sapling_Ash"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Blue"
+        },
+        {
+          "Block": "Plant_Flower_Common_Blue"
+        },
+        {
+          "Block": "Plant_Flower_Common_White"
+        },
+        {
+          "Block": "Plant_Flower_Common_Yellow2"
+        },
+        {
+          "Block": "Plant_Flower_Common_White2"
+        },
+        {
+          "Block": "Plant_Flower_Common_Violet"
+        },
+        {
+          "Block": "Plant_Flower_Tall_Yellow"
+        },
+        {
+          "Block": "Plant_Flower_Orchid_Cyan"
+        },
+        {
+          "Block": "Plant_Flower_Common_Red2"
+        },
+        {
+          "Block": "Plant_Flower_Flax_Orange"
+        },
+        {
+          "Block": "*Plant_Crop_Chilli_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "Plant_Cactus_Flower"
+        },
+        {
+          "Block": "Plant_Flower_Orchid_Blue"
+        },
+        {
+          "Block": "*Plant_Crop_Cauliflower_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "*Plant_Crop_Carrot_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "*Plant_Crop_Aubergine_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "Plant_Leaves_Oak"
+        },
+        {
+          "Block": "Plant_Leaves_Aspen"
+        },
+        {
+          "Block": "Plant_Leaves_Ash"
+        },
+        {
+          "Block": "Plant_Leaves_Azure"
+        },
+        {
+          "Block": "Plant_Leaves_Birch"
+        },
+        {
+          "Block": "Plant_Leaves_Aspen"
+        },
+        {
+          "Block": "Plant_Leaves_Beech"
+        },
+        {
+          "Block": "Plant_Leaves_Windwillow"
+        },
+        {
+          "Block": "Plant_Leaves_Bottle"
+        },
+        {
+          "Block": "Plant_Leaves_Burnt"
+        },
+        {
+          "Block": "Plant_Leaves_Dry"
+        },
+        {
+          "Block": "Plant_Leaves_Cedar"
+        },
+        {
+          "Block": "Plant_Leaves_Cedar"
+        },
+        {
+          "Block": "Plant_Leaves_Cedar"
+        },
+        {
+          "Block": "Plant_Leaves_Cedar"
+        },
+        {
+          "Block": "Plant_Leaves_Cedar"
+        },
+        {
+          "Block": "Plant_Leaves_Crystal"
+        },
+        {
+          "Block": "Plant_Leaves_Dry"
+        },
+        {
+          "Block": "Plant_Leaves_Fir"
+        },
+        {
+          "Block": "Plant_Leaves_Fir_Snow"
+        },
+        {
+          "Block": "Plant_Leaves_Bramble"
+        },
+        {
+          "Block": "Plant_Leaves_Gumboab"
+        },
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Leaves_Palm"
+        },
+        {
+          "Block": "Plant_Leaves_Fir_Red"
+        },
+        {
+          "Block": "Plant_Leaves_Redwood"
+        },
+        {
+          "Block": "Plant_Leaves_Dead"
+        },
+        {
+          "Block": "Plant_Leaves_Maple"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

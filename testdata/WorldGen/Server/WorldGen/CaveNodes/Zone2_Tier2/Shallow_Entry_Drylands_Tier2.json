@@ -1,0 +1,122 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Shallow.Entry",
+  "Children": [
+    {
+      "$Comment": "Rat, Surface_Straight, Surface_Corner, Surface_Straight_2",
+      "SeedIndex": 0,
+      "Node": [
+        "Shallow_Type_5_Entry_Drylands_Tier2",
+        "Shallow_Type_7_Entry_Tier2",
+        "Shallow_Type_8_Entry_Tier2",
+        "Shallow_Type_9_Entry_Tier2"
+      ],
+      "Weights": [
+        20,
+        30,
+        20,
+        20
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Normal",
+      "SeedIndex": 1,
+      "Node": [
+        "Shallow_Type_0_Entry_Drylands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Normal",
+      "SeedIndex": 2,
+      "Node": [
+        "Shallow_Type_1_Entry_Drylands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Crystal",
+      "SeedIndex": 3,
+      "Node": [
+        "Type_3_Entry_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Boomshroom",
+      "SeedIndex": 4,
+      "Node": [
+        "Type_4_Entry_Drylands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Scarak",
+      "SeedIndex": 5,
+      "Node": [
+        "Type_10_Entry_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

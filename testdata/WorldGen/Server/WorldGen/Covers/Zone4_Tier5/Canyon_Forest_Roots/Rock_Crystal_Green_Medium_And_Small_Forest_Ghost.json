@@ -1,0 +1,41 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Forest_Roots",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Rock_Crystal_Green_Medium",
+          "SeedIndex": 0,
+          "Weight": 0.2
+        },
+        {
+          "Block": "Rock_Crystal_Green_Small",
+          "SeedIndex": 1,
+          "Weight": 0.8
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Forest_Ghost_Trees",
+          "CellMode": "DISTANCE",
+          "Jitter": 0.5,
+          "Density": [
+            0,
+            0.3
+          ],
+          "Scale": 0.12
+        },
+        "Threshold": [
+          0,
+          0.22
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Burnt",
+      "Density": 0.2
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Deep.Type_8.Line3",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Deep_Type_8_Straight1_Tier2",
+        "Type_8_Straight2_Tier2"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Deep_Type_8_Straight1_Tier2",
+        "Type_8_Straight2_Tier2"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Radius": [
+    0
+  ],
+  "Length": [
+    12
+  ]
+}

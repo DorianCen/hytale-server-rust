@@ -1,0 +1,263 @@
+{
+  "GridGenerator": {
+    "Seed": "Forest_Ghost_Trees",
+    "Scale": 0.12,
+    "Density": 0.9,
+    "Jitter": 0.5
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      120,
+      121,
+      169,
+      170
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Monuments_Mask_Tier4",
+        {
+          "Type": "CELL",
+          "Seed": "Calderas",
+          "CellMode": "DISTANCE",
+          "DistanceRange": [
+            1,
+            5
+          ],
+          "Density": 0.2,
+          "Scale": 0.02,
+          "Normalize": [
+            0.6
+          ]
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "GhostForest",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.01,
+          "Normalize": 0.475
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Firelands-Boulders",
+          "CellMode": "DISTANCE",
+          "DistanceRange": [
+            8
+          ],
+          "Density": [
+            [
+              0,
+              0.4
+            ],
+            [
+              0.8,
+              1
+            ]
+          ],
+          "Scale": 0.02,
+          "Jitter": 0.7,
+          "Normalize": [
+            0.6
+          ]
+        },
+        {
+          "$Comment": "Dirt pathway noise",
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "DISTANCE",
+            "Seed": "Pathway_Cracks",
+            "DistanceMode": "NATURAL",
+            "DistanceRange": 2,
+            "Distance2Mode": "DIV",
+            "Formula": "INVERTED_SQUARED",
+            "Scale": 0.01,
+            "Jitter": 0.75,
+            "Normalize": [
+              0.15,
+              0.2
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 25,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "Firelands-Hills",
+                  "Octaves": 4,
+                  "Persistence": 0.3,
+                  "Scale": 0.008
+                }
+              }
+            ]
+          },
+          "Normalize": 0.5
+        }
+      ]
+    },
+    "Threshold": [
+      0.01,
+      1
+    ]
+  },
+  "Mask": "Replace_Plants_And_Rubble_For_Leaves_And_Empty_With_Water_Source",
+  "Biomes": [
+    {
+      "Biome": "Custom_Caldera_Forest_Ghost",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Petrified.Stage_1.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Petrified.Stage_2.*",
+          "Weight": 0.3
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Petrified.Stage_3.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Petrified_Dead.Stage_1.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Trees.Petrified_Dead.Stage_2.*",
+          "Weight": 0.3
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Trees.Petrified_Dead.Stage_3.*",
+          "Weight": 0.01
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier4.Masks.Trees"
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Ghost",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Petrified.Stage_1.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Petrified.Stage_2.*",
+          "Weight": 0.35
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Petrified.Stage_3.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Petrified_Dead.Stage_1.*",
+          "Weight": 0.1
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Trees.Petrified_Dead.Stage_2.*",
+          "Weight": 0.2
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Trees.Petrified_Dead.Stage_3.*",
+          "Weight": 0.01
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier4.Masks.Trees"
+    },
+    {
+      "Biome": "Tile_Forest_Ghost",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Petrified.Stage_1.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Petrified.Stage_2.*",
+          "Weight": 0.35
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Petrified.Stage_3.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Petrified_Dead.Stage_1.*",
+          "Weight": 0.1
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Trees.Petrified_Dead.Stage_2.*",
+          "Weight": 0.2
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Trees.Petrified_Dead.Stage_3.*",
+          "Weight": 0.01
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier4.Masks.Trees"
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Ghost",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Petrified.Stage_1.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Petrified.Stage_2.*",
+          "Weight": 0.45
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Petrified.Stage_3.*",
+          "Weight": 0.02
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Petrified_Dead.Stage_1.*",
+          "Weight": 0.28
+        }
+      ],
+      "MaskCacheKey": "Zones.Zone4_Tier4.Masks.Trees"
+    }
+  ]
+}

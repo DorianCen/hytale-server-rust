@@ -1,0 +1,37 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Wastes_Grasslands",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rubble_Volcanic",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Volcanic_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 5,
+          "Persistence": 0.5,
+          "Scale": 0.07
+        },
+        "Threshold": [
+          0,
+          0.4
+        ]
+      },
+      "Parent": "Match_Soils_And_Rocks_With_Grass_Burnt_And_Sand_Ashen_And_Poisoned",
+      "Density": 0.4
+    }
+  ]
+}

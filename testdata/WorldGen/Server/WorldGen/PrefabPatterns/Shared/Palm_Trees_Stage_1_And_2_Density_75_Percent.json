@@ -1,0 +1,197 @@
+{
+  "GridGenerator": {
+    "Seed": "HiddenOasis-PalmTrees",
+    "Scale": 0.25,
+    "Density": 0.75,
+    "Jitter": 0.4
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Dirt_With_Dirt_And_Dirt_Dry",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      100,
+      100,
+      106,
+      106
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MULTIPLY",
+      "Noise": [
+        {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MULTIPLY",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Drylands-Biomes-Distrobution",
+                "Scale": 0.0011,
+                "Jitter": 0.5,
+                "DistanceRange": 70,
+                "Formula": "INVERTED",
+                "CellMode": "DISTANCE",
+                "Density": 1,
+                "Normalize": [
+                  0,
+                  0.35
+                ]
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Drylands-HiddenOasis2",
+                "FractalMode": "OLDSCHOOL",
+                "Octaves": 2,
+                "Persistence": 0.3,
+                "Scale": 0.015
+              }
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 10,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Drylands-Randomizer",
+                  "Formula": "SQUARED",
+                  "Octaves": 3,
+                  "Persistence": 0.8,
+                  "Scale": 0.02
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "HiddenOasis-Trees",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Formula": "RIDGED",
+          "Scale": 0.025,
+          "Normalize": [
+            0.25,
+            0.25
+          ]
+        },
+        {
+          "Type": "CELL",
+          "Seed": "HiddenOasis-Boulders",
+          "Scale": 0.08,
+          "Jitter": 0.7,
+          "DistanceRange": 3,
+          "CellMode": "DISTANCE",
+          "Density": 0.1,
+          "Normalize": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "Type": "CELL",
+          "Seed": "HiddenOasis-Pillars",
+          "Scale": 0.05,
+          "Jitter": 0.75,
+          "DistanceRange": 1.5,
+          "CellMode": "DISTANCE",
+          "Density": 0.08,
+          "Normalize": [
+            0.7,
+            0.7
+          ]
+        },
+        {
+          "Type": "CELL",
+          "Seed": "HiddenOasis-DryTrees",
+          "Scale": 0.25,
+          "Jitter": 0.4,
+          "DistanceRange": 1,
+          "CellMode": "DISTANCE",
+          "Density": 0.1,
+          "Normalize": [
+            0.99,
+            0.99
+          ]
+        },
+        {
+          "Type": "CELL",
+          "Seed": "HiddenOasis-Monuments",
+          "Scale": 0.015,
+          "Jitter": 0.5,
+          "DistanceRange": 6,
+          "CellMode": "DISTANCE",
+          "Density": 0.2,
+          "Normalize": [
+            0.3,
+            0.3
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0.1,
+      0.65
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "DeepSearch": false,
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier2",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Palm.Stage_1.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Palm.Stage_2.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Palm.Stage_3.*",
+          "Weight": 1
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier3",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Palm.Stage_1.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Palm.Stage_2.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Palm.Stage_3.*",
+          "Weight": 1
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

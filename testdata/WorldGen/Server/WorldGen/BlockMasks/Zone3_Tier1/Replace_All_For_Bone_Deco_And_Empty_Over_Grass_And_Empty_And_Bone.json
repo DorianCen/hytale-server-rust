@@ -1,0 +1,40 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Deco_Bone_Ribs"
+        },
+        {
+          "Block": "Deco_Bone_Ribs_Long"
+        },
+        {
+          "Block": "Deco_Bone_Spine"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Grass_Winter_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Winter"
+        },
+        {
+          "Block": "Deco_Bone_Skulls"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

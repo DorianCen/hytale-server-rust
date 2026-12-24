@@ -1,0 +1,88 @@
+{
+  "GridGenerator": {
+    "Seed": "Monuments-Firelands",
+    "Scale": 0.005,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.7
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      80,
+      81
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Mask": "Protect_Rocks_And_Soils_For_Wood_And_Basalt_Rocks",
+  "OnWater": true,
+  "DeepSearch": true,
+  "MaxSize": 100,
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Desert_Ash",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Slothian.Camps.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Burned",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Slothian.Camps.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Roots",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Slothian.Camps.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Ash",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Slothian.Camps.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Lava",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Slothian.Camps.*"
+        }
+      ]
+    }
+  ]
+}

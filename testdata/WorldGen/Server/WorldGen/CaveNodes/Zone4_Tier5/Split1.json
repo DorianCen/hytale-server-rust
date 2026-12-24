@@ -1,0 +1,50 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Mountain.Split1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Mountain_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        75,
+        95
+      ],
+      "YawAdd": [
+        -25,
+        -35
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Mountain_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        75,
+        95
+      ],
+      "YawAdd": [
+        25,
+        35
+      ],
+      "Chance": 1
+    }
+  ],
+  "Radius": [
+    3,
+    4.5
+  ],
+  "Length": [
+    2,
+    4
+  ]
+}

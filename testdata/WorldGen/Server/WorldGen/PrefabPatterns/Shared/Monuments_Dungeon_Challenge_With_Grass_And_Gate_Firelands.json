@@ -1,0 +1,137 @@
+{
+  "GridGenerator": {
+    "Seed": "Monuments-Firelands",
+    "Scale": 0.005,
+    "Density": [
+      0,
+      0.1
+    ],
+    "Jitter": 0.75
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115,
+      150,
+      151
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_All_For_Rock_Stone_Brick_Smooth_Half",
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Dungeon.Challenge_Gate.Firelands.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Volcanic.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Dungeon.Challenge_Gate.Firelands.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Dungeon.Challenge_Gate.Firelands.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Burned",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Grass.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Dungeon.Challenge_Gate.Firelands.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Town_Wastes_Ash",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Dungeon.Challenge_Gate.Firelands.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Volcanic.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Challenge.Volcanic.*"
+        }
+      ]
+    }
+  ]
+}

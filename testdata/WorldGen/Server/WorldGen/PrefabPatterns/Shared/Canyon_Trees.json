@@ -1,0 +1,90 @@
+{
+  "GridGenerator": {
+    "Scale": 0.05,
+    "Density": 0.6,
+    "Jitter": 0.3
+  },
+  "ParentBlocks": "Match_Soil_Grass_Dry_And_Dirt",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115,
+      117,
+      118
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Drylands-Caves-Density-Surface",
+      "Scale": 0.01501,
+      "Jitter": 0.4001,
+      "DistanceRange": 6,
+      "Formula": "INVERTED",
+      "CellMode": "DISTANCE",
+      "Density": [
+        0.7501,
+        0.9999
+      ]
+    },
+    "Threshold": 0.4501
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Beach",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Palm.Stage_1.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Palm.Stage_2.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Palm.Stage_3.*",
+          "Weight": 1
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Barren",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Palm.Stage_1.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Palm.Stage_2.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Palm.Stage_3.*",
+          "Weight": 1
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

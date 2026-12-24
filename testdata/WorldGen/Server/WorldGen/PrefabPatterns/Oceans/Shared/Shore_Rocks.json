@@ -1,0 +1,60 @@
+{
+  "GridGenerator": {
+    "Scale": 0.06,
+    "Density": 0.25,
+    "Jitter": 0.4
+  },
+  "ParentBlocks": "Match_Soil_Gravel_Sand_White",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      100,
+      114,
+      116
+    ],
+    "Values": [
+      0,
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_All_For_Plant_Barnacles",
+  "Biomes": [
+    {
+      "Biome": "Custom_Island_Cold",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Shore.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Island_Temperate",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Shore.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Island_Tropical",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Basalt.Shore.*"
+        }
+      ]
+    }
+  ]
+}

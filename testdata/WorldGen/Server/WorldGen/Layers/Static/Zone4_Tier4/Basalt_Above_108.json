@@ -1,0 +1,39 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "DirectEntry": true,
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Basalt"
+          }
+        ]
+      },
+      "Min": [
+        108,
+        122
+      ],
+      "Max": 255,
+      "MinNoise": {
+        "Type": "SIMPLEX",
+        "Seed": "Firelands-Hills",
+        "Octaves": 4,
+        "Persistence": 0.3,
+        "Scale": 0.008
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Caldera_Wastes_Geysers",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

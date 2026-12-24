@@ -1,0 +1,122 @@
+{
+  "GridGenerator": {
+    "Scale": 0.083,
+    "Density": 0.2,
+    "Jitter": 0.7
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      31,
+      32,
+      39,
+      40
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "Jungle_Forests",
+      "Octaves": 2,
+      "Persistence": 0.3,
+      "Scale": 0.017
+    },
+    "Threshold": [
+      0.1,
+      0.6
+    ]
+  },
+  "DeepSearch": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Pink.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Purple.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Pink_S.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Purple_S.*",
+          "Weight": 0.2
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Pink.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Purple.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Pink_S.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Purple_S.*",
+          "Weight": 0.2
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Pink.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Purple.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Pink_S.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Rock_Formations.Rocks.Geodes.Purple_S.*",
+          "Weight": 0.2
+        }
+      ]
+    }
+  ]
+}

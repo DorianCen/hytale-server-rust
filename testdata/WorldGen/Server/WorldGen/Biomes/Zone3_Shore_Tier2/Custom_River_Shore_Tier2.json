@@ -1,0 +1,224 @@
+{
+  "Type": "Custom",
+  "SeedName": "River",
+  "Zones": [
+    {
+      "Zone": "Zone3_Shore_Tier2",
+      "Order": 7,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 4,
+      "Persistence": 0.4,
+      "Scale": 0.02
+    },
+    "Keys": [
+      0.2,
+      0.5,
+      0.8
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            105,
+            106,
+            107,
+            110,
+            115,
+            118
+          ],
+          "Values": [
+            1,
+            0.9,
+            0.84,
+            0.77,
+            0.675,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            105,
+            106,
+            107,
+            110,
+            115,
+            120
+          ],
+          "Values": [
+            1,
+            0.9,
+            0.84,
+            0.77,
+            0.675,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 2,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            105,
+            106,
+            107,
+            110,
+            115,
+            122
+          ],
+          "Values": [
+            1,
+            0.9,
+            0.84,
+            0.77,
+            0.675,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Basalt"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0x79af2d",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "0x6e9e34",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Base-Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone3_Shores"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone3_Outlander_Village"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Outlanders_Environments_Lake"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-River-Noise",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED_RIDGED_SQRT",
+        "Octaves": 4,
+        "Persistence": 0.4,
+        "Scale": 0.004
+      },
+      {
+        "Type": "MIN",
+        "Noise": [
+          "Base"
+        ],
+        "Formula": "NORMAL"
+      }
+    ],
+    "Factors": [
+      0.67,
+      0.33
+    ]
+  },
+  "MapColor": "#bfbfa1",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "RIDGED",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.004
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Base"
+          ],
+          "Formula": "NORMAL"
+        }
+      ],
+      "Factors": [
+        0.82,
+        0.18
+      ]
+    },
+    "Threshold": [
+      0,
+      0.1
+    ],
+    "BiomeMask": [
+      "Beach_Tundra",
+      "Beach_Rocky"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Scrub_Bushland",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Poisoned",
+          "SeedIndex": 0
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Poisoned_Savannah"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.15
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Hive_And_Mud_And_Grass",
+      "Density": 0.0025
+    }
+  ]
+}

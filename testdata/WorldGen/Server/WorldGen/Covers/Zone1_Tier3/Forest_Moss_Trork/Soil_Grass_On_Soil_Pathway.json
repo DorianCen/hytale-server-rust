@@ -1,0 +1,30 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Forest_Moss_Trork",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          125,
+          116
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pathway",
+      "Density": 1
+    }
+  ]
+}

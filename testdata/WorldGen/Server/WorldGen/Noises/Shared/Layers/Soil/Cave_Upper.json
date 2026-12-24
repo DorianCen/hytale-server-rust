@@ -1,0 +1,27 @@
+{
+  "Type": "MULTIPLY",
+  "Noise": [
+    {
+      "Type": "CELL",
+      "Seed": "Drylands-Pattern-Desert-Bones",
+      "CellMode": "DISTANCE",
+      "DistanceRange": 30.0,
+      "Formula": "INVERTED",
+      "Density": [
+        0,
+        0.3
+      ],
+      "Scale": 0.013,
+      "Jitter": 1
+    },
+    {
+      "Type": "SIMPLEX",
+      "Formula": "NORMAL",
+      "Octaves": 3,
+      "Persistence": 0.8,
+      "Scale": 0.04,
+      "Normalize": 0.6
+    }
+  ],
+  "Normalize": 0.2
+}

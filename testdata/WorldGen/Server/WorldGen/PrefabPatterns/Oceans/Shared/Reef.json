@@ -1,0 +1,229 @@
+{
+  "GridGenerator": {
+    "Seed": "Oceans-Reef",
+    "Scale": 0.09,
+    "Jitter": 0.5
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      70,
+      71,
+      100,
+      101
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_Seaweed_And_Rubble_With_Mossy_Medium",
+  "Biomes": [
+    {
+      "Biome": "Custom_Cold_Reef_Patch",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Coral.Sponge.Small.Blue.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Coral.Sponge.Small.Cyan.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Coral.Sponge.Small.Green.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Coral.Bushy.Blue.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Coral.Bushy.Cyan.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Plants.Coral.Bushy.Green.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 6,
+          "Prefab": "Plants.Coral.Branchy.Blue.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 7,
+          "Prefab": "Plants.Coral.Branchy.Cyan.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 8,
+          "Prefab": "Plants.Coral.Branchy.Green.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 9,
+          "Prefab": "Plants.Coral.Tubes.Small.Blue.*",
+          "Weight": 0.1
+        },
+        {
+          "SeedIndex": 10,
+          "Prefab": "Plants.Coral.Tubes.Small.Cyan.*",
+          "Weight": 0.1
+        },
+        {
+          "SeedIndex": 11,
+          "Prefab": "Plants.Coral.Tubes.Small.Green.*",
+          "Weight": 0.1
+        },
+        {
+          "SeedIndex": 12,
+          "Prefab": "Plants.Coral.Tubes.Medium.Blue.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 13,
+          "Prefab": "Plants.Coral.Tubes.Medium.Cyan.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 14,
+          "Prefab": "Plants.Coral.Tubes.Medium.Green.*",
+          "Weight": 0.05
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Temperate_Reef_Patch",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Coral.Sponge.Small.Green.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Coral.Sponge.Small.White.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Coral.Sponge.Small.Cyan.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Coral.Bushy.Green.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Coral.Bushy.White.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Plants.Coral.Bushy.Cyan.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 6,
+          "Prefab": "Plants.Coral.Branchy.Green.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 7,
+          "Prefab": "Plants.Coral.Branchy.White.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 8,
+          "Prefab": "Plants.Coral.Branchy.Cyan.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 9,
+          "Prefab": "Plants.Coral.Tubes.Small.Green.*",
+          "Weight": 0.1
+        },
+        {
+          "SeedIndex": 10,
+          "Prefab": "Plants.Coral.Tubes.Small.White.*",
+          "Weight": 0.1
+        },
+        {
+          "SeedIndex": 11,
+          "Prefab": "Plants.Coral.Tubes.Small.Cyan.*",
+          "Weight": 0.1
+        },
+        {
+          "SeedIndex": 12,
+          "Prefab": "Plants.Coral.Tubes.Medium.Green.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 13,
+          "Prefab": "Plants.Coral.Tubes.Medium.White.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 14,
+          "Prefab": "Plants.Coral.Tubes.Medium.Cyan.*",
+          "Weight": 0.05
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Tropical_Reef_Patch",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Coral.Sponge.Small.*",
+          "Weight": 0.5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Plants.Coral.Bushy.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Plants.Coral.Branchy.*",
+          "Weight": 0.15
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Plants.Coral.Tubes.Small.*",
+          "Weight": 0.1
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Plants.Coral.Tubes.Medium.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Plants.Coral.Tubes.Bracket.*",
+          "Weight": 0.05
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Gully-Mixed-Trees",
+    "Scale": 0.09,
+    "Density": [
+      0.25,
+      0.4
+    ],
+    "Jitter": 0.7
+  },
+  "ParentBlocks": "Match_Soils_With_Grass",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114,
+      116,
+      117
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Monuments_Encounter_Mask"
+          ],
+          "Density": [
+            0,
+            1
+          ]
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Monuments_Encounter_Mask"
+          ],
+          "DistanceRange": [
+            3,
+            4
+          ],
+          "Density": 0.65
+        }
+      ],
+      "Factors": [
+        0.25,
+        0.75
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Custom_Forest_Gully_Trork",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Oak.Stumps.*"
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

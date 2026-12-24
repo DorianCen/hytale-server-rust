@@ -1,0 +1,82 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Volcanic2.Type_2.Entry",
+  "Children": [
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 0,
+      "Node": [
+        "Volcanic2_Type_2_Line1_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        65
+      ],
+      "YawAdd": [
+        265
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 1,
+      "Node": [
+        "Volcanic2_Type_2_Line2_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        63
+      ],
+      "YawAdd": [
+        93
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": [
+        "upDown",
+        "leftRight"
+      ],
+      "SeedIndex": 2,
+      "Node": [
+        "Type_2_Line3_Snowlands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        141
+      ],
+      "YawAdd": [
+        93
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Nodes.Rock_Shale.Volcanic2_Ruin.*"
+  ]
+}

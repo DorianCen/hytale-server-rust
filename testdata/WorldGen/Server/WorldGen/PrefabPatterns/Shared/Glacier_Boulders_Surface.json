@@ -1,0 +1,80 @@
+{
+  "GridGenerator": {
+    "Scale": 0.1,
+    "Density": 0.1,
+    "Jitter": 0.8
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      125,
+      126
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "OLD_SIMPLEX",
+      "Seed": "3.141592633",
+      "FractalMode": "OLDSCHOOL",
+      "Octaves": 3,
+      "Persistence": 0.5,
+      "Scale": 0.01
+    },
+    "Threshold": 0.4
+  },
+  "OnWater": true,
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Glacier_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Frozenstone.Snowy.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Glacier_Tier2",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Frozenstone.Snowy.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Lake_Glacier_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Frozenstone.Snowy.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Glacier_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Frozenstone.Snowy.*"
+        }
+      ]
+    }
+  ]
+}

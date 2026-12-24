@@ -48,7 +48,7 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::rc::Rc;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicI32, AtomicU64, Ordering};
 use std::sync::RwLock;
 use std::time::Instant;
 
@@ -64,6 +64,7 @@ use crate::cache::unique_prefab_cache::UniquePrefabCache;
 use crate::cave::cave::Cave;
 use crate::cave::cave_generator_cache::CaveGeneratorCache;
 use crate::cave::cave_type::CaveType;
+use crate::chunk::chunk_generator_resource::ChunkGeneratorResource;
 use crate::chunk::zone_biome_result::ZoneBiomeResult;
 use crate::container::unique_prefab_container::UniquePrefabEntry;
 use crate::loader::util::Vector3d;
@@ -147,6 +148,12 @@ pub struct ChunkGenerator {
     registries: Option<Rc<Registries>>,
     /// The origin of the cache's idle clock.
     created: Instant,
+    /// Java build-299 AtomicInteger generatingCount.
+    generating_count: AtomicI32,
+    /// Number of entries evicted from the core-data cache because it was full.
+    generator_cache_evictions: AtomicU64,
+    /// Optional prefab loader whose caches are released by shutdown.
+    prefab_loader: Option<Rc<crate::loader::world_gen_prefab_loader::WorldGenPrefabLoader>>,
 }
 
 impl ChunkGenerator {
@@ -185,6 +192,31 @@ impl ChunkGenerator {
         zone_pattern_provider: ZonePatternProvider,
         data_folder: Option<PathBuf>,
         registries: Option<Rc<Registries>>,
+    ) -> Rc<Self> {
+        Self::new_with_context(zone_pattern_provider, data_folder, registries, None)
+    }
+
+    /// Build a generator that keeps the prefab loader whose caches
+    /// shutdown() releases (build-299 PrefabLoadingCache clear on shutdown).
+    pub fn new_with_prefab_loader(
+        zone_pattern_provider: ZonePatternProvider,
+        data_folder: Option<PathBuf>,
+        registries: Option<Rc<Registries>>,
+        prefab_loader: Rc<crate::loader::world_gen_prefab_loader::WorldGenPrefabLoader>,
+    ) -> Rc<Self> {
+        Self::new_with_context(
+            zone_pattern_provider,
+            data_folder,
+            registries,
+            Some(prefab_loader),
+        )
+    }
+
+    fn new_with_context(
+        zone_pattern_provider: ZonePatternProvider,
+        data_folder: Option<PathBuf>,
+        registries: Option<Rc<Registries>>,
+        prefab_loader: Option<Rc<crate::loader::world_gen_prefab_loader::WorldGenPrefabLoader>>,
     ) -> Rc<Self> {
         // Determine the number of chunks that large-scale features such as
         // caves may extend out from a given generating chunk and restrict the
@@ -231,8 +263,56 @@ impl ChunkGenerator {
                 min_chunk_coord,
                 max_chunk_coord,
                 created: Instant::now(),
+                generating_count: AtomicI32::new(0),
+                generator_cache_evictions: AtomicU64::new(0),
+                prefab_loader,
             }
         })
+    }
+
+    /// Java build-299 getGeneratorCacheEvictionCount().
+    pub fn get_generator_cache_eviction_count(&self) -> u64 {
+        self.generator_cache_evictions.load(Ordering::Relaxed)
+    }
+
+    /// Java build-299 generatingCount (active chunk generations).
+    pub fn get_generating_count(&self) -> i32 {
+        self.generating_count.load(Ordering::Relaxed)
+    }
+
+    /// Java build-299 ChunkGenerator.callBound(Supplier<T>) with an
+    /// explicit per-task resource (the Rust port replaces the thread-local).
+    pub fn call_bound<T>(
+        self: &Rc<Self>,
+        resource: &mut ChunkGeneratorResource,
+        task: impl FnOnce() -> T,
+    ) -> T {
+        let previous = resource.bind(Some(self));
+        let result = task();
+        resource.bind(previous.as_ref());
+        result
+    }
+
+    /// Clears the prefab loader caches, when this generator owns one.
+    pub fn clear_prefab_cache(&self) {
+        if let Some(loader) = &self.prefab_loader {
+            loader.clear_cache();
+        }
+    }
+
+    /// Java build-299 void shutdown(). Releases the prefab caches.
+    pub fn shutdown(&self) {
+        self.clear_prefab_cache();
+    }
+
+    /// Increment/decrement the active generation count (build-299
+    /// generateChunk bookkeeping).
+    pub(crate) fn begin_generation(&self) {
+        self.generating_count.fetch_add(1, Ordering::Relaxed);
+    }
+
+    pub(crate) fn end_generation(&self) {
+        self.generating_count.fetch_sub(1, Ordering::Relaxed);
     }
 
     /* ============================================================================================================ \\
@@ -947,6 +1027,8 @@ impl ChunkGenerator {
         while inner.len() >= GENERATOR_CACHE_MAX_SIZE {
             if let Some(first) = inner.keys().next().cloned() {
                 inner.remove(&first);
+                self.generator_cache_evictions
+                    .fetch_add(1, Ordering::Relaxed);
             } else {
                 break;
             }

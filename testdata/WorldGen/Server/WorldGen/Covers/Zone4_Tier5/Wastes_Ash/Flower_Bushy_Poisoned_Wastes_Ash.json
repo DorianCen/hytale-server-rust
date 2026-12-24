@@ -1,0 +1,32 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Bushy_Poisoned",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Seed": "Dead_Bushes",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.04
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Ash",
+      "Density": 0.3
+    }
+  ]
+}

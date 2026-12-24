@@ -1,0 +1,110 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Grey",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Dead_Bushes",
+              "Octaves": 5,
+              "Persistence": 0.6,
+              "Scale": 0.02
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Firelands-Hills",
+              "Octaves": 4,
+              "Persistence": 0.3,
+              "Scale": 0.008,
+              "Normalize": [
+                0.3,
+                0.9
+              ]
+            }
+          ],
+          "Factors": [
+            0.7,
+            0.3
+          ]
+        },
+        "Threshold": [
+          0.2,
+          0.3
+        ]
+      },
+      "Parent": "Match_Soil_Sand_Ashen",
+      "Density": 0.3
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Grey",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Dead_Bushes",
+              "Octaves": 5,
+              "Persistence": 0.6,
+              "Scale": 0.02
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Firelands-Hills",
+              "Octaves": 4,
+              "Persistence": 0.3,
+              "Scale": 0.008,
+              "Normalize": [
+                0.3,
+                0.9
+              ]
+            }
+          ],
+          "Factors": [
+            0.7,
+            0.3
+          ]
+        },
+        "Threshold": [
+          0.2,
+          0.3
+        ]
+      },
+      "Parent": "Match_Soil_Sand_Ashen",
+      "Density": 0.3
+    }
+  ]
+}

@@ -1,0 +1,1118 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Boulders",
+    "Scale": 0.025,
+    "Density": [
+      0.93,
+      1
+    ],
+    "Jitter": 0.4
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Monuments_Encounter"
+      ]
+    },
+    "Threshold": [
+      0,
+      0.25
+    ]
+  },
+  "Mask": "Replace_All_For_Plants_And_Rocks_Over_Plants_And_Empty",
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Birch",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Quartzite.Ruins.*",
+          "Weight": 70
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Grasslands.Hunting.Cabins.*",
+          "Weight": 15
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Grasslands.Hunting.Camps.*",
+          "Weight": 15
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Flower",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Quartzite.Ruins.*",
+          "Weight": 70
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Grasslands.Hunting.Cabins.*",
+          "Weight": 15
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Grasslands.Hunting.Camps.*",
+          "Weight": 15
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Quartzite.Ruins.*",
+          "Weight": 70
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Grasslands.Farms.Structures.*",
+          "Weight": 12
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Grasslands.Farms.Fields_Spawner.Incidental_Grasslands_Fields_Spawner_001",
+          "Weight": 3
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Grasslands.Camps.Plains.*",
+          "Weight": 7.5
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Grasslands.Houses.Plains.*",
+          "Weight": 7.5
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Quartzite.Ruins.*",
+          "Weight": 70
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Grasslands.Farms.Structures.*",
+          "Weight": 12
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Grasslands.Farms.Fields_Spawner.Incidental_Grasslands_Fields_Spawner_001",
+          "Weight": 3
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Grasslands.Camps.Plains.*",
+          "Weight": 7.5
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Grasslands.Houses.Plains.*",
+          "Weight": 7.5
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_River_Forest_Birch",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Quartzite.Ruins.*",
+          "Weight": 70
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Grasslands.Hunting.Cabins.*",
+          "Weight": 15
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Grasslands.Hunting.Camps.*",
+          "Weight": 15
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_River_Forest_Flower",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Quartzite.Ruins.*",
+          "Weight": 70
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Grasslands.Hunting.Cabins.*",
+          "Weight": 15
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Grasslands.Hunting.Camps.*",
+          "Weight": 15
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_River_Plains_Birch",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Quartzite.Ruins.*",
+          "Weight": 70
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Grasslands.Farms.Structures.*",
+          "Weight": 12
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Grasslands.Farms.Fields_Spawner.Incidental_Grasslands_Fields_Spawner_001",
+          "Weight": 3
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Grasslands.Camps.Plains.*",
+          "Weight": 7.5
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Grasslands.Houses.Plains.*",
+          "Weight": 7.5
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_River_Plains_Smooth",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Quartzite.Ruins.*",
+          "Weight": 70
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Grasslands.Farms.Structures.*",
+          "Weight": 12
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Grasslands.Farms.Fields_Spawner.Incidental_Grasslands_Fields_Spawner_001",
+          "Weight": 3
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Grasslands.Camps.Plains.*",
+          "Weight": 7.5
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Grasslands.Houses.Plains.*",
+          "Weight": 7.5
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plateau_Beach",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.Tent.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Drywood.*",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Well.*",
+          "Weight": 15
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Camp.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Savannah_Boab",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.Tent.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Drywood.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Well.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Camp.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Savannah_Forest",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.Tent.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Drywood.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Well.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Camp.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Savannah_Plains",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.Tent.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Drywood.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Well.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Camp.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Savannah_Rock",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.Tent.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Drywood.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Well.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Camp.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Scrub_Bushland",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.Tent.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Drywood.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Well.*",
+          "Weight": 20
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Camp.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Oasis",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Camp.*",
+          "Weight": 90
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Well.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Red",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Red.Camp.*",
+          "Weight": 90
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.Red.Well.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Rock",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Camp.*",
+          "Weight": 90
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Well.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Springs",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Camp.*",
+          "Weight": 90
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Well.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Oasis",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Drywood.*",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Camp.*",
+          "Weight": 20
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Red",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.Red.Drywood.*",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.Red.Camp.*",
+          "Weight": 20
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Rock",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Drywood.*",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Camp.*",
+          "Weight": 20
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Springs",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 55
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Drywood.*",
+          "Weight": 35
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Well.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Oasis",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.Tent.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Drywood.*",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Well.*",
+          "Weight": 15
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Camp.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Rock",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.Tent.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Drywood.*",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Well.*",
+          "Weight": 15
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Camp.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Springs",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.Tent.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Drywood.*",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Well.*",
+          "Weight": 15
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Sandstone.Grass.Camp.*",
+          "Weight": 10
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Barren",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Drywood.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Camp.*",
+          "Weight": 90
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Mushroom",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.Tent.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Drywood.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Well.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Camp.*",
+          "Weight": 75
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Desert_Mushroom_Foot",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Drywood.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Camp.*",
+          "Weight": 45
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Barren",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Drywood.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Camp.*",
+          "Weight": 45
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Mushroom",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Drywood.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Camp.*",
+          "Weight": 45
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Barren",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Sandstone.Normal.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Sandstone.Tent.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Drywood.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Well.*",
+          "Weight": 5
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Monuments.Incidental.Sandstone.White.Camp.*",
+          "Weight": 75
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shale.Ruins.Frozen.*",
+          "Weight": 100
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Tundra",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shale.Ruins.Frozen.*",
+          "Weight": 100
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen_Frost",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shale.Ruins.Frozen.*",
+          "Weight": 100
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Ash.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Ghost",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Slate.House.*",
+          "Weight": 0.55
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Slate.Farm.*",
+          "Weight": 0.35
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Slate.Rich.*",
+          "Weight": 0.1
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Swamp_Tier4",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Basalt.House.*",
+          "Weight": 0.25
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Basalt.Farm.*",
+          "Weight": 0.45
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Basalt.Witch.*",
+          "Weight": 0.3
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Ghost",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Slate.House.*",
+          "Weight": 0.55
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Slate.Farm.*",
+          "Weight": 0.35
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Slate.Rich.*",
+          "Weight": 0.1
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Wastes_Geysers",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Basalt.House.*",
+          "Weight": 0.6
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Basalt.Farm.*",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Wastes_Grasslands",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Basalt.House.*",
+          "Weight": 0.55
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Basalt.Farm.*",
+          "Weight": 0.35
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Basalt.Rich.*",
+          "Weight": 0.1
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Slate.House.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Volcanic.House.*",
+          "Weight": 0.55
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Volcanic.Farm.*",
+          "Weight": 0.35
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Monuments.Incidental.Volcanic.Rich.*",
+          "Weight": 0.1
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Slate.House.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Burned",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Volcanic.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Volcanic.House.*",
+          "Weight": 0.8
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Incidental.Volcanic.Rich.*",
+          "Weight": 0.2
+        }
+      ]
+    }
+  ]
+}

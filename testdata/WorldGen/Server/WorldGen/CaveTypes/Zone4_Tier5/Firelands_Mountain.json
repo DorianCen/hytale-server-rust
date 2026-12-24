@@ -1,0 +1,92 @@
+{
+  "Name": "Firelands_Mountain",
+  "SeedName": "Firelands_Mountain",
+  "Entry": "Mountain_Entry",
+  "EntryPoints": {
+    "Seed": "4554845555",
+    "Scale": 0.008,
+    "Density": [
+      0,
+      0.3
+    ]
+  },
+  "Yaw": [
+    0,
+    360
+  ],
+  "Pitch": 90,
+  "Depth": 200,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      140,
+      255
+    ],
+    "Values": [
+      0,
+      0.8,
+      1
+    ]
+  },
+  "BlockMask": "Replace_All",
+  "NoiseMask": {
+    "$Comment": "Mountain Mask to restrict caves to only mountains",
+    "Noise": {
+      "$Comment": "Mountain Mask to restrict caves to only mountains",
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Base",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.001
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "4554845555",
+          "Distance2Mode": "DIV",
+          "Formula": "INVERTED_SQUARED",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        }
+      ],
+      "Factors": [
+        0.75,
+        0.15,
+        0.1
+      ]
+    },
+    "Threshold": [
+      0,
+      0.43
+    ]
+  },
+  "FixedEntryHeight": [
+    100,
+    110
+  ],
+  "FluidLevel": {
+    "Fluid": "Water_Source",
+    "Height": 31
+  },
+  "Environment": "Env_Zone4_Caves",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone4_Tier5",
+      "Order": 4,
+      "ConvertedPin": true
+    }
+  ]
+}

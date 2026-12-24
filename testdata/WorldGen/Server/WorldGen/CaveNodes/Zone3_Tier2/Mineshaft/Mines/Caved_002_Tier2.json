@@ -1,0 +1,48 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Mines.Caved.Caved_002",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Branch_Left_001_Snowlands_Tier2",
+        "Bridge_001_Tier2",
+        "Mines_Cave_001_Tier2",
+        "Caved_001_Tier2",
+        "Normal_001_Snowlands_Tier2",
+        "Slide_Left_001_Snowlands_Tier2",
+        "Ice_001_Tier2",
+        "Above_001_Snowlands_Tier2",
+        "Below_001_Snowlands_Tier2",
+        "Sides_001_Snowlands_Tier2"
+      ],
+      "Weights": [
+        30,
+        30,
+        30,
+        30,
+        20,
+        20,
+        40,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        0,
+        0,
+        -10
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Fir.Mines_Lvl2.Caved.*"
+  ],
+  "Mask": "Replace_Rocks_And_Ores",
+  "MaskCacheKey": "Zones.Zone3_Tier2.Cave.Mineshaft.Mask"
+}

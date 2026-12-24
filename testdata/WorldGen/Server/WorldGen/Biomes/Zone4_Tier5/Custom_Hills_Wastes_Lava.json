@@ -1,0 +1,170 @@
+{
+  "Type": "Custom",
+  "SeedName": "Hills_Wastes_Lava",
+  "Zones": [
+    {
+      "Zone": "Zone4_Tier5",
+      "Order": 10,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      143,
+      154,
+      163,
+      170
+    ],
+    "Values": [
+      1,
+      0.5,
+      0.28,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Volcanic"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "333634",
+          "Weight": 1
+        }
+      ]
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone4_Wastes"
+        }
+      ]
+    }
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Lava_Source",
+      "Min": 108,
+      "Max": [
+        120,
+        145
+      ],
+      "MaxNoise": {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Firelands-Base",
+            "Octaves": 3,
+            "Persistence": 0.4,
+            "Scale": 0.001
+          },
+          {
+            "Type": "DISTANCE",
+            "Seed": "4554845555",
+            "Distance2Mode": "DIV",
+            "Formula": "SQUARED",
+            "Octaves": 2,
+            "Persistence": 0.3,
+            "Scale": 0.008
+          }
+        ],
+        "Factors": [
+          0.86,
+          0.14
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 31
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "SIMPLEX",
+        "Seed": "Firelands-Base",
+        "Octaves": 3,
+        "Persistence": 0.4,
+        "Scale": 0.001,
+        "Normalize": [
+          0.29,
+          1
+        ]
+      },
+      {
+        "Type": "DISTANCE",
+        "Seed": "5683568",
+        "Distance2Mode": "DIV",
+        "Formula": "INVERTED_SQUARED",
+        "Octaves": 2,
+        "Persistence": 0.3,
+        "Scale": 0.025
+      },
+      {
+        "Type": "DISTANCE",
+        "Seed": "4554845555",
+        "Distance2Mode": "DIV",
+        "Formula": "INVERTED_SQUARED",
+        "Octaves": 2,
+        "Persistence": 0.3,
+        "Scale": 0.008
+      }
+    ],
+    "Factors": [
+      0.86,
+      0.02,
+      0.12
+    ]
+  },
+  "MapColor": "#602020",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Base",
+          "Formula": "RIDGED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.001,
+          "Normalize": [
+            0.1,
+            0.2
+          ]
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Hills",
+          "Octaves": 4,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        }
+      ],
+      "Factors": [
+        0.5,
+        0.5
+      ]
+    },
+    "Threshold": [
+      0,
+      0.15
+    ],
+    "BiomeMask": [
+      "Wastes_Lava"
+    ],
+    "Priority": 4
+  }
+}

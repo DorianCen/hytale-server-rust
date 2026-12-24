@@ -1,0 +1,31 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Forest_Ghost",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Swamp"
+          ]
+        },
+        "Threshold": [
+          0.72,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_With_Ash",
+      "Density": 0.4
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Caldera_Forest_Ghost",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Reeds_Water",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Plant_Grass_Gnarled",
+          "SeedIndex": 1,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            {
+              "Type": "SUM",
+              "Noise": [
+                {
+                  "Type": "DISTANCE",
+                  "Seed": "Lava_Cracks",
+                  "DistanceMode": "NATURAL",
+                  "DistanceRange": [
+                    1,
+                    3
+                  ],
+                  "Distance2Mode": "DIV",
+                  "Scale": 0.05
+                },
+                {
+                  "Type": "CELL",
+                  "Seed": "Calderas",
+                  "CellMode": "DISTANCE",
+                  "DistanceRange": [
+                    1,
+                    5
+                  ],
+                  "Formula": "INVERTED",
+                  "Density": 0.2,
+                  "Scale": 0.02
+                }
+              ],
+              "Factors": [
+                0.35,
+                0.63
+              ]
+            },
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "MULTIPLY",
+                "Noise": [
+                  {
+                    "Type": "CELL",
+                    "Scale": 0.03,
+                    "Jitter": 0.5,
+                    "Formula": "INVERTED",
+                    "CellMode": "DISTANCE",
+                    "DistanceRange": 2,
+                    "Density": 0.7,
+                    "Normalize": 0.3
+                  }
+                ]
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 10,
+                    "Noise": {
+                      "Type": "OLD_SIMPLEX",
+                      "Formula": "SQUARED",
+                      "Octaves": 3,
+                      "Persistence": 0.8,
+                      "Scale": 0.02
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Threshold": [
+          0.54,
+          0.625
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          128,
+          129
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Dirt_Soils_And_Grass",
+      "Density": 0.8
+    }
+  ]
+}

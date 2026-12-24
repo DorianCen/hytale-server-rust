@@ -2,9 +2,9 @@
 //!
 //! The Java asset codecs decode each store into an `AssetBuilderCodec` class;
 //! the Rust port keeps the resolved JSON document alongside the fields the
-//! loader, membership resolver and T82 runtime need. Every document carries
+//! loader, membership resolver and asset runtime need. Every document carries
 //! its source pack path, resolved `Parent` key and full resolved value so
-//! downstream code can read fields whose runtime port belongs to T82 without
+//! downstream code can read fields used by `assets::runtime` without
 //! re-parsing the pack.
 
 use std::collections::BTreeMap;
@@ -94,11 +94,11 @@ pub struct WorldGenWorldAsset {
     pub offset_x: i32,
     /// Z offset.
     pub offset_y: i32,
-    /// Coordinate randomizer (raw value for T82).
+    /// Coordinate randomizer raw value (parsed by `assets::runtime`).
     pub randomizer: Option<Value>,
     /// Weighted mask list.
     pub masks: Vec<WorldMask>,
-    /// Zone point generator (raw value for T82).
+    /// Zone point generator raw value (parsed by `assets::runtime`).
     pub zone_pattern: Option<Value>,
     /// Retired `ContentConfig`/`PrefabStore` field name, if authored.
     pub retired_field: Option<String>,
@@ -121,9 +121,9 @@ pub struct ZoneAsset {
     pub cave_config: Option<String>,
     /// World memberships.
     pub worlds: Vec<MembershipReference>,
-    /// Biome point generator (raw value for T82).
+    /// Biome point generator raw value (parsed by `assets::runtime`).
     pub biome_generator: Option<Value>,
-    /// Discovery notification value (raw value for T82).
+    /// Discovery notification value raw (parsed by `assets::runtime`).
     pub discovery: Option<Value>,
     /// Resolved document.
     pub document: Value,

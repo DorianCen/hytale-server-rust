@@ -1,0 +1,152 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Deep.Entry",
+  "Children": [
+    {
+      "$Comment": "Normal",
+      "SeedIndex": 0,
+      "Node": [
+        "Deep_Type_0_Entry_Drylands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 0.5
+    },
+    {
+      "$Comment": "Normal",
+      "SeedIndex": 1,
+      "Node": [
+        "Deep_Type_1_Entry_Drylands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 0.5
+    },
+    {
+      "$Comment": "Normal",
+      "SeedIndex": 2,
+      "Node": [
+        "Deep_Type_2_Entry_Drylands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Water",
+      "SeedIndex": 3,
+      "Node": [
+        "Deep_Type_5_Entry_Drylands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 0.5
+    },
+    {
+      "$Comment": "Lava",
+      "SeedIndex": 4,
+      "Node": [
+        "Type_6_Entry_Drylands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 0.5
+    },
+    {
+      "$Comment": "Boomshroom",
+      "SeedIndex": 5,
+      "Node": [
+        "Deep_Type_7_Entry_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 0.5
+    },
+    {
+      "$Comment": "Scorpion",
+      "SeedIndex": 6,
+      "Node": [
+        "Deep_Type_8_Entry_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 0.5
+    },
+    {
+      "$Comment": "Scarak",
+      "SeedIndex": 7,
+      "Node": [
+        "Deep_Type_9_Entry_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 0.5
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

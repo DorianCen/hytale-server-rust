@@ -1,0 +1,53 @@
+{
+  "Name": "Test3",
+  "SeedName": "Test3",
+  "Entry": "Water_Caves_Entry",
+  "EntryPoints": {
+    "Seed": "Grasslands-Caves-Density",
+    "Scale": 0.02,
+    "Density": 1,
+    "Jitter": 0.5
+  },
+  "Yaw": [
+    0,
+    360
+  ],
+  "Pitch": 90,
+  "Depth": 200,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      16,
+      20,
+      32,
+      35,
+      55,
+      70
+    ],
+    "Values": [
+      0,
+      0.5,
+      0.5,
+      1,
+      1,
+      0.6
+    ]
+  },
+  "BlockMask": "Protect_Wood_And_Plants",
+  "FixedEntryHeight": [
+    31,
+    31
+  ],
+  "FluidLevel": {
+    "Fluid": "Water_Source",
+    "Height": 31
+  },
+  "Environment": "Env_Zone4_Caves",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone4_Tier4",
+      "Order": 7,
+      "ConvertedPin": true
+    }
+  ]
+}

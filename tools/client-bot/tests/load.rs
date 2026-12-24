@@ -63,7 +63,7 @@ async fn concurrent_bots_join_one_listener_without_overflow() {
         GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         SocketAddr::from((Ipv4Addr::LOCALHOST, 0)),

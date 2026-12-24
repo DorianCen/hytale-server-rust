@@ -1,0 +1,89 @@
+{
+  "GridGenerator": {
+    "Seed": "GrasslandsGorgesyRocks",
+    "Scale": 0.25,
+    "Density": [
+      0,
+      0.1
+    ],
+    "Jitter": 1
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Leaves_And_Gravel",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      100,
+      135,
+      140,
+      160
+    ],
+    "Values": [
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "GrasslandsGorgesRocks",
+      "Formula": "NORMAL",
+      "Octaves": 3,
+      "Persistence": 0.6,
+      "Scale": 0.07
+    },
+    "Threshold": [
+      0,
+      0.6
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Gorge_Tier2",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Chalk.Small.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Chalk.Medium.*",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Marble.Large.*",
+          "Weight": 5
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier3",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Chalk.Small.*",
+          "Weight": 10
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Chalk.Medium.*",
+          "Weight": 40
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Marble.Large.*",
+          "Weight": 5
+        }
+      ]
+    }
+  ]
+}

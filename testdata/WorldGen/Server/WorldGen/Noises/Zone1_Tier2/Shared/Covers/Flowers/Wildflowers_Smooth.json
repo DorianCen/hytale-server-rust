@@ -1,0 +1,13 @@
+{
+  "Type": "CELL",
+  "Seed": "Grasslands-Pattern-Plains-Tallgrass",
+  "CellMode": "DISTANCE",
+  "DistanceRange": 1.0,
+  "Formula": "NORMAL",
+  "Density": [
+    0.42,
+    0.977
+  ],
+  "Scale": 0.02,
+  "Jitter": 0.9
+}

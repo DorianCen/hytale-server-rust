@@ -1,0 +1,52 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Jungle_Short",
+          "SeedIndex": 0,
+          "Weight": 0.75
+        },
+        {
+          "Block": "Plant_Grass_Lush_Tall",
+          "SeedIndex": 1,
+          "Weight": 0.25
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.1
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          56,
+          57
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_Grass_Before_Deep",
+      "Density": 0.42
+    }
+  ]
+}

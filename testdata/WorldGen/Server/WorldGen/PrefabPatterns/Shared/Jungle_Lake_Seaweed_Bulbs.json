@@ -1,0 +1,111 @@
+{
+  "GridGenerator": {
+    "Scale": 0.1,
+    "Density": 0.5,
+    "Jitter": 0.7
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      30,
+      31
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SIMPLEX",
+      "Seed": "Jungle_Lake_Seaweed",
+      "Octaves": 3,
+      "Persistence": 0.5,
+      "Scale": 0.025
+    },
+    "Threshold": [
+      0.6,
+      1
+    ]
+  },
+  "Mask": "Protect_Soils_And_Rocks_With_Gravel",
+  "Displacement": [
+    -10,
+    -15
+  ],
+  "DeepSearch": true,
+  "Biomes": [
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 8,
+      "ConvertedPin": true,
+      "SeedIndex": 8,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Dead_Bulbs.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Desert_Ash",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Dead_Bulbs.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Burned",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Dead_Bulbs.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Roots",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Dead_Bulbs.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Ash",
+      "Order": 10,
+      "ConvertedPin": true,
+      "SeedIndex": 10,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Dead_Bulbs.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Lava",
+      "Order": 13,
+      "ConvertedPin": true,
+      "SeedIndex": 13,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Seaweed.Dead_Bulbs.*"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Rock_Slate",
+            "Repeat": [
+              8,
+              11
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "1",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.005
+            }
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Rock_Basalt",
+            "Repeat": [
+              16,
+              22
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "1",
+              "Formula": "INVERTED",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.005
+            }
+          },
+          {
+            "SeedIndex": 2,
+            "Block": "Rock_Stone",
+            "Repeat": [
+              -1,
+              9
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "6",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.004
+            }
+          },
+          {
+            "SeedIndex": 3,
+            "Block": "Rock_Basalt",
+            "Repeat": [
+              2,
+              9
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "6",
+              "Formula": "INVERTED",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.004
+            }
+          },
+          {
+            "SeedIndex": 4,
+            "Block": "Rock_Quartzite",
+            "Repeat": [
+              -3,
+              5
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "2",
+              "Formula": "INVERTED",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.008
+            }
+          },
+          {
+            "SeedIndex": 5,
+            "Block": "Rock_Basalt",
+            "Repeat": [
+              1,
+              6
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "3",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.004
+            }
+          },
+          {
+            "SeedIndex": 6,
+            "Block": "Rock_Stone",
+            "Repeat": [
+              -3,
+              7
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "4",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.007
+            }
+          },
+          {
+            "SeedIndex": 7,
+            "Block": "Rock_Basalt",
+            "Repeat": [
+              -1,
+              7
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "5",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.003
+            }
+          },
+          {
+            "SeedIndex": 8,
+            "Primitive": true,
+            "Block": "Soil_Gravel"
+          },
+          {
+            "SeedIndex": 9,
+            "Block": "Rock_Stone",
+            "Repeat": [
+              3,
+              9
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "6",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.004
+            }
+          },
+          {
+            "SeedIndex": 10,
+            "Block": "Rock_Basalt",
+            "Repeat": [
+              -1,
+              4
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "11",
+              "Formula": "INVERTED",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.007
+            }
+          },
+          {
+            "SeedIndex": 11,
+            "Block": "Rock_Quartzite",
+            "Repeat": [
+              -2,
+              7
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "11",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.007
+            }
+          },
+          {
+            "SeedIndex": 12,
+            "Primitive": true,
+            "Block": "Soil_Gravel",
+            "Repeat": 2
+          },
+          {
+            "SeedIndex": 13,
+            "Block": "Rock_Stone",
+            "Repeat": [
+              18,
+              25
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "1",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.003
+            }
+          },
+          {
+            "SeedIndex": 14,
+            "Primitive": true,
+            "Block": "Rock_Basalt",
+            "Repeat": 5
+          },
+          {
+            "SeedIndex": 15,
+            "Primitive": true,
+            "Block": "Rock_Volcanic"
+          }
+        ]
+      },
+      "Min": 0,
+      "Max": [
+        95,
+        109
+      ],
+      "MaxNoise": {
+        "Type": "SIMPLEX",
+        "Seed": "1",
+        "Octaves": 3,
+        "Persistence": 0.3,
+        "Scale": 0.01
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Caldera_Forest_Ghost",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Caldera_Wastes_Geysers",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Caldera_Wastes_Grasslands",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Canyon_Desert_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Canyon_Desert_Dunes",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Burned",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Ghost",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Roots",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Canyon_Forest_Swamp",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Ash",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Geysers",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Grasslands",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Canyon_Wastes_Lava",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Forest_Burned",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Tile_Forest_Ghost",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Forest_Ghost_Town",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Forest_Ghost_Village",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Tile_Forest_Swamp_Tier4",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Forest_Swamp_Village",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Mountain_Desert_Ash",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Mountain_Desert_Dunes",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Burned",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Ghost",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Roots",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Swamp",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Wastes_Ash",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Wastes_Geysers",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Wastes_Grasslands",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Wastes_Lava",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Town_Wastes_Ash",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Volcano_Wastes_Lava",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Tile_Wastes_Ash",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Tile_Wastes_Geysers",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Wastes_Geysers_Village",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Wastes_Grasslands",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Wastes_Grasslands_Village",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    }
+  ]
+}

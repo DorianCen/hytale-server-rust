@@ -1,0 +1,8 @@
+{
+  "Type": "OLD_SIMPLEX",
+  "Seed": "Cedar_Forest_Ferns",
+  "FractalMode": "OLDSCHOOL",
+  "Octaves": 3,
+  "Persistence": 0.5,
+  "Scale": 0.08
+}

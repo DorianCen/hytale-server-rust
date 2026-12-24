@@ -1,0 +1,8 @@
+{
+  "Type": "OLD_SIMPLEX",
+  "Seed": "Grasslands-Tint-Forest",
+  "FractalMode": "OLDSCHOOL",
+  "Octaves": 5,
+  "Persistence": 0.6,
+  "Scale": 0.07
+}

@@ -1,0 +1,33 @@
+{
+  "Zones": [
+    {
+      "Zone": "Zone1_Temple",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Name": "Temple",
+      "Prefabs": [
+        {
+          "Prefab": "Monuments.Unique.Temple.Portal.Grasslands_Spawn.*",
+          "Weight": 1
+        }
+      ],
+      "Config": {
+        "Mask": "Replace_All_Empty_Specific",
+        "Rotations": [
+          "ROTATION_90"
+        ],
+        "BiomeMask": [
+          "Plains_Temple"
+        ],
+        "Anchor": {
+          "X": 0,
+          "Y": 0
+        },
+        "ExclusionRadius": 300,
+        "BorderExclusion": 30,
+        "MaxDistance": 100
+      }
+    }
+  ]
+}

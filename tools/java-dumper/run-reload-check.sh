@@ -36,4 +36,4 @@ trap cleanup EXIT
 export DUMPER_MAIN="com.hypixel.hytale.tools.golden.WorldStorageProbe"
 export DUMPER_EXTRA_ARGS="$SAVE_DIR $*"
 
-"$SCRIPT_DIR/run.sh" "$TMP_DIR/out" "$ROOT/testdata/Default" "$ROOT"
+"$SCRIPT_DIR/run.sh" "$TMP_DIR/out" "$ROOT/testdata/WorldGen" "$ROOT"

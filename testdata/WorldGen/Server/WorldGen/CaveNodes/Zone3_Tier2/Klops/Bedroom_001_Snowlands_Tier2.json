@@ -1,0 +1,10 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Bedroom.Bedroom_001",
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Basalt.Bedroom.*"
+  ],
+  "Mask": "Replace_Rocks_And_Soils",
+  "MaskCacheKey": "Zones.Zone3_Tier2.Cave.Klops.Mask"
+}

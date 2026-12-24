@@ -1,0 +1,118 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Sandstone_Brick_Half"
+        },
+        {
+          "Block": "Rock_Sandstone_Brick_Stairs"
+        },
+        {
+          "Block": "Rock_Sandstone_Brick_Smooth_Half"
+        },
+        {
+          "Block": "Rock_Sandstone_White_Brick_Half"
+        },
+        {
+          "Block": "Rock_Sandstone_White_Brick_Stairs"
+        },
+        {
+          "Block": "Rock_Sandstone_White_Brick_Smooth_Half"
+        },
+        {
+          "Block": "Rock_Sandstone_Red_Brick_Half"
+        },
+        {
+          "Block": "Rock_Sandstone_Red_Brick_Stairs"
+        },
+        {
+          "Block": "Rock_Sandstone_White_Brick_Smooth_Half"
+        },
+        {
+          "Block": "Rock_Sandstone_Cobble_Half"
+        },
+        {
+          "Block": "Rock_Sandstone_Cobble_Stairs"
+        },
+        {
+          "Block": "Rock_Sandstone_White_Cobble_Half"
+        },
+        {
+          "Block": "Rock_Sandstone_White_Cobble_Stairs"
+        },
+        {
+          "Block": "Plant_Vine_Wall_Dry"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Grass_Dry"
+        },
+        {
+          "Block": "Plant_Grass_Arid"
+        },
+        {
+          "Block": "Plant_Bush_Arid_Sharp"
+        },
+        {
+          "Block": "Plant_Bush_Arid"
+        },
+        {
+          "Block": "Plant_Bush_Arid"
+        },
+        {
+          "Block": "Plant_Grass_Arid_Tall"
+        },
+        {
+          "Block": "Rubble_Sandstone"
+        },
+        {
+          "Block": "Rubble_Sandstone_Medium"
+        },
+        {
+          "Block": "Rubble_Sandstone_White"
+        },
+        {
+          "Block": "Rubble_Sandstone_White_Medium"
+        },
+        {
+          "Block": "Rubble_Sandstone_Red"
+        },
+        {
+          "Block": "Rubble_Sandstone_Red_Medium"
+        },
+        {
+          "Block": "Plant_Cactus_1"
+        },
+        {
+          "Block": "Plant_Cactus_2"
+        },
+        {
+          "Block": "Plant_Cactus_3"
+        },
+        {
+          "Block": "Plant_Cactus_Ball_1"
+        },
+        {
+          "Block": "Plant_Cactus_Flat_1"
+        },
+        {
+          "Block": "Plant_Cactus_Flat_2"
+        },
+        {
+          "Block": "Plant_Cactus_Flat_3"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

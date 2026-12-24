@@ -1,0 +1,77 @@
+{
+  "GridGenerator": {
+    "Scale": 0.1,
+    "Density": 0.4,
+    "Jitter": 0.8
+  },
+  "ParentBlocks": "Match_Soil_Pebbles_And_Grass",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-River-Noise",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "RIDGED",
+          "Octaves": 4,
+          "Persistence": 0.4,
+          "Scale": 0.004
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "LightForest_Patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.05
+        }
+      ],
+      "Factors": [
+        0.4,
+        0.6
+      ]
+    },
+    "Threshold": [
+      0.22,
+      0.27
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Fir",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Marble.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Fir",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Marble.*"
+        }
+      ]
+    }
+  ]
+}

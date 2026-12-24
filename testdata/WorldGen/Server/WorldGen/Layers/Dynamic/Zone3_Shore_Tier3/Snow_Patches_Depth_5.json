@@ -1,0 +1,88 @@
+{
+  "$Comment": "Mountain Layers",
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "$Comment": "Snow on top of all mountains",
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Snow",
+            "Repeat": 5
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "River"
+              ],
+              "Formula": "INVERTED_RIDGED"
+            },
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Base"
+              ],
+              "Formula": "INVERTED",
+              "Normalize": [
+                0.45,
+                0.6
+              ]
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Grasslands-Base",
+              "Formula": "INVERTED_SQRT",
+              "Scale": 0.025,
+              "CellMode": "DISTANCE",
+              "Jitter": 0.6
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Grasslands-Base",
+              "Formula": "INVERTED_SQRT",
+              "Scale": 0.011,
+              "CellMode": "DISTANCE",
+              "Jitter": 0.6
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "RIDGED",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.03
+            }
+          ],
+          "Factors": [
+            0.625,
+            0.175,
+            0.1,
+            0.05,
+            0.05
+          ]
+        },
+        "Threshold": [
+          0,
+          0.48
+        ]
+      }
+    }
+  ],
+  "Offset": 1,
+  "Biomes": [
+    {
+      "Biome": "Custom_Village_Outlander_Shore_Tier3",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

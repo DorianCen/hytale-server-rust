@@ -1,0 +1,41 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Entrance.Entrance_001",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Main_Down_001_Drylands_Tier1",
+        "Main_Down_002_Drylands_Tier1",
+        "Main_Down_003_Drylands_Tier1",
+        "Main_Down_004_Drylands_Tier1",
+        "Main_Down_005_Drylands_Tier1",
+        "Main_Down_006_Drylands_Tier1"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -4,
+        3,
+        -8
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Dry.Entrance.*"
+  ],
+  "Mask": "Replace_Ores_And_Soils",
+  "MaskCacheKey": "Zones.Zone2_Tier1.Cave.Klops.Mask"
+}

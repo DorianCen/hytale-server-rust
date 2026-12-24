@@ -1,0 +1,81 @@
+{
+  "GridGenerator": {
+    "Seed": "Grasslands-Pattern-Plains-Birch-Ponds",
+    "Scale": 0.12,
+    "Density": [
+      0,
+      0.75
+    ],
+    "Jitter": 0.9
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "NoiseMask": {
+    "$Comment": "Keeps trees spawning around ponds and away from monuments",
+    "Noise": {
+      "$Comment": "Keeps trees spawning around ponds and away from monuments",
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslands-Plains-Heightmap",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.35,
+          "Scale": 0.01,
+          "Normalize": [
+            0.39
+          ]
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Monuments_Encounter_Mask"
+          ],
+          "Density": [
+            0,
+            1
+          ],
+          "Normalize": [
+            0.6
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Beech.Stage_1.*",
+          "Weight": 70
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Birch.Stage_2.*",
+          "Weight": 30
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

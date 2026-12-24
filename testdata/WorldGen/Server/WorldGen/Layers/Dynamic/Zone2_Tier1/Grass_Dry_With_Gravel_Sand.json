@@ -1,0 +1,88 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Gravel_Sand"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "SUM",
+            "Noise": [
+              {
+                "Type": "MIN",
+                "Noise": [
+                  "River"
+                ],
+                "Normalize": [
+                  0.5876,
+                  0.9999
+                ]
+              },
+              {
+                "Type": "SIMPLEX",
+                "Seed": "Drylands-Canyon-Rougher",
+                "FractalMode": "OLDSCHOOL",
+                "Formula": "INVERTED",
+                "Octaves": 3,
+                "Persistence": 0.8,
+                "Scale": 0.02
+              }
+            ],
+            "Factors": [
+              0.85,
+              0.15
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 70,
+                "Noise": {
+                  "Type": "SIMPLEX",
+                  "Seed": "Drylands-Randomizer",
+                  "Octaves": 3,
+                  "Persistence": 0.8,
+                  "Scale": 0.0014
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.66,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Dry"
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Tier1",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

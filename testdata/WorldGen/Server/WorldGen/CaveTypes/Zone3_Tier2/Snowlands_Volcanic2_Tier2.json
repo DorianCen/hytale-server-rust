@@ -1,0 +1,47 @@
+{
+  "Name": "Snowlands_Volcanic2",
+  "SeedName": "Snowlands_Volcanic2",
+  "Entry": "Volcanic2_Entry_Tier2",
+  "EntryPoints": {
+    "Seed": "Snowlands-Caves-Density-2",
+    "Scale": 0.02,
+    "Density": [
+      0.6,
+      1
+    ],
+    "Jitter": 0.5
+  },
+  "Yaw": [
+    0,
+    360
+  ],
+  "Pitch": 90,
+  "Depth": 200,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Rock_Bedrock",
+  "FixedEntryHeight": [
+    46
+  ],
+  "FluidLevel": {
+    "Fluid": "Water_Source",
+    "Height": 45
+  },
+  "Environment": "Env_Zone3_Caves_Volcanic_T2",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone3_Tier2",
+      "Order": 2,
+      "ConvertedPin": true
+    }
+  ]
+}

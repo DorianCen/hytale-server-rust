@@ -1,0 +1,193 @@
+{
+  "Type": "Custom",
+  "SeedName": "River_Plains_Gorge",
+  "Zones": [
+    {
+      "Zone": "Zone1_Tier2",
+      "Order": 12,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      108,
+      150
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "7ea629",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "5b9e28",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Base-Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "NORMAL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone1_Plains"
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone1_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "MIN",
+    "Noise": [
+      {
+        "Type": "DISTORTED",
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                {
+                  "Type": "MIN",
+                  "Noise": [
+                    "River"
+                  ],
+                  "Formula": "INVERTED_RIDGED"
+                }
+              ],
+              "Normalize": [
+                0.5876,
+                0.9999
+              ]
+            },
+            {
+              "Type": "MIN",
+              "Noise": [
+                "Base"
+              ],
+              "Normalize": [
+                0.32,
+                0.55
+              ]
+            }
+          ],
+          "Factors": [
+            0.85,
+            0.15
+          ]
+        },
+        "Randomizer": {
+          "Generators": [
+            {
+              "Amplitude": 15,
+              "Noise": {
+                "Type": "SIMPLEX",
+                "Seed": "Grasslands-River-Noise",
+                "Octaves": 3,
+                "Persistence": 0.6,
+                "Scale": 0.006
+              }
+            }
+          ]
+        },
+        "Curve": {
+          "A": 0.8,
+          "B": -0.8
+        },
+        "Normalize": [
+          -0.2,
+          1
+        ]
+      }
+    ]
+  },
+  "MapColor": "#82b742",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "MIN",
+          "Noise": [
+            "River"
+          ],
+          "Formula": "INVERTED_RIDGED"
+        },
+        {
+          "Type": "MIN",
+          "Noise": [
+            "Base"
+          ],
+          "Normalize": [
+            0.32,
+            0.55
+          ]
+        }
+      ],
+      "Factors": [
+        0.85,
+        0.15
+      ]
+    },
+    "Threshold": [
+      0.91,
+      1
+    ],
+    "BiomeMask": [
+      "Plains_Gorge"
+    ],
+    "Priority": 2
+  }
+}

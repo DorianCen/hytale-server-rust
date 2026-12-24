@@ -1,0 +1,157 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Trenches_Cold_Tier1",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rock_Crystal_Blue_Small",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Rock_Crystal_Blue_Medium",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Rock_Crystal_Blue_Large",
+          "Fluid": "Water_Source",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Crystal_Bedrock"
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          90,
+          95
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Rock_Shale_And_Pebbles_And_Dirt",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Trenches_Cold_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rock_Crystal_Blue_Small",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Rock_Crystal_Blue_Medium",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Rock_Crystal_Blue_Large",
+          "Fluid": "Water_Source",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Crystal_Bedrock"
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          90,
+          95
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Rock_Shale_And_Pebbles_And_Dirt",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Trenches_Cold_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rock_Crystal_Blue_Small",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Rock_Crystal_Blue_Medium",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Rock_Crystal_Blue_Large",
+          "Fluid": "Water_Source",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Crystal_Bedrock"
+          ]
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          90,
+          95
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Rock_Shale_And_Pebbles_And_Dirt",
+      "Density": 0.6
+    }
+  ]
+}

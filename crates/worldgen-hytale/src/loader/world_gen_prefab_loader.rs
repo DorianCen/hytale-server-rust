@@ -62,15 +62,31 @@ impl WorldGenPrefabLoader {
         &self.prefab_store
     }
 
+    /// Java `static void validatePrefabKey(Path root, String key)`.
+    pub fn validate_prefab_key(root: &Path, key: &str) -> Result<(), String> {
+        PrefabStore::validate_prefab_key(root, key)
+    }
+
+    /// Clears the loader/prefab-store caches (Java `prefabs.clear()` on
+    /// shutdown).
+    pub fn clear_cache(&self) {
+        self.prefab_store.clear_cache();
+    }
+
     /// Java `@Nullable public WorldGenPrefabSupplier[] get(@Nonnull final
     /// String prefabName)`.
     ///
     /// Java throws `new Error("Failed to find prefab: " + key)` when the
     /// name matches no prefab file.
     pub fn get(&self, prefab_name: &str) -> Vec<WorldGenPrefabSupplier> {
+        if let Err(error) = Self::validate_prefab_key(&self.root, prefab_name) {
+            panic!("{error}");
+        }
         let paths = self.prefab_store.resolve(prefab_name);
         if paths.is_empty() {
-            panic!("Failed to find prefab: {prefab_name}");
+            panic!(
+                "WG-ASSET-INVALID: Prefabs '{prefab_name}' field 'Prefabs': Prefab selection does not exist: {prefab_name}"
+            );
         }
         paths
             .iter()

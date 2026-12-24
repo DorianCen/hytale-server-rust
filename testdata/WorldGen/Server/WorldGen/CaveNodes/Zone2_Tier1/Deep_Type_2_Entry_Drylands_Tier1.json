@@ -1,0 +1,85 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Deep.Type_2.Entry",
+  "Children": [
+    {
+      "$Comment": "Upper Bias Limb",
+      "SeedIndex": 0,
+      "Node": [
+        "Deep_Type_2_Straight1_Drylands_Tier1",
+        "Type_2_Straight2_Tier1"
+      ],
+      "ChildrenLimit": [
+        18,
+        21
+      ],
+      "PitchSet": [
+        70,
+        80
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Lower Bias Limb",
+      "SeedIndex": 1,
+      "Node": [
+        "Deep_Type_2_Straight1_Drylands_Tier1",
+        "Type_2_Straight2_Tier1"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchSet": [
+        110
+      ],
+      "YawAdd": [
+        90
+      ],
+      "Chance": 0.5
+    },
+    {
+      "$Comment": "Lower Bias Limb",
+      "SeedIndex": 2,
+      "Node": [
+        "Deep_Type_2_Straight1_Drylands_Tier1",
+        "Type_2_Straight2_Tier1"
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchSet": [
+        110
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 3,
+      "Node": [
+        "Type_2_Cavern1_Tier1"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "Environment": "Env_Zone2_Caves_Savanna",
+  "Radius": [
+    2,
+    3
+  ],
+  "Length": [
+    0
+  ]
+}

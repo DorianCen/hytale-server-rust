@@ -1,0 +1,306 @@
+{
+  "Type": "Custom",
+  "SeedName": "Tropical_Trench",
+  "Zones": [
+    {
+      "Zone": "Oceans",
+      "Order": 31,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslayer",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.00075
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Grasslayer3",
+          "Formula": "RIDGED",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.0075
+        }
+      ],
+      "Factors": [
+        0.7,
+        0.3
+      ],
+      "Normalize": [
+        0,
+        0.66
+      ]
+    },
+    "Keys": [
+      0.25,
+      0.45,
+      0.65,
+      0.85
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            15,
+            18,
+            30,
+            48,
+            53,
+            56,
+            57
+          ],
+          "Values": [
+            1,
+            0.875,
+            0.845,
+            0.825,
+            0.82,
+            0.8,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            15,
+            18,
+            30,
+            48,
+            50,
+            53,
+            57
+          ],
+          "Values": [
+            1,
+            0.875,
+            0.845,
+            0.825,
+            0.82,
+            0.8,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 2,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            15,
+            18,
+            30,
+            48,
+            52,
+            55,
+            56
+          ],
+          "Values": [
+            1,
+            0.875,
+            0.845,
+            0.825,
+            0.82,
+            0.8,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 3,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            15,
+            18,
+            30,
+            48,
+            53,
+            56,
+            55
+          ],
+          "Values": [
+            1,
+            0.875,
+            0.845,
+            0.825,
+            0.82,
+            0.8,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Stone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "0x3cb878",
+          "Weight": 1
+        }
+      ]
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone0_Warm",
+          "Weight": 1
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "MULTIPLY",
+    "Noise": [
+      {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Trench_Mask",
+            "Formula": "INVERTED_RIDGED",
+            "Octaves": 3,
+            "Persistence": 0.4,
+            "Scale": 0.001
+          },
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Grasslayer3",
+            "Octaves": 2,
+            "Persistence": 0.3,
+            "Scale": 0.0075
+          },
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Trench_Noise",
+            "Formula": "INVERTED_RIDGED_SQRT",
+            "Octaves": 2,
+            "Persistence": 0.3,
+            "Scale": 0.04
+          }
+        ],
+        "Factors": [
+          0.85,
+          0.1,
+          0.05
+        ],
+        "Normalize": [
+          0.45,
+          1
+        ]
+      },
+      {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Grasslands-Base",
+        "FractalMode": "OLDSCHOOL",
+        "Formula": "INVERTED",
+        "Octaves": 3,
+        "Persistence": 0.4,
+        "Scale": 0.0008,
+        "Normalize": [
+          0.45,
+          0.47
+        ]
+      }
+    ]
+  },
+  "MapColor": "#1e3e80",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "MULTIPLY",
+      "Noise": [
+        {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Trench_Mask",
+              "Formula": "INVERTED_RIDGED",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.001
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Grasslayer3",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.0075
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Trench_Noise",
+              "Formula": "INVERTED_RIDGED_SQRT",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.04
+            }
+          ],
+          "Factors": [
+            0.85,
+            0.1,
+            0.05
+          ],
+          "Normalize": [
+            0.45,
+            1
+          ]
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.0008,
+          "Normalize": [
+            0.45,
+            0.47
+          ]
+        }
+      ]
+    },
+    "Threshold": [
+      0.81,
+      1
+    ],
+    "BiomeMask": [
+      "Tropical_Barren",
+      "Tropical_Sandy",
+      "Tropical_Tubes",
+      "Tropical_Kelp",
+      "Tropical_Reef"
+    ],
+    "Priority": 10
+  }
+}

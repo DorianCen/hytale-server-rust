@@ -1,0 +1,208 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Sand_White",
+            "Repeat": [
+              1,
+              5
+            ]
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            {
+              "Type": "DISTORTED",
+              "Noise": {
+                "Type": "CELL",
+                "Seed": "Drylands-Biomes-Distrobution",
+                "Scale": 0.0011,
+                "Jitter": 0.5,
+                "DistanceRange": 70,
+                "CellMode": "DISTANCE",
+                "Density": 1,
+                "Normalize": [
+                  0.4,
+                  0.4
+                ]
+              },
+              "Randomizer": {
+                "Generators": [
+                  {
+                    "Amplitude": 10,
+                    "Noise": {
+                      "Type": "OLD_SIMPLEX",
+                      "Seed": "Drylands-Randomizer",
+                      "Formula": "SQUARED",
+                      "Octaves": 3,
+                      "Persistence": 0.8,
+                      "Scale": 0.02
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Desert_patches",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.05,
+              "Normalize": [
+                0.8,
+                0.8
+              ]
+            }
+          ]
+        },
+        "Threshold": [
+          0.01,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Sand_White",
+            "Repeat": [
+              3,
+              8
+            ]
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Cave_Medium"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.01
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Rock_Sandstone",
+            "Repeat": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTORTED",
+          "Noise": {
+            "Type": "MULTIPLY",
+            "Noise": [
+              {
+                "Type": "CELL",
+                "Seed": "Drylands-Biomes-Distrobution",
+                "Scale": 0.0011,
+                "Jitter": 0.5,
+                "DistanceRange": 70,
+                "Formula": "INVERTED",
+                "CellMode": "DISTANCE",
+                "Density": 1,
+                "Normalize": [
+                  0,
+                  0.35
+                ]
+              },
+              {
+                "Type": "OLD_SIMPLEX",
+                "Seed": "Drylands-HiddenOasis2",
+                "FractalMode": "OLDSCHOOL",
+                "Octaves": 2,
+                "Persistence": 0.3,
+                "Scale": 0.015
+              }
+            ]
+          },
+          "Randomizer": {
+            "Generators": [
+              {
+                "Amplitude": 10,
+                "Noise": {
+                  "Type": "OLD_SIMPLEX",
+                  "Seed": "Drylands-Randomizer",
+                  "Formula": "SQUARED",
+                  "Octaves": 3,
+                  "Persistence": 0.8,
+                  "Scale": 0.02
+                }
+              }
+            ]
+          }
+        },
+        "Threshold": [
+          0.19,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Sand_White",
+            "Repeat": [
+              3,
+              8
+            ]
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Cave_Medium"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.01
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Dunes_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Dunes_Tier3",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    }
+  ]
+}

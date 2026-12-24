@@ -5,17 +5,16 @@
 //! `Parent` inheritance through `AssetBuilderCodec`, validates membership
 //! references in `WorldGenMembershipSnapshot` and builds a world from a
 //! `WorldGenWorldAsset` key (`HytaleAssetsWorldGenProvider`). This module
-//! ports the loading and validation side of that pipeline. Production chunk
-//! generation from the new graph (the `WorldGenWorldAsset.build` runtime) is
-//! T82; T81 exposes the resolved snapshot, deterministic diagnostics and the
-//! default world/zone/biome/layer resolution needed by the provider layer.
+//! ports the loading and validation side of that pipeline. The
+//! `WorldGenWorldAsset.build` runtime lives in `assets::runtime`; this module
+//! exposes the resolved snapshot, deterministic diagnostics and the default
+//! world/zone/biome/layer resolution used by the provider layer.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::Cursor;
 use std::path::Path;
 
 use hytale_assets::pack::AssetPack;
-use hytale_assets::parent::{merge_values, ArrayMerge};
 use serde_json::Value;
 use worldgen_model::registry::Registries;
 
@@ -112,6 +111,8 @@ pub struct WorldGenAssets {
     /// Existing prefab selections under `Server/Prefabs` (dotted keys without
     /// the `.prefab.json` suffix).
     prefab_keys: BTreeSet<String>,
+    /// Pack-relative paths of prefab files under `Server/Prefabs`.
+    prefab_files: Vec<String>,
     /// `WorldGen/BlockMasks`.
     pub block_masks: BTreeMap<String, BlockMaskAsset>,
     /// `WorldGen/Noises`.
@@ -243,8 +244,14 @@ impl WorldGenAssets {
         }
 
         let mut prefab_keys = BTreeSet::new();
+        let mut prefab_files = Vec::new();
         for path in &files {
             if let Some(relative) = path.strip_prefix("Server/Prefabs/") {
+                let is_prefab = relative.ends_with(".prefab.json")
+                    || (relative.ends_with(".lpf") && !relative.ends_with(".prefab.json.lpf"));
+                if is_prefab {
+                    prefab_files.push(path.clone());
+                }
                 if let Some(stem) = relative.strip_suffix(".prefab.json") {
                     prefab_keys.insert(stem.replace('/', "."));
                 }
@@ -253,6 +260,7 @@ impl WorldGenAssets {
         let mut assets = Self {
             pack,
             prefab_keys,
+            prefab_files,
             block_masks: BTreeMap::new(),
             noises: BTreeMap::new(),
             climate_masks: BTreeMap::new(),
@@ -320,6 +328,16 @@ impl WorldGenAssets {
             }
         }
         Ok(assets)
+    }
+
+    /// The asset pack this snapshot was loaded from.
+    pub fn pack(&self) -> &AssetPack {
+        &self.pack
+    }
+
+    /// Pack-relative paths of prefab files under `Server/Prefabs`.
+    pub fn prefab_files(&self) -> &[String] {
+        &self.prefab_files
     }
 
     /// The store counts of this snapshot.
@@ -1233,6 +1251,86 @@ fn document_key(path: &str) -> Option<String> {
     name.strip_suffix(".json").map(ToOwned::to_owned)
 }
 
+fn strip_worldgen_comments(value: Value) -> Value {
+    match value {
+        Value::Object(mut object) => {
+            object.retain(|key, _| !key.starts_with('$'));
+            Value::Object(
+                object
+                    .into_iter()
+                    .map(|(key, value)| (key, strip_worldgen_comments(value)))
+                    .collect(),
+            )
+        }
+        Value::Array(values) => {
+            Value::Array(values.into_iter().map(strip_worldgen_comments).collect())
+        }
+        other => other,
+    }
+}
+
+fn strip_worldgen_root_metadata(value: Value) -> Value {
+    match value {
+        Value::Object(mut object) => {
+            object.remove("Parent");
+            object.retain(|key, _| !key.starts_with('$'));
+            Value::Object(
+                object
+                    .into_iter()
+                    .map(|(key, value)| (key, strip_worldgen_comments(value)))
+                    .collect(),
+            )
+        }
+        other => strip_worldgen_comments(other),
+    }
+}
+
+fn merge_worldgen_nested(parent: Value, child: Value, replace_arrays: bool) -> Value {
+    match (parent, child) {
+        (Value::Object(mut parent), Value::Object(child)) => {
+            for (key, value) in child {
+                if key.starts_with('$') {
+                    continue;
+                }
+                if let Some(existing) = parent.remove(&key) {
+                    parent.insert(key, merge_worldgen_nested(existing, value, replace_arrays));
+                } else {
+                    parent.insert(key, strip_worldgen_comments(value));
+                }
+            }
+            Value::Object(parent)
+        }
+        (Value::Array(mut parent), Value::Array(child)) => {
+            if replace_arrays {
+                Value::Array(child.into_iter().map(strip_worldgen_comments).collect())
+            } else {
+                parent.extend(child.into_iter().map(strip_worldgen_comments));
+                Value::Array(parent)
+            }
+        }
+        (_, child) => strip_worldgen_comments(child),
+    }
+}
+
+fn merge_worldgen_values(parent: Value, child: Value, replace_arrays: bool) -> Value {
+    match (parent, child) {
+        (Value::Object(mut parent), Value::Object(child)) => {
+            for (key, value) in child {
+                if key == "Parent" || key.starts_with('$') {
+                    continue;
+                }
+                if let Some(existing) = parent.remove(&key) {
+                    parent.insert(key, merge_worldgen_nested(existing, value, replace_arrays));
+                } else {
+                    parent.insert(key, strip_worldgen_comments(value));
+                }
+            }
+            Value::Object(parent)
+        }
+        (_, child) => strip_worldgen_root_metadata(child),
+    }
+}
+
 fn resolve_parents(
     store: WorldGenStore,
     docs: BTreeMap<String, RawDocument>,
@@ -1273,7 +1371,7 @@ fn resolve_parents(
                 });
             }
             let parent_value = resolve_one(store, docs, parent, resolved, chain)?;
-            let mut merged = merge_values(parent_value, doc.raw.clone(), ArrayMerge::Replace);
+            let mut merged = merge_worldgen_values(parent_value, doc.raw.clone(), true);
             // Java's same-key `SeedName` overlay rule: different-key assets do
             // not inherit the parent's seed identity unless they author one.
             if matches!(
@@ -1291,11 +1389,7 @@ fn resolve_parents(
             }
             merged
         } else {
-            merge_values(
-                Value::Object(Default::default()),
-                doc.raw.clone(),
-                ArrayMerge::Replace,
-            )
+            merge_worldgen_values(Value::Object(Default::default()), doc.raw.clone(), true)
         };
         chain.pop();
         resolved.insert(key.to_string(), value.clone());

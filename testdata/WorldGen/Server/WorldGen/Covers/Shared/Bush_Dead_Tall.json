@@ -1,0 +1,30 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Beach_Wastes",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0
+        }
+      ],
+      "Density": 0.001
+    },
+    {
+      "Biome": "Tile_Beach_Lava",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0
+        }
+      ],
+      "Density": 0.001
+    }
+  ]
+}

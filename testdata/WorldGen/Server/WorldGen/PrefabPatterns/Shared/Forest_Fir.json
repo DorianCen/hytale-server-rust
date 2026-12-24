@@ -1,0 +1,217 @@
+{
+  "GridGenerator": {
+    "Scale": 0.13,
+    "Density": 0.8,
+    "Jitter": 0.8
+  },
+  "ParentBlocks": "Match_Grass_Soils_And_Dirt_And_Pathway_With_Cold",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      132,
+      135,
+      152,
+      163
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Monuments_Encounter_Mask"
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Fir",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Ash.Stage_1.*",
+          "Weight": 0.04
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Ash.Stage_2.*",
+          "Weight": 0.02
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Ash.Stage_3.*",
+          "Weight": 0.01
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Fir.Stage_1.*",
+          "Weight": 0.18
+        },
+        {
+          "SeedIndex": 4,
+          "Prefab": "Trees.Fir.Stage_2.*",
+          "Weight": 0.22
+        },
+        {
+          "SeedIndex": 5,
+          "Prefab": "Trees.Fir.Stage_3.*",
+          "Weight": 0.15
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier1",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Ash.Stage_1.*",
+          "Weight": 0.07
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Fir.Stage_3.*",
+          "Weight": 0.32
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Fir.Stage_1.*",
+          "Weight": 0.08
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Fir.Stage_2.*",
+          "Weight": 0.12
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Fir",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Ash.*",
+          "Weight": 0.07
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Fir.Stage_1.*",
+          "Weight": 0.08
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Fir.Stage_2.*",
+          "Weight": 0.12
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Fir.Stage_3.*",
+          "Weight": 0.15
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier2",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Ash.Stage_1.*",
+          "Weight": 0.07
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Fir.Stage_3.*",
+          "Weight": 0.32
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Fir.Stage_1.*",
+          "Weight": 0.08
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Fir.Stage_2.*",
+          "Weight": 0.12
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Tile_Plains_Frozen",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Ash.Stage_1.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Ash.Stage_1.*",
+          "Weight": 0.05
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Fir.Stage_1.*",
+          "Weight": 0.3
+        },
+        {
+          "SeedIndex": 3,
+          "Prefab": "Trees.Fir.Stage_2.*",
+          "Weight": 0.6
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Ash.Stage_1.*",
+          "Weight": 0.1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Fir.Stage_1.*",
+          "Weight": 0.3
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Fir.Stage_2.*",
+          "Weight": 0.6
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

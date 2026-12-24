@@ -1,0 +1,121 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Cold_Cities",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Pot",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Deco_Pot_Clay_Broken",
+          "SeedIndex": 1,
+          "Weight": 0.35
+        },
+        {
+          "Block": "Furniture_Crude_Chest_Small",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City-Buildings-Small",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.07,
+          "Density": 0.1,
+          "Jitter": 0.3
+        },
+        "Threshold": [
+          0.8,
+          1
+        ]
+      },
+      "Density": 0.35
+    },
+    {
+      "Biome": "Custom_Tempreate_Cities",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Pot",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Deco_Pot_Clay_Broken",
+          "SeedIndex": 1,
+          "Weight": 0.35
+        },
+        {
+          "Block": "Furniture_Crude_Chest_Small",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City-Buildings-Small",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.07,
+          "Density": 0.1,
+          "Jitter": 0.3
+        },
+        "Threshold": [
+          0.8,
+          1
+        ]
+      },
+      "Density": 0.35
+    },
+    {
+      "Biome": "Custom_Tropical_Cities",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Pot",
+          "SeedIndex": 0,
+          "Weight": 0.6
+        },
+        {
+          "Block": "Deco_Pot_Clay_Broken",
+          "SeedIndex": 1,
+          "Weight": 0.35
+        },
+        {
+          "Block": "Furniture_Crude_Chest_Small",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "CELL",
+          "Seed": "Oceans-City-Buildings-Small",
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Scale": 0.07,
+          "Density": 0.1,
+          "Jitter": 0.3
+        },
+        "Threshold": [
+          0.8,
+          1
+        ]
+      },
+      "Density": 0.35
+    }
+  ]
+}

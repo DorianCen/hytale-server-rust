@@ -1,0 +1,31 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Magic_Ruins.Stage_2.Corridors.L_Corner_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Stage_2_Rooms_Hub_001",
+        "Stage_2_Rooms_Hub_002",
+        "Stage_2_Rooms_Hub_003",
+        "Stage_2_Rooms_Hub_004"
+      ],
+      "Offset": [
+        0,
+        0,
+        1
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Magic_Ruins.C_Large.Corner.*"
+  ],
+  "Mask": "Protect_Empty_For_Rock_Quartzite",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Magic_Ruins"
+}

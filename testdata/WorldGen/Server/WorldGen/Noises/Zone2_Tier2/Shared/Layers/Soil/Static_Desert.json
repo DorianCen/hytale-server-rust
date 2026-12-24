@@ -1,0 +1,27 @@
+{
+  "Type": "MULTIPLY",
+  "Noise": [
+    {
+      "Type": "CELL",
+      "Seed": "Drylands-Pattern-Desert-Cactus",
+      "CellMode": "DISTANCE",
+      "DistanceRange": 60.0,
+      "Formula": "INVERTED",
+      "Density": [
+        0,
+        0.5
+      ],
+      "Scale": 0.02,
+      "Jitter": 0.5
+    },
+    {
+      "Type": "SIMPLEX",
+      "Formula": "NORMAL",
+      "Octaves": 3,
+      "Persistence": 0.8,
+      "Scale": 0.04,
+      "Normalize": 0.6
+    }
+  ],
+  "Normalize": 0.2
+}

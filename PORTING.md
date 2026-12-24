@@ -15,10 +15,11 @@ checkout selected by `HYTALE_JAVA_SOURCE` (default: the archived
 build 258; build 299 checkout: `~/Projects/hytale-shared-source`, commit
 `57ef9e20b`, 2026-12-14):
 
-The current protocol fixtures/generated Rust and non-worldgen asset/gameplay
-goldens are from build 299 (`57ef9e20b`, installed build-299 `Assets/`);
-the archived checkout remains the reference for the folder-worldgen goldens
-until T82.
+The current protocol fixtures/generated Rust, non-worldgen asset/gameplay
+goldens and build-299 worldgen goldens (`zoom`, `climate`, `loader`, `chunks`,
+render PNGs) are from build 299 (`57ef9e20b`, installed build-299 `Assets/`);
+the archived checkout remains the reference only for the explicitly versioned
+legacy folder fixture and its goldens under `testdata/legacy/build258/`.
 
 ```text
 <java-source>/HytaleServer/
@@ -47,13 +48,19 @@ schemas in the archived baseline, 131 in build 299). Build 299 replaces
 in `crates/worldgen-hytale/src/assets/` (`WorldGenAssets`): store keys are file
 stems, `Parent` resolves per store (with Java's same-key `SeedName` overlay
 rule), membership/reference diagnostics match the Java `WG-*` vocabulary, and
-PNG mask resources resolve under `Server/WorldGen/MaskImages`. The legacy
-folder loader (`ChunkGeneratorJsonLoader` / `HytaleWorldGenProvider` over
-`testdata/Default`) is an explicit fixture mode only; T82 ports the
-asset-backed chunk-generation runtime and worldgen goldens. `WorldGenProviderConfig`
-selects `HytaleAssets` (`Config`, default `"Default"`), legacy `Hytale`
-(`Name -> Config`, retired `Version`/`Path` ignored), `Flat`, `Void`, `Dummy`
-and `CubicTest`; an omitted `Type` defaults to `HytaleAssets`. Content is
+PNG mask resources resolve under `Server/WorldGen/MaskImages`. T82 adds the
+asset-backed runtime (`build_world_generator`, `HytaleAssetsWorldGenProvider`
+staged candidate build/install/rollback and reload coordination), the build-299
+runtime deltas (cave surface height tracking, generator work binding/prefab
+cache, `BlockPopulator` static-layer fix, default spawn-provider fallback) and
+the cubic boundary providers (Flat/Void/Dummy/CubicTest section generation and
+surface-top prediction). The legacy folder loader (`ChunkGeneratorJsonLoader` /
+`HytaleWorldGenProvider` over `testdata/legacy/build258/Default`) is an explicit
+fixture mode only; the small build-299 fixture is `testdata/WorldGen/`.
+`WorldGenProviderConfig` selects `HytaleAssets` (`Config`, default `"Default"`),
+legacy `Hytale` (`Name -> Config`, retired `Version`/`Path` ignored), `Flat`,
+`Void`, `Dummy` and `CubicTest`; an omitted `Type` defaults to
+`HytaleAssets`. Content is
 under `Assets/` (git-ignored, several GB); the deterministic build-299 pack
 staging workflow is `tools/build-asset-pack.py` -> `target/assets-build299/`
 (T78).

@@ -1,0 +1,130 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 21,
+      "ConvertedPin": true,
+      "SeedIndex": 21,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Red",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Wastes"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          38,
+          50
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Deep",
+      "Density": 0.02
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 22,
+      "ConvertedPin": true,
+      "SeedIndex": 22,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Red",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Wastes"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          38,
+          50
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Deep",
+      "Density": 0.02
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 21,
+      "ConvertedPin": true,
+      "SeedIndex": 21,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Red",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Wastes"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.35
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          31,
+          32,
+          38,
+          50
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Grass_Deep",
+      "Density": 0.02
+    }
+  ]
+}

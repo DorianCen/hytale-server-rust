@@ -1,0 +1,11 @@
+{
+  "Blocks": [
+    {
+      "Block": "Rock_Slate"
+    },
+    {
+      "Block": "Rock_Volcanic"
+    }
+  ],
+  "Type": "Blocks"
+}

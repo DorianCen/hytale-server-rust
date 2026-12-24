@@ -7,6 +7,7 @@ pub mod column;
 pub mod generation;
 pub mod packet;
 pub mod palette;
+pub mod providers;
 pub mod section;
 pub mod storage;
 pub mod stream;
@@ -23,6 +24,12 @@ pub use generation::{
 pub use palette::{
     ByteKey, KeyCodec, NameLookup, NamedKey, Palette, PaletteEntry, PaletteError, PaletteType,
     SetResult, ShortKey, BLOCK_COUNT, BYTE_MAX_SIZE, HALF_BYTE_MAX_SIZE, SHORT_MAX_SIZE,
+};
+pub use providers::{
+    generate_column_with_sections, generate_cubic_column, generate_legacy_column, parse_color_argb,
+    CubicTestWorldGenProvider, CubicWorldGenExt, DummyWorldGenProvider, FlatLayer,
+    FlatWorldGenProvider, ProviderLoadError, VoidWorldGenProvider, DEFAULT_TINT_ARGB,
+    UNKNOWN_BLOCK_ID,
 };
 pub use section::{
     BlockSection, BlockSectionPacket, EnvironmentSection, FluidSection, LightData,

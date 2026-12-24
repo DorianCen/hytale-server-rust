@@ -1,0 +1,45 @@
+{
+  "Name": "Treasure",
+  "SeedName": "Treasure",
+  "Entry": "Zone1_TreasurePlacement",
+  "EntryPoints": {
+    "$Comment": "Horizontal Density",
+    "Seed": "Caves-Treasure",
+    "Scale": 0.01,
+    "Density": [
+      0,
+      1
+    ],
+    "Jitter": 0.5
+  },
+  "Pitch": 0,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "FixedEntryHeight": 0,
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone1_Tier1",
+      "Order": 14,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone1_Tier2",
+      "Order": 14,
+      "ConvertedPin": true
+    },
+    {
+      "CaveConfig": "Zone1_Tier3",
+      "Order": 14,
+      "ConvertedPin": true
+    }
+  ]
+}

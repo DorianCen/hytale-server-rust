@@ -1,0 +1,46 @@
+{
+  "Default": [
+    {
+      "Block": "Empty"
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Plant_Bush"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Empty"
+        },
+        {
+          "Block": "Plant_Grass_Dry"
+        },
+        {
+          "Block": "Plant_Grass_Dry_Tall"
+        },
+        {
+          "Block": "Plant_Grass_Arid"
+        },
+        {
+          "Block": "Plant_Grass_Arid_Tall"
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Common_Brown"
+        },
+        {
+          "Block": "Plant_Flower_Common_Blue"
+        },
+        {
+          "Block": "Plant_Flower_Common_Purple"
+        },
+        {
+          "Block": "Plant_Flower_Common_Cyan"
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

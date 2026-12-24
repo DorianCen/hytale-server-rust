@@ -1,0 +1,50 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Magic_Ruins.Stage_2.Rooms.Hall_002",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "L_Straight_Long_004",
+        "L_Straight_Medium_002"
+      ],
+      "Offset": [
+        9,
+        0,
+        -8
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Stage_2_Corridors_S_Straight_Long_001",
+        "Stage_2_Corridors_S_Straight_Short_005",
+        "Stage_2_Corridors_S_Straight_Medium_003",
+        "Stage_2_Corridors_S_Straight_Long_003",
+        "Stage_2_Corridors_S_Straight_Medium_002",
+        "Stage_2_Rooms_End_Small_001",
+        "Stage_2_Corridors_S_Straight_Long_002"
+      ],
+      "Offset": [
+        -18,
+        2,
+        -23
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Magic_Ruins.Rooms.Hall.*"
+  ],
+  "Mask": "Protect_Empty_For_Rock_Quartzite",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Magic_Ruins"
+}

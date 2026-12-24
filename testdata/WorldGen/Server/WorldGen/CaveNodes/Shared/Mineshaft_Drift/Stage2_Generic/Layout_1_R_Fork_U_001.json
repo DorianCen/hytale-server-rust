@@ -1,0 +1,49 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft_Drift.Stage2_Generic.Layout_1.R_Fork_U_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "C_Corner_004"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        11,
+        0,
+        27
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Stage 3",
+      "SeedIndex": 1,
+      "Node": [
+        "Stage3_Generic_Entrance_001"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        -6,
+        3,
+        5
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 0.2
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft_Drift.Stage2_Generic.R_Fork_U.*"
+  ],
+  "Mask": "Protect_Empty_For_Rock_Stone",
+  "MaskCacheKey": "Zones.Masks.Zone1.Mineshaft_Drift"
+}

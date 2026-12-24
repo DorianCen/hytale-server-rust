@@ -1,0 +1,9 @@
+{
+  "Type": "OLD_SIMPLEX",
+  "Seed": "this_is_a_seed",
+  "FractalMode": "OLDSCHOOL",
+  "Formula": "INVERTED_RIDGED_SQRT",
+  "Octaves": 3,
+  "Persistence": 0.3,
+  "Scale": 0.04
+}

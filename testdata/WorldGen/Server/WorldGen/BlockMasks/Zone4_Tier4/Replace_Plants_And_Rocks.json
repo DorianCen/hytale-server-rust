@@ -1,0 +1,65 @@
+{
+  "Default": [
+    {
+      "Block": "Rock_Stone"
+    },
+    {
+      "Block": "Rock_Basalt"
+    },
+    {
+      "Block": "Rock_Volcanic"
+    },
+    {
+      "Block": "Rock_Quartzite"
+    },
+    {
+      "Block": "Soil_Grass_Deep"
+    },
+    {
+      "Block": "Soil_Dirt"
+    },
+    {
+      "Block": "Plant_Grass_Jungle_Tall"
+    },
+    {
+      "Block": "Plant_Grass_Jungle"
+    },
+    {
+      "Block": "Plant_Grass_Jungle"
+    },
+    {
+      "Block": "Plant_Grass_Jungle_Short"
+    },
+    {
+      "Block": "Plant_Grass_Jungle_Short"
+    },
+    {
+      "Block": "Plant_Moss_Rug_Lime"
+    },
+    {
+      "Block": "Plant_Leaves_Jungle_Floor"
+    },
+    {
+      "Block": "Plant_Bush_Arid_Palm"
+    },
+    {
+      "Block": "Plant_Flower_Common_Pink"
+    },
+    {
+      "Block": "Plant_Flower_Bushy_Cyan"
+    },
+    {
+      "Block": "Plant_Bush_Jungle"
+    },
+    {
+      "Block": "Plant_Crop_Mushroom_Flatcap_Green"
+    },
+    {
+      "Block": "Plant_Flower_Tall_Cyan2"
+    },
+    {
+      "Block": "Soil_Gravel"
+    }
+  ],
+  "Type": "Replacement"
+}

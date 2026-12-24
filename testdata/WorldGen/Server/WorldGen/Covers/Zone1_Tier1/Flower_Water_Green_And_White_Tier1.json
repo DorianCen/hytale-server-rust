@@ -1,0 +1,100 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Water_Green",
+          "SeedIndex": 0,
+          "Weight": 0.925
+        },
+        {
+          "Block": "Plant_Flower_Water_White",
+          "SeedIndex": 1,
+          "Weight": 0.075
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Plains_Birch"
+          ]
+        },
+        "Threshold": [
+          0.753,
+          1
+        ]
+      },
+      "Density": 0.1,
+      "OnWater": true
+    },
+    {
+      "Biome": "Custom_Plains_Birch_Kweebec",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Water_Green",
+          "SeedIndex": 0,
+          "Weight": 0.925
+        },
+        {
+          "Block": "Plant_Flower_Water_White",
+          "SeedIndex": 1,
+          "Weight": 0.075
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Plains_Birch"
+          ]
+        },
+        "Threshold": [
+          0.753,
+          1
+        ]
+      },
+      "Density": 0.1,
+      "OnWater": true
+    },
+    {
+      "Biome": "Custom_Plains_Birch_Trork",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Water_Green",
+          "SeedIndex": 0,
+          "Weight": 0.925
+        },
+        {
+          "Block": "Plant_Flower_Water_White",
+          "SeedIndex": 1,
+          "Weight": 0.075
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Plains_Birch"
+          ]
+        },
+        "Threshold": [
+          0.753,
+          1
+        ]
+      },
+      "Density": 0.1,
+      "OnWater": true
+    }
+  ]
+}

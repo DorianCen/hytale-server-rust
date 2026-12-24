@@ -239,10 +239,11 @@ impl ChunkGeneratorJsonLoader {
         .load();
         zone_pattern_loader.set_zones(zones);
 
-        crate::chunk::chunk_generator::ChunkGenerator::new_with_registries(
+        crate::chunk::chunk_generator::ChunkGenerator::new_with_prefab_loader(
             zone_pattern_loader.load(),
             Some(override_data_folder),
             Some(registries),
+            Rc::clone(&prefab_loader),
         )
     }
 
@@ -508,7 +509,7 @@ mod tests {
 
     fn default_root() -> PathBuf {
         PathBuf::from(format!(
-            "{}/../../testdata/Default",
+            "{}/../../testdata/legacy/build258/Default",
             env!("CARGO_MANIFEST_DIR")
         ))
     }

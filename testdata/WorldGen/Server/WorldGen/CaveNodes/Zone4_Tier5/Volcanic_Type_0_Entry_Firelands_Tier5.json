@@ -1,0 +1,53 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Volcanic.Type_0.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Volcanic_Type_0_Straight1_Firelands_Tier5"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        20
+      ],
+      "PitchSet": [
+        97
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Volcanic_Type_0_Straight1_Firelands_Tier5"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        20
+      ],
+      "PitchSet": [
+        97
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 0.5
+    }
+  ],
+  "Radius": [
+    2,
+    3
+  ],
+  "Length": [
+    0
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Volcanic2.Entry",
+  "Children": [
+    {
+      "$Comment": "Ice",
+      "SeedIndex": 0,
+      "Node": [
+        "Volcanic2_Type_1_Entry_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Ruin",
+      "SeedIndex": 1,
+      "Node": [
+        "Volcanic2_Type_2_Entry_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

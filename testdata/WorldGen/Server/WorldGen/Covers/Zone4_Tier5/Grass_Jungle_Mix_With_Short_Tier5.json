@@ -1,0 +1,100 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Ash",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Jungle_Short",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Grass_Jungle",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Desert"
+          ]
+        },
+        "Threshold": [
+          0.4,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_Grass_Before_Deep",
+      "Density": 0.85
+    },
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Jungle_Short",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Grass_Jungle",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Desert"
+          ]
+        },
+        "Threshold": [
+          0.4,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_Grass_Before_Deep",
+      "Density": 0.85
+    },
+    {
+      "Biome": "Custom_Town_Desert_Ash",
+      "Order": 11,
+      "ConvertedPin": true,
+      "SeedIndex": 11,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Jungle_Short",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Grass_Jungle",
+          "SeedIndex": 1,
+          "Weight": 0.5
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Desert"
+          ]
+        },
+        "Threshold": [
+          0.4,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_Grass_Before_Deep",
+      "Density": 0.85
+    }
+  ]
+}

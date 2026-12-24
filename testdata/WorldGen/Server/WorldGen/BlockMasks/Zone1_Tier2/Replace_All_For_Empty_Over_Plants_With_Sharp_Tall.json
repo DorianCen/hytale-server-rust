@@ -1,0 +1,62 @@
+{
+  "Default": [
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Empty"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Plant_Bush_Green"
+        },
+        {
+          "Block": "Plant_Bush"
+        },
+        {
+          "Block": "*Plant_Crop_Berry_Block_State_Definitions_StageFinal"
+        },
+        {
+          "Block": "Plant_Reeds_Marsh"
+        },
+        {
+          "Block": "Plant_Fern_Winter"
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Green"
+        },
+        {
+          "Block": "Plant_Grass_Sharp"
+        },
+        {
+          "Block": "Plant_Grass_Sharp_Tall"
+        },
+        {
+          "Block": "Plant_Fern"
+        },
+        {
+          "Block": "Plant_Crop_Health1"
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Stone"
+        }
+      ],
+      "Rule": [
+        {
+          "Replace": false,
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

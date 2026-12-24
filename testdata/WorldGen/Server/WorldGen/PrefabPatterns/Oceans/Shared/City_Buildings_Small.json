@@ -1,0 +1,119 @@
+{
+  "GridGenerator": {
+    "Seed": "Oceans-City-Buildings-Small",
+    "Scale": 0.07,
+    "Density": 0.4,
+    "Jitter": 0
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MULTIPLY",
+      "Noise": [
+        {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Formula": "INVERTED",
+          "Density": [
+            0,
+            0.25
+          ],
+          "Jitter": 0.5,
+          "DistanceRange": 2.0,
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Normalize": 0.6
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Oceans-City",
+          "Jitter": 0.5,
+          "DistanceRange": 2.0,
+          "CellMode": "DISTANCE",
+          "Scale": 0.003,
+          "Normalize": 0.15
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "Oceans-City-Roads-Large",
+          "Distance2Mode": "DIV",
+          "Formula": "INVERTED_SQUARED",
+          "Jitter": 0.75,
+          "Normalize": 0.3,
+          "Scale": 0.008
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Oceans-City-Buildings-Small",
+          "CellMode": "DISTANCE",
+          "DistanceRange": 3.0,
+          "Offset": 7,
+          "Scale": 0.035,
+          "Density": 0.5,
+          "Jitter": 0,
+          "Normalize": 0.8
+        }
+      ]
+    },
+    "Threshold": [
+      0.5,
+      1
+    ]
+  },
+  "Mask": "Replace_All_For_Sandstone_Rocks_And_Goldenwood",
+  "Biomes": [
+    {
+      "Biome": "Custom_Cold_Cities",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.City_Oceans.Buildings_Small.Coral.*",
+          "Weight": 30
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.City_Oceans.Buildings_Small.Normal.*",
+          "Weight": 70
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Tempreate_Cities",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.City_Oceans.Buildings_Small.Coral.*",
+          "Weight": 30
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.City_Oceans.Buildings_Small.Normal.*",
+          "Weight": 70
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Tropical_Cities",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Encounter.City_Oceans.Buildings_Small.Coral.*",
+          "Weight": 30
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Monuments.Encounter.City_Oceans.Buildings_Small.Normal.*",
+          "Weight": 70
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Red",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 0,
+          "Weight": 30
+        },
+        {
+          "Block": "Plant_Flower_Common_Blue2",
+          "SeedIndex": 1,
+          "Weight": 40
+        },
+        {
+          "Block": "Rubble_Sandstone_Red",
+          "SeedIndex": 2,
+          "Weight": 20
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Drylands-Layers-Gravel",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 2,
+          "Persistence": 0.8,
+          "Scale": 0.03
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand_Red",
+      "Density": 0.15
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Red",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Arid",
+          "SeedIndex": 0,
+          "Weight": 30
+        },
+        {
+          "Block": "Plant_Flower_Common_Blue2",
+          "SeedIndex": 1,
+          "Weight": 40
+        },
+        {
+          "Block": "Rubble_Sandstone_Red",
+          "SeedIndex": 2,
+          "Weight": 20
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Drylands-Layers-Gravel",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 2,
+          "Persistence": 0.8,
+          "Scale": 0.03
+        },
+        "Threshold": [
+          0,
+          0.23
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand_Red",
+      "Density": 0.15
+    }
+  ]
+}

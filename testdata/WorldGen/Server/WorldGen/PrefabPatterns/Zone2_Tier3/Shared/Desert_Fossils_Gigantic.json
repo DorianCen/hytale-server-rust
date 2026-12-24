@@ -1,0 +1,73 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Pattern-Desert-Bones",
+    "Scale": 0.013,
+    "Density": [
+      0.24,
+      0.3
+    ],
+    "Jitter": 1
+  },
+  "Mask": "Replace_All_For_Bone_Deco_And_Empty_Over_Empty",
+  "Displacement": [
+    0,
+    -6
+  ],
+  "FitHeightmap": true,
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Barren",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Fossils.Gigantic.*",
+          "Weight": 0.4
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Fossils.Gigantic_Health.*",
+          "Weight": 0.6
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Mushroom",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Fossils.Gigantic.*",
+          "Weight": 0.4
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Fossils.Gigantic_Health.*",
+          "Weight": 0.6
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Desert_Mushroom_Foot",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Fossils.Gigantic.*",
+          "Weight": 0.4
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Fossils.Gigantic_Health.*",
+          "Weight": 0.6
+        }
+      ]
+    }
+  ]
+}

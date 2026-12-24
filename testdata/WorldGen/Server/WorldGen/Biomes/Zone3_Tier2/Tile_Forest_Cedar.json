@@ -1,0 +1,242 @@
+{
+  "Type": "Tile",
+  "SeedName": "Forest_Cedar",
+  "Zones": [
+    {
+      "Zone": "Zone3_Tier2",
+      "Order": 0,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "CELL",
+          "Seed": "Grasslands-Base",
+          "Scale": 0.025,
+          "CellMode": "DISTANCE",
+          "Jitter": 0.6,
+          "Density": [
+            0,
+            0.05
+          ]
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Grasslands-Base-2",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.6,
+          "Scale": 0.03
+        }
+      ],
+      "Factors": [
+        0.5,
+        0.5
+      ]
+    },
+    "Keys": [
+      0.4,
+      0.5,
+      0.55
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            117,
+            134,
+            134
+          ],
+          "Values": [
+            1,
+            0.9,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            117,
+            135,
+            135,
+            142
+          ],
+          "Values": [
+            1,
+            0.9,
+            0.77,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 2,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            117,
+            118,
+            127,
+            136,
+            150
+          ],
+          "Values": [
+            1,
+            0.95,
+            0.89,
+            0.77,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Shale"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "886E35",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "87733F",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Biome1_Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone3_Forests",
+          "Weight": 1
+        }
+      ]
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone3_Encounters"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Undead_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Name": "Env_Zone3_Outlander_Village"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MIN",
+            "Noise": [
+              "Faction_Outlanders_Environments"
+            ]
+          },
+          "Threshold": [
+            0.6,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "SUM",
+    "Noise": [
+      {
+        "Type": "MIN",
+        "Noise": [
+          "River"
+        ],
+        "Formula": "INVERTED_RIDGED"
+      },
+      {
+        "Type": "MIN",
+        "Noise": [
+          "Base"
+        ],
+        "Formula": "INVERTED",
+        "Normalize": [
+          0.5,
+          0.8
+        ]
+      },
+      {
+        "Type": "CELL",
+        "Seed": "Grasslands-Base",
+        "Formula": "SQRT",
+        "Scale": 0.025,
+        "CellMode": "DISTANCE",
+        "Jitter": 0.6
+      },
+      {
+        "Type": "CELL",
+        "Seed": "Grasslands-Base",
+        "Formula": "SQRT",
+        "Scale": 0.011,
+        "CellMode": "DISTANCE",
+        "Jitter": 0.6
+      }
+    ],
+    "Factors": [
+      0.75,
+      0.08,
+      0.06,
+      0.06
+    ]
+  },
+  "MapColor": "#915d37",
+  "Weight": 50,
+  "SizeModifier": 0.6
+}

@@ -1,0 +1,54 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Wastes_Geysers",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Red",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        }
+      ],
+      "Parent": "Match_Soil_Dirt_Burnt",
+      "Density": 0.015
+    },
+    {
+      "Biome": "Custom_Wastes_Geysers_Village",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Bush_Dead_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.5
+        },
+        {
+          "Block": "Plant_Bush_Dead_Twisted",
+          "SeedIndex": 1,
+          "Weight": 0.4
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Red",
+          "SeedIndex": 2,
+          "Weight": 0.1
+        }
+      ],
+      "Parent": "Match_Soil_Dirt_Burnt",
+      "Density": 0.015
+    }
+  ]
+}

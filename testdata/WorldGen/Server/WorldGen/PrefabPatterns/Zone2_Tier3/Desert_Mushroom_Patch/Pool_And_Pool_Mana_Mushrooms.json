@@ -1,0 +1,87 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Mushroom-Rocks",
+    "Scale": 0.0284,
+    "Density": [
+      0,
+      0.85
+    ],
+    "Jitter": 0.7
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      120,
+      130,
+      135,
+      136
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Drylands-Base",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.002
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Drylands-Base-2",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 4,
+          "Persistence": 0.9,
+          "Scale": 0.004
+        },
+        {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Drylands-Base-3",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "INVERTED",
+          "Octaves": 5,
+          "Persistence": 0.7,
+          "Scale": 0.011
+        }
+      ],
+      "Factors": [
+        0.5,
+        0.25,
+        0.25
+      ]
+    },
+    "Threshold": [
+      0,
+      0.3185
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Desert_Mushroom_Patch",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Mushrooms.Pool.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Mushrooms.Pool_Mana.*"
+        }
+      ]
+    }
+  ]
+}

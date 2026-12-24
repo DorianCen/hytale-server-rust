@@ -1,0 +1,29 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Cave.Cave_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Entrance_001_Drylands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        1,
+        -13,
+        -16
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Dry.Cave.Cave_001.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

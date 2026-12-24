@@ -1,0 +1,91 @@
+{
+  "Type": "Custom",
+  "SeedName": "Mountain_Zone3_Tier2",
+  "Zones": [
+    {
+      "Zone": "Zone3_Tier2",
+      "Order": 9,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      117,
+      275
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Shale"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "487E4D",
+          "Weight": 50
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "36763C",
+          "Weight": 50
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Biome1_Tint",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 3,
+        "Persistence": 0.5,
+        "Scale": 0.08
+      }
+    },
+    "Entries": []
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone3_Mountains",
+          "Weight": 1
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": "Mountain_Snowlands",
+  "MapColor": "#396631",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        "Mountain_Snowlands"
+      ]
+    },
+    "Threshold": [
+      0,
+      0.9
+    ],
+    "BiomeMask": [
+      "Forest_Cedar_Mixed",
+      "Forest_Cedar",
+      "Plains_Frozen",
+      "Plains_Tundra"
+    ],
+    "Priority": 10
+  }
+}

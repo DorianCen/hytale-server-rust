@@ -1,0 +1,32 @@
+{
+  "Default": [
+    {
+      "Block": "Empty",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Spiral_Branch_Long",
+      "Replace": false
+    },
+    {
+      "Block": "Plant_Leaves_Spiral",
+      "Replace": false
+    },
+    {
+      "Block": "Plant_Fruit_Spiral",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Spiral_Trunk",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Spiral_Trunk_Full",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    }
+  ],
+  "Type": "Replacement"
+}

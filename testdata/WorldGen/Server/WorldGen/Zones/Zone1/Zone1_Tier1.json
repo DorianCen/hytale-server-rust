@@ -1,0 +1,83 @@
+{
+  "SeedName": "Zone1_Tier1",
+  "Worlds": [
+    {
+      "World": "Default",
+      "Order": 5,
+      "ConvertedPin": true,
+      "Colors": [
+        {
+          "Color": "#78ff27",
+          "Rank": 0,
+          "ConvertedPin": true
+        },
+        {
+          "Color": "#ffffff",
+          "Rank": 1,
+          "ConvertedPin": true
+        }
+      ],
+      "UniqueZones": []
+    },
+    {
+      "World": "Instance_Default_Old",
+      "Order": 5,
+      "ConvertedPin": true,
+      "Colors": [
+        {
+          "Color": "#78ff27",
+          "Rank": 0,
+          "ConvertedPin": true
+        },
+        {
+          "Color": "#ffffff",
+          "Rank": 1,
+          "ConvertedPin": true
+        }
+      ],
+      "UniqueZones": []
+    }
+  ],
+  "CaveConfig": "Zone1_Tier1",
+  "BiomeGenerator": {
+    "GridGenerator": {
+      "Seed": "Grasslands-Biomes-Distrobution",
+      "Scale": 0.006,
+      "Randomizer": {
+        "Generators": [
+          {
+            "SeedIndex": 0,
+            "Noise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Base-Randomizer-1",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.005
+            },
+            "Amplitude": 75
+          },
+          {
+            "SeedIndex": 1,
+            "Noise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Base-Randomizer-2",
+              "Octaves": 4,
+              "Persistence": 0.5,
+              "Scale": 0.01
+            },
+            "Amplitude": 30
+          }
+        ]
+      }
+    }
+  },
+  "Discovery": {
+    "ZoneName": "Emerald_Wilds",
+    "Display": true,
+    "SoundEventId": "SFX_Discovery_Z1_Medium",
+    "Major": true,
+    "Duration": 4.0,
+    "FadeInDuration": 1.5,
+    "FadeOutDuration": 1.5
+  }
+}

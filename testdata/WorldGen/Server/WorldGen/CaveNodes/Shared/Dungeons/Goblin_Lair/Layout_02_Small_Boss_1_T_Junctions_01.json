@@ -1,0 +1,48 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Goblin_Lair.Nodes_Goblin.Stage_2.Layout_02_Small_BossLocation_1.T_Junctions.T_01",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Small_Offshoots",
+        "Large_Offshoots"
+      ],
+      "Weights": [
+        5,
+        1
+      ],
+      "Offset": [
+        -14,
+        0,
+        14
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Layout_02_Small_Boss_1_Corridors_Straight11_Stairs_01"
+      ],
+      "Offset": [
+        -14,
+        0,
+        -14
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Caves_Goblins",
+  "Prefab": [
+    "Dungeon.Goblin_Lair.Prefabs_Goblin.T-Junction.*"
+  ],
+  "Mask": "Replace_All_For_SpiderWeb_Deco",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Goblin_Lair"
+}

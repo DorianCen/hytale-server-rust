@@ -1,0 +1,10 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Shaft.Elevator.Elevator_0.Elevator_009",
+  "Children": [],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Shaft.Elevator.Elevator_0.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

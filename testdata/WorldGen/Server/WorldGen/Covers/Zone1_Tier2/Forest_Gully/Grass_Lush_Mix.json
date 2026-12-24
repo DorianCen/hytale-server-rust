@@ -1,0 +1,37 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Gully",
+      "Order": 14,
+      "ConvertedPin": true,
+      "SeedIndex": 14,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Sharp_Short",
+          "SeedIndex": 0,
+          "Weight": 30,
+          "Offset": 0
+        },
+        {
+          "Block": "Plant_Grass_Lush",
+          "SeedIndex": 1,
+          "Weight": 70,
+          "Offset": 0
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Deep",
+      "Density": 0.1
+    }
+  ]
+}

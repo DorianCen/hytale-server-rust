@@ -1,0 +1,27 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Pattern-Desert-Rock-Cactus",
+    "Scale": 0.02,
+    "Density": [
+      0.15,
+      0.3
+    ],
+    "Jitter": 0.5
+  },
+  "ParentBlocks": "Match_Soils_With_Sand_White",
+  "Mask": "Replace_Plants_And_Empty_With_Bramble_Dry_Twisted",
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Rock",
+      "Order": 12,
+      "ConvertedPin": true,
+      "SeedIndex": 12,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Dry_Dead.*"
+        }
+      ]
+    }
+  ]
+}

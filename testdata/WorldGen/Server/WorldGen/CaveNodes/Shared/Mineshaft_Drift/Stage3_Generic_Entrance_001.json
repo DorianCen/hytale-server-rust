@@ -1,0 +1,29 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft_Drift.Stage3_Generic.Entrance_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Cavern_001"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        1,
+        -26,
+        -33
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft_Drift.Stage3_Generic.Entrance.*"
+  ],
+  "Mask": "Replace_All_For_Rock_Stone"
+}

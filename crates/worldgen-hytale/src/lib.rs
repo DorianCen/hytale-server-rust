@@ -43,6 +43,7 @@ pub mod world_gen;
 pub mod world_gen_config;
 pub mod world_gen_provider;
 pub mod world_gen_provider_config;
+pub mod world_gen_reload;
 pub mod zone;
 pub mod zoom;
 

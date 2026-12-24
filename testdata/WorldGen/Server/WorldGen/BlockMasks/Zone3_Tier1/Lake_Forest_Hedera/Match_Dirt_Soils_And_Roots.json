@@ -1,0 +1,14 @@
+{
+  "Blocks": [
+    {
+      "Block": "Soil_Dirt_Cold"
+    },
+    {
+      "Block": "Soil_Dirt_Poisoned"
+    },
+    {
+      "Block": "Soil_Roots_Poisoned"
+    }
+  ],
+  "Type": "Blocks"
+}

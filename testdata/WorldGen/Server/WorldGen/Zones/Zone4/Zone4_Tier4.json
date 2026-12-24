@@ -1,0 +1,74 @@
+{
+  "SeedName": "Zone4_Tier4",
+  "Worlds": [
+    {
+      "World": "Default",
+      "Order": 26,
+      "ConvertedPin": true,
+      "Colors": [
+        {
+          "Color": "#f36363",
+          "Rank": 0,
+          "ConvertedPin": true
+        },
+        {
+          "Color": "#ffffff",
+          "Rank": 10,
+          "ConvertedPin": true
+        }
+      ],
+      "UniqueZones": []
+    },
+    {
+      "World": "Instance_Default_Old",
+      "Order": 26,
+      "ConvertedPin": true,
+      "Colors": [
+        {
+          "Color": "#f36363",
+          "Rank": 0,
+          "ConvertedPin": true
+        },
+        {
+          "Color": "#ffffff",
+          "Rank": 10,
+          "ConvertedPin": true
+        }
+      ],
+      "UniqueZones": []
+    }
+  ],
+  "CaveConfig": "Zone4_Tier4",
+  "BiomeGenerator": {
+    "GridGenerator": {
+      "Seed": "Firelands_Biomes_Pattern",
+      "Scale": 0.003,
+      "DistanceMode": "NATURAL",
+      "Jitter": 0.711,
+      "Randomizer": {
+        "Generators": [
+          {
+            "SeedIndex": 0,
+            "Noise": {
+              "Type": "SIMPLEX",
+              "Seed": "Firelands-Hills",
+              "Octaves": 4,
+              "Persistence": 0.3,
+              "Scale": 0.008
+            },
+            "Amplitude": 30
+          }
+        ]
+      }
+    }
+  },
+  "Discovery": {
+    "ZoneName": "Devastated_Lands",
+    "Display": true,
+    "SoundEventId": "SFX_Discovery_Z4_Medium",
+    "Major": true,
+    "Duration": 4.0,
+    "FadeInDuration": 1.5,
+    "FadeOutDuration": 1.5
+  }
+}

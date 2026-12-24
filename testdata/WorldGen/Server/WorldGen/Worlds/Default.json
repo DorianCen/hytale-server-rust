@@ -1,0 +1,36 @@
+{
+  "Width": 1,
+  "Height": 1,
+  "OffsetX": 0,
+  "OffsetY": 0,
+  "Randomizer": {
+    "Generators": []
+  },
+  "Masks": [
+    {
+      "Weight": 1.0,
+      "Mask": {
+        "Type": "ClimateMask",
+        "Asset": "Continents"
+      }
+    }
+  ],
+  "ZonePattern": {
+    "Scale": 0.0008,
+    "Jitter": 0.9,
+    "Randomizer": {
+      "Generators": [
+        {
+          "SeedIndex": 0,
+          "Noise": {
+            "Type": "OLD_SIMPLEX",
+            "Octaves": 3,
+            "Persistence": 0.5,
+            "Scale": 0.008
+          },
+          "Amplitude": 100
+        }
+      ]
+    }
+  }
+}

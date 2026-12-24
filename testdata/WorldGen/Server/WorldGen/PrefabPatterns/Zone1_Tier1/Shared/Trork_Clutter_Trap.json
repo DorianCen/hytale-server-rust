@@ -1,0 +1,57 @@
+{
+  "GridGenerator": {
+    "Seed": "Trork-Clutter-Lumber",
+    "Scale": 0.087,
+    "Density": [
+      0.29,
+      0.43
+    ],
+    "Jitter": 0.7
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "CELL",
+      "Seed": "Trork-Clutter-Lumber-Mask",
+      "CellMode": "DISTANCE",
+      "Formula": "INVERTED",
+      "DistanceRange": [
+        11,
+        13
+      ],
+      "Density": 0.54,
+      "Jitter": 0.55,
+      "Scale": 0.0045
+    },
+    "Threshold": [
+      0,
+      0.7
+    ]
+  },
+  "Mask": "Replace_All_For_Wood_And_Bone_Deco",
+  "Biomes": [
+    {
+      "Biome": "Custom_Forest_Birch_Trork",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Trork.Trap.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Forest_Flower_Trork",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Npc.Trork.Trap.*"
+        }
+      ]
+    }
+  ]
+}

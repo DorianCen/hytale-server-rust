@@ -1,0 +1,157 @@
+{
+  "$Comment": "Masking out layers from spawning on the top of mountains, so static layers won't get overwritten",
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "$Comment": "Base layer of dirt/ash around mountains",
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Burnt",
+            "Repeat": 10
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Layer_Bedrock_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.37
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Poisoned",
+            "Repeat": 3
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Ocean_Wastes"
+          ]
+        },
+        "Threshold": [
+          0.76,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Grass_Burnt"
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Burnt",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Grass_Bedrock_Dense"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.75
+        ]
+      }
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Burnt",
+            "Repeat": 3
+          }
+        ]
+      }
+    }
+  ],
+  "NoiseMask": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Firelands-Base",
+          "Formula": "INVERTED",
+          "Octaves": 3,
+          "Persistence": 0.4,
+          "Scale": 0.001
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "Lava_Cracks",
+          "DistanceMode": "NATURAL",
+          "DistanceRange": [
+            1,
+            3
+          ],
+          "Distance2Mode": "DIV",
+          "Formula": "INVERTED",
+          "Scale": 0.05,
+          "Normalize": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "Type": "DISTANCE",
+          "Seed": "4554845555",
+          "Distance2Mode": "DIV",
+          "Formula": "INVERTED_SQUARED",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.008
+        }
+      ],
+      "Factors": [
+        0.8,
+        0.05,
+        0.15
+      ]
+    },
+    "Threshold": [
+      0.3,
+      1
+    ]
+  },
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Forest_Swamp",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

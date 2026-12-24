@@ -1,0 +1,126 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon.Drop.Ends.4Way.4Way_001",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Drop_Rooms_End_001",
+        "Rooms_End_001",
+        "Drop_Rooms_Straight_001",
+        "Rooms_Straight_001",
+        "Dungeons_Hall_001",
+        "Basic_001"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -4,
+        -10,
+        12
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Back",
+      "SeedIndex": 1,
+      "Node": [
+        "JunctionRoom_B_001",
+        "JunctionRoom_B_002",
+        "JunctionRoom_B_003",
+        "JunctionRoom_B_004",
+        "JunctionRoom_B_005"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -4,
+        -10,
+        -8
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Left",
+      "SeedIndex": 2,
+      "Node": [
+        "Drop_Rooms_End_001",
+        "Rooms_End_001",
+        "Drop_Rooms_Straight_001",
+        "Rooms_Straight_001",
+        "Dungeons_Hall_001",
+        "Basic_001"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        8,
+        -10,
+        2
+      ],
+      "Rotation": [
+        "90"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Right",
+      "SeedIndex": 3,
+      "Node": [
+        "Drop_Rooms_End_001",
+        "Rooms_End_001",
+        "Drop_Rooms_Straight_001",
+        "Rooms_Straight_001",
+        "Dungeons_Hall_001",
+        "Basic_001"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -13,
+        -10,
+        2
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Sandstone.System_0.Drop.Ends.4Way.*"
+  ],
+  "Mask": "Replace_Soils_And_Ores",
+  "MaskCacheKey": "Zones.Zone2_Tier1.Cave.Dungeons.Dungeon.Mask"
+}

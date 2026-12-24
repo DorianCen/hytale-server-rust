@@ -1,0 +1,31 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon.Level_2.Stairs.Stair_002",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Room_Large_001_Grasslands_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        0,
+        -16,
+        1
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Stone.Level_2.Stairs.*"
+  ],
+  "Mask": "Protect_Empty_With_Anything",
+  "MaskCacheKey": "Zones.Zone1_Tier1.Cave.Dungeons.Dungeon.Mask"
+}

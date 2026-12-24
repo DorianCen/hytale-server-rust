@@ -1,0 +1,155 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Rock_Shale"
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "DISTANCE",
+              "Seed": "Snowlands-Ice",
+              "Jitter": 1,
+              "Distance2Mode": "DIV",
+              "Octaves": 2,
+              "Scale": 0.012
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Pattern_Monuments",
+              "CellMode": "DISTANCE",
+              "Formula": "INVERTED",
+              "Density": [
+                0.75,
+                0.8
+              ],
+              "Jitter": 0.75,
+              "Scale": 0.005
+            }
+          ],
+          "Factors": [
+            0.4,
+            0.6
+          ]
+        },
+        "Threshold": [
+          0.7,
+          0.75
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Pebbles_Frozen",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Bedrock_Dense_2"
+          ]
+        },
+        "Threshold": [
+          0.7,
+          0.79
+        ]
+      }
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Poisoned",
+            "Repeat": 2
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Forest_Hedera",
+              "CellMode": "DISTANCE",
+              "Formula": "INVERTED",
+              "Jitter": 0.7,
+              "Density": [
+                0.7,
+                1
+              ],
+              "Scale": 0.13
+            },
+            {
+              "Type": "SIMPLEX",
+              "Formula": "INVERTED_RIDGED_SQRT",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.1
+            }
+          ],
+          "Factors": [
+            0.45,
+            0.55
+          ]
+        },
+        "Threshold": [
+          0.6,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Soil_Dirt_Cold",
+            "Repeat": [
+              2,
+              3
+            ],
+            "RepeatNoise": {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "groundlayer",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.08
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Forest_Hedera",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

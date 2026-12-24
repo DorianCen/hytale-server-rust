@@ -1,0 +1,160 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Patter-Desert-Boulders",
+    "Scale": 0.056,
+    "Density": [
+      0,
+      0.42
+    ],
+    "Jitter": 0.5
+  },
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MAX",
+      "Noise": [
+        {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "desert_patches",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.05
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-River-Noise",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "RIDGED",
+              "Octaves": 4,
+              "Persistence": 0.4,
+              "Scale": 0.004
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Caves-Density-Surface",
+          "Scale": 0.01501,
+          "Jitter": 0.4001,
+          "DistanceRange": 6,
+          "Formula": "INVERTED",
+          "CellMode": "DISTANCE",
+          "Density": [
+            0.7501,
+            0.9999
+          ],
+          "Normalize": 0.4501
+        }
+      ]
+    },
+    "Threshold": [
+      0.4,
+      0.99
+    ]
+  },
+  "Mask": "Replace_All_For_Soil_Sand_White",
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Oasis",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Sandstone_White.Small.*",
+          "Weight": 100
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Rock",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Sandstone_White.Small.*",
+          "Weight": 100
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Desert_Springs",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Sandstone_White.Small.*",
+          "Weight": 100
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Oasis",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Sandstone_White.Small.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Sandstone.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Rock",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Sandstone_White.Small.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Sandstone.Savannah.*"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Sandstone.Small.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Springs",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Rock_Formations.Rocks.Sandstone_White.Small.*"
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Rock_Formations.Rocks.Sandstone.Savannah.*"
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Rock_Formations.Rocks.Sandstone.Small.*"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "Default": [
+    {
+      "Block": "Rock_Ice",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Ice_Permafrost",
+      "Replace": false
+    },
+    {
+      "Fluid": "Water_Source",
+      "Replace": false
+    },
+    {
+      "Block": "Wood_Fir_Trunk",
+      "Replace": false
+    },
+    {
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Cloth_Block_Wool_Red"
+        },
+        {
+          "Block": "Cloth_Block_Wool_Blue"
+        },
+        {
+          "Block": "Cloth_Block_Wool_Black"
+        },
+        {
+          "Block": "Cloth_Block_Wool_Cyan"
+        },
+        {
+          "Block": "Cloth_Block_Wool_Green"
+        },
+        {
+          "Block": "Cloth_Block_Wool_Orange"
+        },
+        {
+          "Block": "Cloth_Block_Wool_Pink"
+        },
+        {
+          "Block": "Cloth_Block_Wool_Purple"
+        },
+        {
+          "Block": "Cloth_Block_Wool_White"
+        },
+        {
+          "Block": "Cloth_Block_Wool_Yellow"
+        }
+      ],
+      "Rule": [
+        {
+          "Replace": false,
+          "Wildcard": true
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Soil_Snow"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Rock_Slate",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Shale",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Shale_Brick",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Shale_Cobble",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Basalt",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Marble",
+          "Replace": false
+        },
+        {
+          "Wildcard": true
+        }
+      ]
+    },
+    {
+      "Blocks": [
+        {
+          "Block": "Furniture_Ancient_Ladder"
+        },
+        {
+          "Block": "Furniture_Tavern_Ladder"
+        },
+        {
+          "Block": "Wood_Darkwood_Planks_Half"
+        },
+        {
+          "Block": "Wood_Deadwood_Planks_Half"
+        },
+        {
+          "Block": "Wood_Deadwood_Stairs"
+        },
+        {
+          "Block": "Wood_Deadwood_Roof"
+        },
+        {
+          "Block": "Wood_Deadwood_Roof_Hollow"
+        },
+        {
+          "Block": "Wood_Deadwood_Roof_Flat"
+        },
+        {
+          "Block": "*Wood_Deadwood_Roof_State_Definitions_Corner_Right"
+        },
+        {
+          "Block": "*Wood_Deadwood_Roof_State_Definitions_Corner_Left"
+        },
+        {
+          "Block": "*Wood_Deadwood_Roof_State_Definitions_Inverted_Corner_Right"
+        },
+        {
+          "Block": "*Wood_Deadwood_Roof_State_Definitions_Inverted_Corner_Left"
+        },
+        {
+          "Block": "Rock_Basalt_Cobble_Roof"
+        },
+        {
+          "Block": "Rock_Basalt_Cobble_Roof_Hollow"
+        },
+        {
+          "Block": "Rock_Basalt_Cobble_Roof_Flat"
+        },
+        {
+          "Block": "*Rock_Basalt_Cobble_Roof_State_Definitions_Corner_Right"
+        },
+        {
+          "Block": "*Rock_Basalt_Cobble_Roof_State_Definitions_Corner_Left"
+        },
+        {
+          "Block": "*Rock_Basalt_Cobble_Roof_State_Definitions_Inverted_Corner_Right"
+        },
+        {
+          "Block": "*Rock_Basalt_Cobble_Roof_State_Definitions_Inverted_Corner_Left"
+        },
+        {
+          "Block": "Cloth_Roof_Hide"
+        },
+        {
+          "Block": "*Cloth_Roof_Hide_State_Definitions_Corner_Right"
+        },
+        {
+          "Block": "*Cloth_Roof_Hide_State_Definitions_Corner_Left"
+        },
+        {
+          "Block": "Cloth_Roof_Hide_Flap"
+        },
+        {
+          "Block": "Cloth_Roof_Hide_Vertical"
+        },
+        {
+          "Block": "Cloth_Roof_Hide_Flat"
+        },
+        {
+          "Block": "Rock_Shale_Brick_Stairs"
+        },
+        {
+          "Block": "Rock_Shale_Cobble_Stairs"
+        },
+        {
+          "Block": "Rock_Basalt_Brick_Half"
+        },
+        {
+          "Block": "Rock_Shale_Brick_Half"
+        }
+      ],
+      "Rule": [
+        {
+          "Block": "Soil_Snow",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Dirt_Cold",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Dirt_Poisoned",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Roots_Poisoned",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Grass_Cold",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Gravel",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Pebbles_Frozen",
+          "Replace": false
+        },
+        {
+          "Block": "Soil_Pebbles",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Slate",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Shale",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Shale_Brick",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Shale_Cobble",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Basalt",
+          "Replace": false
+        },
+        {
+          "Block": "Rock_Marble",
+          "Replace": false
+        },
+        {
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

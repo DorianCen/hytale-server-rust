@@ -1,0 +1,90 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Plateaus.Type_1.Entry",
+  "Children": [
+    {
+      "$Comment": "Upper Bias Limb",
+      "SeedIndex": 0,
+      "Node": [
+        "Plateaus_Type_1_Straight1_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        18,
+        21
+      ],
+      "PitchSet": [
+        70,
+        80
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Lower Bias Limb",
+      "SeedIndex": 1,
+      "Node": [
+        "Plateaus_Type_1_Straight1_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchSet": [
+        110
+      ],
+      "YawAdd": [
+        90
+      ],
+      "Chance": 0.5
+    },
+    {
+      "$Comment": "Lower Bias Limb",
+      "SeedIndex": 2,
+      "Node": [
+        "Plateaus_Type_1_Straight1_Tier1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        10,
+        15
+      ],
+      "PitchSet": [
+        110
+      ],
+      "YawAdd": [
+        180
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 3,
+      "Node": [
+        "Plateaus_Type_1_Cavern1"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "Radius": [
+    2,
+    3
+  ],
+  "Length": [
+    0
+  ]
+}

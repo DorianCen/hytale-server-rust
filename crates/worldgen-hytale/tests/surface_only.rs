@@ -40,7 +40,7 @@ fn assets_available() -> bool {
 
 fn world_root() -> PathBuf {
     PathBuf::from(format!(
-        "{}/../../testdata/Default",
+        "{}/../../testdata/legacy/build258/Default",
         std::env::var("CARGO_MANIFEST_DIR").expect("the manifest dir is set")
     ))
 }
@@ -184,7 +184,7 @@ fn surface_only_keeps_the_untouched_surface_columns() {
         }
     }
 
-    // Measured on `testdata/Default`, seed 0, chunk (0, 0):
+    // Measured on `testdata/legacy/build258/Default`, seed 0, chunk (0, 0):
     //   top block: 847/1024 identical
     //   top fluid: 1013/1024 identical
     //   both:      847/1024 identical

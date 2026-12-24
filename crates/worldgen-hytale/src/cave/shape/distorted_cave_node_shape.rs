@@ -45,7 +45,6 @@ use crate::cave::cave::Cave;
 use crate::cave::cave_node_type::{CaveNodeChildEntry, CaveNodeCoverType};
 use crate::cave::cave_type::CaveType;
 use crate::cave::element::cave_node::CaveNode;
-use crate::cave::shape::abstract_cave_node_shape::chunk_height;
 use crate::cave::shape::cave_node_shape::CaveNodeShape;
 use crate::cave::shape::cave_node_shape_enum::CaveNodeShapeGenerator;
 use crate::cave::shape::cave_node_shape_utils::{
@@ -276,8 +275,7 @@ impl CaveNodeShape for DistortedCaveNodeShape {
                 let mut maximum_y = max_y;
                 let mut height_limited = false;
                 if surface_limited {
-                    let column_height =
-                        chunk_height(execution.get_chunk(), execution.registry(), cx, cz);
+                    let column_height = execution.get_cave_surface_height(cx, cz);
                     if maximum_y >= column_height {
                         maximum_y = column_height;
                         height_limited = true;
@@ -348,6 +346,12 @@ impl CaveNodeShape for DistortedCaveNodeShape {
                                 &block_entry,
                                 environment,
                             ) {
+                                execution.record_accepted_cave_block_write(
+                                    cx,
+                                    y,
+                                    cz,
+                                    block_entry.block_id,
+                                );
                                 if y < lowest {
                                     lowest = y;
                                 }
@@ -401,14 +405,21 @@ impl CaveNodeShape for DistortedCaveNodeShape {
                         && is_cover_matching_parent(cx, cz, y, execution, cover)
                     {
                         let cover_entry = entry.get_entry();
-                        execution.set_block_entry_with_environment(
+                        if execution.set_block_entry_with_environment(
                             cx,
                             y,
                             cz,
                             block_priority::CAVE_COVER,
                             &cover_entry,
                             environment,
-                        );
+                        ) {
+                            execution.record_accepted_cave_block_write(
+                                cx,
+                                y,
+                                cz,
+                                cover_entry.block_id,
+                            );
+                        }
                         execution.set_fluid_with_environment(
                             cx,
                             y,
@@ -442,6 +453,12 @@ impl CaveNodeShape for DistortedCaveNodeShape {
                         cz,
                         block_priority::CAVE,
                         &block_entry,
+                    );
+                    execution.record_accepted_cave_block_write(
+                        cx,
+                        lowest.wrapping_sub(1),
+                        cz,
+                        block_entry.block_id,
                     );
                     let fluid_level = execution
                         .registry()
@@ -479,6 +496,12 @@ impl CaveNodeShape for DistortedCaveNodeShape {
                         cz,
                         block_priority::CAVE,
                         &block_entry,
+                    );
+                    execution.record_accepted_cave_block_write(
+                        cx,
+                        highest.wrapping_add(1),
+                        cz,
+                        block_entry.block_id,
                     );
                     let fluid_level = execution
                         .registry()

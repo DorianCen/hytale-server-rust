@@ -1,0 +1,44 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 0,
+      "ConvertedPin": true,
+      "$Comment": " Two layers of ash, using covers instead of layers",
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Soil_Ash",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTANCE",
+          "Seed": "Cell_Noise",
+          "Distance2Mode": "DIV",
+          "Scale": 0.25
+        },
+        "Threshold": [
+          0,
+          0.65
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Slate",
+      "Density": 1
+    }
+  ]
+}

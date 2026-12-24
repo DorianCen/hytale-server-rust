@@ -1,0 +1,62 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Flower",
+      "Order": 0,
+      "ConvertedPin": true,
+      "$Comment": "Sticks under trees",
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Wood_Sticks",
+          "SeedIndex": 0,
+          "Weight": 100
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Tint-Forest",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 5,
+              "Persistence": 0.6,
+              "Scale": 0.07
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Layer-Forest-Patches",
+              "FractalMode": "OLDSCHOOL",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.05
+            }
+          ],
+          "Factors": [
+            1,
+            0.2
+          ]
+        },
+        "Threshold": [
+          0,
+          0.49
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          123
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_And_Pathway_With_Sunny_Deep_Before_Full",
+      "Density": 0.1
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Savannah_Boab",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Arid",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid_Patches"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Density": 0.1
+    },
+    {
+      "Biome": "Custom_Plateau_Savannah_Forest",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Arid",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid_Patches"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Density": 0.1
+    },
+    {
+      "Biome": "Custom_Plateau_Savannah_Rock",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Arid",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid_Patches"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Density": 0.1
+    },
+    {
+      "Biome": "Custom_Plateau_Scrub_Bushland",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Arid",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid_Patches"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Density": 0.1
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Oasis",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Arid",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid_Patches"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Density": 0.1
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Rock",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Arid",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid_Patches"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Density": 0.1
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Springs",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Arid",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid_Patches"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Density": 0.1
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Mushroom",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Plant_Fern_Arid",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Arid_Patches"
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "Density": 0.1
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon.Drop_Rooms.Straight.Straight_003",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Dungeons_Corridors_Long_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        0,
+        0,
+        15
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Down",
+      "SeedIndex": 1,
+      "Node": [
+        "Dungeons_Short_001"
+      ],
+      "Weights": [
+        100
+      ],
+      "Offset": [
+        0,
+        -1,
+        7
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Dungeon.Sandstone.System_0.Drop_Rooms.Straight.*"
+  ],
+  "Mask": "Replace_Soils_And_Ores",
+  "MaskCacheKey": "Zones.Zone2_Tier1.Cave.Dungeons.Dungeon.Mask"
+}

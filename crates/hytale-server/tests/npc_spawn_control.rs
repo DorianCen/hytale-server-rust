@@ -39,7 +39,7 @@ fn options(save_dir: PathBuf) -> WorldThreadOptions {
         GeneratorOptions {
             assets_pack: repo_root().join("Assets/Assets.zip"),
             assets_root: repo_root().join("Assets/extracted"),
-            world_dir: repo_root().join("testdata/Default"),
+            world_dir: repo_root().join("testdata/legacy/build258/Default"),
             workers: 1,
         },
         save_dir,
@@ -165,10 +165,18 @@ fn spawn_suppression_blocks_world_spawns_until_removed() {
     thread
         .tick_npc_spawns()
         .expect("suppressed population tick");
-    // Other loaded/generated ENVIRONMENT sections may still spawn outside the
-    // zone; no NPC may be created inside the suppressor's radius.
+    // Natural environments may spawn unsuppressed roles (for example
+    // chickens) in the same loaded chunks; the suppression config targets the
+    // Rat group, so no Rat may be created inside the suppressor's radius.
     for entity in thread.entities().expect("entities") {
         if entity.kind != hytale_world::runtime::RuntimeEntityKind::Npc {
+            continue;
+        }
+        let npc = entity
+            .components
+            .get("Npc")
+            .unwrap_or_else(|| panic!("NPC has an Npc component: {entity:?}"));
+        if npc.get("Role").and_then(serde_json::Value::as_str) != Some("Rat") {
             continue;
         }
         let dx = entity.transform.position.x - center.x;
@@ -176,7 +184,7 @@ fn spawn_suppression_blocks_world_spawns_until_removed() {
         let dz = entity.transform.position.z - center.z;
         assert!(
             dx * dx + dy * dy + dz * dz > 15.0 * 15.0,
-            "suppressed NPC spawned inside the zone: {entity:?}"
+            "suppressed Rat spawned inside the zone: {entity:?}"
         );
     }
 

@@ -1,0 +1,61 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Wastes_Lava",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Rubble_Volcanic",
+          "SeedIndex": 0,
+          "Weight": 0.8
+        },
+        {
+          "Block": "Rubble_Volcanic_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MAX",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Formula": "INVERTED",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.01,
+              "Normalize": 0.4
+            },
+            {
+              "Type": "SIMPLEX",
+              "Octaves": 3,
+              "Persistence": 0.5,
+              "Scale": 0.035,
+              "Normalize": 0.35
+            }
+          ]
+        },
+        "Threshold": [
+          0,
+          0.99
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_And_Rocks_With_Grass_Burnt",
+      "Density": 0.1
+    }
+  ]
+}

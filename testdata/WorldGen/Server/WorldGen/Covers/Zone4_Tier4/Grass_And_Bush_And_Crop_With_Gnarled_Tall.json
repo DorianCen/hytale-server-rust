@@ -1,0 +1,124 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Ghost",
+      "Order": 2,
+      "ConvertedPin": true,
+      "$Comment": "This cover adds covers around big boulders.",
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Gnarled_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.35
+        },
+        {
+          "Block": "Plant_Grass_Gnarled",
+          "SeedIndex": 1,
+          "Weight": 0.55
+        },
+        {
+          "Block": "Plant_Bush_Dead",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Violet",
+          "SeedIndex": 3,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Cave_Light"
+          ]
+        },
+        "Threshold": 0.2
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Burnt",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Forest_Ghost_Town",
+      "Order": 2,
+      "ConvertedPin": true,
+      "$Comment": "This cover adds covers around big boulders.",
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Gnarled_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.35
+        },
+        {
+          "Block": "Plant_Grass_Gnarled",
+          "SeedIndex": 1,
+          "Weight": 0.55
+        },
+        {
+          "Block": "Plant_Bush_Dead",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Violet",
+          "SeedIndex": 3,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Cave_Light"
+          ]
+        },
+        "Threshold": 0.2
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Burnt",
+      "Density": 0.6
+    },
+    {
+      "Biome": "Custom_Forest_Ghost_Village",
+      "Order": 2,
+      "ConvertedPin": true,
+      "$Comment": "This cover adds covers around big boulders.",
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Plant_Grass_Gnarled_Tall",
+          "SeedIndex": 0,
+          "Weight": 0.35
+        },
+        {
+          "Block": "Plant_Grass_Gnarled",
+          "SeedIndex": 1,
+          "Weight": 0.55
+        },
+        {
+          "Block": "Plant_Bush_Dead",
+          "SeedIndex": 2,
+          "Weight": 0.05
+        },
+        {
+          "Block": "Plant_Crop_Mushroom_Glowing_Violet",
+          "SeedIndex": 3,
+          "Weight": 0.05
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Cave_Light"
+          ]
+        },
+        "Threshold": 0.2
+      },
+      "Parent": "Match_Grass_Soils_And_Leaves_With_Burnt",
+      "Density": 0.6
+    }
+  ]
+}

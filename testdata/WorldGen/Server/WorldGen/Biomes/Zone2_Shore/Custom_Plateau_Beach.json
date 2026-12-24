@@ -1,0 +1,465 @@
+{
+  "Type": "Custom",
+  "SeedName": "Plateau_Beach",
+  "Zones": [
+    {
+      "Zone": "Zone2_Shore",
+      "Order": 2,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Noise",
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Drylands-Canyon-Noise-3",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.02,
+          "Normalize": [
+            -1,
+            1
+          ]
+        },
+        {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Drylands-Canyon-Noise",
+              "Octaves": 1,
+              "Persistence": 0.8,
+              "Scale": 0.0012
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Drylands-Canyon-Noise-3",
+              "Octaves": 1,
+              "Persistence": 0.1,
+              "Scale": 0.02
+            }
+          ],
+          "Factors": [
+            0.96,
+            0.04
+          ],
+          "Normalize": [
+            0.14,
+            0.19
+          ]
+        }
+      ]
+    },
+    "Keys": [
+      0.2,
+      0.5,
+      0.51,
+      0.765,
+      0.775
+    ],
+    "Thresholds": [
+      {
+        "SeedIndex": 0,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            117,
+            118,
+            123,
+            125,
+            136,
+            140,
+            147,
+            150,
+            155,
+            158,
+            156,
+            172,
+            177
+          ],
+          "Values": [
+            1,
+            0.86,
+            0.82,
+            0.82,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            116,
+            117,
+            125,
+            128,
+            136,
+            140,
+            147,
+            150,
+            155,
+            158,
+            159,
+            165,
+            169
+          ],
+          "Values": [
+            1,
+            0.84,
+            0.82,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.72,
+            0.62,
+            0.49,
+            0.48,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 2,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            116,
+            117,
+            125,
+            128,
+            136,
+            140,
+            147,
+            150,
+            155,
+            158,
+            159,
+            165,
+            169
+          ],
+          "Values": [
+            1,
+            0.84,
+            0.82,
+            0.75,
+            0.74,
+            0.7,
+            0.69,
+            0.63,
+            0.62,
+            0.53,
+            0.49,
+            0.44,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 3,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            116,
+            117,
+            125,
+            128,
+            136,
+            140,
+            147,
+            150,
+            155,
+            158,
+            159,
+            165,
+            169
+          ],
+          "Values": [
+            1,
+            0.84,
+            0.82,
+            0.75,
+            0.74,
+            0.7,
+            0.69,
+            0.63,
+            0.62,
+            0.53,
+            0.49,
+            0.45,
+            0
+          ]
+        }
+      },
+      {
+        "SeedIndex": 4,
+        "Threshold": {
+          "Type": "Basic",
+          "Positions": [
+            116,
+            117,
+            140,
+            150,
+            153,
+            157,
+            159,
+            165,
+            169
+          ],
+          "Values": [
+            1,
+            0.83,
+            0.7,
+            0.63,
+            0.62,
+            0.57,
+            0.49,
+            0.35,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "#D5BA6E",
+          "Weight": 0.4
+        },
+        {
+          "SeedIndex": 1,
+          "Color": "#cfbe6d",
+          "Weight": 0.27
+        },
+        {
+          "SeedIndex": 2,
+          "Color": "CDB868",
+          "Weight": 0.33
+        }
+      ],
+      "Noise": {
+        "Type": "OLD_SIMPLEX",
+        "Seed": "Plant_Grass_Sharp",
+        "FractalMode": "OLDSCHOOL",
+        "Octaves": 5,
+        "Persistence": 0.6,
+        "Scale": 0.015
+      }
+    },
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Color": "CFC06D"
+          }
+        ],
+        "NoiseMask": {
+          "Noise": {
+            "Type": "MAX",
+            "Noise": [
+              {
+                "Type": "SUM",
+                "Noise": [
+                  {
+                    "Type": "SIMPLEX",
+                    "Seed": "Drylands-Canyon-Noise",
+                    "Octaves": 1,
+                    "Persistence": 0.8,
+                    "Scale": 0.0012
+                  },
+                  {
+                    "Type": "SIMPLEX",
+                    "Seed": "Drylands-Canyon-Noise-3",
+                    "Octaves": 2,
+                    "Persistence": 0.3,
+                    "Scale": 0.02
+                  }
+                ],
+                "Factors": [
+                  0.95,
+                  0.05
+                ],
+                "Normalize": [
+                  0,
+                  0.45
+                ]
+              }
+            ]
+          },
+          "Threshold": [
+            0,
+            0.49
+          ]
+        }
+      },
+      {
+        "SeedIndex": 1,
+        "Values": [
+          {
+            "SeedIndex": 0,
+            "Color": "#CFC06D",
+            "Weight": 1
+          }
+        ]
+      }
+    ]
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Deserts"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "MAX",
+    "Noise": [
+      {
+        "Type": "DISTORTED",
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "MIN",
+              "Noise": [
+                "River"
+              ],
+              "Formula": "INVERTED_RIDGED_FIX",
+              "Normalize": [
+                0.5,
+                1
+              ]
+            },
+            {
+              "Type": "SIMPLEX",
+              "Seed": "Drylands-Canyon-Rougher",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED",
+              "Octaves": 3,
+              "Persistence": 1,
+              "Scale": 0.02
+            }
+          ],
+          "Factors": [
+            0.85,
+            0.15
+          ]
+        },
+        "Randomizer": {
+          "Generators": [
+            {
+              "Amplitude": 70,
+              "Noise": {
+                "Type": "SIMPLEX",
+                "Seed": "Drylands-Randomizer",
+                "Octaves": 3,
+                "Persistence": 0.8,
+                "Scale": 0.0014
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Type": "SUM",
+        "Noise": [
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Drylands-Canyon-Noise",
+            "Octaves": 1,
+            "Persistence": 0.8,
+            "Scale": 0.0012
+          },
+          {
+            "Type": "SIMPLEX",
+            "Seed": "Drylands-Canyon-Noise-3",
+            "Octaves": 2,
+            "Persistence": 0.3,
+            "Scale": 0.02
+          }
+        ],
+        "Factors": [
+          0.95,
+          0.05
+        ],
+        "Normalize": [
+          0,
+          0.45
+        ]
+      }
+    ]
+  },
+  "MapColor": "#e1ce99",
+  "CustomBiomeGenerator": {
+    "Noise": {
+      "Type": "SUM",
+      "Noise": [
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Drylands-Canyon-Noise",
+          "Octaves": 1,
+          "Persistence": 0.8,
+          "Scale": 0.0012
+        },
+        {
+          "Type": "SIMPLEX",
+          "Seed": "Drylands-Canyon-Noise-3",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.02
+        }
+      ],
+      "Factors": [
+        0.95,
+        0.05
+      ],
+      "Normalize": [
+        0,
+        0.45
+      ]
+    },
+    "Threshold": [
+      0,
+      0.84
+    ],
+    "BiomeMask": [
+      "Beach_Palm",
+      "Beach_Smooth"
+    ],
+    "Priority": 4
+  }
+}

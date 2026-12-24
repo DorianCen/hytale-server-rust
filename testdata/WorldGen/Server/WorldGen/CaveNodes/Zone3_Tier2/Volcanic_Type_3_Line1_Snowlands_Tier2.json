@@ -1,0 +1,29 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Volcanic.Type_3.Line1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Volcanic_Type_3_Straight2_Tier2"
+      ],
+      "Weights": [
+        1
+      ],
+      "PitchSet": [
+        100
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Radius": [
+    0
+  ],
+  "Length": [
+    14
+  ]
+}

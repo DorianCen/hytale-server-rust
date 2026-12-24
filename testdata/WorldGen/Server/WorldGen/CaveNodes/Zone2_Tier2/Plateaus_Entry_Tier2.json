@@ -1,0 +1,46 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Plateaus.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Plateaus_Type_0_Entry_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 0.5
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Plateaus_Type_1_Entry_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        45,
+        85
+      ],
+      "YawAdd": [
+        -45,
+        45
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

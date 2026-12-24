@@ -1,0 +1,133 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Redwood",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Rubble_Basalt_Medium",
+          "SeedIndex": 0,
+          "Weight": 3
+        },
+        {
+          "Block": "Rubble_Basalt",
+          "SeedIndex": 1,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Quartzite_River"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_With_Gravel_And_Dirt_Cold_And_Needles",
+      "Density": 0.3
+    },
+    {
+      "Biome": "Custom_Forest_Redwood_Kweebec",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Rubble_Basalt_Medium",
+          "SeedIndex": 0,
+          "Weight": 3
+        },
+        {
+          "Block": "Rubble_Basalt",
+          "SeedIndex": 1,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Quartzite_River"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_With_Gravel_And_Dirt_Cold_And_Needles",
+      "Density": 0.3
+    },
+    {
+      "Biome": "Tile_Plains_Shire",
+      "Order": 9,
+      "ConvertedPin": true,
+      "SeedIndex": 9,
+      "Blocks": [
+        {
+          "Block": "Rubble_Basalt_Medium",
+          "SeedIndex": 0,
+          "Weight": 3
+        },
+        {
+          "Block": "Rubble_Basalt",
+          "SeedIndex": 1,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Quartzite_River"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.2
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          114,
+          115
+        ],
+        "Values": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soils_With_Gravel_And_Dirt_Cold_And_Needles",
+      "Density": 0.3
+    }
+  ]
+}

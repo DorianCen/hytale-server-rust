@@ -1,0 +1,41 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Slope.Mines.Stage_03.Turn_Right.Turn_Right_002",
+  "Children": [
+    {
+      "$Comment": "Right",
+      "SeedIndex": 0,
+      "Node": [
+        "Slope_Stage_03_Straight_001",
+        "Slope_Stage_03_Straight_Up_001",
+        "Slope_Stage_03_Stope_Above_001",
+        "Slope_Stage_03_Stope_Below_001",
+        "Slope_Stage_03_Room_001",
+        "Slope_Stage_03_Room_4Way_001"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        -8,
+        0,
+        7
+      ],
+      "Rotation": [
+        "270"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Slope.Mines.Stage_03.Turn_Right.*"
+  ],
+  "Mask": "Replace_Plants_And_Soils",
+  "MaskCacheKey": "Zones.Zone1_Tier1.Cave.Mineshaft.Mask"
+}

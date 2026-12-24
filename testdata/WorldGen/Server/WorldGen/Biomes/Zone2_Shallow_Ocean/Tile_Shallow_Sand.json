@@ -1,0 +1,69 @@
+{
+  "Type": "Tile",
+  "SeedName": "Shallow_Sand",
+  "Zones": [
+    {
+      "Zone": "Zone2_Shallow_Ocean",
+      "Order": 4,
+      "ConvertedPin": true
+    }
+  ],
+  "TerrainHeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      92,
+      107,
+      111,
+      115
+    ],
+    "Values": [
+      1,
+      0.9,
+      0.5,
+      0
+    ]
+  },
+  "Layers": {
+    "Default": "Rock_Sandstone"
+  },
+  "Tint": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Color": "#f4df41"
+        }
+      ]
+    }
+  },
+  "Environment": {
+    "Default": {
+      "Values": [
+        {
+          "SeedIndex": 0,
+          "Name": "Env_Zone2_Shores"
+        }
+      ]
+    },
+    "Entries": []
+  },
+  "Water": [
+    {
+      "SeedIndex": 0,
+      "Fluid": "Water_Source",
+      "Min": 0,
+      "Max": 114
+    }
+  ],
+  "HeightmapNoise": {
+    "Type": "OLD_SIMPLEX",
+    "Seed": "Grasslands-Height-Threshold",
+    "FractalMode": "OLDSCHOOL",
+    "Formula": "INVERTED",
+    "Octaves": 4,
+    "Persistence": 0.3,
+    "Scale": 0.02
+  },
+  "MapColor": "#1c86ed",
+  "Weight": 40
+}

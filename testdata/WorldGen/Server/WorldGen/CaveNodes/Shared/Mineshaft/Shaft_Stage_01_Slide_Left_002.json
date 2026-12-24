@@ -1,0 +1,49 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Shaft.Mines.Stage_01.Slide_Left.Slide_Left_002",
+  "Children": [
+    {
+      "$Comment": "Forward Left",
+      "SeedIndex": 0,
+      "Node": [
+        "Shaft_Stage_01_Straight_004",
+        "Shaft_Stage_01_Straight_Up_004",
+        "Shaft_Stage_01_Stope_Above_004",
+        "Shaft_Stage_01_Stope_Below_004",
+        "Shaft_Stage_01_Room_004",
+        "Shaft_Stage_01_Room_4Way_004",
+        "Shaft_Stage_01_Branch_Left_001",
+        "Shaft_Stage_01_Branch_Right_001",
+        "Shaft_Stage_01_Slide_Left_001",
+        "Shaft_Stage_01_Slide_Right_001"
+      ],
+      "Weights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "Offset": [
+        9,
+        0,
+        17
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Shaft.Mines.Stage_01.Slide_Left.*"
+  ],
+  "Mask": "Replace_Plants_And_Soils",
+  "MaskCacheKey": "Zones.Zone1_Tier1.Cave.Mineshaft.Mask"
+}

@@ -1,0 +1,36 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Tundra",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rubble_Marble",
+          "SeedIndex": 0,
+          "Weight": 0.66
+        },
+        {
+          "Block": "Rubble_Marble_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.33
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Stone_Redwood"
+          ]
+        },
+        "Threshold": [
+          0,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Pebbles",
+      "Density": 0.05
+    }
+  ]
+}

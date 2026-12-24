@@ -1,0 +1,55 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Test.Type_1.Entry",
+  "Children": [
+    {
+      "$Comment": "West",
+      "SeedIndex": 0,
+      "Node": [
+        "Upper_Caves_Type_1_StraightUp"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        8,
+        13
+      ],
+      "PitchSet": [
+        -20,
+        20
+      ],
+      "YawSet": [
+        0,
+        360
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "West",
+      "SeedIndex": 1,
+      "Node": [
+        "Upper_Caves_Type_1_StraightDown"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        8,
+        13
+      ],
+      "PitchSet": [
+        150,
+        210
+      ],
+      "YawSet": [
+        0,
+        360
+      ],
+      "Chance": 1
+    }
+  ],
+  "Length": [
+    0
+  ]
+}

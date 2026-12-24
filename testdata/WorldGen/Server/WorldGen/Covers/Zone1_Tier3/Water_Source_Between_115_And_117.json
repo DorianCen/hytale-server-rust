@@ -1,0 +1,130 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Moss",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-River-Noise-2",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED_RIDGED_FIX",
+              "Octaves": 3,
+              "Persistence": 0.3,
+              "Scale": 0.01,
+              "Normalize": [
+                0,
+                0.98
+              ]
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Grasslands-Moss-Ponds",
+              "CellMode": "DISTANCE",
+              "Density": 0.25,
+              "Jitter": 0.6,
+              "Formula": "INVERTED_SQUARED",
+              "Scale": 0.025
+            }
+          ],
+          "Normalize": [
+            0.75,
+            0.85
+          ]
+        },
+        "Threshold": [
+          0.9,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          115,
+          116,
+          117
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "Biome": "Custom_Forest_Moss_Trork",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MULTIPLY",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-River-Noise-2",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED_RIDGED_FIX",
+              "Octaves": 3,
+              "Persistence": 0.3,
+              "Scale": 0.01,
+              "Normalize": [
+                0,
+                0.98
+              ]
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Grasslands-Moss-Ponds",
+              "CellMode": "DISTANCE",
+              "Density": 0.25,
+              "Jitter": 0.6,
+              "Formula": "INVERTED_SQUARED",
+              "Scale": 0.025
+            }
+          ],
+          "Normalize": [
+            0.75,
+            0.85
+          ]
+        },
+        "Threshold": [
+          0.9,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          115,
+          116,
+          117
+        ],
+        "Values": [
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  ]
+}

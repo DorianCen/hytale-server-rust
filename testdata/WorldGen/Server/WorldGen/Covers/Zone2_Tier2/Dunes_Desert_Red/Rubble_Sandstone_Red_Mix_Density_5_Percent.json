@@ -1,0 +1,37 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Dunes_Desert_Red",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Rubble_Sandstone_Red",
+          "SeedIndex": 0,
+          "Weight": 0.7
+        },
+        {
+          "Block": "Rubble_Sandstone_Red_Medium",
+          "SeedIndex": 1,
+          "Weight": 0.3
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Desert_patches",
+          "FractalMode": "OLDSCHOOL",
+          "Octaves": 2,
+          "Persistence": 0.3,
+          "Scale": 0.07
+        },
+        "Threshold": [
+          0.8,
+          1
+        ]
+      },
+      "Density": 0.05
+    }
+  ]
+}

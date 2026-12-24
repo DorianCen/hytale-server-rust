@@ -1,0 +1,9 @@
+{
+  "Type": "MIN",
+  "Noise": [
+    "Monuments_Encounter"
+  ],
+  "Normalize": [
+    0.6
+  ]
+}

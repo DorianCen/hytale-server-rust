@@ -1,0 +1,77 @@
+{
+  "GridGenerator": {
+    "Seed": "Drylands-Patterns-Bushes",
+    "Scale": 0.1,
+    "Density": 0.1,
+    "Jitter": 1
+  },
+  "ParentBlocks": "Match_Soil_Grass_Dry_And_Gravel_And_Dirt",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MULTIPLY",
+      "Noise": [
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Plateau-Clusters",
+          "CellMode": "DISTANCE",
+          "Formula": "INVERTED",
+          "DistanceRange": 1.0,
+          "Density": [
+            0,
+            0.2
+          ],
+          "Scale": 0.011,
+          "Jitter": 0.9,
+          "Normalize": 0.25
+        },
+        {
+          "Type": "CELL",
+          "Seed": "Drylands-Pattern-Monuments-Tier-1",
+          "Formula": "SQRT",
+          "Scale": 0.005,
+          "CellMode": "DISTANCE",
+          "Jitter": 0.75,
+          "Density": [
+            0,
+            1
+          ],
+          "Normalize": 0.4
+        }
+      ]
+    },
+    "Threshold": [
+      0.5,
+      1
+    ]
+  },
+  "Mask": "Replace_Grass_And_Bush_And_Empty",
+  "FitHeightmap": true,
+  "Biomes": [
+    {
+      "Biome": "Custom_Plateau_Savannah_Rock",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Arid.*",
+          "Weight": 100
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Savannah_Rock",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Plants.Bush.Arid.*",
+          "Weight": 100
+        }
+      ]
+    }
+  ]
+}

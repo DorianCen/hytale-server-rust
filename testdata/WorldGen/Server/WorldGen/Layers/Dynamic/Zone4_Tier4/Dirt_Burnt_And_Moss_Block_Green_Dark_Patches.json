@@ -1,0 +1,110 @@
+{
+  "Type": "Dynamic",
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Soil_Dirt_Burnt",
+            "Repeat": 3
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "DISTANCE",
+              "Seed": "Lava_Cracks",
+              "DistanceMode": "NATURAL",
+              "DistanceRange": [
+                1,
+                3
+              ],
+              "Distance2Mode": "DIV",
+              "Scale": 0.05
+            },
+            {
+              "Type": "CELL",
+              "Seed": "Calderas",
+              "CellMode": "DISTANCE",
+              "FractalMode": "MIN",
+              "DistanceRange": [
+                1,
+                5
+              ],
+              "Scale": 0.02,
+              "Octaves": 1,
+              "Jitter": 0.7
+            }
+          ],
+          "Factors": [
+            0.2,
+            0.8
+          ]
+        },
+        "Threshold": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Primitive": true,
+            "Block": "Plant_Moss_Block_Green_Dark",
+            "Repeat": 4
+          },
+          {
+            "SeedIndex": 1,
+            "Primitive": true,
+            "Block": "Rock_Stone_Mossy",
+            "Repeat": 2
+          },
+          {
+            "SeedIndex": 2,
+            "Primitive": true,
+            "Block": "Rock_Stone",
+            "Repeat": 5
+          }
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTANCE",
+          "Seed": "Calderas",
+          "Distance2Mode": "DIV",
+          "FractalMode": "MIN",
+          "Formula": "INVERTED_SQRT",
+          "Scale": 0.02,
+          "Jitter": 0.7,
+          "Octaves": 1,
+          "Normalize": [
+            0.55,
+            0.666
+          ]
+        },
+        "Threshold": [
+          0.01,
+          0.99
+        ]
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Caldera_Wastes_Geysers",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    }
+  ]
+}

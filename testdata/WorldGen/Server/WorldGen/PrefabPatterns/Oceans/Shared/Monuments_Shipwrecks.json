@@ -1,0 +1,219 @@
+{
+  "GridGenerator": {
+    "Seed": "Oceans-City",
+    "Scale": 0.003,
+    "Density": [
+      0.25,
+      1
+    ],
+    "Jitter": 0.5
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      86,
+      87
+    ],
+    "Values": [
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_All",
+  "Submerge": true,
+  "MaxSize": 100,
+  "Biomes": [
+    {
+      "Biome": "Tile_Cold_Barren",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Cold.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Cold_Kelp",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Cold.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Cold_Kelp_Patch",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Cold.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Cold_Sandy",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Cold.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Island_Cold",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Cold.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Island_Temperate",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Temperate.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Island_Tropical",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Tropical.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Temperate_Barren",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Temperate.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Temperate_Kelp",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Temperate.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Temperate_Kelp_Patch",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Temperate.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Temperate_Sandy",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Temperate.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Tropical_Barren",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Tropical.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Tropical_Kelp",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Tropical.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Custom_Tropical_Kelp_Patch",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Tropical.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Tropical_Sandy",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Tropical.*"
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Tropical_Tubes",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Monuments.Incidental.Shipwrecks.Tropical.*"
+        }
+      ]
+    }
+  ]
+}

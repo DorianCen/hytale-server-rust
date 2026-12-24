@@ -1,0 +1,60 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Lake_Chalk_Tier2",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Soil_Pebbles",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Pebbles_Gravel_Lake"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.31
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand_White",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_Lake_Chalk_Tier3",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Soil_Pebbles",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Pebbles_Gravel_Lake"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.31
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand_White",
+      "Density": 1
+    }
+  ]
+}

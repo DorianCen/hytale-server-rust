@@ -1,0 +1,51 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Roots",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Rock_Crystal_Green_Medium",
+          "SeedIndex": 0,
+          "Weight": 0.2
+        },
+        {
+          "Block": "Rock_Crystal_Green_Small",
+          "SeedIndex": 1,
+          "Weight": 0.8
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Mushroom_Ghost"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.26
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          110,
+          130,
+          140,
+          145
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Grass_Soils_And_Dirt_With_Burnt",
+      "Density": 0.2
+    }
+  ]
+}

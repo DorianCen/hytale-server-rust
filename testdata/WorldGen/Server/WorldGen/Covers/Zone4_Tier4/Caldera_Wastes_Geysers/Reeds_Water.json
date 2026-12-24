@@ -1,0 +1,38 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_Caldera_Wastes_Geysers",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Reeds_Water",
+          "SeedIndex": 0,
+          "Weight": 1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "DISTANCE",
+          "Seed": "Calderas",
+          "Distance2Mode": "DIV",
+          "FractalMode": "MIN",
+          "Formula": "INVERTED_SQRT",
+          "Scale": 0.02,
+          "Jitter": 0.7,
+          "Octaves": 1,
+          "Normalize": [
+            0.7,
+            0.75
+          ]
+        },
+        "Threshold": [
+          0.01,
+          0.99
+        ]
+      },
+      "Density": 0.3
+    }
+  ]
+}

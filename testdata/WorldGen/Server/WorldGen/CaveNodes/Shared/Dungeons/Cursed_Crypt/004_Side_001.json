@@ -1,0 +1,29 @@
+{
+  "$Comment": "3/3",
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Cursed_Crypt.Nodes_Tomb.Offshoots.004_Side_001",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Offshoots_End_Small_001"
+      ],
+      "Offset": [
+        13,
+        0,
+        1
+      ],
+      "Rotation": [
+        "180"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Cursed_Crypt.Tomb.Side.*"
+  ],
+  "Mask": "Replace_Empty_With_Anything_Anything_Before_Empty",
+  "MaskCacheKey": "Zones.Masks.Zone1.Dungeon_Cursed_Crypt_Cave"
+}

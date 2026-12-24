@@ -1,0 +1,36 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Desert_Dunes",
+      "Order": 15,
+      "ConvertedPin": true,
+      "SeedIndex": 15,
+      "Blocks": [
+        {
+          "Block": "Plant_Flower_Common_Pink",
+          "SeedIndex": 0,
+          "Weight": 0.3
+        },
+        {
+          "Block": "Plant_Flower_Bushy_Cyan",
+          "SeedIndex": 1,
+          "Weight": 0.7
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SIMPLEX",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.042
+        },
+        "Threshold": [
+          0.85,
+          1
+        ]
+      },
+      "Parent": "Match_Soil_Dirt_And_Grass_With_Grass_Deep",
+      "Density": 0.4
+    }
+  ]
+}

@@ -75,7 +75,7 @@ struct HeadlessArgs {
     #[arg(long, default_value = "Assets/extracted")]
     assets_root: PathBuf,
     /// World-gen data folder (`World.json`).
-    #[arg(long, default_value = "testdata/Default")]
+    #[arg(long, default_value = "testdata/legacy/build258/Default")]
     world: PathBuf,
     /// World save root; the region file is written below `chunks/`.
     #[arg(long, default_value = "target/headless-world")]
@@ -169,7 +169,7 @@ struct WorldBootArgs {
     #[arg(long, default_value = "Assets/extracted")]
     assets_root: PathBuf,
     /// World-gen data folder (`World.json`).
-    #[arg(long, default_value = "testdata/Default")]
+    #[arg(long, default_value = "testdata/legacy/build258/Default")]
     world: PathBuf,
     /// World save root (`config.json`, `chunks/`, `players/`).
     #[arg(long, default_value = "target/headless-world")]
@@ -264,7 +264,7 @@ struct ChunkServeArgs {
     #[arg(long, default_value = "Assets/extracted")]
     assets_root: PathBuf,
     /// World-gen data folder (`World.json`).
-    #[arg(long, default_value = "testdata/Default")]
+    #[arg(long, default_value = "testdata/legacy/build258/Default")]
     world: PathBuf,
     /// World save root.
     #[arg(long, default_value = "target/headless-world")]
@@ -359,7 +359,7 @@ struct ServeArgs {
     #[arg(long, default_value = "Assets/extracted")]
     assets_root: PathBuf,
     /// World-gen data folder (`World.json`).
-    #[arg(long, default_value = "testdata/Default")]
+    #[arg(long, default_value = "testdata/legacy/build258/Default")]
     world_data: PathBuf,
     /// QUIC bind address. A loopback address also binds the other loopback
     /// family on the same port, so `localhost` works whether it resolves to

@@ -1,0 +1,144 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Custom_River_Forest_Birch",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7,
+      "Blocks": [
+        {
+          "Block": "Soil_Pebbles",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Pebbles_River"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.41
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand_White",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_River_Forest_Aspen",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Soil_Pebbles",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Pebbles_River"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.41
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand_White",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_River_Plains_Gorge_Tier2",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Soil_Pebbles",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Pebbles_River"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.41
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand_White",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallgrass",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Soil_Pebbles",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Pebbles_River"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.41
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand_White",
+      "Density": 1
+    },
+    {
+      "Biome": "Custom_River_Plains_Gorge_Tier3",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Soil_Pebbles",
+          "SeedIndex": 0,
+          "Weight": 1,
+          "Offset": -1
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "MIN",
+          "Noise": [
+            "Pebbles_River"
+          ]
+        },
+        "Threshold": [
+          0,
+          0.41
+        ]
+      },
+      "Parent": "Match_Soil_Gravel_Sand_White",
+      "Density": 1
+    }
+  ]
+}

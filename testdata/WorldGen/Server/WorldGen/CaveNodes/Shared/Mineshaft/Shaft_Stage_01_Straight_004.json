@@ -1,0 +1,31 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Mineshaft.Shaft.Mines.Stage_01.Straight.Straight_004",
+  "Children": [
+    {
+      "$Comment": "Forward",
+      "SeedIndex": 0,
+      "Node": [
+        "Shaft_Stage_01_End_001"
+      ],
+      "Weights": [
+        20
+      ],
+      "Offset": [
+        0,
+        0,
+        11
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Prefab": [
+    "Mineshaft.Shaft.Mines.Stage_01.Straight.*"
+  ],
+  "Mask": "Replace_Plants_And_Soils",
+  "MaskCacheKey": "Zones.Zone1_Tier1.Cave.Mineshaft.Mask"
+}

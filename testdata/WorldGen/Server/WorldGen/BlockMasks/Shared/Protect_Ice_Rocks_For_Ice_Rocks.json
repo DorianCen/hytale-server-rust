@@ -1,0 +1,37 @@
+{
+  "Default": [
+    {
+      "Block": "Empty"
+    },
+    {
+      "Block": "Rock_Ice",
+      "Replace": false
+    },
+    {
+      "Block": "Rock_Ice_Permafrost",
+      "Replace": false
+    },
+    {
+      "Replace": false,
+      "Wildcard": true
+    }
+  ],
+  "Specific": [
+    {
+      "Blocks": [
+        {
+          "Block": "Rock_Ice"
+        },
+        {
+          "Block": "Rock_Ice_Permafrost"
+        }
+      ],
+      "Rule": [
+        {
+          "Wildcard": true
+        }
+      ]
+    }
+  ],
+  "Type": "Replacement"
+}

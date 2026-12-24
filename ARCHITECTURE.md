@@ -265,8 +265,8 @@ be overridden with `HYTALE_JAVA_SOURCE` (for example
 `~/Projects/hytale-shared-source`, `57ef9e20b`, build 299). T79 regenerated the
 checked-in protocol fixtures and generated Rust from build 299 (CRC
 `2063586476`, 395 packets / 466 declared structs / 186 enums); T80 refreshed
-the non-worldgen asset/gameplay goldens, while worldgen goldens remain
-archived until T82.
+the non-worldgen asset/gameplay goldens, and T82 regenerated the build-299
+worldgen goldens from `Server/WorldGen` through the build-299 Java dumpers.
 
 Pipeline:
 
@@ -335,9 +335,12 @@ Components:
   `worldgen-hytale::world_gen_provider_config::WorldGenProviderConfig` selects
   `HytaleAssets` (`Config`, default `"Default"`), legacy `Hytale`
   (`Name -> Config`, retired `Version`/`Path` ignored), `Flat`, `Void`, `Dummy`
-  and `CubicTest`; omitted `Type` selects `HytaleAssets`. The legacy folder
-  loader over `testdata/Default` is an explicit fixture mode; the
-  asset-backed chunk-generation runtime and worldgen golden migration are T82.
+  and `CubicTest`; omitted `Type` selects `HytaleAssets`. T82 builds the
+  runtime object graph from the twelve stores (`assets::runtime::build_world_generator`),
+  implements `HytaleAssetsWorldGenProvider` staged candidates with epoch/rollback
+  semantics and asset-reload coordination, and keeps the legacy folder loader
+  over `testdata/legacy/build258/Default` as an explicit fixture mode; the
+  small build-299 fixture lives at `testdata/WorldGen`.
 - **Typed assets**: generated from the JSON schemas where practical, with manual
   types for computed/discriminated assets. Do not port the Java `Codec` library.
 - **Index maps**: `DefaultAssetMap`, `IndexedAssetMap`,
@@ -411,8 +414,8 @@ selecting palettes. Cubic section generation goes through
 `hytale-world::chunk::generation` (`CubicWorldGen`, `GenerationContext`,
 `WorkItem`, tint-only `ColumnHolder`, `SectionHolder` with
 `PendingSpawnSection`/newly-generated markers and surface-top predictions);
-T82 supplies the concrete worldgen providers and T87 consumes the lifecycle
-boundary. The Tree heightmap runtime in `chunk::column` tracks occupancy mask
+T82 supplies the concrete Flat/Void/Dummy/CubicTest providers (including spawn
+points/default spawn providers), and T87 consumes the lifecycle boundary. The Tree heightmap runtime in `chunk::column` tracks occupancy mask
 classes, top/collision aggregates, predictions, estimate bits, pending resolves
 and install top-move spans as sections install/edit, while Legacy keeps the
 per-column `ShortBytePalette` behavior.
@@ -752,7 +755,7 @@ land. “Planned” means the crate exists in the architecture but is not implem
 
 | Java area | Rust target | Status |
 |---|---|---|
-| `WorldGenerator/**` (archived; build 299 moved it to `builtin/WorldGenerator/**`) | `worldgen-hytale` | archived port golden-verified; T81 adds the 12-store `Server/WorldGen` loader/validator and provider selection; asset-backed runtime/goldens are T82 |
+| `WorldGenerator/**` (archived; build 299 moved it to `builtin/WorldGenerator/**`) | `worldgen-hytale` | build-299 port: T81 12-store `Server/WorldGen` loader/validator/provider selection, T82 asset-graph runtime, runtime deltas, staged reload/rollback and regenerated worldgen goldens; legacy folder fixture versioned under `testdata/legacy/build258` |
 | `Math/**` (generation subset) | `hytale-math` | ported |
 | `ProceduralLibrary/**` (generation subset) | `procedural` | ported |
 | `CoreServer/.../world/worldgen/{Generated*}` | `worldgen-model::chunk` | ported as generation buffer |

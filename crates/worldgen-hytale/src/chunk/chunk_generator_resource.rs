@@ -66,6 +66,11 @@ pub struct ChunkGeneratorResource {
     /// Java `public final PrefabPopulator prefabPopulator` — the stateful
     /// populator of the prefab stage (Phase 5b).
     pub prefab_populator: PrefabPopulator,
+    /// Java build-299 `protected ChunkGenerator chunkGenerator` — the
+    /// generator this scratch belongs to during the current task.
+    chunk_generator: Option<Rc<crate::chunk::chunk_generator::ChunkGenerator>>,
+    /// Java build-299 `WeakReference<ChunkGenerator> prefabsOwner`.
+    prefabs_owner: Option<std::rc::Weak<crate::chunk::chunk_generator::ChunkGenerator>>,
 }
 
 impl ChunkGeneratorResource {
@@ -84,7 +89,40 @@ impl ChunkGeneratorResource {
             },
             climate_buffer: ClimateBuffer::default(),
             prefab_populator: PrefabPopulator::new(),
+            chunk_generator: None,
+            prefabs_owner: None,
         }
+    }
+
+    /// Java build-299 `ChunkGenerator bind(@Nullable ChunkGenerator)`.
+    ///
+    /// Binds this scratch resource to a generator and returns the generator
+    /// that was bound before (pass it back to restore). Switching to a
+    /// different generator clears that generator's prefab cache so buffers
+    /// owned by the previous generator are not reused.
+    pub fn bind(
+        &mut self,
+        chunk_generator: Option<&Rc<crate::chunk::chunk_generator::ChunkGenerator>>,
+    ) -> Option<Rc<crate::chunk::chunk_generator::ChunkGenerator>> {
+        let previous = self.chunk_generator.take();
+        if let Some(generator) = chunk_generator {
+            let same_owner = self
+                .prefabs_owner
+                .as_ref()
+                .and_then(std::rc::Weak::upgrade)
+                .is_some_and(|owner| Rc::ptr_eq(&owner, generator));
+            if !same_owner {
+                generator.clear_prefab_cache();
+                self.prefabs_owner = Some(Rc::downgrade(generator));
+            }
+            self.chunk_generator = Some(Rc::clone(generator));
+        }
+        previous
+    }
+
+    /// The generator currently bound to this resource, if any.
+    pub fn bound_generator(&self) -> Option<&Rc<crate::chunk::chunk_generator::ChunkGenerator>> {
+        self.chunk_generator.as_ref()
     }
 
     /// Java `@Nonnull Random getRandom()`.
@@ -142,6 +180,35 @@ mod tests {
         let resource = ChunkGeneratorResource::new();
         assert!(resource.zone_biome_result.get_zone_result().is_some());
         assert!(resource.zone_biome_result.get_biome().is_none());
+    }
+
+    #[test]
+    fn bind_returns_the_previous_generator_and_clears_on_owner_switch() {
+        let mut resource = super::ChunkGeneratorResource::new();
+        let first = crate::chunk::chunk_generator::test_stubs::stub_generator();
+        let second = crate::chunk::chunk_generator::test_stubs::stub_generator();
+
+        assert!(resource.bind(Some(&first)).is_none());
+        assert!(resource
+            .bound_generator()
+            .is_some_and(|bound| Rc::ptr_eq(bound, &first)));
+        let previous = resource.bind(Some(&first));
+        assert!(previous
+            .as_ref()
+            .is_some_and(|bound| Rc::ptr_eq(bound, &first)));
+        assert!(resource
+            .bound_generator()
+            .is_some_and(|bound| Rc::ptr_eq(bound, &first)));
+
+        let previous = resource.bind(Some(&second));
+        assert!(previous
+            .as_ref()
+            .is_some_and(|bound| Rc::ptr_eq(bound, &first)));
+        assert!(resource
+            .bound_generator()
+            .is_some_and(|bound| Rc::ptr_eq(bound, &second)));
+        assert!(resource.bind(None).is_some());
+        assert!(resource.bound_generator().is_none());
     }
 
     #[test]

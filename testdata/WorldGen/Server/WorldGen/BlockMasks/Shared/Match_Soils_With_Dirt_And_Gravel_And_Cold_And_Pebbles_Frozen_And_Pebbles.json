@@ -1,0 +1,41 @@
+{
+  "Blocks": [
+    {
+      "Block": "Soil_Pebbles_Frozen"
+    },
+    {
+      "Block": "Soil_Pebbles"
+    },
+    {
+      "Block": "Soil_Needles"
+    },
+    {
+      "Block": "Soil_Dirt"
+    },
+    {
+      "Block": "Soil_Grass"
+    },
+    {
+      "Block": "Soil_Grass_Cold"
+    },
+    {
+      "Block": "Soil_Gravel"
+    },
+    {
+      "Block": "Soil_Leaves"
+    },
+    {
+      "Block": "Soil_Pathway"
+    },
+    {
+      "Block": "Soil_Dirt_Poisoned"
+    },
+    {
+      "Block": "Soil_Dirt_Cold"
+    },
+    {
+      "Block": "Soil_Roots_Poisoned"
+    }
+  ],
+  "Type": "Blocks"
+}

@@ -1,0 +1,126 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Blocks": {
+        "Entries": [
+          {
+            "SeedIndex": 0,
+            "Block": "Rock_Magma_Cooled",
+            "Repeat": [
+              65,
+              96
+            ],
+            "RepeatNoise": {
+              "Type": "DISTANCE",
+              "Seed": "5683568",
+              "Distance2Mode": "DIV",
+              "Formula": "SQUARED",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.025
+            }
+          },
+          {
+            "SeedIndex": 1,
+            "Block": "Rock_Volcanic",
+            "Repeat": [
+              7,
+              15
+            ],
+            "RepeatNoise": {
+              "Type": "DISTANCE",
+              "Seed": "5683568",
+              "Distance2Mode": "DIV",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.025
+            }
+          },
+          {
+            "SeedIndex": 2,
+            "Block": "Rock_Slate",
+            "Repeat": [
+              -3,
+              5
+            ],
+            "RepeatNoise": {
+              "Type": "SIMPLEX",
+              "Seed": "2",
+              "Octaves": 2,
+              "Persistence": 0.3,
+              "Scale": 0.03,
+              "Normalize": [
+                0,
+                0.5
+              ]
+            }
+          },
+          {
+            "SeedIndex": 3,
+            "Primitive": true,
+            "Block": "Rock_Volcanic"
+          }
+        ]
+      },
+      "Min": [
+        110,
+        125
+      ],
+      "Max": 255,
+      "MinNoise": {
+        "Type": "SIMPLEX",
+        "Seed": "1",
+        "Octaves": 3,
+        "Persistence": 0.4,
+        "Scale": 0.01
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Custom_Mountain_Desert_Ash",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Desert_Dunes",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Burned",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Mountain_Forest_Roots",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Mountain_Wastes_Ash",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0
+    },
+    {
+      "Biome": "Custom_Mountain_Wastes_Lava",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Volcano_Wastes_Lava",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    }
+  ]
+}

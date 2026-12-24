@@ -1,0 +1,19 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Deep.Type_6.Line1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Type_6_Lava_Grasslands_Tier3"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Radius": [
+    0
+  ],
+  "Length": [
+    1
+  ]
+}

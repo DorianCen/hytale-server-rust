@@ -1,0 +1,61 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Deep.Entry",
+  "Children": [
+    {
+      "$Comment": "Ice",
+      "SeedIndex": 0,
+      "Node": [
+        "Deep_Type_1_Entry_Snowlands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Narrow",
+      "SeedIndex": 1,
+      "Node": [
+        "Deep_Type_2_Entry_Snowlands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Fossil",
+      "SeedIndex": 2,
+      "Node": [
+        "Deep_Type_3_Entry_Snowlands_Tier2"
+      ],
+      "Weights": [
+        100
+      ],
+      "PitchSet": [
+        0
+      ],
+      "YawSet": [
+        0
+      ],
+      "Chance": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Length": [
+    0
+  ]
+}

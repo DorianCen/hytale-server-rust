@@ -1,0 +1,78 @@
+{
+  "Type": "EMPTY_LINE",
+  "SeedName": "Geyser.Type_1.Entry",
+  "Children": [
+    {
+      "$Comment": "First",
+      "SeedIndex": 0,
+      "Node": [
+        "Geyser_Type_1_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        5,
+        10
+      ],
+      "PitchSet": [
+        80,
+        90
+      ],
+      "YawSet": [
+        0,
+        360
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Second",
+      "SeedIndex": 1,
+      "Node": [
+        "Geyser_Type_1_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        5,
+        10
+      ],
+      "PitchSet": [
+        80,
+        90
+      ],
+      "YawSet": [
+        0,
+        360
+      ],
+      "Chance": 1
+    },
+    {
+      "$Comment": "Third",
+      "SeedIndex": 2,
+      "Node": [
+        "Geyser_Type_1_Straight1"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        5,
+        10
+      ],
+      "PitchSet": [
+        80,
+        90
+      ],
+      "YawSet": [
+        0,
+        360
+      ],
+      "Chance": 0.2
+    }
+  ],
+  "Length": [
+    0
+  ]
+}

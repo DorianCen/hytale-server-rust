@@ -1,0 +1,164 @@
+{
+  "Biomes": [
+    {
+      "Biome": "Tile_Ocean_Wastes",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Bush_Red",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.72
+        },
+        {
+          "Block": "Plant_Coral_Model_Orange",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        },
+        {
+          "Block": "Rock_Crystal_Red_Small",
+          "Fluid": "Water_Source",
+          "SeedIndex": 2,
+          "Weight": 0.04
+        },
+        {
+          "Block": "Rock_Crystal_Red_Medium",
+          "Fluid": "Water_Source",
+          "SeedIndex": 3,
+          "Weight": 0.04
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Firelands_Shore_Noise",
+              "CellMode": "DISTANCE",
+              "Formula": "SQUARED",
+              "Scale": 0.015
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Lava_Cracks",
+              "DistanceMode": "NATURAL",
+              "DistanceRange": [
+                1,
+                3
+              ],
+              "Distance2Mode": "DIV",
+              "Formula": "SQRT",
+              "Scale": 0.05,
+              "Jitter": 0.75
+            }
+          ],
+          "Factors": [
+            0.25,
+            0.75
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Dirt",
+      "Density": 0.8
+    },
+    {
+      "Biome": "Tile_Ocean_Lava",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Coral_Bush_Red",
+          "Fluid": "Water_Source",
+          "SeedIndex": 0,
+          "Weight": 0.72
+        },
+        {
+          "Block": "Plant_Coral_Model_Orange",
+          "Fluid": "Water_Source",
+          "SeedIndex": 1,
+          "Weight": 0.2
+        },
+        {
+          "Block": "Rock_Crystal_Red_Small",
+          "Fluid": "Water_Source",
+          "SeedIndex": 2,
+          "Weight": 0.04
+        },
+        {
+          "Block": "Rock_Crystal_Red_Medium",
+          "Fluid": "Water_Source",
+          "SeedIndex": 3,
+          "Weight": 0.04
+        }
+      ],
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "CELL",
+              "Seed": "Firelands_Shore_Noise",
+              "CellMode": "DISTANCE",
+              "Formula": "SQUARED",
+              "Scale": 0.015
+            },
+            {
+              "Type": "DISTANCE",
+              "Seed": "Lava_Cracks",
+              "DistanceMode": "NATURAL",
+              "DistanceRange": [
+                1,
+                3
+              ],
+              "Distance2Mode": "DIV",
+              "Formula": "SQRT",
+              "Scale": 0.05,
+              "Jitter": 0.75
+            }
+          ],
+          "Factors": [
+            0.25,
+            0.75
+          ]
+        },
+        "Threshold": [
+          0.75,
+          1
+        ]
+      },
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          113,
+          114
+        ],
+        "Values": [
+          1,
+          0
+        ]
+      },
+      "Parent": "Match_Soil_Ash_And_Dirt",
+      "Density": 0.8
+    }
+  ]
+}

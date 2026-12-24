@@ -1,0 +1,9 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Klops.Bathroom.Bathroom_001",
+  "Priority": 1,
+  "Prefab": [
+    "Cave.Klops.Oak.Bathroom.*"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}

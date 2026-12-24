@@ -1,0 +1,29 @@
+{
+  "Type": "SUM",
+  "Noise": [
+    {
+      "Type": "CELL",
+      "Seed": "GrasslandsPlateau",
+      "CellType": "HEX",
+      "CellMode": "DISTANCE",
+      "Jitter": 0.5,
+      "Scale": 0.0085,
+      "DistanceRange": [
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "Type": "CELL",
+      "Seed": "GrasslandsPlateau",
+      "CellType": "HEX",
+      "CellMode": "DISTANCE",
+      "Jitter": 0.5,
+      "Scale": 0.02
+    }
+  ],
+  "Factors": [
+    1,
+    1
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "GridGenerator": {
+    "Scale": 0.13,
+    "Density": 0.2,
+    "Jitter": 0.3
+  },
+  "ParentBlocks": "Match_Soil_Sand_White",
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      114,
+      115,
+      117,
+      118
+    ],
+    "Values": [
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  "Mask": "Replace_All_For_Leaves_And_Wood",
+  "Biomes": [
+    {
+      "Biome": "Custom_Islands",
+      "Order": 0,
+      "ConvertedPin": true,
+      "SeedIndex": 0,
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Trees.Palm.Stage_1.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Trees.Palm.Stage_2.*",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Trees.Palm.Stage_3.*",
+          "Weight": 1
+        }
+      ],
+      "MaskCacheKey": "Zones.Masks.Shared.Trees"
+    }
+  ]
+}

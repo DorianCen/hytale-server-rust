@@ -1,0 +1,416 @@
+{
+  "Type": "Static",
+  "DirectEntry": true,
+  "Entries": [
+    {
+      "SeedIndex": 0,
+      "Min": 0,
+      "Max": 50
+    }
+  ],
+  "Environment": "Env_Zone1_Caves_Volcanic_T2",
+  "Biomes": [
+    {
+      "Biome": "Tile_Beach_Rocky_Tier2",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Tile_Beach_Tundra_Tier2",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Tile_Beach_Wastes",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7
+    },
+    {
+      "Biome": "Custom_Canyon_Beach_Wastes",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_Cliff_Beach_Wastes",
+      "Order": 7,
+      "ConvertedPin": true,
+      "SeedIndex": 7
+    },
+    {
+      "Biome": "Custom_Cliffs_Glacier",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Cliffs_Rocky_Tier2",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Cliffs_Tundra_Tier2",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Desert_Hotsprings",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Tile_Desert_Oasis",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Dunes_Red",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Dunes_Tier2",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_Desert_Oasis_Hidden_Tier2",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Tile_Desert_Red",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Tile_Desert_Rock",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Tile_Desert_Springs",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Oasis",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Red",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Rock",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_Dunes_Desert_Springs",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Tile_Forest_Aspen",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Forest_Aspen_Kweebec",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Forest_Aspen_Trork",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Tile_Forest_Cedar",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Tile_Forest_Cedar_Mixed",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Tile_Forest_Gully",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Forest_Gully_Trork",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Glacier_Tier2",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Lake_Chalk_Tier2",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Cedar",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Lake_Forest_Cedar_Mixed",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Lake_Glacier_Tier2",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Frozen",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Lake_Plains_Tundra",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Lake_Shore_Tier2",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier1",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier2",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Mountain_Grasslands_Tier3",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Mountain_Snowlands_Tier2",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Tile_Ocean_Wastes",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Tile_Plains_Frozen",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier2",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Tile_Plains_Gorge_Tier3",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Tile_Plains_Tallgrass",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Plains_Tallgrass_Trork",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Tile_Plains_Tundra",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Oasis",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Red",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Rock",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_Plateau_Desert_Springs",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Custom_River_Forest_Aspen",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_River_Forest_Gully",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallgrass",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_River_Plains_Tallsgrass",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_River_Shore_Tier2",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Rocks_Ocean_Wastes",
+      "Order": 6,
+      "ConvertedPin": true,
+      "SeedIndex": 6
+    },
+    {
+      "Biome": "Custom_Rocks_Tier2",
+      "Order": 3,
+      "ConvertedPin": true,
+      "SeedIndex": 3
+    },
+    {
+      "Biome": "Custom_Scrub_Tar_Pits_Tier2",
+      "Order": 5,
+      "ConvertedPin": true,
+      "SeedIndex": 5
+    },
+    {
+      "Biome": "Tile_Shore_Cold_Tier2",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Tile_Shore_Warm_Tier2",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Trenches_Cold_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Trenches_Warm_Tier2",
+      "Order": 1,
+      "ConvertedPin": true,
+      "SeedIndex": 1
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Cedar",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Valley_Forest_Cedar_Mixed",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Valley_Glacier_Tier2",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Frozen",
+      "Order": 2,
+      "ConvertedPin": true,
+      "SeedIndex": 2
+    },
+    {
+      "Biome": "Custom_Valley_Plains_Tundra",
+      "Order": 4,
+      "ConvertedPin": true,
+      "SeedIndex": 4
+    }
+  ]
+}

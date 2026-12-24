@@ -1,0 +1,27 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Dungeons.Dungeon_Cursed_Crypt.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Entrance_Graveyard_Entry_Tier2"
+      ],
+      "Offset": [
+        0,
+        0,
+        0
+      ],
+      "Rotation": [
+        "0"
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Dungeons",
+  "Prefab": [
+    "Dungeon.Cursed_Crypt.Crypt_Empty"
+  ],
+  "Mask": "Replace_All_For_Empty_Over_Anything"
+}
