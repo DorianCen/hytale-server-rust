@@ -116,6 +116,7 @@ public final class WorldConfigDumper {
         config.setBlockTicking(true);
         config.setPvpEnabled(true);
         config.setFallDamageEnabled(false);
+        invokeBooleanSetter(config, "setSeasonalModelAttachmentsEnabled", false);
         config.setGameTimePaused(true);
         config.setGameTime(Instant.parse(GOLDEN_GAME_TIME));
         config.setGameMode(GameMode.Adventure);
@@ -145,7 +146,7 @@ public final class WorldConfigDumper {
         System.out.println("wrote world config: " + path);
     }
 
-    private static void probe(Path path) {
+    private static void probe(Path path) throws Exception {
         final BsonDocument document = BsonUtil.readDocumentNow(path);
         if (document == null) {
             throw new IllegalStateException("could not read world config: " + path);
@@ -161,6 +162,8 @@ public final class WorldConfigDumper {
         final WorldConfig config = WorldConfig.CODEC.decode(withoutGameplayConfig, new ExtraInfo());
         require(GOLDEN_GAMEPLAY_CONFIG.equals(storedGameplayConfig), "GameplayConfig",
             GOLDEN_GAMEPLAY_CONFIG, storedGameplayConfig);
+        require(document.getInt32("Version").getValue() == 5, "Version", 5,
+            document.getInt32("Version").getValue());
         require(config.getUuid().equals(GOLDEN_UUID), "UUID", GOLDEN_UUID, config.getUuid());
         require(GOLDEN_DISPLAY_NAME.equals(config.getDisplayName()), "DisplayName",
             GOLDEN_DISPLAY_NAME, config.getDisplayName());
@@ -172,6 +175,8 @@ public final class WorldConfigDumper {
         require(!config.isTicking(), "IsTicking", false, true);
         require(config.isPvpEnabled(), "IsPvpEnabled", true, false);
         require(!config.isFallDamageEnabled(), "IsFallDamageEnabled", false, true);
+        require(!invokeBooleanGetter(config, "isSeasonalModelAttachmentsEnabled"),
+            "IsSeasonalModelAttachmentsEnabled", false, true);
         require(config.isGameTimePaused(), "IsGameTimePaused", true, false);
         require(config.getGameMode() == GameMode.Adventure, "GameMode",
             GameMode.Adventure, config.getGameMode());
@@ -182,10 +187,53 @@ public final class WorldConfigDumper {
         require(!config.isSpawningNPC(), "IsSpawningNPC", false, true);
         require(config.getDisabledFluidTickers().equals(Set.of("Fluid=Water")),
             "DisabledFluidTickers", "[Fluid=Water]", config.getDisabledFluidTickers());
+        final Object chunkConfig = invokeGetter(config, "getChunkConfig");
+        requireBox(invokeGetter(chunkConfig, "getPregenerateRegion"), "PregenerateRegion",
+            -512.0, 0.0, -512.0, 512.0, 319.0, 512.0);
+        requireBox(invokeGetter(chunkConfig, "getKeepLoadedRegion"), "KeepLoadedRegion",
+            -64.0, 0.0, -64.0, 64.0, 319.0, 64.0);
 
         System.out.printf("world config %s: uuid=%s seed=%d name=%s%n",
             path, config.getUuid(), config.getSeed(), config.getDisplayName());
         System.out.println("java world config check: ok");
+    }
+
+    private static void invokeBooleanSetter(Object target, String setterName, boolean value)
+            throws Exception {
+        final Method setter = target.getClass().getMethod(setterName, boolean.class);
+        setter.invoke(target, value);
+    }
+
+    private static boolean invokeBooleanGetter(Object target, String getterName) throws Exception {
+        final Method getter = target.getClass().getMethod(getterName);
+        return (Boolean) getter.invoke(target);
+    }
+
+    private static Object invokeGetter(Object target, String getterName) throws Exception {
+        final Method getter = target.getClass().getMethod(getterName);
+        return getter.invoke(target);
+    }
+
+    private static double boxField(Object box, String corner, String axis) throws Exception {
+        final Object vector = box.getClass().getField(corner).get(box);
+        return vector.getClass().getField(axis).getDouble(vector);
+    }
+
+    private static void requireBox(Object region, String field, double minX, double minY, double minZ,
+                                   double maxX, double maxY, double maxZ) throws Exception {
+        require(region != null, field, "3D Box", null);
+        require(boxField(region, "min", "x") == minX, field + ".Min.X", minX,
+            boxField(region, "min", "x"));
+        require(boxField(region, "min", "y") == minY, field + ".Min.Y", minY,
+            boxField(region, "min", "y"));
+        require(boxField(region, "min", "z") == minZ, field + ".Min.Z", minZ,
+            boxField(region, "min", "z"));
+        require(boxField(region, "max", "x") == maxX, field + ".Max.X", maxX,
+            boxField(region, "max", "x"));
+        require(boxField(region, "max", "y") == maxY, field + ".Max.Y", maxY,
+            boxField(region, "max", "y"));
+        require(boxField(region, "max", "z") == maxZ, field + ".Max.Z", maxZ,
+            boxField(region, "max", "z"));
     }
 
     /**

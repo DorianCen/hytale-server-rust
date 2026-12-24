@@ -15,9 +15,10 @@ default `Assets/Assets.zip` + `Assets/extracted` (old pack archived under
 `target/assets-archive-build258/`) and re-baselined the non-worldgen
 asset/entity/fluid/NPC/player/block-component fixtures. T81/T82 migrated the
 worldgen assets, runtime, Java dumpers and goldens to build 299's
-`Server/WorldGen` graph; the archived folder fixture and legacy goldens are
-versioned under `testdata/legacy/build258/` and the small build-299 fixture is
-`testdata/WorldGen/`. The archived checkout
+`Server/WorldGen` graph, and T83 moved `WorldConfig` to build-299 v5 (3D
+regions, seasonal flag, v4 migration); the archived folder fixture and legacy
+goldens are versioned under `testdata/legacy/build258/` and the small build-299
+fixture is `testdata/WorldGen/`. The archived checkout
 `.hytale-source/hytale-shared-source` (`387dc7e0a`, 2026-10-14, build 258,
 CRC `3908406161`, 119 schemas / 54 stores) remains only for the legacy fixture
 mode; `Server/World` moved to `Server/WorldGen` (6,212 files) and `WorldConfig`

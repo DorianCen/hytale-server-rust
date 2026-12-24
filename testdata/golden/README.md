@@ -409,7 +409,8 @@ fixtures above. `storage/` contains the archived Java world save
 (`storage/java-world-299/` with `expected/legacy-migrated.bson`), regenerated
 with `run-storage.sh --check`; `run-save-check.sh` (no arguments) is the
 Rust-write → Java-read reverse gate,
-`world-config/` the real `WorldConfig` v4 document (`run-world-config.sh
---check`), `player-data/` a real `EntityStore` holder (`run-player-data.sh
+`world-config/` the real build-299 `WorldConfig` v5 document plus the
+archived v4 migration fixture (`run-world-config.sh --check`), `player-data/`
+a real `EntityStore` holder (`run-player-data.sh
 --check`), and `trace/` the Rust-produced normalized lifecycle fixture
 (`hytale-server serve --trace`).

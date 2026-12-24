@@ -8,8 +8,9 @@ installed `Assets/` build-299 pack. The build-299 packet fixture (`chunks-pkts/`
 was regenerated in T85, and T82 regenerated the top-level worldgen goldens
 from the build-299 `Server/WorldGen` asset graph; the archived folder fixture
 and its old goldens are explicitly versioned under `testdata/legacy/build258/`
-for the legacy tests. `world-config/` stays v4 until T83; `storage/` has the
-T84 build-299 component/migration fixture.
+for the legacy tests. `world-config/` has the T83 build-299 v5 fixture plus
+the archived v4 migration fixture; `storage/` has the T84 build-299
+component/migration fixture.
 
 | Directory | Producer | Status |
 |---|---|---|
@@ -17,7 +18,7 @@ T84 build-299 component/migration fixture.
 | `assets/` | `tools/java-dumper/run-assets.sh` | session 2; build 299 re-baseline in T80: phase-2 store init packets + 55-store and packet index |
 | `chunks-pkts/` | `tools/java-dumper/run-chunks.sh` | T85 build-299 regeneration: synthetic legacy `0..9` + cubic `-2/12` sections, 38 `SetColumn`/`SetChunkTintmap`/`SetChunkHeightmap`/`SetChunk`/`SetChunkEnvironments`/`SetFluids` payloads with main grid id `0`; manifest carries the exact state for the Rust gate |
 | `storage/` | `tools/java-dumper/run-storage.sh` | session 6: archived `java-world` region/BSON fixture; T84 build-299 `java-world-299` adds section Entity/BlockComponent/PendingSpawn, Tree heightmap and Java splitter migration output; `run-save-check.sh` reverse fixture gate; block-health section re-baselined in T80 (byte-identical) |
-| `world-config/` | `tools/java-dumper/run-world-config.sh` | session 9: real Java `WorldConfig` v4 document (v5 migration is T83) |
+| `world-config/` | `tools/java-dumper/run-world-config.sh` | session 9; T83 build-299 v5 document (3D boxes, seasonal flag) plus archived v4 migration fixture |
 | `player-data/` | `tools/java-dumper/run-player-data.sh` | session 10: real Java `EntityStore` player holder; T80 `--check` byte-identical |
 | `fluid/` | `tools/java-dumper/run-fluid.sh` | session 41; build 299 refreshed in T80 (21 fluids, deterministic probes) |
 | `entity/` | `tools/java-dumper/run-entity-gameplay.sh` | session 44/45; build 299 refreshed in T80: real Java `EntityStatType` (13)/`EntityEffect` (262)/`DamageCause` (20) ids/fields plus legacy `Projectile` (87) and `ProjectileConfig` (190) maps |

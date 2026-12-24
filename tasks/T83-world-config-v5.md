@@ -1,6 +1,6 @@
 # T83 — WorldConfig v5, 3D regions and seasonal flag
 
-**Status:** proposed (filed session 110)
+**Status:** done (session 113; v5 config, 3D regions, seasonal flag, v4 migration, provider/storage helpers)
 **Package:** `hytale-world`, `hytale-server`, `tools/java-dumper`,
 `testdata/golden/server/world-config`, docs
 **Depends on:** T78
@@ -75,3 +75,19 @@ cargo fmt --all -- --check
 - Provider/storage identity helpers parse new and legacy forms; v5 Java fixture
   reproduces byte-for-byte under `--check`.
 - Documentation notes v4 read migration vs v5 write behavior.
+
+## Completion notes
+
+- `WorldConfig` loads v0-v4 and writes v5: 2D `Box2D` chunk regions and the
+  deprecated top-level `PregenerateRegion` migrate to 3D `Box3` at Y 0..319,
+  axes normalize, v1-3 `SpawnPoint` maps to Global, and unknown fields are
+  preserved (including nested `ChunkConfig` fields). Duration overrides clamp to
+  Java's `1..=MAX_DURATION_SECONDS` range; `IsSeasonalModelAttachmentsEnabled`
+  defaults true. Rust-created worlds default to `HytaleAssets`/`Config:
+  Default` with explicit `ChunkStorage.Type: Hytale`.
+- `WorldConfig::world_gen_provider()` and `ChunkStorageType` helpers decode
+  canonical/legacy WorldGen and Hytale/RocksDb/Migration/Empty storage ids.
+- `WorldConfigDumper` now writes the build-299 v5 fixture (3D boxes, seasonal
+  false) and probes Version 5, boxes and seasonal field; `config-v4.json` keeps
+  the archived v4 migration input. `run-world-config.sh --check` is
+  deterministic and matches the committed v5 document.

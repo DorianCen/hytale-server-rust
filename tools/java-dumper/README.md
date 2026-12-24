@@ -205,10 +205,14 @@ pass tool-specific arguments without a new run script.
 
 ## World config dump and probe
 
-`WorldConfigDumper` writes the per-world `config.json` with the real
-`WorldConfig` codec (version 4) and boots the asset stores its static
-initialiser needs. The `probe` mode is the reverse gate: it loads a Rust-written
-config with the real codec and checks the expected fields.
+`WorldConfigDumper` writes the per-world `config.json` with the real build-299
+`WorldConfig` codec (version 5) and boots the asset stores its static
+initialiser needs. The golden contains 3D `Box` chunk regions and
+`IsSeasonalModelAttachmentsEnabled=false`; the previous v4 document remains
+committed as `config-v4.json` for the Rust migration gate (the v5 Java codec
+only writes version 5). The `probe` mode is the reverse gate: it loads a
+Rust-written config with the real codec and checks Version 5, the seasonal flag,
+the 3D region boxes and the expected fields.
 
 ```sh
 tools/java-dumper/run-world-config.sh                       # write testdata/golden/server/world-config/
@@ -388,8 +392,8 @@ registry-order investigation: with parallel decode, a few sibling block ids
   an optional mode re-serializes the holder to check the opaque components,
   Tree heightmap and removed legacy keys.
 - `src/main/java/com/hypixel/hytale/tools/golden/WorldConfigDumper.java` – the
-  world config fixture writer and reverse probe: real `WorldConfig.CODEC` v4
-  save/load plus the expected-field checks.
+  world config fixture writer and reverse probe: real build-299 `WorldConfig.CODEC`
+  v5 save/load (3D boxes, seasonal flag) plus the expected-field checks.
 - `src/main/java/com/hypixel/hytale/tools/golden/WorldPlayerDumper.java` – the
   player holder fixture writer and reverse probe: real `EntityStore.REGISTRY`
   serialization plus the core-component checks.

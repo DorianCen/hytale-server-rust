@@ -1,5 +1,5 @@
 {
-  "Version": 4,
+  "Version": 5,
   "UUID": {
     "$binary": "EjRWeBI0VniavN7wEjRWeA==",
     "$type": "04"
@@ -32,21 +32,25 @@
     "PregenerateRegion": {
       "Min": {
         "X": -512.0,
-        "Y": -512.0
+        "Y": 0.0,
+        "Z": -512.0
       },
       "Max": {
         "X": 512.0,
-        "Y": 512.0
+        "Y": 319.0,
+        "Z": 512.0
       }
     },
     "KeepLoadedRegion": {
       "Min": {
         "X": -64.0,
-        "Y": -64.0
+        "Y": 0.0,
+        "Z": -64.0
       },
       "Max": {
         "X": 64.0,
-        "Y": 64.0
+        "Y": 319.0,
+        "Z": 64.0
       }
     }
   },
@@ -54,6 +58,7 @@
   "IsBlockTicking": true,
   "IsPvpEnabled": true,
   "IsFallDamageEnabled": false,
+  "IsSeasonalModelAttachmentsEnabled": false,
   "IsGameTimePaused": true,
   "GameTime": "2026-10-22T12:34:56Z",
   "ClientEffects": {

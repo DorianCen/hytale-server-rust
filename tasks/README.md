@@ -64,7 +64,7 @@ context. The main agent owns sequencing and shared-file edits.
 | [T80](T80-asset-pack-refresh.md) | Asset pack refresh, build-299 schema/parser update and non-worldgen goldens | T78, T79 | low/medium | done (session 110; build-299 pack installed, 22 golden payloads + 49-packet/52-store validation, non-worldgen fixtures refreshed) |
 | [T81](T81-worldgen-asset-stores.md) | WorldGen asset-backed stores and provider loader | T80 | low/medium | done (session 110; 12 Server/WorldGen store loader/validator, provider selection, explicit legacy fixture; T82 runtime/goldens) |
 | [T82](T82-worldgen-runtime-fixtures.md) | WorldGenerator runtime delta and worldgen golden migration | T81, T85 | low/medium | done (session 110; cave surface tracker, work binding/prefab/reload deltas, cubic providers, asset-graph runtime, build-299 dumpers/fixtures/goldens) |
-| [T83](T83-world-config-v5.md) | WorldConfig v5, 3D regions and seasonal flag | T78 | medium | proposed |
+| [T83](T83-world-config-v5.md) | WorldConfig v5, 3D regions and seasonal flag | T78 | medium | done (session 113; v5 fixture + v4 migration, 3D Box regions, seasonal flag, provider/storage helpers) |
 | [T84](T84-indexed-storage-299.md) | IndexedStorage build-299 compatibility and legacy component migration | T78 | medium | done (session 111; opaque section components, Tree heightmap, legacy splitter migration, build-299 fixture + reverse Java probe) |
 | [T85](T85-cubic-sections-chunk-grid-wire.md) | Cubic section model, Tree heightmap and chunk-grid wire IDs | T79, T84 | low/medium | done (session 112; arbitrary-Y dynamic sections, Tree runtime, generation boundary, main-grid packet fields, build-299 chunks-pkts golden) |
 | [T86](T86-workpool-scheduler.md) | WorkPool, SchedulerConfig and TaskRegistry runtime | — | medium | proposed |
@@ -196,7 +196,8 @@ and mechanical consumers), T80 is done (build-299 pack/non-worldgen goldens),
 T81 is done (12-store `Server/WorldGen` loader/validator, provider
 selection and explicit legacy fixture mode), T82 is done (asset-backed runtime,
 runtime deltas, cubic providers and build-299 worldgen dumpers/fixtures/goldens),
-T84 is done (opaque section
+T83 is done (WorldConfig v5, 3D Box regions, seasonal flag, v4 migration and
+provider/storage identity helpers), T84 is done (opaque section
 components, Tree heightmap, legacy column migration and build-299
 IndexedStorage fixture/reverse Java probe), and T85 is done (arbitrary-Y
 dynamic section model, Tree heightmap runtime, generation boundary types,

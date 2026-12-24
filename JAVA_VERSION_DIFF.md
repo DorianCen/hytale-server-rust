@@ -166,7 +166,7 @@ baselines; the port work is split across tasks T78–T107 on
 | Protocol | build 299 regeneration, 7 added / 1 removed / 3 renamed packets, union/field changes, consumer adaptation | T79 |
 | Assets/goldens | new pack, 131 schemas/55 stores, `InputActionDefinition`, `SourceGeneration`, required fields/defaults, golden refresh | T80 (done) |
 | Worldgen | old folder loader replaced by 12 `Server/WorldGen` asset stores + rewritten `builtin/WorldGenerator`, cave surface/work items/reload/goldens | T81 and T82 (done: 12-store loader/validator, provider selection, asset-graph runtime, runtime deltas, build-299 goldens) |
-| World config | `WorldConfig` v5, 3D `Box` regions, `IsSeasonalModelAttachmentsEnabled`, provider identity | T83 |
+| World config | `WorldConfig` v5, 3D `Box` regions, `IsSeasonalModelAttachmentsEnabled`, provider identity | T83 (done: v5 fixture, v4 migration, helpers) |
 | Storage | section `Entity`/`BlockComponent`/`PendingSpawn`, legacy column-component splitter migration, Tree heightmap codec | T84 |
 | Chunk model/grids | arbitrary-Y cubic sections, `chunkGridNetworkId`, chunk-grid lifecycle, WorkPool/scheduler, bounded grids/`ChunkTracker`, cubic map images, backups/verify/recovery | T85–T90 |
 | Gameplay/network | input actions, polymorphic entity stats, item/ability tooltips, inventory metadata/auto-refill, swept-sphere/`HitSphere`/knockback, visibility/`Targetable`/name colors, fluid ticker/source generation, NPC/spawn deltas, crafting batch, instances/portals/teleporter, security/whitelist hardening | T91–T101, T103 |
@@ -213,8 +213,9 @@ Notable non-protocol behavior changes worth calling out:
   `tools/java-dumper/src/worldgen/java/` behind `-Pworldgen` for the archived
   checkout; T82 added the asset-graph equivalents in `src/build299/java/`
   (the archived checkout still selects the old profile automatically). `WorldConfigDumper` compiles against both trees via a
-  reflective 2D→3D Box bridge; its new-source output is Version 5 (committed
-  golden remains v4 for T83).
+  reflective 2D→3D Box bridge; T83 regenerated the committed world config golden
+  as Version 5 (3D boxes + seasonal flag) and kept the v4 document as the
+  migration fixture `config-v4.json`.
 - T79 (protocol build 299) is done: protocol IR/generated Rust, protocol
   tests, client-bot defaults, mechanical consumers and the regenerated trace
   fixture are updated. T80 (asset pack + non-worldgen asset/gameplay goldens)
@@ -225,4 +226,7 @@ Notable non-protocol behavior changes worth calling out:
   asset-backed runtime, cubic providers, runtime deltas, build-299 worldgen
   dumpers and regenerated goldens, while the old
   `testdata/legacy/build258/Default` folder layout and its old goldens remain
-  explicitly versioned legacy fixtures.
+  explicitly versioned legacy fixtures. T83 moved `WorldConfig` to v5 (3D
+  block-coordinate Box regions with inclusive max corners, seasonal model
+  attachment flag, v0-v4 migration and WorldGen/ChunkStorage identity helpers),
+  refreshed the Java v5 golden and kept the v4 migration fixture.

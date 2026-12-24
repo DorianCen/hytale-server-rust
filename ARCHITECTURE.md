@@ -11,9 +11,11 @@ runtime topology, invariants, and the Java→Rust mapping as modules land.
   a saved chunk from a region file into the runtime `ChunkColumn` map, track dirty
   chunks, apply block edits and save them back. The reverse storage gate is
   green: the real Java `ChunkStore` codec reads a Rust-mutated region and resolves
-  the edited block. Session 9 added `WorldConfig` v4 load/save for the per-world
+  the edited block. Session 9 added `WorldConfig` load/save for the per-world
   `config.json`, preserving unknown fields, with a Java-written fixture and a
-  Java read-back probe. Session 10 added player saves
+  Java read-back probe; T83 updates it to build-299 v5 (3D `Box` regions with
+  inclusive max corners, `IsSeasonalModelAttachmentsEnabled`, v0-v4 migration
+  and provider/storage identity helpers). Session 10 added player saves
   (`DiskPlayerStorageProvider`): the `EntityStore` holder document with typed
   `UUID`/`Transform`/`WorldGenId`, opaque preservation of every other component,
   and a Java read-back gate. Session 11 composed the three parts into
@@ -623,10 +625,16 @@ Target: vanilla `IndexedStorage` compatibility.
   modern armor/hotbar/utility inventory containers (plus the legacy `Inventory`
   fallback). Other components remain opaque. The Java-written core/equipment
   fixtures and the Java read-back probes are the gates.
-- World config: `WorldConfig` v4 (`config.json`) lands in
+- World config: `WorldConfig` v5 (`config.json`) lands in
   `hytale_world::world_config`: typed server-owned fields, opaque provider
-  sections, Java extended-JSON UUIDs, `.bak` + atomic save, and unknown-field
-  preservation. The Java-written fixture and the Java read-back probe are the
+  sections with `WorldGen`/`ChunkStorage.Type` helpers, Java extended-JSON
+  UUIDs, `.bak` + atomic save, and unknown-field preservation. v0-v4 load
+  migration converts 2D column regions (and the deprecated top-level
+  `PregenerateRegion`) to 3D `Box` values with Y 0..319, normalizes axes and
+  clamps duration overrides; v5 writes 3D boxes with inclusive maximum corners.
+  Rust-created worlds default to `HytaleAssets/Config Default` and
+  `ChunkStorage.Type=Hytale`; seasonal model attachments default true. The
+  Java-written v5 and v4 migration fixtures and the Java read-back probe are the
   gates.
 
 Java-written world fixtures are the compatibility gate in both directions.
@@ -766,7 +774,7 @@ land. “Planned” means the crate exists in the architecture but is not implem
 | `CoreServer/.../asset/**` | `hytale-assets` | 54-store archived inventory / 55-store build-299 tooling inventory landed (M2/T78); build-299 pack/parser/store refresh and `InputActionDefinition` (packet 95) landed (T80); P0 loader, contained block-type extraction and deterministic ids landed (M2); common-asset index + verified blob loading landed and stream in setup (M4) |
 | `Storage/IndexedStorageFile` | `hytale-storage` | v1 container landed (M3) |
 | `CoreServer/.../universe/world/chunk/**` | `hytale-world::chunk` + `simulation` | palette, block/fluid/environment sections, `ChunkColumn::from_generated_chunk`, heightmap, tint palette, packet builders and the `chunk::stream` batch/framer landed (M3/M4); T52 adds scheduled ticks, support/random/fluid/falling passes and transient block health (M5); T85 adds arbitrary-Y dynamic sections (legacy 0..9 compatibility), Tree heightmap runtime, section-generation boundary types and build-299 main-grid-id (`0`) chunk packets with the regenerated 38-packet `chunks-pkts` golden; Java `BlockHealthSection` storage and full builtin tickers remain later work |
-| `CoreServer/.../universe/{Universe,World}` | `hytale-world` + `hytale-server` | runtime chunk model, headless boot, `World`/`WorldStorage`, `WorldConfig` v4, `WorldSave`, generation-backed demand loading, the `WorldThread` view/scheduling loop, per-session registered views and the chunk packet batch/framer landed (M3/M4); universe lifecycle and writing frames on a connection landed |
+| `CoreServer/.../universe/{Universe,World}` | `hytale-world` + `hytale-server` | runtime chunk model, headless boot, `World`/`WorldStorage`, `WorldConfig` v5 (v4 migration), `WorldSave`, generation-backed demand loading, the `WorldThread` view/scheduling loop, per-session registered views and the chunk packet batch/framer landed (M3/M4); universe lifecycle and writing frames on a connection landed |
 | `CoreServer` entry point / `Options` | `hytale-server` | library + `headless` CLI landed (M3); network/auth wiring landed (M3/M4/T65); command wiring is T67 |
 | `CoreServer/.../asset/type/gameplay/**` | `hytale-assets::gameplay` | internal `GameplayConfig` `DefaultAssetMap` (8 assets), Java defaults, tag-resolved `WorldGameplayConfig` landed (M4) |
 | `CoreServer/.../modules/time/**` | `hytale-world::world_clock` + `hytale-server::{world_thread, session}` | segmented day/night progression, pause, range wrap, ISO game-time persistence, per-second `UpdateTime`, current hour and moon phase landed (M4/T54); weather state/forecasts, `WorldThread::weather_at` and session `UpdateWeather` landed (T54 done; full `UpdateWeathers` asset packet is a split follow-up) |
@@ -777,7 +785,7 @@ land. “Planned” means the crate exists in the architecture but is not implem
 | `CoreServer/.../entity/entities/ProjectileComponent`, `modules/projectile/{config,system}`, `modules/physics/{SimplePhysicsProvider,PhysicsMath}` | `hytale-entities::projectile` + `hytale-assets` | legacy `Projectile`/new `ProjectileConfig` stores (86/188), Java launch offset/angle math, gravity/terminal cap, swept block/entity collision, bounce/stick/rest, hit/miss/death timers, TTL and the T53 damage handoff landed (M5, T55 done); density/drag/buoyancy/rolling, predicted/pierce projectiles, explosions and spawn packets deferred |
 | `CoreServer/.../modules/entitystats/**`, `asset/type/entityeffect/**`, `modules/entity/damage/**` | `hytale-entities::{stats,effects,damage,components}` | stat types/values/maps, static modifiers, regeneration/reset, active effects with overlap/expiry/invulnerability, damage causes/resistance/outgoing, health/death core and the `EntityGameplay` component seam landed (M5, T53 done); the `EntityStatType`/`EntityEffect`/`DamageCause` stores and the Java `entity/entity-gameplay.json` fixture gate the data; T60b adds per-session player `EntityGameplay`, NPC→player damage, `EntityStatsUpdate` replication/persistence (stat-index-keyed maps plus per-entity NPC stat snapshots), real effect application with `EntityEffectsUpdate` replication and DoT, plus automatic respawn; configured death-screen/spawn policy and effect conditions remain follow-ups |
 | `Component/**` | `hytale-entities` wrapper on `bevy_ecs` | planned (M3) |
-| `CoreServer/.../universe/world/storage/**` | `hytale-storage` + `hytale-world::{chunk::storage, world, world_config, player_data}` | `IndexedStorageFile` container, BSON chunk holder codec, named-palette storage, legacy heightmap, region files, `WorldConfig` v4 and player holder documents landed (M3); Java fixture read gates and all Rust write → Java read gates green (M3). Boot-time load/save wiring pending |
+| `CoreServer/.../universe/world/storage/**` | `hytale-storage` + `hytale-world::{chunk::storage, world, world_config, player_data}` | `IndexedStorageFile` container, BSON chunk holder codec, named-palette storage, legacy heightmap, region files, `WorldConfig` v5 (v4 migration) and player holder documents landed (M3); Java fixture read gates and all Rust write → Java read gates green (M3). Boot-time load/save wiring pending |
 | `CoreServer/.../io/**`, `transport/**` | `hytale-net` + `hytale-server::{session, chunk_streamer, serve, players}` | QUIC mTLS spike + `PeerIdentity`, generic framed streams, the framed `Chunks` writer/reader, the world-thread → stream bridge, incremental updates, the dev/insecure join, local EdDSA auth, common/config asset streaming (all P0/P1 stores), the `Game` transition, the joining player's list/self-spawn, the initial and periodic time/gameplay packets, the teleport exchange, movement-driven view updates, the persistent multi-session listener, the per-world player registry with view-filtered entity broadcasts, validated block place/break with `ServerSetBlock` broadcasts, and the JSONL packet-trace capture/gate (M3/M4) landed |
 | `CoreServer/.../auth/**` | `hytale-auth` | Ed25519 keys, EdDSA JWT claims/signature/time/scope validation, `cnf.x5t#S256` certificate binding, the local issuer/validator authority and live OAuth device flow/session-service JWKS (T65) landed (M4); browser PKCE, credential persistence/token refresh and external-session mode pending |
 | `CoreServer/.../command/**` | `hytale-commands` | landed (T67, session 94; T67b, session 99): tokenizer, registry/aliases, argument specs, sender/permission checks, `CommandTreeSync`, `ChatMessage` dispatch, the core built-ins (`help`, `tp`, `give`, `gamemode`, `save`, `stop`, `who`, `say`, `kick`, `world`, ...), the stdin console, plain-chat relay and cross-session player targets; T67b adds `argTypeId`/`ArgValuesRequest` suggestions and cache invalidation, shared runtime `maxplayers`/`maxviewradius`, and translated/styled chat; the advanced command set remains |
